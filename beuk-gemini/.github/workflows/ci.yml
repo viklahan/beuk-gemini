@@ -1,0 +1,321 @@
+# Beuk's gates on GitHub-hosted Linux runners, in parallel jobs, instead of one at a time on the 16 GB Legion.
+#
+#   server       npm ci, npm test (node:test, every tests/*.test.ts on PGlite; CLAUDE.md: plain npm test is fine on
+#                Linux/CI, the --test-concurrency=2 cap is for the 16 GB Windows bench)
+#   studio       studio/: npm ci, npx vitest run (the 2.0 suite; test/global-setup.ts runs the extraction first)
+#   typecheck    studio/: npm run typecheck (tsconfig.json, tests included; the build's tsconfig.build.json leaves them out)
+#   blog-tools   the Python tests of the Beuk editor (tools/blog/editor/test_beuk_editor.py) and the blog importer
+#                (tools/blog/test_import_post.py), on Python 3.14
+#   selfchecks   tools/page-selfchecks/run.mjs: client/index.html's own checks in headless Chromium, held against
+#                tools/page-selfchecks/known-not-passing.json (run.mjs exits 1 unless the result is exactly the ledger)
+#   e2e          studio/e2e/book.mjs, one job per group (E2E_ONLY=<group>), against ONE production build of the
+#                studio (the studio-build job, shared as an artifact)
+#
+# Runners: standard ubuntu-latest only. Never a larger runner: those are billed even on a public repo.
+# Secrets: none. The suites run on controlled fakes (tests/helpers.ts sets the tool env seams off), and the logs of
+# this public repo are public.
+# The uptime workflow (uptime.yml) is separate and untouched.
+
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+# A newer push to the same branch or PR cancels the run it supersedes.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NODE_VERSION: '24' # the Dockerfile's node:24-slim; studio/ needs >=22.22.2, e2e/book.mjs Node 22.18+ / 24
+
+jobs:
+  server:
+    name: server tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  # docs/engine-extraction-plan.md, step 0: every real test book's EPUB, for every export platform, built by the server
+  # and held file by file to tools/golden/epub-golden.json. Moving engine code out of client/index.html must keep it
+  # identical; a deliberate export change re-records it in its own commit (`npx tsx tools/golden/epub-golden.mts --write`).
+  golden:
+    name: golden exports
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - run: npx tsx tools/golden/epub-golden.mts
+
+  # The blog tools' Python tests (V, 2026-12-07: "wire the editor tests into CI"): the Beuk editor's source check and
+  # the importer's pull-quote rule. Standard library only and no network: each test puts its page in a throwaway
+  # cache. Python 3.14, the version the editor runs on at the Legion. unittest exits 1 on any failure.
+  blog-tools:
+    name: blog tools (Python)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+      - run: python -I -X utf8 tools/blog/editor/test_beuk_editor.py
+      - run: python -I -X utf8 tools/blog/test_import_post.py
+
+  studio:
+    name: studio suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            studio/package-lock.json
+      # studio/test imports server code (src/), whose packages resolve from the repo root
+      - run: npm ci
+      - run: npm ci
+        working-directory: studio
+      # The DOCX oracle (msoffcrypto-tool 6.1.0, the Legion venv's version) in the gitignored venv the tests look for.
+      # BEUK_DOCX_ORACLE=required makes a missing oracle a red instead of a condition-skip.
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: DOCX oracle venv
+        run: |
+          python -m venv studio/e2e/oracles/.venv
+          studio/e2e/oracles/.venv/bin/python -m pip install --disable-pip-version-check --quiet msoffcrypto-tool==6.1.0
+          studio/e2e/oracles/.venv/bin/python studio/e2e/oracles/docx-decrypt.py --probe
+      - run: npx vitest run
+        working-directory: studio
+        env:
+          BEUK_DOCX_ORACLE: required
+
+  # The studio build's typecheck uses tsconfig.build.json, which excludes the tests; this one runs tsconfig.json, so a
+  # type error in studio/test/ is a red here and not a surprise later. Extraction first (npm run typecheck does it).
+  studio-typecheck:
+    name: studio typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            studio/package-lock.json
+      # studio/test imports server code (src/), whose packages resolve from the repo root
+      - run: npm ci
+      - run: npm ci
+        working-directory: studio
+      - run: npm run typecheck
+        working-directory: studio
+
+  selfchecks:
+    name: page self-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Playwright's own image: Chromium's system libraries and browsers for 1.61.1 are in it, so no apt (the Ubuntu
+    # mirrors failed jobs before any test ran). Tag checked in MCR's tag list (mcr.microsoft.com/v2/playwright/tags/list,
+    # 2026-12-01); it must equal the playwright-core version in .github/actions/browser. -resolute (Ubuntu 26.04) is the
+    # same release as ubuntu-latest's host. Its fonts are not the host's: it has no DejaVu, so the pages' sans
+    # (--ui: Karla, Inter, system-ui, ...) falls back to WenQuanYi Zen Hei here and to DejaVu Sans on the host, and a
+    # long chapter prints to 4 A4 pages here, 5 there (PR #108, the namedlinks investigation).
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-resolute
+      options: --ipc=host --init
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - uses: ./.github/actions/browser
+      # run.mjs serves client/ itself and needs nothing but playwright-core: no npm ci.
+      # --timing report: V's ruling 2026-12-01, "CI reports, Legion gates". The checks whose verdict holds a time
+      # budget tuned to the Legion (bible.editor.perf, insights.perf, perf.typing.longbook) print MEASURED with their
+      # times and budgets when everything else in them held, and count neither as a pass nor as a failure. Set here only.
+      - run: node tools/page-selfchecks/run.mjs --out "$RUNNER_TEMP/selfchecks.json" --timing report
+      # docs/engine-extraction-plan.md, step 0, the page's half: every real test book's Word parts, print HTML,
+      # standalone HTML and Markdown, as the page's engine builds them, held to tools/golden/page-golden.json.
+      # It hashes text, not pixels, so this image's fonts don't enter it. Runs even when the self-checks are red.
+      - if: always()
+        run: node tools/golden/page-golden.mjs
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: selfchecks-result
+          path: ${{ runner.temp }}/selfchecks.json
+          retention-days: 7
+          if-no-files-found: ignore
+
+  studio-build:
+    name: studio build (for e2e)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+        working-directory: studio
+      # extraction, typecheck, vite build: writes client/next/ (as the Dockerfile's studio stage does) and
+      # studio/src/generated/ (the extraction; gitignored), which book.mjs reads too (its language packs)
+      - run: npm run build
+        working-directory: studio
+      - uses: actions/upload-artifact@v7
+        with:
+          name: client-next
+          path: |
+            client/next/
+            studio/src/generated/
+          retention-days: 1
+          if-no-files-found: error
+          include-hidden-files: true
+
+  e2e:
+    name: e2e ${{ matrix.group }}
+    needs: studio-build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    # Playwright's image, as the self-checks job (no apt; see there)
+    container:
+      image: mcr.microsoft.com/playwright:v1.61.1-resolute
+      options: --ipc=host --init
+    strategy:
+      fail-fast: false
+      matrix:
+        # Every group studio/e2e/book.mjs runs (its `run('<group>')` list at the end of the file), one per job, so a
+        # group that throws cannot hide the groups after it.
+        #
+        # EXCLUDED: none today. CLAUDE.md's honesty rule: a group red on main is stated here and left out of the gate
+        # until it is fixed, then put back.
+        #
+        # Back in (2026-12-01): noEditGate and oneSafety (oneSafety runs oneSafety and onePackedPics). Both threw in
+        # book.mjs's choose() waiting for the Title Page's .ms-editor to be visible: since task 4 (f54bad9a) a generated
+        # page hides it as 1.0's syncEditor does and shows #genEditor. choose() now waits for the section's editor to be
+        # mounted and for it or #genEditor to be shown; both groups green on the Legion queue.
+        #
+        # wave6 is back (2026-12-01): it passed whole on the Legion, 0 failing. One of its checks is a plain timing
+        # check that BEUK_E2E_P95 does not cover: "a report event on Dumas costs under ~50 ms" (V, 2026-11-04). V kept
+        # the bar (2026-12-01) and the import session around each report click was made cheaper: the bar measured
+        # 20.6-22.7 ms on the Legion against main's 40.0-43.8 ms (an interleaved A/B, four rounds); 42.2 ms on this
+        # runner before that change. It gates here as on the Legion. See docs/ENGINEERING.md (CI, e2e).
+        group:
+          - bundle
+          - noEditGate
+          - editAndPersist
+          - oneSafety
+          - model3
+          - historyChecks
+          - tooltipScan
+          - wave1b
+          - wave2a
+          - wave2b
+          - wave2c
+          - wave3a
+          - wave3b
+          - wave4a
+          - wave4b
+          - wave4c
+          - userThemes
+          - wave5a
+          - wave5b
+          - wave5c
+          - wave5d
+          - everyChapter
+          - across
+          - wave6
+          - wave7a
+          - wave7b
+          - lockcopy
+          - namedlinks
+          - authorship
+          - twostep
+          - importlock
+          - insights
+          - notebook
+          - caret
+          - coverpan
+          - latency
+          - screenshots
+          - themes
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            studio/package-lock.json
+      # root: tsx, PGlite and the app for serve.mjs's real /api (wave7a and later); studio: yjs, zod, prosemirror
+      # for book.mjs's Node-side readBook
+      - run: npm ci
+      - run: npm ci
+        working-directory: studio
+      # the artifact holds client/next/ and studio/src/generated/ under their repo-relative paths
+      - uses: actions/download-artifact@v8
+        with:
+          name: client-next
+          path: .
+      - uses: ./.github/actions/browser
+      # lockcopy decrypts the locked DOCX through msoffcrypto-tool in studio/e2e/oracles/.venv (book.mjs LC_PY).
+      # In the Playwright container, setup-python's CPython had no working ssl module (pip: "the SSL module is not
+      # available", run 46673404842), so the venv comes from uv's standalone Python, which carries its own OpenSSL.
+      - if: matrix.group == 'lockcopy'
+        uses: astral-sh/setup-uv@v10.3.3
+        with:
+          version: '0.13.7'
+      - if: matrix.group == 'lockcopy'
+        name: DOCX oracle venv
+        env:
+          UV_PYTHON_PREFERENCE: only-managed
+        run: |
+          uv venv --python 3.12 studio/e2e/oracles/.venv
+          uv pip install --python studio/e2e/oracles/.venv/bin/python msoffcrypto-tool==6.1.0
+          studio/e2e/oracles/.venv/bin/python studio/e2e/oracles/docx-decrypt.py --probe
+      - name: book.mjs (E2E_ONLY=${{ matrix.group }})
+        # The e2e server runs the real app on PGlite in this process: Node 24's wasm crash (ENGINEERING.md).
+        run: node --no-wasm-code-gc studio/e2e/book.mjs
+        env:
+          E2E_ONLY: ${{ matrix.group }}
+          E2E_OUT: ${{ runner.temp }}/e2e-out
+          # V's ruling 2026-12-01, "CI reports, Legion gates": the "p95 under N ms" typing constraints print
+          # MEASURED with the p95 and the bar, neither pass nor fail. The bar is the Legion's, and a runner is
+          # slower. Set here only; on the Legion (unset) they gate as before.
+          BEUK_E2E_P95: report
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-out-${{ matrix.group }}
+          path: ${{ runner.temp }}/e2e-out/
+          retention-days: 7
+          if-no-files-found: ignore

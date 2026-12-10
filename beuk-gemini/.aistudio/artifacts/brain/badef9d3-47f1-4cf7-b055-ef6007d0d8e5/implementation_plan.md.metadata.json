@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for the Pre-Publication Preflight & Prose Craft Inspector: a dedicated local-first, deterministic center tab in Beuk Studio that audits Editorial Readiness (open suggestions & comments), Continuity & Covenant Name Drift, Prose Craft & Rhythm (with a custom author watchlist), and Typesetting & Accessibility before export, complete with one-click jump-to-fix, persistent dismissals, unified tooltips, and 15-language localization.",
+  "updatedAt":  "2026-12-10T16:36:05.857978550Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

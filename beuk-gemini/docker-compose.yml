@@ -1,0 +1,318 @@
+# Beuk SaaS — identical shape for local dev and the Hetzner production box.
+#   cp .env.example .env   (fill in real values on the server only)
+#   docker compose up -d --build
+#
+# Log rotation for every container: the json-file driver's max-size
+# defaults to -1 (unlimited), so without this a long-running box fills
+# its disk with logs. 3 x 10 MB per container.
+# https://docs.docker.com/engine/logging/drivers/json-file/
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-beuk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-beuk}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-beuk} -d ${POSTGRES_DB:-beuk}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      # the studio prints the commit it was built from (Dockerfile, studio stage); install.sh sets both in .env
+      args:
+        GIT_SHA: ${GIT_SHA:-}
+        GIT_DATE: ${GIT_DATE:-}
+    # Fixed name: deploy/Dockerfile.tools builds the tools overlay FROM this.
+    image: beuk-app:latest
+    restart: unless-stopped
+    logging: *default-logging
+    # Hardening: Docker's bundled init (tini) runs as PID 1, forwards
+    # SIGTERM/SIGINT to node and reaps orphaned tool processes. The app
+    # then shuts down gracefully (src/shutdown.ts) within
+    # SHUTDOWN_GRACE_MS, which stays below stop_grace_period so Docker
+    # never has to SIGKILL it mid-request.
+    # https://docs.docker.com/reference/compose-file/services/#init
+    init: true
+    stop_grace_period: 30s
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-beuk}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-beuk}
+      PORT: "3000"
+      APP_TIMEZONE: ${APP_TIMEZONE:-UTC}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SESSION_TTL_DAYS: ${SESSION_TTL_DAYS:-30}
+      # M2: export archive bytes live on the exportdata volume.
+      EXPORT_DIR: /data/exports
+      EXPORT_MAX_BYTES: ${EXPORT_MAX_BYTES:-52428800}
+      # Phase 3: HMAC secret for signed export-download links. Empty =
+      # links not configured (minting answers 501, honestly).
+      EXPORT_URL_SECRET: ${EXPORT_URL_SECRET:-}
+      # Largest book the shelf accepts (src/config.ts default 64 MiB).
+      # Passed through so the .env.example knob actually reaches the app.
+      MANUSCRIPT_MAX_BYTES: ${MANUSCRIPT_MAX_BYTES:-67108864}
+      # Server build size ceilings (src/config.ts default 128 MiB), their
+      # own caps bounded by the worker heaps below — separate from the
+      # shelf cap, so an image-heavy book can build.
+      EPUB_MAX_BYTES: ${EPUB_MAX_BYTES:-134217728}
+      WRAP_MAX_BYTES: ${WRAP_MAX_BYTES:-134217728}
+      # Each build's worker-thread heap, MB (src/config.ts default 512).
+      EPUB_WORKER_HEAP_MB: ${EPUB_WORKER_HEAP_MB:-512}
+      WRAP_WORKER_HEAP_MB: ${WRAP_WORKER_HEAP_MB:-512}
+      # Shelf pictures (src/config.ts defaults: 32 MiB each, 2 GiB per account, 1 h grace).
+      PICTURE_MAX_BYTES: ${PICTURE_MAX_BYTES:-33554432}
+      PICTURE_QUOTA_BYTES: ${PICTURE_QUOTA_BYTES:-2147483648}
+      PICTURE_GC_GRACE_SECONDS: ${PICTURE_GC_GRACE_SECONDS:-3600}
+      # Billing: unset until V sets prices + Stripe keys; while unset the
+      # billing endpoints answer 501 "not configured" (README, Billing).
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_ID: ${STRIPE_PRICE_ID:-}
+      STRIPE_MODE: ${STRIPE_MODE:-}
+      BILLING_GRACE_DAYS: ${BILLING_GRACE_DAYS:-7}
+      # Trial + one price: unset = 21-day trial, no price shown, Stripe
+      # Tax off, no proration on cancel, reminder 3 days before.
+      TRIAL_DAYS: ${TRIAL_DAYS:-21}
+      BILLING_PRICE_LABEL: ${BILLING_PRICE_LABEL:-}
+      BILLING_AUTOMATIC_TAX: ${BILLING_AUTOMATIC_TAX:-false}
+      BILLING_CANCEL_PRORATE: ${BILLING_CANCEL_PRORATE:-false}
+      TRIAL_REMINDER_DAYS: ${TRIAL_REMINDER_DAYS:-3}
+      # The studio rollback: false = Beuk 2.0 at /studio/; true = 1.0 back (.env.example).
+      STUDIO_CLASSIC: ${STUDIO_CLASSIC:-false}
+      # A path INSIDE the container; mount the file read-only there
+      # (README, Billing). Unset = nothing granted, nothing gated.
+      ENTITLEMENTS_FILE: ${ENTITLEMENTS_FILE:-}
+      APP_BASE_URL: ${APP_BASE_URL:-https://localhost}
+      # M3 Housekeeping: backups on their own volume, the per-deploy build stamp, and the clean-tree
+      # marker the promotion gate requires.
+      BACKUP_DIR: /data/backups
+      BUILD_STAMP: ${BUILD_STAMP:-}
+      GIT_SHA: ${GIT_SHA:-}
+      TREE_CLEAN: ${TREE_CLEAN:-}
+      # M4 warmth: the public support contact (Help page) and the Ko-fi
+      # tip jar. KOFI_URL empty → no jar is rendered anywhere; SUPPORT_EMAIL
+      # empty → no support address, name or reply promise is shown anywhere.
+      SUPPORT_EMAIL: ${SUPPORT_EMAIL:-}
+      SUPPORT_NAME: ${SUPPORT_NAME:-}
+      SUPPORT_REPLY_PROMISE: ${SUPPORT_REPLY_PROMISE:-}
+      KOFI_URL: ${KOFI_URL:-}
+      APP_VERSION: ${APP_VERSION:-}
+      # Legal pages (/privacy, /terms): operator details. Empty → the
+      # page shows a visible "being completed" notice, never a guess.
+      LEGAL_OPERATOR_NAME: ${LEGAL_OPERATOR_NAME:-}
+      LEGAL_CONTACT_EMAIL: ${LEGAL_CONTACT_EMAIL:-}
+      LEGAL_POSTAL_ADDRESS: ${LEGAL_POSTAL_ADDRESS:-}
+      LEGAL_JURISDICTION: ${LEGAL_JURISDICTION:-}
+      LEGAL_HOSTING_LOCATION: ${LEGAL_HOSTING_LOCATION:-}
+      LEGAL_EFFECTIVE_DATE: ${LEGAL_EFFECTIVE_DATE:-}
+      # M5 jobs: EPUBCheck + Ghostscript tool paths. Unset → jobs are
+      # accepted and complete as FAILED "not configured" (a result is
+      # never faked). The stock image does NOT contain the JRE,
+      # EPUBCheck or Ghostscript — production installs them and sets
+      # these (see the README "Jobs" section). If the jar lives on
+      # the host, mount it in and point EPUBCHECK_JAR at the mount.
+      EPUBCHECK_JAR: ${EPUBCHECK_JAR:-}
+      JAVA_BIN: ${JAVA_BIN:-java}
+      GS_BIN: ${GS_BIN:-}
+      PDFX_DEF: /app/tools/PDFX_def.ps
+      # HTML_PDF_BIN: headless-Chromium-compatible binary that renders a
+      # print-html interior to PDF before Ghostscript converts it to
+      # PDF/X. Unset → pdfx jobs fail honestly as "not configured".
+      HTML_PDF_BIN: ${HTML_PDF_BIN:-}
+      JOB_TIMEOUT_MS: ${JOB_TIMEOUT_MS:-120000}
+      # Job knobs documented in .env.example; defaults = src/config.ts.
+      JAVA_MAX_HEAP: ${JAVA_MAX_HEAP:-512m}
+      JOB_MAX_ACTIVE_PER_USER: ${JOB_MAX_ACTIVE_PER_USER:-2}
+      JOB_MAX_QUEUED: ${JOB_MAX_QUEUED:-20}
+      PDFX_INK_DPI: ${PDFX_INK_DPI:-100}
+      # Ghostscript step of a pdfx job, all its runs together: 30 min.
+      PDFX_TIMEOUT_MS: ${PDFX_TIMEOUT_MS:-1800000}
+      # Pages per Ghostscript run in a pdfx job (memory per run): 40.
+      PDFX_CHUNK_PAGES: ${PDFX_CHUNK_PAGES:-40}
+      # Stock photos for the cover maker (Pexels). Key unset → the
+      # stock search endpoint answers 501 "stock photos not
+      # configured"; the key is used server-side only.
+      PEXELS_API_KEY: ${PEXELS_API_KEY:-}
+      PEXELS_API_BASE: ${PEXELS_API_BASE:-https://api.pexels.com/v1}
+      # Aris (AI addon): off unless ARIS_ENABLED=true; the key secret
+      # seals writers' stored provider keys.
+      ARIS_ENABLED: ${ARIS_ENABLED:-}
+      ARIS_KEY_SECRET: ${ARIS_KEY_SECRET:-}
+      ARIS_OPENROUTER_BASE: ${ARIS_OPENROUTER_BASE:-}
+      ARIS_ANTHROPIC_BASE: ${ARIS_ANTHROPIC_BASE:-}
+      # Hardening: one trusted proxy hop (Caddy) so req.ip is the real
+      # client for the auth rate limit and the founders throttle.
+      TRUST_PROXY_HOPS: ${TRUST_PROXY_HOPS:-1}
+      AUTH_RATE_BURST: ${AUTH_RATE_BURST:-10}
+      AUTH_RATE_REFILL_MS: ${AUTH_RATE_REFILL_MS:-60000}
+      SHUTDOWN_GRACE_MS: ${SHUTDOWN_GRACE_MS:-20000}
+      SESSION_PURGE_INTERVAL_MS: ${SESSION_PURGE_INTERVAL_MS:-3600000}
+      # Account basics (password reset): outgoing mail. SMTP_URL or
+      # MAIL_FROM unset → NO email is sent and none is reported as sent;
+      # Housekeeping says "email not configured". MAIL_LOG_LINKS=true
+      # writes would-be messages (with reset links) to the app log —
+      # for local stacks only (the image runs NODE_ENV=production, so
+      # it is off unless set).
+      SMTP_URL: ${SMTP_URL:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      MAIL_LOG_LINKS: ${MAIL_LOG_LINKS:-}
+      # ARC reader mail: its own sender, transport and opt-out salt; any
+      # unset → no reader email (never a fallback to MAIL_FROM/SMTP_URL).
+      ARC_MAIL_FROM: ${ARC_MAIL_FROM:-}
+      ARC_SMTP_URL: ${ARC_SMTP_URL:-}
+      ARC_SUPPRESSION_SALT: ${ARC_SUPPRESSION_SALT:-}
+      # Restore (Housekeeping): on unless RESTORE_ENABLED=false.
+      RESTORE_ENABLED: ${RESTORE_ENABLED:-true}
+      # Scheduled local backups (hours; 0 = off). Local backups are
+      # never deleted automatically.
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+      # Off-site backups: restic -> Backblaze B2 (S3-compatible API),
+      # encrypted before upload. All five unset → Housekeeping reports
+      # "not configured" (never a pass). See README "Off-site backups".
+      OFFSITE_B2_KEY_ID: ${OFFSITE_B2_KEY_ID:-}
+      OFFSITE_B2_APPLICATION_KEY: ${OFFSITE_B2_APPLICATION_KEY:-}
+      OFFSITE_B2_BUCKET: ${OFFSITE_B2_BUCKET:-}
+      OFFSITE_B2_ENDPOINT: ${OFFSITE_B2_ENDPOINT:-}
+      OFFSITE_B2_PREFIX: ${OFFSITE_B2_PREFIX:-beuk}
+      RESTIC_PASSWORD: ${RESTIC_PASSWORD:-}
+      RESTIC_KEEP_DAILY: ${RESTIC_KEEP_DAILY:-7}
+      RESTIC_KEEP_WEEKLY: ${RESTIC_KEEP_WEEKLY:-4}
+      RESTIC_KEEP_MONTHLY: ${RESTIC_KEEP_MONTHLY:-12}
+      OFFSITE_MAX_AGE_HOURS: ${OFFSITE_MAX_AGE_HOURS:-36}
+      OFFSITE_DRILL_INTERVAL_HOURS: ${OFFSITE_DRILL_INTERVAL_HOURS:-168}
+      OFFSITE_DRILL_MAX_AGE_HOURS: ${OFFSITE_DRILL_MAX_AGE_HOURS:-192}
+      OFFSITE_PROBE_TIMEOUT_MS: ${OFFSITE_PROBE_TIMEOUT_MS:-120000}
+      RESTIC_TIMEOUT_MS: ${RESTIC_TIMEOUT_MS:-1800000}
+      # Ops: local backup retention (both empty = keep everything), backup
+      # alerts (email needs SMTP_URL + MAIL_FROM), error-report retention.
+      BACKUP_KEEP_DAYS: ${BACKUP_KEEP_DAYS:-}
+      BACKUP_KEEP_COUNT: ${BACKUP_KEEP_COUNT:-}
+      ALERT_EMAIL: ${ALERT_EMAIL:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_WEBHOOK_FORMAT: ${ALERT_WEBHOOK_FORMAT:-json}
+      CLIENT_ERRORS_KEEP_DAYS: ${CLIENT_ERRORS_KEEP_DAYS:-30}
+      # Beuk School: the app reads each lesson's manifest.json from here;
+      # Caddy serves the media files themselves (same host folder below).
+      SCHOOL_MEDIA_DIR: /data/school-media
+    volumes:
+      - exportdata:/data/exports
+      - backupdata:/data/backups
+      # Beuk School lesson media (video, audio, screenshots), produced by
+      # tools/school-media and copied onto the box. Read-only to the app.
+      - ./school-media:/data/school-media:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    # Not published on the host: Caddy is the only public entry point.
+    expose:
+      - "3000"
+    # The image has no curl/wget; node's built-in fetch probes the same
+    # /api/health the boot check uses (it also confirms the DB is up).
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+
+  # Phase 2: the Beuk MCP server (../beuk-ai — ITS OWN service and
+  # checkout; the deploy box needs beuk-ai next to beuk-saas, the same
+  # sibling layout as dev). A thin bearer-forwarding client over the
+  # app: no DATABASE_URL on purpose — the app owns every token check.
+  mcp:
+    build: ../beuk-ai
+    image: beuk-mcp:latest
+    restart: unless-stopped
+    logging: *default-logging
+    init: true
+    stop_grace_period: 15s
+    environment:
+      PORT: "3100"
+      # The app over the compose-internal network; the caller's bearer
+      # rides along on every request.
+      BEUK_API_BASE: http://app:3000
+      # This service's PUBLIC origin (the OAuth resource identifier) —
+      # https://mcp.beuk.studio in production. The default follows
+      # DOMAIN so the local stack works without extra settings.
+      MCP_PUBLIC_ORIGIN: ${MCP_PUBLIC_ORIGIN:-https://mcp.${DOMAIN:-localhost}}
+      # The authorization server (Phase 1, beuk-saas): must equal the
+      # app's public APP_BASE_URL.
+      AUTH_BASE_URL: ${APP_BASE_URL:-https://localhost}
+      SHUTDOWN_GRACE_MS: ${SHUTDOWN_GRACE_MS:-10000}
+    expose:
+      - "3100"
+    depends_on:
+      app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100/healthz').then(r=>process.exit(r.ok?0:1),()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  caddy:
+    # Pinned: the Caddyfile's {?query} redirects need Caddy >= 2.9, and a
+    # floating tag is never re-pulled by `up -d --build` (a box could keep
+    # an older cached image). A changed tag forces the pull.
+    image: caddy:2.11.9-alpine
+    restart: unless-stopped
+    logging: *default-logging
+    environment:
+      DOMAIN: ${DOMAIN:-localhost}
+      # The MCP server's whole site address (see the Caddyfile's BEUK:mcp
+      # block): compose computes it because local mode's DOMAIN is a bare
+      # listener that cannot take an "mcp." prefix. Tunnel mode and
+      # start-local.ps1 each override it.
+      MCP_SITE: ${MCP_SITE:-mcp.${DOMAIN:-localhost}}
+      # Optional www host redirected to DOMAIN (Caddyfile); empty = none.
+      WWW_DOMAIN: ${WWW_DOMAIN:-}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # === STATIC CLIENT MOUNT POINT ===
+      # The built Beuk web client (the wired studio bundle) drops into
+      # ./client on the host and is served by Caddy at the site root.
+      # Note: the warmth pages (/help, /thanks, /changelog, /roadmap)
+      # are NOT served from this mount — Caddy proxies them to the app,
+      # which reads them from its own image (COPY client + CHANGELOG.md
+      # in the Dockerfile).
+      - ./client:/srv/client:ro
+      # Beuk School lesson media, served at /school/media/ (see the Caddyfile).
+      - ./school-media:/srv/school-media:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      app:
+        condition: service_healthy
+    # Probes Caddy's admin API on its default localhost:2019 listener —
+    # independent of DOMAIN (http vs https, local CA) so the same check
+    # works in local mode and production.
+    # https://caddyserver.com/docs/api
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:2019/config/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  pgdata:
+  exportdata:
+  backupdata:
+  caddy_data:
+  caddy_config:

@@ -1,0 +1,448 @@
+{
+ "book": "books/real/lantern-coast-print.json",
+ "platform": "generic",
+ "lang": "en",
+ "mintedBookId": false,
+ "files": [
+  {
+   "path": "mimetype",
+   "binary": false,
+   "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b"
+  },
+  {
+   "path": "META-INF/container.xml",
+   "binary": false,
+   "sha256": "2c0c65eaae082f46dcc83791bf329851d930f01dc9b7e074986328ddd5c29931"
+  },
+  {
+   "path": "OEBPS/Styles/blitz.css",
+   "binary": false,
+   "sha256": "4114d54e2441b4437776bcd96ee412fac55b9abec3a5a6b2458302989a35900e"
+  },
+  {
+   "path": "OEBPS/Text/cover.xhtml",
+   "binary": false,
+   "sha256": "5e051cdbd5a0afaa6eac9e99f7718a39e0353fe5726d378dacb7244c9606c8eb"
+  },
+  {
+   "path": "OEBPS/Text/halftitle.xhtml",
+   "binary": false,
+   "sha256": "90cc8da02560e696f3b8abdc028fe45b3c621fe52831d3d5cc0432fa3ba20363"
+  },
+  {
+   "path": "OEBPS/Text/titlepage.xhtml",
+   "binary": false,
+   "sha256": "558069663e3c2c1f67392b9ed011a1360b43772c49cc4dc9515eade7b924f0f4"
+  },
+  {
+   "path": "OEBPS/Text/copyright.xhtml",
+   "binary": false,
+   "sha256": "6c9c1d76f38193dde1327be8287172e014b3b7b68ca5270827808276d5b2b197"
+  },
+  {
+   "path": "OEBPS/Text/epigraph.xhtml",
+   "binary": false,
+   "sha256": "b271cbdc4549275375319e262c29fb2203b49b47e1283b96dac25ab758e8b732"
+  },
+  {
+   "path": "OEBPS/Text/plate_01.xhtml",
+   "binary": false,
+   "sha256": "f568d56556a670cf96f0a9f5a5ec01639a5eb2e6c28e469ec5695e317c03a002"
+  },
+  {
+   "path": "OEBPS/Text/dedication.xhtml",
+   "binary": false,
+   "sha256": "c125c927ddb1f5618d7d4620b6766c2cc26351bbd7a5375c994d022bf462d38e"
+  },
+  {
+   "path": "OEBPS/Text/toc.xhtml",
+   "binary": false,
+   "sha256": "5a71468208529df2c78a95c25e3b302873b1d562bc218f31366c0c7f8b530637"
+  },
+  {
+   "path": "OEBPS/Text/frontispiece.xhtml",
+   "binary": false,
+   "sha256": "316051917ac124bb9748c999c893cc1030475388c8ea2112d86b8721c7748cd8"
+  },
+  {
+   "path": "OEBPS/Text/plate_02.xhtml",
+   "binary": false,
+   "sha256": "d7dcbb91b9375a1c8e9478a90a94c123650d1c06134fd3c99146e2dba4ced1c8"
+  },
+  {
+   "path": "OEBPS/Text/prologue.xhtml",
+   "binary": false,
+   "sha256": "20a8f927998a952fd43ac960d58e9d1893eeab83abd8b5311f6a3cc4efc99bca"
+  },
+  {
+   "path": "OEBPS/Text/plate_03.xhtml",
+   "binary": false,
+   "sha256": "f7a06568416df7bd274bd3cbb5417663b3f6d563af03cf22bb1619ceed879f4f"
+  },
+  {
+   "path": "OEBPS/Text/chapter_01.xhtml",
+   "binary": false,
+   "sha256": "25ae5021990376c5c76466a82a49f500fda359c2aff62d7a954958293ee27f8a"
+  },
+  {
+   "path": "OEBPS/Text/plate_04.xhtml",
+   "binary": false,
+   "sha256": "ccf02324148c6e59c46de6a4c340f586a6905168caaf48386fa0bcced0553fc6"
+  },
+  {
+   "path": "OEBPS/Text/chapter_02.xhtml",
+   "binary": false,
+   "sha256": "e70c0c27b48f2e0c567df11c21109b120c35b01db4a0bef40eb8a958a831100a"
+  },
+  {
+   "path": "OEBPS/Text/plate_05.xhtml",
+   "binary": false,
+   "sha256": "227ad95ef4df5ff14fe41f26a7c2ca1acc4f17ee1fe92a543e5437e14e637dfc"
+  },
+  {
+   "path": "OEBPS/Text/chapter_03.xhtml",
+   "binary": false,
+   "sha256": "7fa643bea6fb7d6ac7f868622046093d2444d8684cd45d3789285a5cc863fdcc"
+  },
+  {
+   "path": "OEBPS/Text/plate_06.xhtml",
+   "binary": false,
+   "sha256": "c0555e6edf768797925e983e21aebeaff9783a1ab3cb01516aa491e4df4b2738"
+  },
+  {
+   "path": "OEBPS/Text/chapter_04.xhtml",
+   "binary": false,
+   "sha256": "a905235ad3630aea5810aa4010631cf4cbc52e795a5a7fc6a2be4b1ce4c426c4"
+  },
+  {
+   "path": "OEBPS/Text/plate_07.xhtml",
+   "binary": false,
+   "sha256": "91ee8cffc29b50d1762b743da4ac6c3d0f99ffa6c438ac582b9a83ce834ce3c1"
+  },
+  {
+   "path": "OEBPS/Text/chapter_05.xhtml",
+   "binary": false,
+   "sha256": "f8b525d385d469f8d4b098e999d4c2e9a80e72063c1c0b8f16b361691b28e8d9"
+  },
+  {
+   "path": "OEBPS/Text/plate_08.xhtml",
+   "binary": false,
+   "sha256": "bb99156d339e1418f1c577b4b4b9fa72a0659f13c52df0a1ad231858537f9bbe"
+  },
+  {
+   "path": "OEBPS/Text/chapter_06.xhtml",
+   "binary": false,
+   "sha256": "191b6360048ca00137e233faba406c671136b0277392eba5a1c66591fb51e1af"
+  },
+  {
+   "path": "OEBPS/Text/plate_09.xhtml",
+   "binary": false,
+   "sha256": "c2df2e1b7e5e79f0cd9a485ffc8e87d0ca06c09b91d43f54c0732d690393c888"
+  },
+  {
+   "path": "OEBPS/Text/chapter_07.xhtml",
+   "binary": false,
+   "sha256": "385dd060fd93f9c1054afe6c674b7f9f1f240ad5a628c58fd6a5a9288f31fc6e"
+  },
+  {
+   "path": "OEBPS/Text/plate_10.xhtml",
+   "binary": false,
+   "sha256": "e42e4340965c4b1add4b4327f2e96ea3f25093987332aab2949353db63f6ab60"
+  },
+  {
+   "path": "OEBPS/Text/chapter_08.xhtml",
+   "binary": false,
+   "sha256": "84cf9ab4876606d0213f93ac52328eb433edc96bd7c0939191eee44d06516f56"
+  },
+  {
+   "path": "OEBPS/Text/plate_11.xhtml",
+   "binary": false,
+   "sha256": "d057129c9f732568a13cb38901a25e307264bf1f892d6e1c82d3eb1a4678e959"
+  },
+  {
+   "path": "OEBPS/Text/chapter_09.xhtml",
+   "binary": false,
+   "sha256": "30beadbf124fcb038811eabfb6968f138a534a875c420879cb57dcfb59063ae7"
+  },
+  {
+   "path": "OEBPS/Text/plate_12.xhtml",
+   "binary": false,
+   "sha256": "7bf73792a10667702e044444f6130f83c34f32cd6b8e8f6e0b6dcd637e3499f0"
+  },
+  {
+   "path": "OEBPS/Text/chapter_10.xhtml",
+   "binary": false,
+   "sha256": "14f4e25c451d6de71cb540ed3bd4a9a92b884f79045fde04ca5dd7cf2e790db9"
+  },
+  {
+   "path": "OEBPS/Text/plate_13.xhtml",
+   "binary": false,
+   "sha256": "a1eebee3ec9a1a398f56d51e465992b4ca47a3f93f8a9e75ca80b8c5beaf5246"
+  },
+  {
+   "path": "OEBPS/Text/chapter_11.xhtml",
+   "binary": false,
+   "sha256": "611c56f9a31133e431e8cb3b4a9193bfbb2927c61c907a376b21a18034ef9575"
+  },
+  {
+   "path": "OEBPS/Text/plate_14.xhtml",
+   "binary": false,
+   "sha256": "07f5bb1772f025f5e08c8017c2c06a5bfdacf6721916c7d3100e2df7d5a0629e"
+  },
+  {
+   "path": "OEBPS/Text/chapter_12.xhtml",
+   "binary": false,
+   "sha256": "e8f3c08aad3d1d0f3478cdecfc1cf3253bf93e995922553600a84ec5d60caaf5"
+  },
+  {
+   "path": "OEBPS/Text/plate_15.xhtml",
+   "binary": false,
+   "sha256": "493b2d75dd6fef8d16189102cc0ae5cdee924d435583a75b9e703d85ba93e2c5"
+  },
+  {
+   "path": "OEBPS/Text/chapter_13.xhtml",
+   "binary": false,
+   "sha256": "5f5a50412375414739462bcc522abfa5618ecf956cafd9fae1463964c90649bb"
+  },
+  {
+   "path": "OEBPS/Text/plate_16.xhtml",
+   "binary": false,
+   "sha256": "ed6b7f2583ea84e5979e08ed4b0ebf416db6b998c4b410f1df08e88cece43459"
+  },
+  {
+   "path": "OEBPS/Text/chapter_14.xhtml",
+   "binary": false,
+   "sha256": "55af4590905d2f64ffa6ac4d77c1318470ffc6f866e9184b29689a2a8631fc10"
+  },
+  {
+   "path": "OEBPS/Text/plate_17.xhtml",
+   "binary": false,
+   "sha256": "6e52511581725c0c56b1490d82494f32f1b2a777b5dee4eee2e716c0c33fa759"
+  },
+  {
+   "path": "OEBPS/Text/chapter_15.xhtml",
+   "binary": false,
+   "sha256": "212b6ad5cd6084d3b721594c1995b63d18cf1d9d689d45a04da8ce4b7889518c"
+  },
+  {
+   "path": "OEBPS/Text/epilogue.xhtml",
+   "binary": false,
+   "sha256": "8dc4c5ee255da2f7f238773d063fbe0313e3acea2ffe85c63ca013ee6d35e810"
+  },
+  {
+   "path": "OEBPS/Text/acknowledgments.xhtml",
+   "binary": false,
+   "sha256": "38645bfd07f1181b0d74f9b1e8aea9196ab4d5d80c4c30ebc22e9d11f52d4f5f"
+  },
+  {
+   "path": "OEBPS/Text/aboutauthor.xhtml",
+   "binary": false,
+   "sha256": "0021a28bfb8088aa26c6246a50f0c9744c798359c63f3a9282275b542113b4d9"
+  },
+  {
+   "path": "OEBPS/Text/alsoby.xhtml",
+   "binary": false,
+   "sha256": "5c89d7763a96327a83577b64fb62eda0ca8067d3e7590ad47363db8ddb8fa9a8"
+  },
+  {
+   "path": "OEBPS/Text/colophon.xhtml",
+   "binary": false,
+   "sha256": "c68bc9d9da159baaeaa5805764192d6bfd7301be3b06ca15635574f2a7ac4ad9"
+  },
+  {
+   "path": "OEBPS/Images/cover.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/for-the-keepers-of-unlisted-channels-ded-sample-img-dedication.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-harbour-chart-frontispiece-sample-img-chart.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-beacon-at-first-light-left-page-sample-img-prologue-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-beacon-at-first-light-right-page-sample-img-prologue-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-ferry-spread-left-page-sample-img-ferry-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-ferry-spread-right-page-sample-img-ferry-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-house-at-gull-terrace-left-page-sample-img-gull-terrace-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-house-at-gull-terrace-right-page-sample-img-gull-terrace-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-wrong-way-water-left-page-sample-img-wrong-way-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-wrong-way-water-right-page-sample-img-wrong-way-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-tide-table-left-page-sample-img-tide-table-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-tide-table-right-page-sample-img-tide-table-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-harbourmaster-s-ledger-left-page-sample-img-ledger-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-harbourmaster-s-ledger-right-page-sample-img-ledger-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/a-light-east-of-the-beacon-left-page-sample-img-beacon-east-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/a-light-east-of-the-beacon-right-page-sample-img-beacon-east-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-keeper-s-letter-left-page-sample-img-keepers-letter-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-keeper-s-letter-right-page-sample-img-keepers-letter-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/soundings-at-low-water-left-page-sample-img-soundings-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/soundings-at-low-water-right-page-sample-img-soundings-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/harrow-and-venn-left-page-sample-img-harrow-venn-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/harrow-and-venn-right-page-sample-img-harrow-venn-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-ferry-that-did-not-run-left-page-sample-img-ferry-berth-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-ferry-that-did-not-run-right-page-sample-img-ferry-berth-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/nell-left-page-sample-img-nell-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/nell-right-page-sample-img-nell-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-council-of-pilots-left-page-sample-img-council-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-council-of-pilots-right-page-sample-img-council-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-channel-runs-east-left-page-sample-img-channel-east-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-channel-runs-east-right-page-sample-img-channel-east-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/what-the-chart-cost-left-page-sample-img-chart-cost-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/what-the-chart-cost-right-page-sample-img-chart-cost-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-fair-sheet-left-page-sample-img-fair-sheet-left.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/the-fair-sheet-right-page-sample-img-fair-sheet-right.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/Images/april-carooke-author-portrait-sample-img-portrait.jpg",
+   "binary": true,
+   "sha256": "9ca382bb51d04064b5474dc30e547eac097f74326c7aafb9ae82a8c0d6b0b267"
+  },
+  {
+   "path": "OEBPS/package.opf",
+   "binary": false,
+   "sha256": "a514752f1a90bbc71cc7d0b4d914bfc3677b5c4cac063baa0c92bbab686b5a8f"
+  },
+  {
+   "path": "OEBPS/nav.xhtml",
+   "binary": false,
+   "sha256": "9f07bd7fdb30608062d6b26191a44f729f71081dd2eef1a86e777f57366dc7d1"
+  },
+  {
+   "path": "OEBPS/toc.ncx",
+   "binary": false,
+   "sha256": "36611553e09bbfa47477c6b9b9c1264b4b7788f56ebfb7ac0777774b9a50f2cf"
+  }
+ ]
+}

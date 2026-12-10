@@ -1,0 +1,63 @@
+{
+ "book": "books/legacy/sections-split.json",
+ "platform": "generic",
+ "lang": "en",
+ "mintedBookId": false,
+ "files": [
+  {
+   "path": "mimetype",
+   "binary": false,
+   "sha256": "e468e350d1143eb648f60c7b0bd6031101ec0544a361ca74ecef256ac901f48b"
+  },
+  {
+   "path": "META-INF/container.xml",
+   "binary": false,
+   "sha256": "2c0c65eaae082f46dcc83791bf329851d930f01dc9b7e074986328ddd5c29931"
+  },
+  {
+   "path": "OEBPS/Styles/blitz.css",
+   "binary": false,
+   "sha256": "9a6ebc73ceb11e292696ec99f36f7361edb53d9053dab1e8b53ff5525ae08d14"
+  },
+  {
+   "path": "OEBPS/Text/halftitle.xhtml",
+   "binary": false,
+   "sha256": "aa93c75c24e8c355a5e5b97a9bb7f4dde0e3b87b8c6e503782cdf2dd2ebce64c"
+  },
+  {
+   "path": "OEBPS/Text/titlepage.xhtml",
+   "binary": false,
+   "sha256": "b93c1603e9465b74220618b334a3630eb9c5d8aaa335249b13e645391779335d"
+  },
+  {
+   "path": "OEBPS/Text/copyright.xhtml",
+   "binary": false,
+   "sha256": "8f08f97522df263225cbdd777cd8840802139164eb7231a24ad871169482569b"
+  },
+  {
+   "path": "OEBPS/Text/toc.xhtml",
+   "binary": false,
+   "sha256": "fdb3a39db91ba3e586b8a43f1dfb3646c94523bdf6302167c41e9e237ddf8c92"
+  },
+  {
+   "path": "OEBPS/Text/chapter_01.xhtml",
+   "binary": false,
+   "sha256": "3858b8bceedda51f47ee5c7ddbc834155c57fcd8c9cee2ef000856fe745afb6b"
+  },
+  {
+   "path": "OEBPS/package.opf",
+   "binary": false,
+   "sha256": "cd762d9f06143d24707b80679fb6f2b7cec77244d97ae0373714c6fe513f5d9d"
+  },
+  {
+   "path": "OEBPS/nav.xhtml",
+   "binary": false,
+   "sha256": "cc3ac6d37740b7bcd969df7a7971bf7426b9dcc667378d7141d2c15a46f2294d"
+  },
+  {
+   "path": "OEBPS/toc.ncx",
+   "binary": false,
+   "sha256": "e907fb43a31642a964ea6c0edcb284c9f1c1a036236872496ee078dd4d7774c7"
+  }
+ ]
+}

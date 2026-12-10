@@ -1,0 +1,3830 @@
+{
+  "feature": "next-strings",
+  "strings": {
+    "en": {
+      "next.textWarning": "{n} broken character in “{chapter}” could not be kept and became �.",
+      "next.textWarningPlural": "{n} broken characters in “{chapter}” could not be kept and became �.",
+      "next.markRefused": "That can’t be italic or bold here — its asterisks would read back as something else.",
+      "next.snapshotGone": "That snapshot is no longer here — the book was replaced or the snapshot removed. Nothing was changed.",
+      "next.bookReplaced": "The book was replaced in another tab while this one was asking. Nothing was changed.",
+      "next.themes.everyH": "Themes for every book",
+      "next.themes.everySub": "Themes you keep for yourself, apart from any one book. One click copies a theme — with its fonts and flourishes — into this book and applies it. Removing one here never changes a book.",
+      "next.themes.account": "Kept with your account: they follow you to every device you sign in on.",
+      "next.themes.deviceOnly": "Kept on this device only. Sign in and they follow you to every device.",
+      "next.themes.empty": "Nothing kept for every book yet. Use “Keep for every book” on one of this book’s themes, or in the Theme Creator.",
+      "next.themes.keep": "Keep for every book",
+      "next.themes.kept": "“{name}” is kept for every book",
+      "next.themes.removed": "“{name}” is no longer kept for every book — no book was changed",
+      "next.themes.offer": "This book has themes of its own. Keep them for every book too?",
+      "next.themes.offerYes": "Keep them",
+      "next.themes.offerNo": "No, thanks",
+      "next.themes.moveOffer": "Some themes are kept on this device only. Move them to your account, so they follow you to every device?",
+      "next.themes.moveYes": "Move them",
+      "next.themes.deviceSuffix": " (this device)",
+      "next.themes.conflict": "“{name}” was changed on another device too. Both are kept: this device’s version is named “(this device)”.",
+      "next.themes.full": "Themes for every book holds at most 200 themes. Remove one, then keep “{name}” again.",
+      "next.themes.refused": "“{name}” could not be kept with your account, so it stays on this device.",
+      "next.bodyNotArrived": "This chapter’s text has not arrived in this tab yet. It opens for writing as soon as it does.",
+      "next.notArrived": "Part of this book has not arrived in this tab yet: {what}. Nothing was exported — try again in a moment.",
+      "next.notArrivedStamp": "Part of this book has not arrived in this tab yet: {what}. This download was not stamped as yours.",
+      "next.notArrivedPicture": "a picture",
+      "next.arriving": "Still arriving in this tab: {what}.",
+      "next.arrivingShort": "arriving…",
+      "next.partial": "Counted without what is still arriving in this tab: {what}.",
+      "next.notArrivedWait": "Part of this book has not arrived in this tab yet: {what}. Try again once it has.",
+      "next.shelfWaits": "The shelf save waits for part of this book to arrive in this tab: {what}.",
+      "next.panelFailed": "This part of the studio could not be shown just now. Your book is safe on this device.",
+      "next.panelRetry": "Show it again",
+      "next.compareWaits": "Comparing this book with your shelf copy waits for part of it to arrive in this tab: {what}.",
+      "next.goalsWait": "Your goals are saved once all of this book has arrived in this tab: {what}.",
+      "next.goalsNotSaved": "The change to your goals for “{title}” was not saved: the book closed before all of it had arrived in this tab.",
+      "next.neverStored": "This device never stored the text of: {what}. Opened here as empty; if another tab still holds that text, it is merged in, never replaced.",
+      "next.kerning.settingToggle": "Show kerning control on the writer’s toolbar",
+      "next.kerning.settingDesc": "Kerning adjusts the spacing between letter pairs such as AV and To for smoother typography. Turn this on to show a Kerning control on the writer’s toolbar while you write.",
+      "next.kerning.title": "Kerning ({state}) — adjust book-wide letter-pair spacing",
+      "next.kerning.sampleLabel": "Pair preview",
+      "next.ol.searchPh": "Search chapters, synopses, POV, tags…",
+      "next.ol.searchAria": "Search outline",
+      "next.ol.addChapter": "New chapter",
+      "next.ol.wordsTotal": "{n} words",
+      "next.ol.progressAria": "Manuscript status breakdown",
+      "next.ws.useBook": "From this book",
+      "next.ws.useBookTip": "Fill the premise from this book’s blurb, active chapter, or cast",
+      "next.ws.noBookContext": "Add a book blurb, chapter title, or synopsis first to pull context from this book.",
+      "next.ws.imageMood": "Mood",
+      "next.ws.mood.auto": "Era default",
+      "next.ws.mood.atmospheric": "Atmospheric",
+      "next.ws.mood.dramatic": "Dramatic",
+      "next.ws.mood.quiet": "Quiet & intimate",
+      "next.ws.mood.luminous": "Luminous",
+      "next.ws.mood.noir": "Low-key & moody",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Kerning & tracking",
+      "next.kerning.close": "Close",
+      "next.kerning.specimenLabel": "Heading specimen",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Chapter One",
+      "next.kerning.opticalLabel": "Optical kerning",
+      "next.kerning.opticalDesc": "OpenType pair spacing for AV, To, Wa",
+      "next.kerning.headingsLabel": "Chapter headings",
+      "next.kerning.selectedLabel": "Selected text",
+      "next.kerning.highlightHint": "Highlight text to track",
+      "next.kerning.selectedCount": "{n} chars selected",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Snug",
+      "next.kerning.stepDisplay": "Display",
+      "next.kerning.clear": "Clear",
+      "next.kerning.reset": "Reset",
+      "next.rev.writeMode": "Write",
+      "next.rev.writeTitle": "Write mode — edits change the chapter directly (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Suggest",
+      "next.rev.suggestTitle": "Suggesting mode — track edits as reviewable suggestions (Ctrl+Shift+E)",
+      "next.rev.comment": "Comment",
+      "next.rev.commentTitle": "Add an inline comment on the selected passage (Ctrl+Alt+M)",
+      "next.rev.split": "Split",
+      "next.rev.splitTitle": "Toggle side-by-side reference pane (Ctrl+\\)",
+      "next.rev.barSuggesting": "Suggesting mode — edits stay reviewable until accepted",
+      "next.rev.barEditing": "Editorial notes",
+      "next.rev.summary": "{s} suggestions · {c} comments",
+      "next.rev.prev": "Previous item",
+      "next.rev.next": "Next item",
+      "next.rev.accept": "Accept",
+      "next.rev.acceptTip": "Apply this suggested edit to the chapter",
+      "next.rev.reject": "Reject",
+      "next.rev.rejectTip": "Dismiss this suggestion without changing the chapter",
+      "next.rev.acceptAll": "Accept all",
+      "next.rev.acceptAllTip": "Apply every open suggestion in this chapter",
+      "next.rev.rejectAll": "Reject all",
+      "next.rev.rejectAllTip": "Dismiss every open suggestion in this chapter",
+      "next.rev.acceptedToast": "Accepted {n} suggestion(s)",
+      "next.rev.rejectedToast": "Dismissed {n} suggestion(s)",
+      "next.rev.openFeed": "Review pane",
+      "next.rev.openFeedTip": "Open the side-by-side Revisions & Comments feed",
+      "next.rev.closeSplit": "Close split view",
+      "next.rev.resizeSplit": "Drag to resize split pane · double-click to reset",
+      "next.rev.tabRevisions": "Revisions",
+      "next.rev.tabChapter": "Chapter",
+      "next.rev.tabBible": "Bible",
+      "next.rev.tabNotes": "Outline",
+      "next.rev.filterAll": "All",
+      "next.rev.filterSuggestions": "Suggestions",
+      "next.rev.filterComments": "Comments",
+      "next.rev.filterResolved": "Resolved",
+      "next.rev.emptyRevisions": "No revision notes in this chapter yet. Highlight any passage to add a comment, or switch to Suggest mode to track edits.",
+      "next.rev.composerTitle": "Add inline comment",
+      "next.rev.composerPh": "Write a revision note or continuity reminder…",
+      "next.rev.saveComment": "Save comment",
+      "next.rev.cancel": "Cancel",
+      "next.rev.replyPh": "Add a follow-up note…",
+      "next.rev.reply": "Reply",
+      "next.rev.resolve": "Resolve",
+      "next.rev.reopen": "Reopen",
+      "next.rev.delete": "Delete",
+      "next.rev.jump": "Jump to passage",
+      "next.rev.detached": "Anchor edited — original context kept",
+      "next.rev.kindInsert": "Insert",
+      "next.rev.kindDelete": "Delete",
+      "next.rev.kindReplace": "Replace",
+      "next.rev.cat.general": "General",
+      "next.rev.cat.prose": "Prose",
+      "next.rev.cat.plot": "Plot",
+      "next.rev.cat.continuity": "Continuity",
+      "next.rev.cat.fact": "Fact-check",
+      "next.rev.pickChapter": "Reference chapter",
+      "next.rev.openForEdit": "Edit chapter",
+      "next.rev.searchChapterPh": "Filter paragraphs…",
+      "next.rev.emptyChapter": "This chapter has no prose yet.",
+      "next.rev.searchBiblePh": "Search characters, places, items…",
+      "next.rev.emptyBible": "No Story Bible entries match yet.",
+      "next.rev.synopsisLabel": "Chapter synopsis",
+      "next.rev.sceneCardsLabel": "Scene cards",
+      "next.rev.notebookLabel": "Notebook",
+      "next.rev.emptyNotes": "No synopsis, scene cards, or notebook notes yet.",
+      "next.rev.sceneFallback": "Scene {n}",
+      "next.rev.timeJustNow": "just now",
+      "next.rev.timeMinAgo": "{n}m ago",
+      "next.rev.timeHrAgo": "{n}h ago",
+      "next.rev.clickComment": "Inline comment — click to view or reply",
+      "next.rev.clickSuggestion": "Suggested edit — click to accept or reject",
+      "next.selBar.aria": "Selection formatting",
+      "next.rev.openInCovenant": "Open in Covenant",
+      "next.rev.openInCovenantTip": "Edit this entry in the Covenant story bible"
+    },
+    "es": {
+      "next.textWarning": "{n} carácter dañado en «{chapter}» no pudo conservarse y se convirtió en �.",
+      "next.textWarningPlural": "{n} caracteres dañados en «{chapter}» no pudieron conservarse y se convirtieron en �.",
+      "next.markRefused": "Aquí no puede ir en cursiva ni en negrita — sus asteriscos se leerían de vuelta como otra cosa.",
+      "next.snapshotGone": "Esa instantánea ya no está aquí — el libro se reemplazó o se quitó la instantánea. No se cambió nada.",
+      "next.bookReplaced": "El libro se reemplazó en otra pestaña mientras esta preguntaba. No se cambió nada.",
+      "next.themes.everyH": "Temas para todos los libros",
+      "next.themes.everySub": "Temas que guardas para ti, aparte de cualquier libro. Un clic copia un tema — con sus fuentes y adornos — en este libro y lo aplica. Quitar uno aquí nunca cambia un libro.",
+      "next.themes.account": "Guardados en tu cuenta: te siguen a todos los dispositivos donde inicies sesión.",
+      "next.themes.deviceOnly": "Guardados solo en este dispositivo. Inicia sesión y te seguirán a todos los dispositivos.",
+      "next.themes.empty": "Aún no hay nada guardado para todos los libros. Usa «Guardar para todos los libros» en uno de los temas de este libro, o en el Creador de temas.",
+      "next.themes.keep": "Guardar para todos los libros",
+      "next.themes.kept": "«{name}» está guardado para todos los libros",
+      "next.themes.removed": "«{name}» ya no está guardado para todos los libros — no se cambió ningún libro",
+      "next.themes.offer": "Este libro tiene temas propios. ¿Guardarlos también para todos los libros?",
+      "next.themes.offerYes": "Guardarlos",
+      "next.themes.offerNo": "No, gracias",
+      "next.themes.moveOffer": "Algunos temas se guardan solo en este dispositivo. ¿Moverlos a tu cuenta para que te sigan a todos los dispositivos?",
+      "next.themes.moveYes": "Moverlos",
+      "next.themes.deviceSuffix": " (este dispositivo)",
+      "next.themes.conflict": "«{name}» también se cambió en otro dispositivo. Se conservan ambos: la versión de este dispositivo se llama «(este dispositivo)».",
+      "next.themes.full": "«Temas para todos los libros» admite como máximo 200 temas. Quita uno y vuelve a guardar «{name}».",
+      "next.themes.refused": "«{name}» no se pudo guardar en tu cuenta, así que se queda solo en este dispositivo.",
+      "next.bodyNotArrived": "El texto de este capítulo aún no ha llegado a esta pestaña. Podrás escribir en él en cuanto llegue.",
+      "next.notArrived": "Parte de este libro aún no ha llegado a esta pestaña: {what}. No se exportó nada — inténtalo de nuevo en un momento.",
+      "next.notArrivedStamp": "Parte de este libro aún no ha llegado a esta pestaña: {what}. Esta descarga no se selló como tuya.",
+      "next.notArrivedPicture": "una imagen",
+      "next.arriving": "Aún llegando a esta pestaña: {what}.",
+      "next.arrivingShort": "llegando…",
+      "next.partial": "Contado sin lo que aún está llegando a esta pestaña: {what}.",
+      "next.notArrivedWait": "Parte de este libro aún no ha llegado a esta pestaña: {what}. Inténtalo de nuevo cuando haya llegado.",
+      "next.shelfWaits": "El guardado en tu estantería espera a que llegue a esta pestaña parte de este libro: {what}.",
+      "next.panelFailed": "Esta parte del estudio no se pudo mostrar ahora. Tu libro está a salvo en este dispositivo.",
+      "next.panelRetry": "Mostrarla de nuevo",
+      "next.compareWaits": "La comparación de este libro con tu copia de la estantería espera a que llegue a esta pestaña parte de él: {what}.",
+      "next.goalsWait": "Tus metas se guardan en cuanto todo este libro haya llegado a esta pestaña: {what}.",
+      "next.goalsNotSaved": "El cambio en tus metas de «{title}» no se guardó: el libro se cerró antes de que llegara entero a esta pestaña.",
+      "next.neverStored": "Este dispositivo nunca guardó el texto de: {what}. Se abre aquí vacío; si otra pestaña aún tiene ese texto, se fusiona, nunca se reemplaza.",
+      "next.kerning.settingToggle": "Mostrar control de interletraje en la barra de escritura",
+      "next.kerning.settingDesc": "El interletraje ajusta el espacio entre pares de letras como AV y To para una tipografía más equilibrada. Actívalo para mostrar el control de interletraje en la barra del escritor.",
+      "next.kerning.title": "Interletraje ({state}) — ajustar el espacio entre pares de letras",
+      "next.kerning.sampleLabel": "Vista de pares",
+      "next.ol.searchPh": "Buscar capítulos, sinopsis, POV, etiquetas…",
+      "next.ol.searchAria": "Buscar en el esquema",
+      "next.ol.addChapter": "Nuevo capítulo",
+      "next.ol.wordsTotal": "{n} palabras",
+      "next.ol.progressAria": "Distribución de estados del manuscrito",
+      "next.ws.useBook": "De este libro",
+      "next.ws.useBookTip": "Rellenar la premisa desde la sinopsis, el capítulo activo o el reparto",
+      "next.ws.noBookContext": "Añade primero una sinopsis o un título de capítulo para usar el contexto de este libro.",
+      "next.ws.imageMood": "Atmósfera",
+      "next.ws.mood.auto": "Por época",
+      "next.ws.mood.atmospheric": "Atmosférica",
+      "next.ws.mood.dramatic": "Dramática",
+      "next.ws.mood.quiet": "Íntima y serena",
+      "next.ws.mood.luminous": "Luminosa",
+      "next.ws.mood.noir": "Sombría",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Interletraje y tracking",
+      "next.kerning.close": "Cerrar",
+      "next.kerning.specimenLabel": "Muestra de título",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Capítulo uno",
+      "next.kerning.opticalLabel": "Interletraje óptico",
+      "next.kerning.opticalDesc": "Espaciado OpenType para pares AV, To, Wa",
+      "next.kerning.headingsLabel": "Títulos de capítulo",
+      "next.kerning.selectedLabel": "Texto seleccionado",
+      "next.kerning.highlightHint": "Selecciona texto para espaciar",
+      "next.kerning.selectedCount": "{n} caracteres",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Ceñido",
+      "next.kerning.stepDisplay": "Titular",
+      "next.kerning.clear": "Quitar",
+      "next.kerning.reset": "Restablecer",
+      "next.rev.writeMode": "Escribir",
+      "next.rev.writeTitle": "Modo escritura — los cambios modifican el capítulo directamente (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Sugerir",
+      "next.rev.suggestTitle": "Modo sugerencia — registra cambios como sugerencias revisables (Ctrl+Shift+E)",
+      "next.rev.comment": "Comentar",
+      "next.rev.commentTitle": "Añadir un comentario en línea al pasaje seleccionado (Ctrl+Alt+M)",
+      "next.rev.split": "Dividir",
+      "next.rev.splitTitle": "Alternar panel de referencia en paralelo (Ctrl+\\)",
+      "next.rev.barSuggesting": "Modo sugerencia — los cambios siguen revisables hasta aceptarlos",
+      "next.rev.barEditing": "Notas editoriales",
+      "next.rev.summary": "{s} sugerencias · {c} comentarios",
+      "next.rev.prev": "Elemento anterior",
+      "next.rev.next": "Siguiente elemento",
+      "next.rev.accept": "Aceptar",
+      "next.rev.acceptTip": "Aplicar esta sugerencia al capítulo",
+      "next.rev.reject": "Rechazar",
+      "next.rev.rejectTip": "Descartar esta sugerencia sin cambiar el capítulo",
+      "next.rev.acceptAll": "Aceptar todo",
+      "next.rev.acceptAllTip": "Aplicar todas las sugerencias abiertas de este capítulo",
+      "next.rev.rejectAll": "Rechazar todo",
+      "next.rev.rejectAllTip": "Descartar todas las sugerencias abiertas de este capítulo",
+      "next.rev.acceptedToast": "Se aceptaron {n} sugerencia(s)",
+      "next.rev.rejectedToast": "Se descartaron {n} sugerencia(s)",
+      "next.rev.openFeed": "Panel de revisión",
+      "next.rev.openFeedTip": "Abrir el panel lateral de revisiones y comentarios",
+      "next.rev.closeSplit": "Cerrar vista dividida",
+      "next.rev.resizeSplit": "Arrastra para cambiar el tamaño · doble clic para restablecer",
+      "next.rev.tabRevisions": "Revisiones",
+      "next.rev.tabChapter": "Capítulo",
+      "next.rev.tabBible": "Biblia",
+      "next.rev.tabNotes": "Esquema",
+      "next.rev.filterAll": "Todo",
+      "next.rev.filterSuggestions": "Sugerencias",
+      "next.rev.filterComments": "Comentarios",
+      "next.rev.filterResolved": "Resueltos",
+      "next.rev.emptyRevisions": "Aún no hay notas de revisión en este capítulo. Selecciona un pasaje para comentar o activa el modo Sugerir.",
+      "next.rev.composerTitle": "Añadir comentario en línea",
+      "next.rev.composerPh": "Escribe una nota de revisión o recordatorio de continuidad…",
+      "next.rev.saveComment": "Guardar comentario",
+      "next.rev.cancel": "Cancelar",
+      "next.rev.replyPh": "Añadir una respuesta…",
+      "next.rev.reply": "Responder",
+      "next.rev.resolve": "Resolver",
+      "next.rev.reopen": "Reabrir",
+      "next.rev.delete": "Eliminar",
+      "next.rev.jump": "Ir al pasaje",
+      "next.rev.detached": "Ancla editada — se conserva el contexto original",
+      "next.rev.kindInsert": "Insertar",
+      "next.rev.kindDelete": "Eliminar",
+      "next.rev.kindReplace": "Reemplazar",
+      "next.rev.cat.general": "General",
+      "next.rev.cat.prose": "Prosa",
+      "next.rev.cat.plot": "Trama",
+      "next.rev.cat.continuity": "Continuidad",
+      "next.rev.cat.fact": "Verificación",
+      "next.rev.pickChapter": "Capítulo de referencia",
+      "next.rev.openForEdit": "Editar capítulo",
+      "next.rev.searchChapterPh": "Filtrar párrafos…",
+      "next.rev.emptyChapter": "Este capítulo aún no tiene texto.",
+      "next.rev.searchBiblePh": "Buscar personajes, lugares, objetos…",
+      "next.rev.emptyBible": "No hay entradas de la Biblia que coincidan.",
+      "next.rev.synopsisLabel": "Sinopsis del capítulo",
+      "next.rev.sceneCardsLabel": "Fichas de escena",
+      "next.rev.notebookLabel": "Cuaderno",
+      "next.rev.emptyNotes": "Aún no hay sinopsis, fichas de escena ni notas.",
+      "next.rev.sceneFallback": "Escena {n}",
+      "next.rev.timeJustNow": "ahora mismo",
+      "next.rev.timeMinAgo": "hace {n} min",
+      "next.rev.timeHrAgo": "hace {n} h",
+      "next.rev.clickComment": "Comentario en línea — haz clic para ver o responder",
+      "next.rev.clickSuggestion": "Edición sugerida — haz clic para aceptar o rechazar",
+      "next.selBar.aria": "Formato de selección",
+      "next.rev.openInCovenant": "Abrir en el Pacto",
+      "next.rev.openInCovenantTip": "Editar esta entrada en la biblia de historia El Pacto"
+    },
+    "fr": {
+      "next.textWarning": "{n} caractère illisible dans « {chapter} » n’a pas pu être conservé et est devenu �.",
+      "next.textWarningPlural": "{n} caractères illisibles dans « {chapter} » n’ont pas pu être conservés et sont devenus �.",
+      "next.markRefused": "Cela ne peut pas être en italique ni en gras ici — ses astérisques seraient relus comme autre chose.",
+      "next.snapshotGone": "Cet instantané n’est plus là — le livre a été remplacé ou l’instantané supprimé. Rien n’a été modifié.",
+      "next.bookReplaced": "Le livre a été remplacé dans un autre onglet pendant que celui-ci vous posait la question. Rien n’a été modifié.",
+      "next.themes.everyH": "Thèmes pour tous les livres",
+      "next.themes.everySub": "Des thèmes que vous gardez pour vous, en dehors de tout livre. Un clic copie un thème — avec ses polices et ses fioritures — dans ce livre et l’applique. En retirer un ici ne modifie jamais un livre.",
+      "next.themes.account": "Gardés avec votre compte : ils vous suivent sur tous les appareils où vous vous connectez.",
+      "next.themes.deviceOnly": "Gardés sur cet appareil uniquement. Connectez-vous et ils vous suivent sur tous vos appareils.",
+      "next.themes.empty": "Rien de gardé pour tous les livres pour l’instant. Utilisez « Garder pour tous les livres » sur l’un des thèmes de ce livre, ou dans le Créateur de thèmes.",
+      "next.themes.keep": "Garder pour tous les livres",
+      "next.themes.kept": "« {name} » est gardé pour tous les livres",
+      "next.themes.removed": "« {name} » n’est plus gardé pour tous les livres — aucun livre n’a été modifié",
+      "next.themes.offer": "Ce livre a des thèmes à lui. Les garder aussi pour tous les livres ?",
+      "next.themes.offerYes": "Les garder",
+      "next.themes.offerNo": "Non, merci",
+      "next.themes.moveOffer": "Certains thèmes sont gardés sur cet appareil uniquement. Les déplacer vers votre compte pour qu’ils vous suivent sur tous vos appareils ?",
+      "next.themes.moveYes": "Les déplacer",
+      "next.themes.deviceSuffix": " (cet appareil)",
+      "next.themes.conflict": "« {name} » a aussi été modifié sur un autre appareil. Les deux sont gardés : la version de cet appareil s’appelle « (cet appareil) ».",
+      "next.themes.full": "« Thèmes pour tous les livres » contient 200 thèmes au maximum. Retirez-en un, puis gardez de nouveau « {name} ».",
+      "next.themes.refused": "« {name} » n’a pas pu être gardé avec votre compte ; il reste sur cet appareil.",
+      "next.bodyNotArrived": "Le texte de ce chapitre n’est pas encore arrivé dans cet onglet. Vous pourrez y écrire dès qu’il sera là.",
+      "next.notArrived": "Une partie de ce livre n’est pas encore arrivée dans cet onglet : {what}. Rien n’a été exporté — réessayez dans un instant.",
+      "next.notArrivedStamp": "Une partie de ce livre n’est pas encore arrivée dans cet onglet : {what}. Ce téléchargement n’a pas été tamponné à votre nom.",
+      "next.notArrivedPicture": "une image",
+      "next.arriving": "Encore en route vers cet onglet : {what}.",
+      "next.arrivingShort": "en route…",
+      "next.partial": "Compté sans ce qui est encore en route vers cet onglet : {what}.",
+      "next.notArrivedWait": "Une partie de ce livre n’est pas encore arrivée dans cet onglet : {what}. Réessayez quand elle sera là.",
+      "next.shelfWaits": "L’enregistrement sur votre étagère attend qu’une partie de ce livre arrive dans cet onglet : {what}.",
+      "next.panelFailed": "Cette partie du studio n’a pas pu s’afficher pour le moment. Votre livre est en sécurité sur cet appareil.",
+      "next.panelRetry": "L’afficher à nouveau",
+      "next.compareWaits": "La comparaison de ce livre avec votre copie de l’étagère attend qu’une partie arrive dans cet onglet : {what}.",
+      "next.goalsWait": "Vos objectifs seront enregistrés dès que tout ce livre sera arrivé dans cet onglet : {what}.",
+      "next.goalsNotSaved": "La modification de vos objectifs pour « {title} » n’a pas été enregistrée : le livre a été fermé avant d’être arrivé en entier dans cet onglet.",
+      "next.neverStored": "Cet appareil n’a jamais enregistré le texte de : {what}. Ouvert ici vide ; si un autre onglet détient encore ce texte, il est fusionné, jamais remplacé.",
+      "next.kerning.settingToggle": "Afficher le crénage dans la barre d’écriture",
+      "next.kerning.settingDesc": "Le crénage ajuste l’espace entre les paires de lettres comme AV et To pour une typographie harmonieuse. Activez-le pour afficher le contrôle de crénage sur la barre d’outils.",
+      "next.kerning.title": "Crénage ({state}) — régler l’espacement des paires de lettres",
+      "next.kerning.sampleLabel": "Aperçu des paires",
+      "next.ol.searchPh": "Rechercher chapitres, synopsis, point de vue, étiquettes…",
+      "next.ol.searchAria": "Rechercher dans le plan",
+      "next.ol.addChapter": "Nouveau chapitre",
+      "next.ol.wordsTotal": "{n} mots",
+      "next.ol.progressAria": "Répartition des statuts du manuscrit",
+      "next.ws.useBook": "Depuis ce livre",
+      "next.ws.useBookTip": "Remplir la prémisse à partir du résumé, du chapitre actif ou des personnages",
+      "next.ws.noBookContext": "Ajoutez d’abord un résumé ou un synopsis de chapitre pour reprendre le contexte du livre.",
+      "next.ws.imageMood": "Ambiance",
+      "next.ws.mood.auto": "Selon l’époque",
+      "next.ws.mood.atmospheric": "Atmosphérique",
+      "next.ws.mood.dramatic": "Dramatique",
+      "next.ws.mood.quiet": "Calme et intime",
+      "next.ws.mood.luminous": "Lumineuse",
+      "next.ws.mood.noir": "Sombre et contrastée",
+      "next.kerning.btnLabel": "Crén.",
+      "next.kerning.popTitle": "Crénage et approche",
+      "next.kerning.close": "Fermer",
+      "next.kerning.specimenLabel": "Spécimen de titre",
+      "next.kerning.specimenReadout": "Crén. {state} · {em}",
+      "next.kerning.fallbackTitle": "Chapitre premier",
+      "next.kerning.opticalLabel": "Crénage optique",
+      "next.kerning.opticalDesc": "Approche de paires OpenType pour AV, To, Wa",
+      "next.kerning.headingsLabel": "Titres de chapitre",
+      "next.kerning.selectedLabel": "Texte sélectionné",
+      "next.kerning.highlightHint": "Sélectionnez du texte à espacer",
+      "next.kerning.selectedCount": "{n} car. sélectionnés",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Rapproché",
+      "next.kerning.stepDisplay": "Affiche",
+      "next.kerning.clear": "Effacer",
+      "next.kerning.reset": "Réinitialiser",
+      "next.rev.writeMode": "Écrire",
+      "next.rev.writeTitle": "Mode écriture — les modifications changent le chapitre directement (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Suggérer",
+      "next.rev.suggestTitle": "Mode suggestion — suit les modifications comme suggestions révisables (Ctrl+Shift+E)",
+      "next.rev.comment": "Commenter",
+      "next.rev.commentTitle": "Ajouter un commentaire en ligne sur le passage sélectionné (Ctrl+Alt+M)",
+      "next.rev.split": "Scinder",
+      "next.rev.splitTitle": "Afficher ou masquer le volet de référence côte à côte (Ctrl+\\)",
+      "next.rev.barSuggesting": "Mode suggestion — les modifications restent révisables jusqu’à acceptation",
+      "next.rev.barEditing": "Notes éditoriales",
+      "next.rev.summary": "{s} suggestions · {c} commentaires",
+      "next.rev.prev": "Élément précédent",
+      "next.rev.next": "Élément suivant",
+      "next.rev.accept": "Accepter",
+      "next.rev.acceptTip": "Appliquer cette suggestion au chapitre",
+      "next.rev.reject": "Refuser",
+      "next.rev.rejectTip": "Ignorer cette suggestion sans modifier le chapitre",
+      "next.rev.acceptAll": "Tout accepter",
+      "next.rev.acceptAllTip": "Appliquer toutes les suggestions ouvertes de ce chapitre",
+      "next.rev.rejectAll": "Tout refuser",
+      "next.rev.rejectAllTip": "Ignorer toutes les suggestions ouvertes de ce chapitre",
+      "next.rev.acceptedToast": "{n} suggestion(s) acceptée(s)",
+      "next.rev.rejectedToast": "{n} suggestion(s) refusée(s)",
+      "next.rev.openFeed": "Volet de révision",
+      "next.rev.openFeedTip": "Ouvrir le volet latéral des révisions et commentaires",
+      "next.rev.closeSplit": "Fermer la vue scindée",
+      "next.rev.resizeSplit": "Glisser pour redimensionner · double-cliquer pour réinitialiser",
+      "next.rev.tabRevisions": "Révisions",
+      "next.rev.tabChapter": "Chapitre",
+      "next.rev.tabBible": "Bible",
+      "next.rev.tabNotes": "Plan",
+      "next.rev.filterAll": "Tout",
+      "next.rev.filterSuggestions": "Suggestions",
+      "next.rev.filterComments": "Commentaires",
+      "next.rev.filterResolved": "Résolus",
+      "next.rev.emptyRevisions": "Aucune note de révision dans ce chapitre. Sélectionnez un passage pour commenter ou passez en mode Suggestion.",
+      "next.rev.composerTitle": "Ajouter un commentaire en ligne",
+      "next.rev.composerPh": "Écrivez une note de révision ou un rappel de continuité…",
+      "next.rev.saveComment": "Enregistrer",
+      "next.rev.cancel": "Annuler",
+      "next.rev.replyPh": "Ajouter une réponse…",
+      "next.rev.reply": "Répondre",
+      "next.rev.resolve": "Résoudre",
+      "next.rev.reopen": "Rouvrir",
+      "next.rev.delete": "Supprimer",
+      "next.rev.jump": "Aller au passage",
+      "next.rev.detached": "Ancre modifiée — contexte d’origine conservé",
+      "next.rev.kindInsert": "Insertion",
+      "next.rev.kindDelete": "Suppression",
+      "next.rev.kindReplace": "Remplacement",
+      "next.rev.cat.general": "Général",
+      "next.rev.cat.prose": "Style",
+      "next.rev.cat.plot": "Intrigue",
+      "next.rev.cat.continuity": "Continuité",
+      "next.rev.cat.fact": "Vérification",
+      "next.rev.pickChapter": "Chapitre de référence",
+      "next.rev.openForEdit": "Modifier le chapitre",
+      "next.rev.searchChapterPh": "Filtrer les paragraphes…",
+      "next.rev.emptyChapter": "Ce chapitre ne contient pas encore de texte.",
+      "next.rev.searchBiblePh": "Rechercher personnages, lieux, objets…",
+      "next.rev.emptyBible": "Aucune entrée de la Bible ne correspond.",
+      "next.rev.synopsisLabel": "Synopsis du chapitre",
+      "next.rev.sceneCardsLabel": "Fiches de scène",
+      "next.rev.notebookLabel": "Carnet",
+      "next.rev.emptyNotes": "Aucun synopsis, fiche de scène ou note pour le moment.",
+      "next.rev.sceneFallback": "Scène {n}",
+      "next.rev.timeJustNow": "à l’instant",
+      "next.rev.timeMinAgo": "il y a {n} min",
+      "next.rev.timeHrAgo": "il y a {n} h",
+      "next.rev.clickComment": "Commentaire en ligne — cliquer pour voir ou répondre",
+      "next.rev.clickSuggestion": "Modification suggérée — cliquer pour accepter ou refuser",
+      "next.selBar.aria": "Mise en forme de la sélection",
+      "next.rev.openInCovenant": "Ouvrir dans le Pacte",
+      "next.rev.openInCovenantTip": "Modifier cette fiche dans la bible d’histoire Le Pacte"
+    },
+    "de": {
+      "next.textWarning": "{n} beschädigtes Zeichen in „{chapter}“ konnte nicht erhalten werden und wurde zu �.",
+      "next.textWarningPlural": "{n} beschädigte Zeichen in „{chapter}“ konnten nicht erhalten werden und wurden zu �.",
+      "next.markRefused": "Hier kann das nicht kursiv oder fett sein — seine Sternchen würden beim Zurücklesen etwas anderes ergeben.",
+      "next.snapshotGone": "Dieser Schnappschuss ist nicht mehr da — das Buch wurde ersetzt oder der Schnappschuss entfernt. Es wurde nichts geändert.",
+      "next.bookReplaced": "Das Buch wurde in einem anderen Tab ersetzt, während dieser nachfragte. Es wurde nichts geändert.",
+      "next.themes.everyH": "Themen für alle Bücher",
+      "next.themes.everySub": "Themen, die Sie für sich behalten, unabhängig von einem einzelnen Buch. Ein Klick kopiert ein Thema — mit seinen Schriften und Verzierungen — in dieses Buch und wendet es an. Ein Thema hier zu entfernen ändert nie ein Buch.",
+      "next.themes.account": "Mit Ihrem Konto gespeichert: Die Themen folgen Ihnen auf jedes Gerät, auf dem Sie sich anmelden.",
+      "next.themes.deviceOnly": "Nur auf diesem Gerät gespeichert. Melden Sie sich an, und die Themen folgen Ihnen auf jedes Gerät.",
+      "next.themes.empty": "Noch nichts für alle Bücher behalten. Nutzen Sie „Für alle Bücher behalten“ bei einem der Themen dieses Buches oder im Themen-Gestalter.",
+      "next.themes.keep": "Für alle Bücher behalten",
+      "next.themes.kept": "Thema „{name}“ wird für alle Bücher behalten",
+      "next.themes.removed": "Thema „{name}“ wird nicht mehr für alle Bücher behalten — kein Buch wurde geändert",
+      "next.themes.offer": "Dieses Buch hat eigene Themen. Auch für alle Bücher behalten?",
+      "next.themes.offerYes": "Behalten",
+      "next.themes.offerNo": "Nein, danke",
+      "next.themes.moveOffer": "Einige Themen sind nur auf diesem Gerät gespeichert. In Ihr Konto verschieben, damit sie Ihnen auf jedes Gerät folgen?",
+      "next.themes.moveYes": "Verschieben",
+      "next.themes.deviceSuffix": " (dieses Gerät)",
+      "next.themes.conflict": "Thema „{name}“ wurde auch auf einem anderen Gerät geändert. Beide bleiben erhalten: Die Version dieses Geräts heißt „(dieses Gerät)“.",
+      "next.themes.full": "„Themen für alle Bücher“ fasst höchstens 200 Themen. Entfernen Sie eines, und behalten Sie dann „{name}“ erneut.",
+      "next.themes.refused": "Thema „{name}“ konnte nicht mit Ihrem Konto gespeichert werden und bleibt deshalb nur auf diesem Gerät.",
+      "next.bodyNotArrived": "Der Text dieses Kapitels ist in diesem Tab noch nicht angekommen. Sobald er da ist, können Sie darin schreiben.",
+      "next.notArrived": "Ein Teil dieses Buches ist in diesem Tab noch nicht angekommen: {what}. Es wurde nichts exportiert — versuchen Sie es gleich noch einmal.",
+      "next.notArrivedStamp": "Ein Teil dieses Buches ist in diesem Tab noch nicht angekommen: {what}. Dieser Download wurde nicht als Ihrer gestempelt.",
+      "next.notArrivedPicture": "ein Bild",
+      "next.arriving": "Noch unterwegs zu diesem Tab: {what}.",
+      "next.arrivingShort": "unterwegs…",
+      "next.partial": "Gezählt ohne das, was noch zu diesem Tab unterwegs ist: {what}.",
+      "next.notArrivedWait": "Ein Teil dieses Buches ist in diesem Tab noch nicht angekommen: {what}. Versuchen Sie es erneut, sobald er da ist.",
+      "next.shelfWaits": "Das Speichern im Regal wartet, bis ein Teil dieses Buches in diesem Tab angekommen ist: {what}.",
+      "next.panelFailed": "Dieser Teil des Studios konnte gerade nicht angezeigt werden. Ihr Buch ist auf diesem Gerät sicher.",
+      "next.panelRetry": "Erneut anzeigen",
+      "next.compareWaits": "Der Vergleich dieses Buches mit Ihrer Regal-Kopie wartet, bis ein Teil davon in diesem Tab angekommen ist: {what}.",
+      "next.goalsWait": "Ihre Ziele werden gespeichert, sobald dieses ganze Buch in diesem Tab angekommen ist: {what}.",
+      "next.goalsNotSaved": "Die Änderung Ihrer Ziele für „{title}“ wurde nicht gespeichert: Das Buch wurde geschlossen, bevor es ganz in diesem Tab angekommen war.",
+      "next.neverStored": "Dieses Gerät hat diesen Text nie gespeichert: {what}. Hier leer geöffnet; hat ein anderer Tab diesen Text noch, wird er zusammengeführt, nie ersetzt.",
+      "next.kerning.settingToggle": "Unterschneidung in der Schreib-Symbolleiste anzeigen",
+      "next.kerning.settingDesc": "Unterschneidung (Kerning) verfeinert den Abstand zwischen Buchstabenpaaren wie AV und To. Aktivieren Sie diese Option, um die Steuerung direkt in der Schreib-Symbolleiste anzuzeigen.",
+      "next.kerning.title": "Unterschneidung ({state}) — Buchstabenpaar-Abstände anpassen",
+      "next.kerning.sampleLabel": "Paar-Vorschau",
+      "next.ol.searchPh": "Kapitel, Zusammenfassungen, Perspektive, Schlagwörter suchen…",
+      "next.ol.searchAria": "Gliederung durchsuchen",
+      "next.ol.addChapter": "Neues Kapitel",
+      "next.ol.wordsTotal": "{n} Wörter",
+      "next.ol.progressAria": "Statusübersicht des Manuskripts",
+      "next.ws.useBook": "Aus diesem Buch",
+      "next.ws.useBookTip": "Prämisse aus Klappentext, aktuellem Kapitel oder Figuren übernehmen",
+      "next.ws.noBookContext": "Fügen Sie zuerst einen Klappentext oder eine Kapitelzusammenfassung hinzu.",
+      "next.ws.imageMood": "Stimmung",
+      "next.ws.mood.auto": "Epochen-Standard",
+      "next.ws.mood.atmospheric": "Atmosphärisch",
+      "next.ws.mood.dramatic": "Dramatisch",
+      "next.ws.mood.quiet": "Ruhig & intim",
+      "next.ws.mood.luminous": "Lichtdurchflutet",
+      "next.ws.mood.noir": "Dunkel & kontrastreich",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Kerning & Laufweite",
+      "next.kerning.close": "Schließen",
+      "next.kerning.specimenLabel": "Überschrift-Vorschau",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Kapitel eins",
+      "next.kerning.opticalLabel": "Optisches Kerning",
+      "next.kerning.opticalDesc": "OpenType-Paarausgleich für AV, To, Wa",
+      "next.kerning.headingsLabel": "Kapitelüberschriften",
+      "next.kerning.selectedLabel": "Ausgewählter Text",
+      "next.kerning.highlightHint": "Text markieren zum Sperren",
+      "next.kerning.selectedCount": "{n} Zeichen markiert",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Knapp",
+      "next.kerning.stepDisplay": "Display",
+      "next.kerning.clear": "Leeren",
+      "next.kerning.reset": "Zurücksetzen",
+      "next.rev.writeMode": "Schreiben",
+      "next.rev.writeTitle": "Schreibmodus — Änderungen bearbeiten das Kapitel direkt (Strg+Umschalt+E)",
+      "next.rev.suggestMode": "Vorschlagen",
+      "next.rev.suggestTitle": "Vorschlagsmodus — Änderungen als prüfbare Vorschläge verfolgen (Strg+Umschalt+E)",
+      "next.rev.comment": "Kommentar",
+      "next.rev.commentTitle": "Einen Inline-Kommentar zur markierten Stelle hinzufügen (Strg+Alt+M)",
+      "next.rev.split": "Teilen",
+      "next.rev.splitTitle": "Referenzbereich nebeneinander ein- oder ausblenden (Strg+\\)",
+      "next.rev.barSuggesting": "Vorschlagsmodus — Änderungen bleiben bis zur Annahme prüfbar",
+      "next.rev.barEditing": "Redaktionsnotizen",
+      "next.rev.summary": "{s} Vorschläge · {c} Kommentare",
+      "next.rev.prev": "Vorheriger Eintrag",
+      "next.rev.next": "Nächster Eintrag",
+      "next.rev.accept": "Annehmen",
+      "next.rev.acceptTip": "Diesen Vorschlag auf das Kapitel anwenden",
+      "next.rev.reject": "Ablehnen",
+      "next.rev.rejectTip": "Diesen Vorschlag verwerfen, ohne das Kapitel zu ändern",
+      "next.rev.acceptAll": "Alle annehmen",
+      "next.rev.acceptAllTip": "Alle offenen Vorschläge in diesem Kapitel übernehmen",
+      "next.rev.rejectAll": "Alle ablehnen",
+      "next.rev.rejectAllTip": "Alle offenen Vorschläge in diesem Kapitel verwerfen",
+      "next.rev.acceptedToast": "{n} Vorschlag/Vorschläge angenommen",
+      "next.rev.rejectedToast": "{n} Vorschlag/Vorschläge abgelehnt",
+      "next.rev.openFeed": "Prüfbereich",
+      "next.rev.openFeedTip": "Seitenbereich für Überarbeitungen und Kommentare öffnen",
+      "next.rev.closeSplit": "Geteilte Ansicht schließen",
+      "next.rev.resizeSplit": "Ziehen zum Ändern der Breite · Doppelklick zum Zurücksetzen",
+      "next.rev.tabRevisions": "Änderungen",
+      "next.rev.tabChapter": "Kapitel",
+      "next.rev.tabBible": "Bibel",
+      "next.rev.tabNotes": "Gliederung",
+      "next.rev.filterAll": "Alle",
+      "next.rev.filterSuggestions": "Vorschläge",
+      "next.rev.filterComments": "Kommentare",
+      "next.rev.filterResolved": "Erledigt",
+      "next.rev.emptyRevisions": "Noch keine Überarbeitungsnotizen in diesem Kapitel. Markieren Sie eine Stelle für einen Kommentar oder wechseln Sie in den Vorschlagsmodus.",
+      "next.rev.composerTitle": "Inline-Kommentar hinzufügen",
+      "next.rev.composerPh": "Überarbeitungsnotiz oder Kontinuitätshinweis schreiben…",
+      "next.rev.saveComment": "Kommentar speichern",
+      "next.rev.cancel": "Abbrechen",
+      "next.rev.replyPh": "Antwort hinzufügen…",
+      "next.rev.reply": "Antworten",
+      "next.rev.resolve": "Erledigen",
+      "next.rev.reopen": "Wieder öffnen",
+      "next.rev.delete": "Löschen",
+      "next.rev.jump": "Zur Stelle springen",
+      "next.rev.detached": "Anker geändert — ursprünglicher Kontext erhalten",
+      "next.rev.kindInsert": "Einfügen",
+      "next.rev.kindDelete": "Löschen",
+      "next.rev.kindReplace": "Ersetzen",
+      "next.rev.cat.general": "Allgemein",
+      "next.rev.cat.prose": "Stil",
+      "next.rev.cat.plot": "Handlung",
+      "next.rev.cat.continuity": "Kontinuität",
+      "next.rev.cat.fact": "Faktencheck",
+      "next.rev.pickChapter": "Referenzkapitel",
+      "next.rev.openForEdit": "Kapitel bearbeiten",
+      "next.rev.searchChapterPh": "Absätze filtern…",
+      "next.rev.emptyChapter": "Dieses Kapitel enthält noch keinen Text.",
+      "next.rev.searchBiblePh": "Figuren, Orte, Gegenstände suchen…",
+      "next.rev.emptyBible": "Keine passenden Einträge in der Story-Bibel.",
+      "next.rev.synopsisLabel": "Kapitelzusammenfassung",
+      "next.rev.sceneCardsLabel": "Szenenkarten",
+      "next.rev.notebookLabel": "Notizbuch",
+      "next.rev.emptyNotes": "Noch keine Zusammenfassung, Szenenkarten oder Notizen.",
+      "next.rev.sceneFallback": "Szene {n}",
+      "next.rev.timeJustNow": "gerade eben",
+      "next.rev.timeMinAgo": "vor {n} Min.",
+      "next.rev.timeHrAgo": "vor {n} Std.",
+      "next.rev.clickComment": "Inline-Kommentar — zum Ansehen oder Antworten klicken",
+      "next.rev.clickSuggestion": "Vorgeschlagene Änderung — zum Annehmen oder Ablehnen klicken",
+      "next.selBar.aria": "Auswahlformatierung",
+      "next.rev.openInCovenant": "Im Bund öffnen",
+      "next.rev.openInCovenantTip": "Diesen Eintrag in der Geschichtenbibel Der Bund bearbeiten"
+    },
+    "it": {
+      "next.textWarning": "{n} carattere danneggiato in «{chapter}» non ha potuto essere conservato ed è diventato �.",
+      "next.textWarningPlural": "{n} caratteri danneggiati in «{chapter}» non hanno potuto essere conservati e sono diventati �.",
+      "next.markRefused": "Qui non può essere in corsivo né in grassetto — i suoi asterischi verrebbero riletti come qualcos’altro.",
+      "next.snapshotGone": "Quell’istantanea non c’è più — il libro è stato sostituito o l’istantanea rimossa. Non è stato cambiato nulla.",
+      "next.bookReplaced": "Il libro è stato sostituito in un’altra scheda mentre questa stava chiedendo. Non è stato cambiato nulla.",
+      "next.themes.everyH": "Temi per ogni libro",
+      "next.themes.everySub": "Temi che tieni per te, separati da qualsiasi libro. Un clic copia un tema — con i suoi caratteri e i suoi fregi — in questo libro e lo applica. Rimuoverne uno qui non cambia mai un libro.",
+      "next.themes.account": "Conservati con il tuo account: ti seguono su ogni dispositivo da cui accedi.",
+      "next.themes.deviceOnly": "Conservati solo su questo dispositivo. Accedi e ti seguiranno su ogni dispositivo.",
+      "next.themes.empty": "Nessun tema ancora conservato per ogni libro. Usa «Conserva per ogni libro» su uno dei temi di questo libro, oppure nel Creatore di temi.",
+      "next.themes.keep": "Conserva per ogni libro",
+      "next.themes.kept": "«{name}» è conservato per ogni libro",
+      "next.themes.removed": "«{name}» non è più conservato per ogni libro — nessun libro è stato cambiato",
+      "next.themes.offer": "Questo libro ha temi suoi. Conservarli anche per ogni libro?",
+      "next.themes.offerYes": "Conservali",
+      "next.themes.offerNo": "No, grazie",
+      "next.themes.moveOffer": "Alcuni temi sono conservati solo su questo dispositivo. Spostarli nel tuo account, così ti seguono su ogni dispositivo?",
+      "next.themes.moveYes": "Spostali",
+      "next.themes.deviceSuffix": " (questo dispositivo)",
+      "next.themes.conflict": "«{name}» è stato cambiato anche su un altro dispositivo. Restano entrambi: la versione di questo dispositivo si chiama «(questo dispositivo)».",
+      "next.themes.full": "«Temi per ogni libro» ne contiene al massimo 200. Rimuovine uno, poi conserva di nuovo «{name}».",
+      "next.themes.refused": "«{name}» non si è potuto conservare con il tuo account, quindi resta solo su questo dispositivo.",
+      "next.bodyNotArrived": "Il testo di questo capitolo non è ancora arrivato in questa scheda. Potrai scriverci appena arriva.",
+      "next.notArrived": "Una parte di questo libro non è ancora arrivata in questa scheda: {what}. Non è stato esportato nulla — riprova tra un momento.",
+      "next.notArrivedStamp": "Una parte di questo libro non è ancora arrivata in questa scheda: {what}. Questo download non è stato timbrato come tuo.",
+      "next.notArrivedPicture": "un’immagine",
+      "next.arriving": "Ancora in arrivo in questa scheda: {what}.",
+      "next.arrivingShort": "in arrivo…",
+      "next.partial": "Contato senza ciò che è ancora in arrivo in questa scheda: {what}.",
+      "next.notArrivedWait": "Una parte di questo libro non è ancora arrivata in questa scheda: {what}. Riprova quando sarà arrivata.",
+      "next.shelfWaits": "Il salvataggio sullo scaffale aspetta che una parte di questo libro arrivi in questa scheda: {what}.",
+      "next.panelFailed": "Questa parte dello studio non si è potuta mostrare ora. Il tuo libro è al sicuro su questo dispositivo.",
+      "next.panelRetry": "Mostrala di nuovo",
+      "next.compareWaits": "Il confronto di questo libro con la tua copia sullo scaffale aspetta che ne arrivi una parte in questa scheda: {what}.",
+      "next.goalsWait": "I tuoi obiettivi si salvano appena tutto questo libro sarà arrivato in questa scheda: {what}.",
+      "next.goalsNotSaved": "La modifica ai tuoi obiettivi per «{title}» non è stata salvata: il libro è stato chiuso prima di arrivare per intero in questa scheda.",
+      "next.neverStored": "Questo dispositivo non ha mai salvato il testo di: {what}. Aperto qui vuoto; se un’altra scheda ha ancora quel testo, viene unito, mai sostituito.",
+      "next.kerning.settingToggle": "Mostra il controllo di crenatura nella barra di scrittura",
+      "next.kerning.settingDesc": "La crenatura regola lo spazio tra coppie di lettere come AV e To per una composizione più fluida. Attivala per mostrare il controllo di crenatura sulla barra dello scrittore.",
+      "next.kerning.title": "Crenatura ({state}) — regola lo spazio tra coppie di lettere",
+      "next.kerning.sampleLabel": "Anteprima coppie",
+      "next.ol.searchPh": "Cerca capitoli, sinossi, punto di vista, etichette…",
+      "next.ol.searchAria": "Cerca nella scaletta",
+      "next.ol.addChapter": "Nuovo capitolo",
+      "next.ol.wordsTotal": "{n} parole",
+      "next.ol.progressAria": "Ripartizione stati del manoscritto",
+      "next.ws.useBook": "Da questo libro",
+      "next.ws.useBookTip": "Compila la premessa dalla sinossi, dal capitolo attivo o dai personaggi",
+      "next.ws.noBookContext": "Aggiungi prima una descrizione o una sinossi di capitolo per usare il contesto del libro.",
+      "next.ws.imageMood": "Atmosfera",
+      "next.ws.mood.auto": "Predefinita per epoca",
+      "next.ws.mood.atmospheric": "Atmosferica",
+      "next.ws.mood.dramatic": "Drammatica",
+      "next.ws.mood.quiet": "Quieta e intima",
+      "next.ws.mood.luminous": "Luminosa",
+      "next.ws.mood.noir": "Cupa e contrastata",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Crenatura e spaziatura",
+      "next.kerning.close": "Chiudi",
+      "next.kerning.specimenLabel": "Campione titolo",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Capitolo uno",
+      "next.kerning.opticalLabel": "Crenatura ottica",
+      "next.kerning.opticalDesc": "Spaziatura OpenType per coppie AV, To, Wa",
+      "next.kerning.headingsLabel": "Titoli di capitolo",
+      "next.kerning.selectedLabel": "Testo selezionato",
+      "next.kerning.highlightHint": "Seleziona testo da spaziare",
+      "next.kerning.selectedCount": "{n} caratteri",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Compatta",
+      "next.kerning.stepDisplay": "Display",
+      "next.kerning.clear": "Cancella",
+      "next.kerning.reset": "Ripristina",
+      "next.rev.writeMode": "Scrivi",
+      "next.rev.writeTitle": "Modalità scrittura — le modifiche cambiano direttamente il capitolo (Ctrl+Maiusc+E)",
+      "next.rev.suggestMode": "Suggerisci",
+      "next.rev.suggestTitle": "Modalità suggerimento — traccia le modifiche come proposte da approvare (Ctrl+Maiusc+E)",
+      "next.rev.comment": "Commenta",
+      "next.rev.commentTitle": "Aggiungi un commento in linea al brano selezionato (Ctrl+Alt+M)",
+      "next.rev.split": "Dividi",
+      "next.rev.splitTitle": "Mostra o nascondi il pannello di riferimento affiancato (Ctrl+\\)",
+      "next.rev.barSuggesting": "Modalità suggerimento — le modifiche restano in sospeso finché non le accetti",
+      "next.rev.barEditing": "Note editoriali",
+      "next.rev.summary": "{s} suggerimenti · {c} commenti",
+      "next.rev.prev": "Elemento precedente",
+      "next.rev.next": "Elemento successivo",
+      "next.rev.accept": "Accetta",
+      "next.rev.acceptTip": "Applica questa modifica suggerita al capitolo",
+      "next.rev.reject": "Rifiuta",
+      "next.rev.rejectTip": "Scarta questo suggerimento senza modificare il capitolo",
+      "next.rev.acceptAll": "Accetta tutto",
+      "next.rev.acceptAllTip": "Applica tutti i suggerimenti aperti in questo capitolo",
+      "next.rev.rejectAll": "Rifiuta tutto",
+      "next.rev.rejectAllTip": "Scarta tutti i suggerimenti aperti in questo capitolo",
+      "next.rev.acceptedToast": "Accettati {n} suggerimenti",
+      "next.rev.rejectedToast": "Scartati {n} suggerimenti",
+      "next.rev.openFeed": "Pannello revisione",
+      "next.rev.openFeedTip": "Apri il pannello laterale di revisioni e commenti",
+      "next.rev.closeSplit": "Chiudi vista divisa",
+      "next.rev.resizeSplit": "Trascina per ridimensionare · doppio clic per ripristinare",
+      "next.rev.tabRevisions": "Revisioni",
+      "next.rev.tabChapter": "Capitolo",
+      "next.rev.tabBible": "Bibbia",
+      "next.rev.tabNotes": "Scaletta",
+      "next.rev.filterAll": "Tutti",
+      "next.rev.filterSuggestions": "Suggerimenti",
+      "next.rev.filterComments": "Commenti",
+      "next.rev.filterResolved": "Risolti",
+      "next.rev.emptyRevisions": "Nessuna nota di revisione in questo capitolo. Evidenzia un brano per commentare o passa alla modalità Suggerisci.",
+      "next.rev.composerTitle": "Aggiungi commento in linea",
+      "next.rev.composerPh": "Scrivi una nota di revisione o un promemoria di continuità…",
+      "next.rev.saveComment": "Salva commento",
+      "next.rev.cancel": "Annulla",
+      "next.rev.replyPh": "Aggiungi una risposta…",
+      "next.rev.reply": "Rispondi",
+      "next.rev.resolve": "Risolvi",
+      "next.rev.reopen": "Riapri",
+      "next.rev.delete": "Elimina",
+      "next.rev.jump": "Vai al brano",
+      "next.rev.detached": "Ancora modificata — contesto originale conservato",
+      "next.rev.kindInsert": "Inserimento",
+      "next.rev.kindDelete": "Eliminazione",
+      "next.rev.kindReplace": "Sostituzione",
+      "next.rev.cat.general": "Generale",
+      "next.rev.cat.prose": "Prosa",
+      "next.rev.cat.plot": "Trama",
+      "next.rev.cat.continuity": "Continuità",
+      "next.rev.cat.fact": "Verifica fatti",
+      "next.rev.pickChapter": "Capitolo di riferimento",
+      "next.rev.openForEdit": "Modifica capitolo",
+      "next.rev.searchChapterPh": "Filtra paragrafi…",
+      "next.rev.emptyChapter": "Questo capitolo non contiene ancora testo.",
+      "next.rev.searchBiblePh": "Cerca personaggi, luoghi, oggetti…",
+      "next.rev.emptyBible": "Nessuna voce della Bibbia corrisponde.",
+      "next.rev.synopsisLabel": "Sinossi del capitolo",
+      "next.rev.sceneCardsLabel": "Schede scena",
+      "next.rev.notebookLabel": "Taccuino",
+      "next.rev.emptyNotes": "Nessuna sinossi, scheda scena o nota nel taccuino.",
+      "next.rev.sceneFallback": "Scena {n}",
+      "next.rev.timeJustNow": "proprio ora",
+      "next.rev.timeMinAgo": "{n} min fa",
+      "next.rev.timeHrAgo": "{n} h fa",
+      "next.rev.clickComment": "Commento in linea — clicca per leggere o rispondere",
+      "next.rev.clickSuggestion": "Modifica suggerita — clicca per accettare o rifiutare",
+      "next.selBar.aria": "Formattazione selezione",
+      "next.rev.openInCovenant": "Apri nel Patto",
+      "next.rev.openInCovenantTip": "Modifica questa voce nella bibbia della storia Il Patto"
+    },
+    "pt": {
+      "next.textWarning": "{n} carácter danificado em «{chapter}» não pôde ser mantido e passou a �.",
+      "next.textWarningPlural": "{n} caracteres danificados em «{chapter}» não puderam ser mantidos e passaram a �.",
+      "next.markRefused": "Aqui isto não pode ficar em itálico nem em negrito — os seus asteriscos seriam lidos de volta como outra coisa.",
+      "next.snapshotGone": "Esse instantâneo já não está aqui — o livro foi substituído ou o instantâneo removido. Nada foi alterado.",
+      "next.bookReplaced": "O livro foi substituído noutro separador enquanto este perguntava. Nada foi alterado.",
+      "next.themes.everyH": "Temas para todos os livros",
+      "next.themes.everySub": "Temas que guarda para si, à parte de qualquer livro. Um clique copia um tema — com as suas fontes e ornamentos — para este livro e aplica-o. Remover um aqui nunca altera um livro.",
+      "next.themes.account": "Guardados na sua conta: seguem-no para todos os dispositivos em que entrar.",
+      "next.themes.deviceOnly": "Guardados só neste dispositivo. Entre e eles seguem-no para todos os dispositivos.",
+      "next.themes.empty": "Ainda não há nada guardado para todos os livros. Use «Guardar para todos os livros» num dos temas deste livro, ou no Criador de temas.",
+      "next.themes.keep": "Guardar para todos os livros",
+      "next.themes.kept": "«{name}» está guardado para todos os livros",
+      "next.themes.removed": "«{name}» já não está guardado para todos os livros — nenhum livro foi alterado",
+      "next.themes.offer": "Este livro tem temas próprios. Guardá-los também para todos os livros?",
+      "next.themes.offerYes": "Guardá-los",
+      "next.themes.offerNo": "Não, obrigado",
+      "next.themes.moveOffer": "Alguns temas estão guardados só neste dispositivo. Movê-los para a sua conta, para que o sigam para todos os dispositivos?",
+      "next.themes.moveYes": "Movê-los",
+      "next.themes.deviceSuffix": " (este dispositivo)",
+      "next.themes.conflict": "«{name}» também foi alterado noutro dispositivo. Ficam ambos: a versão deste dispositivo chama-se «(este dispositivo)».",
+      "next.themes.full": "«Temas para todos os livros» guarda no máximo 200 temas. Remova um e volte a guardar «{name}».",
+      "next.themes.refused": "«{name}» não pôde ser guardado na sua conta, por isso fica só neste dispositivo.",
+      "next.bodyNotArrived": "O texto deste capítulo ainda não chegou a este separador. Poderá escrever nele assim que chegar.",
+      "next.notArrived": "Parte deste livro ainda não chegou a este separador: {what}. Nada foi exportado — tente de novo daqui a pouco.",
+      "next.notArrivedStamp": "Parte deste livro ainda não chegou a este separador: {what}. Esta transferência não foi carimbada como sua.",
+      "next.notArrivedPicture": "uma imagem",
+      "next.arriving": "Ainda a chegar a este separador: {what}.",
+      "next.arrivingShort": "a chegar…",
+      "next.partial": "Contado sem o que ainda está a chegar a este separador: {what}.",
+      "next.notArrivedWait": "Parte deste livro ainda não chegou a este separador: {what}. Tente de novo quando tiver chegado.",
+      "next.shelfWaits": "A gravação na sua estante espera que parte deste livro chegue a este separador: {what}.",
+      "next.panelFailed": "Esta parte do estúdio não pôde ser mostrada agora. O seu livro está seguro neste dispositivo.",
+      "next.panelRetry": "Mostrar de novo",
+      "next.compareWaits": "A comparação deste livro com a sua cópia na estante espera que parte dele chegue a este separador: {what}.",
+      "next.goalsWait": "Os seus objetivos são guardados assim que todo este livro tiver chegado a este separador: {what}.",
+      "next.goalsNotSaved": "A alteração aos seus objetivos de «{title}» não foi guardada: o livro foi fechado antes de chegar todo a este separador.",
+      "next.neverStored": "Este dispositivo nunca guardou o texto de: {what}. Aberto aqui vazio; se outro separador ainda tiver esse texto, ele é integrado, nunca substituído.",
+      "next.kerning.settingToggle": "Mostrar controlo de kerning na barra de escrita",
+      "next.kerning.settingDesc": "O kerning ajusta o espaço entre pares de letras como AV e To para uma tipografia mais equilibrada. Ative esta opção para mostrar o controlo na barra do escritor.",
+      "next.kerning.title": "Kerning ({state}) — ajustar espaçamento entre pares de letras",
+      "next.kerning.sampleLabel": "Pré-visualização de pares",
+      "next.ol.searchPh": "Pesquisar capítulos, sinopses, ponto de vista, etiquetas…",
+      "next.ol.searchAria": "Pesquisar no esquema",
+      "next.ol.addChapter": "Novo capítulo",
+      "next.ol.wordsTotal": "{n} palavras",
+      "next.ol.progressAria": "Distribuição dos estados do manuscrito",
+      "next.ws.useBook": "Deste livro",
+      "next.ws.useBookTip": "Preencher a premissa a partir da sinopse, do capítulo ativo ou das personagens",
+      "next.ws.noBookContext": "Adicione primeiro uma descrição do livro ou sinopse de capítulo.",
+      "next.ws.imageMood": "Ambiente",
+      "next.ws.mood.auto": "Padrão da época",
+      "next.ws.mood.atmospheric": "Atmosférico",
+      "next.ws.mood.dramatic": "Dramático",
+      "next.ws.mood.quiet": "Sereno e íntimo",
+      "next.ws.mood.luminous": "Luminoso",
+      "next.ws.mood.noir": "Sombrio",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Kerning e espaçamento",
+      "next.kerning.close": "Fechar",
+      "next.kerning.specimenLabel": "Amostra de título",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Capítulo um",
+      "next.kerning.opticalLabel": "Kerning ótico",
+      "next.kerning.opticalDesc": "Espaçamento OpenType para pares AV, To, Wa",
+      "next.kerning.headingsLabel": "Títulos de capítulo",
+      "next.kerning.selectedLabel": "Texto selecionado",
+      "next.kerning.highlightHint": "Selecione texto para ajustar",
+      "next.kerning.selectedCount": "{n} carateres",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Próximo",
+      "next.kerning.stepDisplay": "Destaque",
+      "next.kerning.clear": "Limpar",
+      "next.kerning.reset": "Repor",
+      "next.rev.writeMode": "Escrever",
+      "next.rev.writeTitle": "Modo escrita — as alterações modificam o capítulo diretamente (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Sugerir",
+      "next.rev.suggestTitle": "Modo sugestão — registra alterações como sugestões revisáveis (Ctrl+Shift+E)",
+      "next.rev.comment": "Comentar",
+      "next.rev.commentTitle": "Adicionar um comentário em linha ao trecho selecionado (Ctrl+Alt+M)",
+      "next.rev.split": "Dividir",
+      "next.rev.splitTitle": "Alternar painel de referência lado a lado (Ctrl+\\)",
+      "next.rev.barSuggesting": "Modo sugestão — as edições permanecem revisáveis até serem aceitas",
+      "next.rev.barEditing": "Notas editoriais",
+      "next.rev.summary": "{s} sugestões · {c} comentários",
+      "next.rev.prev": "Item anterior",
+      "next.rev.next": "Próximo item",
+      "next.rev.accept": "Aceitar",
+      "next.rev.acceptTip": "Aplicar esta sugestão ao capítulo",
+      "next.rev.reject": "Rejeitar",
+      "next.rev.rejectTip": "Descartar esta sugestão sem alterar o capítulo",
+      "next.rev.acceptAll": "Aceitar tudo",
+      "next.rev.acceptAllTip": "Aplicar todas as sugestões abertas neste capítulo",
+      "next.rev.rejectAll": "Rejeitar tudo",
+      "next.rev.rejectAllTip": "Descartar todas as sugestões abertas neste capítulo",
+      "next.rev.acceptedToast": "{n} sugestão(ões) aceita(s)",
+      "next.rev.rejectedToast": "{n} sugestão(ões) descartada(s)",
+      "next.rev.openFeed": "Painel de revisão",
+      "next.rev.openFeedTip": "Abrir o painel lateral de revisões e comentários",
+      "next.rev.closeSplit": "Fechar vista dividida",
+      "next.rev.resizeSplit": "Arraste para redimensionar · clique duas vezes para redefinir",
+      "next.rev.tabRevisions": "Revisões",
+      "next.rev.tabChapter": "Capítulo",
+      "next.rev.tabBible": "Bíblia",
+      "next.rev.tabNotes": "Estrutura",
+      "next.rev.filterAll": "Todos",
+      "next.rev.filterSuggestions": "Sugestões",
+      "next.rev.filterComments": "Comentários",
+      "next.rev.filterResolved": "Resolvidos",
+      "next.rev.emptyRevisions": "Ainda não há notas de revisão neste capítulo. Selecione um trecho para comentar ou ative o modo Sugerir.",
+      "next.rev.composerTitle": "Adicionar comentário em linha",
+      "next.rev.composerPh": "Escreva uma nota de revisão ou lembrete de continuidade…",
+      "next.rev.saveComment": "Salvar comentário",
+      "next.rev.cancel": "Cancelar",
+      "next.rev.replyPh": "Adicionar uma resposta…",
+      "next.rev.reply": "Responder",
+      "next.rev.resolve": "Resolver",
+      "next.rev.reopen": "Reabrir",
+      "next.rev.delete": "Excluir",
+      "next.rev.jump": "Ir ao trecho",
+      "next.rev.detached": "Âncora editada — contexto original mantido",
+      "next.rev.kindInsert": "Inserir",
+      "next.rev.kindDelete": "Excluir",
+      "next.rev.kindReplace": "Substituir",
+      "next.rev.cat.general": "Geral",
+      "next.rev.cat.prose": "Prosa",
+      "next.rev.cat.plot": "Enredo",
+      "next.rev.cat.continuity": "Continuidade",
+      "next.rev.cat.fact": "Checagem",
+      "next.rev.pickChapter": "Capítulo de referência",
+      "next.rev.openForEdit": "Editar capítulo",
+      "next.rev.searchChapterPh": "Filtrar parágrafos…",
+      "next.rev.emptyChapter": "Este capítulo ainda não tem texto.",
+      "next.rev.searchBiblePh": "Buscar personagens, lugares, itens…",
+      "next.rev.emptyBible": "Nenhuma entrada da Bíblia corresponde.",
+      "next.rev.synopsisLabel": "Sinopse do capítulo",
+      "next.rev.sceneCardsLabel": "Cartões de cena",
+      "next.rev.notebookLabel": "Caderno",
+      "next.rev.emptyNotes": "Ainda não há sinopse, cartões de cena ou notas.",
+      "next.rev.sceneFallback": "Cena {n}",
+      "next.rev.timeJustNow": "agora mesmo",
+      "next.rev.timeMinAgo": "há {n} min",
+      "next.rev.timeHrAgo": "há {n} h",
+      "next.rev.clickComment": "Comentário em linha — clique para ver ou responder",
+      "next.rev.clickSuggestion": "Edição sugerida — clique para aceitar ou rejeitar",
+      "next.selBar.aria": "Formatação da seleção",
+      "next.rev.openInCovenant": "Abrir no Pacto",
+      "next.rev.openInCovenantTip": "Editar esta entrada na bíblia da história O Pacto"
+    },
+    "nl": {
+      "next.textWarning": "{n} beschadigd teken in „{chapter}” kon niet worden behouden en werd �.",
+      "next.textWarningPlural": "{n} beschadigde tekens in „{chapter}” konden niet worden behouden en werden �.",
+      "next.markRefused": "Dat kan hier niet cursief of vet zijn — de sterretjes ervan zouden als iets anders worden teruggelezen.",
+      "next.snapshotGone": "Die momentopname is er niet meer — het boek is vervangen of de momentopname is verwijderd. Er is niets gewijzigd.",
+      "next.bookReplaced": "Het boek is vervangen in een ander tabblad terwijl dit tabblad iets vroeg. Er is niets gewijzigd.",
+      "next.themes.everyH": "Thema's voor elk boek",
+      "next.themes.everySub": "Thema's die u voor uzelf bewaart, los van één boek. Eén klik kopieert een thema — met zijn lettertypen en sierwerk — naar dit boek en past het toe. Een thema hier verwijderen wijzigt nooit een boek.",
+      "next.themes.account": "Bewaard bij uw account: ze volgen u naar elk apparaat waarop u inlogt.",
+      "next.themes.deviceOnly": "Alleen op dit apparaat bewaard. Log in en ze volgen u naar elk apparaat.",
+      "next.themes.empty": "Nog niets bewaard voor elk boek. Gebruik „Bewaar voor elk boek” bij een van de thema's van dit boek, of in de Themamaker.",
+      "next.themes.keep": "Bewaar voor elk boek",
+      "next.themes.kept": "„{name}” is bewaard voor elk boek",
+      "next.themes.removed": "„{name}” is niet langer bewaard voor elk boek — er is geen boek gewijzigd",
+      "next.themes.offer": "Dit boek heeft eigen thema's. Ze ook voor elk boek bewaren?",
+      "next.themes.offerYes": "Bewaar ze",
+      "next.themes.offerNo": "Nee, bedankt",
+      "next.themes.moveOffer": "Sommige thema's worden alleen op dit apparaat bewaard. Naar uw account verplaatsen, zodat ze u naar elk apparaat volgen?",
+      "next.themes.moveYes": "Verplaats ze",
+      "next.themes.deviceSuffix": " (dit apparaat)",
+      "next.themes.conflict": "„{name}” is ook op een ander apparaat gewijzigd. Beide blijven bewaard: de versie van dit apparaat heet „(dit apparaat)”.",
+      "next.themes.full": "„Thema's voor elk boek” bevat hooguit 200 thema's. Verwijder er een en bewaar „{name}” daarna opnieuw.",
+      "next.themes.refused": "„{name}” kon niet bij uw account worden bewaard, dus blijft het op dit apparaat.",
+      "next.bodyNotArrived": "De tekst van dit hoofdstuk is nog niet in dit tabblad aangekomen. U kunt erin schrijven zodra hij er is.",
+      "next.notArrived": "Een deel van dit boek is nog niet in dit tabblad aangekomen: {what}. Er is niets geëxporteerd — probeer het zo opnieuw.",
+      "next.notArrivedStamp": "Een deel van dit boek is nog niet in dit tabblad aangekomen: {what}. Deze download is niet als de uwe gestempeld.",
+      "next.notArrivedPicture": "een afbeelding",
+      "next.arriving": "Nog onderweg naar dit tabblad: {what}.",
+      "next.arrivingShort": "onderweg…",
+      "next.partial": "Geteld zonder wat nog onderweg is naar dit tabblad: {what}.",
+      "next.notArrivedWait": "Een deel van dit boek is nog niet in dit tabblad aangekomen: {what}. Probeer het opnieuw zodra het er is.",
+      "next.shelfWaits": "Het opslaan op uw boekenplank wacht tot een deel van dit boek in dit tabblad is aangekomen: {what}.",
+      "next.panelFailed": "Dit deel van de studio kon nu niet worden getoond. Uw boek is veilig op dit apparaat.",
+      "next.panelRetry": "Opnieuw tonen",
+      "next.compareWaits": "Het vergelijken van dit boek met uw kopie op de boekenplank wacht tot een deel ervan in dit tabblad is aangekomen: {what}.",
+      "next.goalsWait": "Uw doelen worden opgeslagen zodra dit hele boek in dit tabblad is aangekomen: {what}.",
+      "next.goalsNotSaved": "De wijziging van uw doelen voor ‘{title}’ is niet opgeslagen: het boek werd gesloten voordat het helemaal in dit tabblad was aangekomen.",
+      "next.neverStored": "Dit apparaat heeft deze tekst nooit opgeslagen: {what}. Hier leeg geopend; heeft een ander tabblad die tekst nog, dan wordt hij samengevoegd, nooit vervangen.",
+      "next.kerning.settingToggle": "Kerning-knop tonen op de schrijfbalk",
+      "next.kerning.settingDesc": "Kerning verfijnt de ruimte tussen letterparen zoals AV en To voor een rustiger tekstbeeld. Zet dit aan om een Kerning-knop op de schrijfbalk te tonen.",
+      "next.kerning.title": "Kerning ({state}) — spatiëring per letterpaar aanpassen",
+      "next.kerning.sampleLabel": "Voorbeeldparen",
+      "next.ol.searchPh": "Zoek hoofdstukken, samenvattingen, perspectief, labels…",
+      "next.ol.searchAria": "Zoeken in het overzicht",
+      "next.ol.addChapter": "Nieuw hoofdstuk",
+      "next.ol.wordsTotal": "{n} woorden",
+      "next.ol.progressAria": "Statusoverzicht van het manuscript",
+      "next.ws.useBook": "Uit dit boek",
+      "next.ws.useBookTip": "Vul de premisse vanuit de flaptekst, het actieve hoofdstuk of de personages",
+      "next.ws.noBookContext": "Voeg eerst een flaptekst of hoofdstuksamenvatting toe.",
+      "next.ws.imageMood": "Sfeer",
+      "next.ws.mood.auto": "Standaard voor tijdperk",
+      "next.ws.mood.atmospheric": "Sfeervol",
+      "next.ws.mood.dramatic": "Dramatisch",
+      "next.ws.mood.quiet": "Rustig & intiem",
+      "next.ws.mood.luminous": "Licht & helder",
+      "next.ws.mood.noir": "Donker & stemmig",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Kerning & spatiëring",
+      "next.kerning.close": "Sluiten",
+      "next.kerning.specimenLabel": "Kopvoorbeeld",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Hoofdstuk een",
+      "next.kerning.opticalLabel": "Optische kerning",
+      "next.kerning.opticalDesc": "OpenType-paarspatiëring voor AV, To, Wa",
+      "next.kerning.headingsLabel": "Hoofdstukkoppen",
+      "next.kerning.selectedLabel": "Geselecteerde tekst",
+      "next.kerning.highlightHint": "Selecteer tekst om te spatiëren",
+      "next.kerning.selectedCount": "{n} tekens geselecteerd",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Dicht",
+      "next.kerning.stepDisplay": "Display",
+      "next.kerning.clear": "Wissen",
+      "next.kerning.reset": "Herstellen",
+      "next.rev.writeMode": "Schrijven",
+      "next.rev.writeTitle": "Schrijfmodus — bewerkingen wijzigen het hoofdstuk rechtstreeks (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Voorstellen",
+      "next.rev.suggestTitle": "Voorstelmodus — volg bewerkingen als controleerbare voorstellen (Ctrl+Shift+E)",
+      "next.rev.comment": "Opmerking",
+      "next.rev.commentTitle": "Voeg een opmerking toe aan de geselecteerde passage (Ctrl+Alt+M)",
+      "next.rev.split": "Splitsen",
+      "next.rev.splitTitle": "Referentiepaneel naast elkaar tonen of verbergen (Ctrl+\\)",
+      "next.rev.barSuggesting": "Voorstelmodus — bewerkingen blijven controleerbaar tot ze zijn geaccepteerd",
+      "next.rev.barEditing": "Redactienotities",
+      "next.rev.summary": "{s} voorstellen · {c} opmerkingen",
+      "next.rev.prev": "Vorig item",
+      "next.rev.next": "Volgend item",
+      "next.rev.accept": "Accepteren",
+      "next.rev.acceptTip": "Pas dit voorstel toe op het hoofdstuk",
+      "next.rev.reject": "Afwijzen",
+      "next.rev.rejectTip": "Wijs dit voorstel af zonder het hoofdstuk te wijzigen",
+      "next.rev.acceptAll": "Alles accepteren",
+      "next.rev.acceptAllTip": "Pas alle openstaande voorstellen in dit hoofdstuk toe",
+      "next.rev.rejectAll": "Alles afwijzen",
+      "next.rev.rejectAllTip": "Wijs alle openstaande voorstellen in dit hoofdstuk af",
+      "next.rev.acceptedToast": "{n} voorstel(len) geaccepteerd",
+      "next.rev.rejectedToast": "{n} voorstel(len) afgewezen",
+      "next.rev.openFeed": "Revisiepaneel",
+      "next.rev.openFeedTip": "Open het zijpaneel voor revisies en opmerkingen",
+      "next.rev.closeSplit": "Gesplitste weergave sluiten",
+      "next.rev.resizeSplit": "Sleep om te schalen · dubbelklik om te herstellen",
+      "next.rev.tabRevisions": "Revisies",
+      "next.rev.tabChapter": "Hoofdstuk",
+      "next.rev.tabBible": "Bijbel",
+      "next.rev.tabNotes": "Overzicht",
+      "next.rev.filterAll": "Alles",
+      "next.rev.filterSuggestions": "Voorstellen",
+      "next.rev.filterComments": "Opmerkingen",
+      "next.rev.filterResolved": "Opgelost",
+      "next.rev.emptyRevisions": "Nog geen revisienotities in dit hoofdstuk. Selecteer een passage voor een opmerking of schakel naar Voorstelmodus.",
+      "next.rev.composerTitle": "Opmerking toevoegen",
+      "next.rev.composerPh": "Schrijf een revisienotitie of continuïteitsherinnering…",
+      "next.rev.saveComment": "Opmerking opslaan",
+      "next.rev.cancel": "Annuleren",
+      "next.rev.replyPh": "Voeg een reactie toe…",
+      "next.rev.reply": "Reageren",
+      "next.rev.resolve": "Oplossen",
+      "next.rev.reopen": "Heropenen",
+      "next.rev.delete": "Verwijderen",
+      "next.rev.jump": "Ga naar passage",
+      "next.rev.detached": "Anker bewerkt — oorspronkelijke context behouden",
+      "next.rev.kindInsert": "Invoegen",
+      "next.rev.kindDelete": "Verwijderen",
+      "next.rev.kindReplace": "Vervangen",
+      "next.rev.cat.general": "Algemeen",
+      "next.rev.cat.prose": "Stijl",
+      "next.rev.cat.plot": "Plot",
+      "next.rev.cat.continuity": "Continuïteit",
+      "next.rev.cat.fact": "Feitencheck",
+      "next.rev.pickChapter": "Referentiehoofdstuk",
+      "next.rev.openForEdit": "Hoofdstuk bewerken",
+      "next.rev.searchChapterPh": "Alinea’s filteren…",
+      "next.rev.emptyChapter": "Dit hoofdstuk bevat nog geen tekst.",
+      "next.rev.searchBiblePh": "Zoek personages, plaatsen, voorwerpen…",
+      "next.rev.emptyBible": "Geen overeenkomende items in de Verhaalbijbel.",
+      "next.rev.synopsisLabel": "Hoofdstuksamenvatting",
+      "next.rev.sceneCardsLabel": "Scènekaarten",
+      "next.rev.notebookLabel": "Notitieboek",
+      "next.rev.emptyNotes": "Nog geen samenvatting, scènekaarten of notities.",
+      "next.rev.sceneFallback": "Scène {n}",
+      "next.rev.timeJustNow": "zojuist",
+      "next.rev.timeMinAgo": "{n} min geleden",
+      "next.rev.timeHrAgo": "{n} u geleden",
+      "next.rev.clickComment": "Opmerking — klik om te bekijken of te reageren",
+      "next.rev.clickSuggestion": "Voorgestelde bewerking — klik om te accepteren of af te wijzen",
+      "next.selBar.aria": "Selectie-opmaak",
+      "next.rev.openInCovenant": "Openen in Verbond",
+      "next.rev.openInCovenantTip": "Dit item bewerken in de verhaalbijbel Het Verbond"
+    },
+    "pl": {
+      "next.textWarning": "{n} uszkodzony znak w „{chapter}” nie mógł zostać zachowany i zamienił się w �.",
+      "next.textWarningPlural": "W „{chapter}” nie dało się zachować uszkodzonych znaków, które zamieniły się w �: {n}.",
+      "next.markRefused": "Tutaj nie może to być kursywą ani pogrubieniem — jego gwiazdki zostałyby odczytane jako coś innego.",
+      "next.snapshotGone": "Tej migawki już tu nie ma — książkę zastąpiono albo migawkę usunięto. Nic nie zostało zmienione.",
+      "next.bookReplaced": "Książkę zastąpiono w innej karcie, gdy ta o coś pytała. Nic nie zostało zmienione.",
+      "next.themes.everyH": "Motywy dla każdej książki",
+      "next.themes.everySub": "Motywy, które zachowujesz dla siebie, niezależnie od jakiejkolwiek książki. Jedno kliknięcie kopiuje motyw — z jego czcionkami i zdobieniami — do tej książki i go stosuje. Usunięcie motywu tutaj nigdy nie zmienia żadnej książki.",
+      "next.themes.account": "Zachowane na twoim koncie: podążają za tobą na każde urządzenie, na którym się zalogujesz.",
+      "next.themes.deviceOnly": "Zachowane tylko na tym urządzeniu. Zaloguj się, a będą podążać za tobą na każde urządzenie.",
+      "next.themes.empty": "Nic jeszcze nie zachowano dla każdej książki. Użyj „Zachowaj dla każdej książki” przy jednym z motywów tej książki albo w Kreatorze motywów.",
+      "next.themes.keep": "Zachowaj dla każdej książki",
+      "next.themes.kept": "Motyw „{name}” jest zachowany dla każdej książki",
+      "next.themes.removed": "Motyw „{name}” nie jest już zachowany dla każdej książki — żadna książka nie została zmieniona",
+      "next.themes.offer": "Ta książka ma własne motywy. Zachować je też dla każdej książki?",
+      "next.themes.offerYes": "Zachowaj je",
+      "next.themes.offerNo": "Nie, dziękuję",
+      "next.themes.moveOffer": "Niektóre motywy są zachowane tylko na tym urządzeniu. Przenieść je na twoje konto, aby podążały za tobą na każde urządzenie?",
+      "next.themes.moveYes": "Przenieś je",
+      "next.themes.deviceSuffix": " (to urządzenie)",
+      "next.themes.conflict": "Motyw „{name}” zmieniono też na innym urządzeniu. Zachowano oba: wersja z tego urządzenia nazywa się „(to urządzenie)”.",
+      "next.themes.full": "„Motywy dla każdej książki” mogą liczyć najwyżej 200 motywów. Usuń jeden, a potem zachowaj „{name}” ponownie.",
+      "next.themes.refused": "Motywu „{name}” nie udało się zachować na twoim koncie, więc zostaje tylko na tym urządzeniu.",
+      "next.bodyNotArrived": "Tekst tego rozdziału jeszcze nie dotarł do tej karty. Pisanie w nim będzie możliwe, gdy tylko dotrze.",
+      "next.notArrived": "Część tej książki jeszcze nie dotarła do tej karty: {what}. Nic nie zostało wyeksportowane — spróbuj ponownie za chwilę.",
+      "next.notArrivedStamp": "Część tej książki jeszcze nie dotarła do tej karty: {what}. To pobranie nie zostało oznaczone jako twoje.",
+      "next.notArrivedPicture": "obraz",
+      "next.arriving": "Wciąż w drodze do tej karty: {what}.",
+      "next.arrivingShort": "w drodze…",
+      "next.partial": "Policzono bez tego, co wciąż jest w drodze do tej karty: {what}.",
+      "next.notArrivedWait": "Część tej książki jeszcze nie dotarła do tej karty: {what}. Spróbuj ponownie, gdy dotrze.",
+      "next.shelfWaits": "Zapis na półce czeka, aż część tej książki dotrze do tej karty: {what}.",
+      "next.panelFailed": "Tej części studia nie udało się teraz pokazać. Twoja książka jest bezpieczna na tym urządzeniu.",
+      "next.panelRetry": "Pokaż ponownie",
+      "next.compareWaits": "Porównanie tej książki z jej kopią na półce czeka, aż część z niej dotrze do tej karty: {what}.",
+      "next.goalsWait": "Twoje cele zostaną zapisane, gdy cała ta książka dotrze do tej karty: {what}.",
+      "next.goalsNotSaved": "Zmiana celów dla „{title}” nie została zapisana: książkę zamknięto, zanim cała dotarła do tej karty.",
+      "next.neverStored": "To urządzenie nigdy nie zapisało tekstu: {what}. Otwarto tu jako pusty; jeśli inna karta wciąż ma ten tekst, zostanie on scalony, nigdy zastąpiony.",
+      "next.kerning.settingToggle": "Pokaż kontrolkę kerningu na pasku pisania",
+      "next.kerning.settingDesc": "Kerning reguluje odstępy między parami liter, takimi jak AV i To, poprawiając rytm tekstu. Włącz tę opcję, aby dodać przycisk kerningu do paska pisarza.",
+      "next.kerning.title": "Kerning ({state}) — odstępy par liter w książce",
+      "next.kerning.sampleLabel": "Podgląd par",
+      "next.ol.searchPh": "Szukaj rozdziałów, streszczeń, POV, tagów…",
+      "next.ol.searchAria": "Przeszukaj plan",
+      "next.ol.addChapter": "Nowy rozdział",
+      "next.ol.wordsTotal": "{n} słów",
+      "next.ol.progressAria": "Podział statusów rękopisu",
+      "next.ws.useBook": "Z tej książki",
+      "next.ws.useBookTip": "Wypełnij założenie z opisu książki, aktywnego rozdziału lub postaci",
+      "next.ws.noBookContext": "Dodaj najpierw opis książki lub streszczenie rozdziału.",
+      "next.ws.imageMood": "Nastrój",
+      "next.ws.mood.auto": "Domyślny dla epoki",
+      "next.ws.mood.atmospheric": "Klimatyczny",
+      "next.ws.mood.dramatic": "Dramatyczny",
+      "next.ws.mood.quiet": "Cichy i kameralny",
+      "next.ws.mood.luminous": "Świetlisty",
+      "next.ws.mood.noir": "Mroczny",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Kerning i tracking",
+      "next.kerning.close": "Zamknij",
+      "next.kerning.specimenLabel": "Próbka nagłówka",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Rozdział pierwszy",
+      "next.kerning.opticalLabel": "Kerning optyczny",
+      "next.kerning.opticalDesc": "Odstępy par OpenType dla AV, To, Wa",
+      "next.kerning.headingsLabel": "Nagłówki rozdziałów",
+      "next.kerning.selectedLabel": "Zaznaczony tekst",
+      "next.kerning.highlightHint": "Zaznacz tekst, aby zmienić światło",
+      "next.kerning.selectedCount": "Zaznaczono {n} zn.",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Zwarty",
+      "next.kerning.stepDisplay": "Ekspozycja",
+      "next.kerning.clear": "Wyczyść",
+      "next.kerning.reset": "Resetuj",
+      "next.rev.writeMode": "Pisz",
+      "next.rev.writeTitle": "Tryb pisania — zmiany modyfikują rozdział bezpośrednio (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Sugeruj",
+      "next.rev.suggestTitle": "Tryb sugestii — śledź zmiany jako propozycje do akceptacji (Ctrl+Shift+E)",
+      "next.rev.comment": "Komentarz",
+      "next.rev.commentTitle": "Dodaj komentarz w tekście do zaznaczonego fragmentu (Ctrl+Alt+M)",
+      "next.rev.split": "Podziel",
+      "next.rev.splitTitle": "Przełącz boczny panel odniesienia obok tekstu (Ctrl+\\)",
+      "next.rev.barSuggesting": "Tryb sugestii — zmiany czekają na akceptację",
+      "next.rev.barEditing": "Notatki redakcyjne",
+      "next.rev.summary": "{s} sugestie · {c} komentarze",
+      "next.rev.prev": "Poprzedni element",
+      "next.rev.next": "Następny element",
+      "next.rev.accept": "Akceptuj",
+      "next.rev.acceptTip": "Zastosuj tę sugestię w rozdziale",
+      "next.rev.reject": "Odrzuć",
+      "next.rev.rejectTip": "Odrzuć tę sugestię bez zmieniania rozdziału",
+      "next.rev.acceptAll": "Akceptuj wszystko",
+      "next.rev.acceptAllTip": "Zastosuj wszystkie otwarte sugestie w tym rozdziale",
+      "next.rev.rejectAll": "Odrzuć wszystko",
+      "next.rev.rejectAllTip": "Odrzuć wszystkie otwarte sugestie w tym rozdziale",
+      "next.rev.acceptedToast": "Zaakceptowano sugestii: {n}",
+      "next.rev.rejectedToast": "Odrzucono sugestii: {n}",
+      "next.rev.openFeed": "Panel recenzji",
+      "next.rev.openFeedTip": "Otwórz boczny panel poprawek i komentarzy",
+      "next.rev.closeSplit": "Zamknij widok podzielony",
+      "next.rev.resizeSplit": "Przeciągnij, aby zmienić rozmiar · kliknij dwukrotnie, aby zresetować",
+      "next.rev.tabRevisions": "Poprawki",
+      "next.rev.tabChapter": "Rozdział",
+      "next.rev.tabBible": "Biblia",
+      "next.rev.tabNotes": "Konspekt",
+      "next.rev.filterAll": "Wszystko",
+      "next.rev.filterSuggestions": "Sugestie",
+      "next.rev.filterComments": "Komentarze",
+      "next.rev.filterResolved": "Rozwiązane",
+      "next.rev.emptyRevisions": "Brak uwag redakcyjnych w tym rozdziale. Zaznacz fragment, aby dodać komentarz, lub włącz tryb Sugestii.",
+      "next.rev.composerTitle": "Dodaj komentarz w tekście",
+      "next.rev.composerPh": "Napisz uwagę redakcyjną lub przypomnienie o spójności…",
+      "next.rev.saveComment": "Zapisz komentarz",
+      "next.rev.cancel": "Anuluj",
+      "next.rev.replyPh": "Dodaj odpowiedź…",
+      "next.rev.reply": "Odpowiedz",
+      "next.rev.resolve": "Rozwiąż",
+      "next.rev.reopen": "Otwórz ponownie",
+      "next.rev.delete": "Usuń",
+      "next.rev.jump": "Przejdź do fragmentu",
+      "next.rev.detached": "Zmieniono fragment — zachowano pierwotny kontekst",
+      "next.rev.kindInsert": "Wstawienie",
+      "next.rev.kindDelete": "Usunięcie",
+      "next.rev.kindReplace": "Zamiana",
+      "next.rev.cat.general": "Ogólne",
+      "next.rev.cat.prose": "Styl",
+      "next.rev.cat.plot": "Fabuła",
+      "next.rev.cat.continuity": "Spójność",
+      "next.rev.cat.fact": "Weryfikacja",
+      "next.rev.pickChapter": "Rozdział odniesienia",
+      "next.rev.openForEdit": "Edytuj rozdział",
+      "next.rev.searchChapterPh": "Filtruj akapity…",
+      "next.rev.emptyChapter": "Ten rozdział nie ma jeszcze tekstu.",
+      "next.rev.searchBiblePh": "Szukaj postaci, miejsc, przedmiotów…",
+      "next.rev.emptyBible": "Brak pasujących wpisów w Biblii opowieści.",
+      "next.rev.synopsisLabel": "Streszczenie rozdziału",
+      "next.rev.sceneCardsLabel": "Karty scen",
+      "next.rev.notebookLabel": "Notatnik",
+      "next.rev.emptyNotes": "Brak streszczenia, kart scen i notatek.",
+      "next.rev.sceneFallback": "Scena {n}",
+      "next.rev.timeJustNow": "przed chwilą",
+      "next.rev.timeMinAgo": "{n} min temu",
+      "next.rev.timeHrAgo": "{n} godz. temu",
+      "next.rev.clickComment": "Komentarz w tekście — kliknij, aby wyświetlić lub odpowiedzieć",
+      "next.rev.clickSuggestion": "Sugerowana zmiana — kliknij, aby zaakceptować lub odrzucić",
+      "next.selBar.aria": "Formatowanie zaznaczenia",
+      "next.rev.openInCovenant": "Otwórz w Przymierzu",
+      "next.rev.openInCovenantTip": "Edytuj ten wpis w biblii historii Przymierze"
+    },
+    "ru": {
+      "next.textWarning": "{n} повреждённый символ в «{chapter}» не удалось сохранить, и он превратился в �.",
+      "next.textWarningPlural": "Повреждённых символов в «{chapter}», которые не удалось сохранить и которые превратились в �: {n}.",
+      "next.markRefused": "Здесь это не может быть курсивом или полужирным — его звёздочки прочитались бы как что-то другое.",
+      "next.snapshotGone": "Этого снимка здесь больше нет — книгу заменили или снимок удалили. Ничего не изменено.",
+      "next.bookReplaced": "Книгу заменили в другой вкладке, пока эта задавала вопрос. Ничего не изменено.",
+      "next.themes.everyH": "Темы для каждой книги",
+      "next.themes.everySub": "Темы, которые вы храните для себя, отдельно от любой книги. Один щелчок копирует тему — вместе с её шрифтами и украшениями — в эту книгу и применяет её. Удаление темы здесь никогда не меняет книгу.",
+      "next.themes.account": "Хранятся в вашем аккаунте: они следуют за вами на каждое устройство, где вы входите.",
+      "next.themes.deviceOnly": "Хранятся только на этом устройстве. Войдите, и они последуют за вами на каждое устройство.",
+      "next.themes.empty": "Для каждой книги пока ничего не сохранено. Нажмите «Сохранить для каждой книги» у одной из тем этой книги или в Конструкторе тем.",
+      "next.themes.keep": "Сохранить для каждой книги",
+      "next.themes.kept": "Тема «{name}» сохранена для каждой книги",
+      "next.themes.removed": "Тема «{name}» больше не сохранена для каждой книги — ни одна книга не изменена",
+      "next.themes.offer": "У этой книги есть свои темы. Сохранить их и для каждой книги?",
+      "next.themes.offerYes": "Сохранить",
+      "next.themes.offerNo": "Нет, спасибо",
+      "next.themes.moveOffer": "Некоторые темы хранятся только на этом устройстве. Перенести их в ваш аккаунт, чтобы они следовали за вами на каждое устройство?",
+      "next.themes.moveYes": "Перенести",
+      "next.themes.deviceSuffix": " (это устройство)",
+      "next.themes.conflict": "Тема «{name}» была изменена и на другом устройстве. Сохранены обе: версия с этого устройства называется «(это устройство)».",
+      "next.themes.full": "В «Темах для каждой книги» помещается не больше 200 тем. Удалите одну, затем сохраните «{name}» снова.",
+      "next.themes.refused": "Тему «{name}» не удалось сохранить в вашем аккаунте, поэтому она остаётся только на этом устройстве.",
+      "next.bodyNotArrived": "Текст этой главы ещё не пришёл в эту вкладку. Писать в нём можно будет, как только он придёт.",
+      "next.notArrived": "Часть этой книги ещё не пришла в эту вкладку: {what}. Ничего не экспортировано — попробуйте ещё раз через минуту.",
+      "next.notArrivedStamp": "Часть этой книги ещё не пришла в эту вкладку: {what}. Эта загрузка не отмечена как ваша.",
+      "next.notArrivedPicture": "изображение",
+      "next.arriving": "Ещё в пути в эту вкладку: {what}.",
+      "next.arrivingShort": "в пути…",
+      "next.partial": "Подсчитано без того, что ещё в пути в эту вкладку: {what}.",
+      "next.notArrivedWait": "Часть этой книги ещё не пришла в эту вкладку: {what}. Попробуйте ещё раз, когда она придёт.",
+      "next.shelfWaits": "Сохранение на полку ждёт, пока часть этой книги придёт в эту вкладку: {what}.",
+      "next.panelFailed": "Эту часть студии сейчас не удалось показать. Ваша книга в безопасности на этом устройстве.",
+      "next.panelRetry": "Показать снова",
+      "next.compareWaits": "Сравнение этой книги с копией на полке ждёт, пока её часть придёт в эту вкладку: {what}.",
+      "next.goalsWait": "Ваши цели сохранятся, как только вся книга придёт в эту вкладку: {what}.",
+      "next.goalsNotSaved": "Изменение целей для «{title}» не сохранено: книгу закрыли раньше, чем она целиком пришла в эту вкладку.",
+      "next.neverStored": "Это устройство так и не сохранило текст: {what}. Здесь открыто пустым; если этот текст ещё есть в другой вкладке, он будет объединён, а не заменён.",
+      "next.kerning.settingToggle": "Показывать кернинг на панели писателя",
+      "next.kerning.settingDesc": "Кернинг регулирует интервал между парами букв (например, AV и To) для более ровного набора. Включите эту опцию, чтобы добавить кнопку кернинга на панель инструментов.",
+      "next.kerning.title": "Кернинг ({state}) — интервал пар букв в книге",
+      "next.kerning.sampleLabel": "Пример пар",
+      "next.ol.searchPh": "Поиск глав, синопсисов, POV, тегов…",
+      "next.ol.searchAria": "Поиск по плану",
+      "next.ol.addChapter": "Новая глава",
+      "next.ol.wordsTotal": "{n} слов",
+      "next.ol.progressAria": "Распределение статусов рукописи",
+      "next.ws.useBook": "Из этой книги",
+      "next.ws.useBookTip": "Заполнить идею из аннотации, активной главы или списка персонажей",
+      "next.ws.noBookContext": "Сначала добавьте аннотацию книги или синопсис главы.",
+      "next.ws.imageMood": "Настроение",
+      "next.ws.mood.auto": "По эпохе",
+      "next.ws.mood.atmospheric": "Атмосферное",
+      "next.ws.mood.dramatic": "Драматичное",
+      "next.ws.mood.quiet": "Тихое и камерное",
+      "next.ws.mood.luminous": "Светлое",
+      "next.ws.mood.noir": "Тёмное и контрастное",
+      "next.kerning.btnLabel": "Керн",
+      "next.kerning.popTitle": "Кернинг и трекинг",
+      "next.kerning.close": "Закрыть",
+      "next.kerning.specimenLabel": "Образец заголовка",
+      "next.kerning.specimenReadout": "Керн {state} · {em}",
+      "next.kerning.fallbackTitle": "Глава первая",
+      "next.kerning.opticalLabel": "Оптический кернинг",
+      "next.kerning.opticalDesc": "Парные интервалы OpenType для AV, To, Wa",
+      "next.kerning.headingsLabel": "Заголовки глав",
+      "next.kerning.selectedLabel": "Выделенный текст",
+      "next.kerning.highlightHint": "Выделите текст для трекинга",
+      "next.kerning.selectedCount": "Выделено симв.: {n}",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Плотный",
+      "next.kerning.stepDisplay": "Акцидент.",
+      "next.kerning.clear": "Снять",
+      "next.kerning.reset": "Сброс",
+      "next.rev.writeMode": "Правка",
+      "next.rev.writeTitle": "Режим правки — изменения вносятся в главу напрямую (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Предложить",
+      "next.rev.suggestTitle": "Режим предложений — отслеживать правки для последующей проверки (Ctrl+Shift+E)",
+      "next.rev.comment": "Комментарий",
+      "next.rev.commentTitle": "Добавить встроенный комментарий к выделенному фрагменту (Ctrl+Alt+M)",
+      "next.rev.split": "Разделить",
+      "next.rev.splitTitle": "Открыть или скрыть боковую панель сравнения (Ctrl+\\)",
+      "next.rev.barSuggesting": "Режим предложений — правки ожидают принятия",
+      "next.rev.barEditing": "Редакторские заметки",
+      "next.rev.summary": "Предложений: {s} · Комментариев: {c}",
+      "next.rev.prev": "Предыдущий элемент",
+      "next.rev.next": "Следующий элемент",
+      "next.rev.accept": "Принять",
+      "next.rev.acceptTip": "Применить это предложение к тексту главы",
+      "next.rev.reject": "Отклонить",
+      "next.rev.rejectTip": "Отклонить предложение без изменения главы",
+      "next.rev.acceptAll": "Принять все",
+      "next.rev.acceptAllTip": "Применить все открытые предложения в этой главе",
+      "next.rev.rejectAll": "Отклонить все",
+      "next.rev.rejectAllTip": "Отклонить все открытые предложения в этой главе",
+      "next.rev.acceptedToast": "Принято предложений: {n}",
+      "next.rev.rejectedToast": "Отклонено предложений: {n}",
+      "next.rev.openFeed": "Панель правок",
+      "next.rev.openFeedTip": "Открыть боковую ленту правок и комментариев",
+      "next.rev.closeSplit": "Закрыть разделённый вид",
+      "next.rev.resizeSplit": "Потяните для изменения ширины · двойной щелчок для сброса",
+      "next.rev.tabRevisions": "Правки",
+      "next.rev.tabChapter": "Глава",
+      "next.rev.tabBible": "Справочник",
+      "next.rev.tabNotes": "План",
+      "next.rev.filterAll": "Все",
+      "next.rev.filterSuggestions": "Предложения",
+      "next.rev.filterComments": "Комментарии",
+      "next.rev.filterResolved": "Решённые",
+      "next.rev.emptyRevisions": "В этой главе пока нет заметок. Выделите фрагмент для комментария или переключитесь в режим предложений.",
+      "next.rev.composerTitle": "Добавить комментарий",
+      "next.rev.composerPh": "Напишите заметку для правки или напоминание о связности…",
+      "next.rev.saveComment": "Сохранить",
+      "next.rev.cancel": "Отмена",
+      "next.rev.replyPh": "Добавить ответ…",
+      "next.rev.reply": "Ответить",
+      "next.rev.resolve": "Решить",
+      "next.rev.reopen": "Открыть снова",
+      "next.rev.delete": "Удалить",
+      "next.rev.jump": "Перейти к фрагменту",
+      "next.rev.detached": "Фрагмент изменён — исходный контекст сохранён",
+      "next.rev.kindInsert": "Вставка",
+      "next.rev.kindDelete": "Удаление",
+      "next.rev.kindReplace": "Замена",
+      "next.rev.cat.general": "Общее",
+      "next.rev.cat.prose": "Стиль",
+      "next.rev.cat.plot": "Сюжет",
+      "next.rev.cat.continuity": "Связность",
+      "next.rev.cat.fact": "Проверка фактов",
+      "next.rev.pickChapter": "Глава для сравнения",
+      "next.rev.openForEdit": "Редактировать главу",
+      "next.rev.searchChapterPh": "Фильтр абзацев…",
+      "next.rev.emptyChapter": "В этой главе пока нет текста.",
+      "next.rev.searchBiblePh": "Поиск персонажей, мест, предметов…",
+      "next.rev.emptyBible": "Подходящих записей в справочнике нет.",
+      "next.rev.synopsisLabel": "Синопсис главы",
+      "next.rev.sceneCardsLabel": "Карточки сцен",
+      "next.rev.notebookLabel": "Блокнот",
+      "next.rev.emptyNotes": "Пока нет синопсиса, карточек сцен и заметок.",
+      "next.rev.sceneFallback": "Сцена {n}",
+      "next.rev.timeJustNow": "только что",
+      "next.rev.timeMinAgo": "{n} мин назад",
+      "next.rev.timeHrAgo": "{n} ч назад",
+      "next.rev.clickComment": "Комментарий — нажмите, чтобы открыть или ответить",
+      "next.rev.clickSuggestion": "Предложенная правка — нажмите, чтобы принять или отклонить",
+      "next.selBar.aria": "Форматирование выделения",
+      "next.rev.openInCovenant": "Открыть в Завете",
+      "next.rev.openInCovenantTip": "Редактировать эту запись в библии истории Завет"
+    },
+    "tr": {
+      "next.textWarning": "“{chapter}” içindeki {n} bozuk karakter korunamadı ve � oldu.",
+      "next.textWarningPlural": "“{chapter}” içindeki {n} bozuk karakter korunamadı ve � oldu.",
+      "next.markRefused": "Burada italik ya da kalın olamaz — yıldızları geri okunurken başka bir şey olarak anlaşılırdı.",
+      "next.snapshotGone": "Bu anlık görüntü artık burada değil — kitap değiştirilmiş ya da anlık görüntü kaldırılmış. Hiçbir şey değiştirilmedi.",
+      "next.bookReplaced": "Bu sekme soru sorarken kitap başka bir sekmede değiştirildi. Hiçbir şey değiştirilmedi.",
+      "next.themes.everyH": "Her kitap için temalar",
+      "next.themes.everySub": "Herhangi bir kitaptan bağımsız olarak kendinize sakladığınız temalar. Tek tıklama bir temayı — yazı tipleri ve süsleriyle birlikte — bu kitaba kopyalar ve uygular. Burada bir temayı kaldırmak hiçbir kitabı değiştirmez.",
+      "next.themes.account": "Hesabınızla saklanır: giriş yaptığınız her cihazda sizi izler.",
+      "next.themes.deviceOnly": "Yalnızca bu cihazda saklanır. Giriş yapın, her cihazda sizi izlesin.",
+      "next.themes.empty": "Henüz her kitap için saklanan bir şey yok. Bu kitabın temalarından birinde ya da Tema Oluşturucu’da “Her kitap için sakla”yı kullanın.",
+      "next.themes.keep": "Her kitap için sakla",
+      "next.themes.kept": "“{name}” her kitap için saklandı",
+      "next.themes.removed": "“{name}” artık her kitap için saklanmıyor — hiçbir kitap değiştirilmedi",
+      "next.themes.offer": "Bu kitabın kendi temaları var. Bunları her kitap için de saklayalım mı?",
+      "next.themes.offerYes": "Sakla",
+      "next.themes.offerNo": "Hayır, teşekkürler",
+      "next.themes.moveOffer": "Bazı temalar yalnızca bu cihazda saklanıyor. Her cihazda sizi izlemeleri için hesabınıza taşınsın mı?",
+      "next.themes.moveYes": "Taşı",
+      "next.themes.deviceSuffix": " (bu cihaz)",
+      "next.themes.conflict": "“{name}” başka bir cihazda da değiştirildi. İkisi de saklandı: bu cihazın sürümünün adı “(bu cihaz)”.",
+      "next.themes.full": "“Her kitap için temalar” en fazla 200 tema tutar. Birini kaldırın, sonra “{name}” temasını yeniden saklayın.",
+      "next.themes.refused": "“{name}” hesabınızla saklanamadı, bu yüzden yalnızca bu cihazda kalıyor.",
+      "next.bodyNotArrived": "Bu bölümün metni henüz bu sekmeye ulaşmadı. Ulaşır ulaşmaz içine yazabilirsiniz.",
+      "next.notArrived": "Bu kitabın bir kısmı henüz bu sekmeye ulaşmadı: {what}. Hiçbir şey dışa aktarılmadı — birazdan yeniden deneyin.",
+      "next.notArrivedStamp": "Bu kitabın bir kısmı henüz bu sekmeye ulaşmadı: {what}. Bu indirme sizin adınıza damgalanmadı.",
+      "next.notArrivedPicture": "bir görsel",
+      "next.arriving": "Bu sekmeye hâlâ ulaşıyor: {what}.",
+      "next.arrivingShort": "ulaşıyor…",
+      "next.partial": "Bu sekmeye hâlâ ulaşmakta olanlar olmadan sayıldı: {what}.",
+      "next.notArrivedWait": "Bu kitabın bir kısmı henüz bu sekmeye ulaşmadı: {what}. Ulaştığında yeniden deneyin.",
+      "next.shelfWaits": "Raf kaydı, bu kitabın bir kısmının bu sekmeye ulaşmasını bekliyor: {what}.",
+      "next.panelFailed": "Stüdyonun bu bölümü şu anda gösterilemedi. Kitabınız bu cihazda güvende.",
+      "next.panelRetry": "Yeniden göster",
+      "next.compareWaits": "Bu kitabın raftaki kopyanızla karşılaştırılması, bir kısmının bu sekmeye ulaşmasını bekliyor: {what}.",
+      "next.goalsWait": "Hedefleriniz, bu kitabın tamamı bu sekmeye ulaştığında kaydedilir: {what}.",
+      "next.goalsNotSaved": "“{title}” için hedeflerinizdeki değişiklik kaydedilmedi: kitap, tamamı bu sekmeye ulaşmadan kapandı.",
+      "next.neverStored": "Bu cihaz şu metni hiç kaydetmedi: {what}. Burada boş açıldı; başka bir sekme bu metni hâlâ tutuyorsa metin birleştirilir, asla üzerine yazılmaz.",
+      "next.kerning.settingToggle": "Yazar araç çubuğunda harf çifti aralığını (kerning) göster",
+      "next.kerning.settingDesc": "Kerning, daha dengeli tipografi için AV ve To gibi harf çiftleri arasındaki boşluğu ayarlar. Yazarken erişmek için yazar araç çubuğunda gösterin.",
+      "next.kerning.title": "Kerning ({state}) — kitap geneli harf çifti aralığı",
+      "next.kerning.sampleLabel": "Çift önizlemesi",
+      "next.ol.searchPh": "Bölüm, özet, bakış açısı, etiket ara…",
+      "next.ol.searchAria": "Taslakta ara",
+      "next.ol.addChapter": "Yeni bölüm",
+      "next.ol.wordsTotal": "{n} kelime",
+      "next.ol.progressAria": "Taslak durum dağılımı",
+      "next.ws.useBook": "Bu kitaptan",
+      "next.ws.useBookTip": "Önermeyi kitabın özetinden, aktif bölümden veya karakterlerden doldur",
+      "next.ws.noBookContext": "Önce kitap açıklaması veya bölüm özeti ekleyin.",
+      "next.ws.imageMood": "Atmosfer",
+      "next.ws.mood.auto": "Dönem varsayılanı",
+      "next.ws.mood.atmospheric": "Atmosferik",
+      "next.ws.mood.dramatic": "Dramatik",
+      "next.ws.mood.quiet": "Sakin ve samimi",
+      "next.ws.mood.luminous": "Aydınlık",
+      "next.ws.mood.noir": "Karanlık ve gizemli",
+      "next.kerning.btnLabel": "Kern",
+      "next.kerning.popTitle": "Kerning ve harf aralığı",
+      "next.kerning.close": "Kapat",
+      "next.kerning.specimenLabel": "Başlık örneği",
+      "next.kerning.specimenReadout": "Kern {state} · {em}",
+      "next.kerning.fallbackTitle": "Birinci Bölüm",
+      "next.kerning.opticalLabel": "Optik kerning",
+      "next.kerning.opticalDesc": "AV, To, Wa için OpenType çift aralığı",
+      "next.kerning.headingsLabel": "Bölüm başlıkları",
+      "next.kerning.selectedLabel": "Seçili metin",
+      "next.kerning.highlightHint": "Aralık için metin seçin",
+      "next.kerning.selectedCount": "{n} karakter seçili",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "Sıkıca",
+      "next.kerning.stepDisplay": "Vitrin",
+      "next.kerning.clear": "Temizle",
+      "next.kerning.reset": "Sıfırla",
+      "next.rev.writeMode": "Yaz",
+      "next.rev.writeTitle": "Yazma modu — düzenlemeler bölümü doğrudan değiştirir (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "Öner",
+      "next.rev.suggestTitle": "Öneri modu — düzenlemeleri incelenebilir öneriler olarak izle (Ctrl+Shift+E)",
+      "next.rev.comment": "Yorum",
+      "next.rev.commentTitle": "Seçili pasaja satır içi yorum ekle (Ctrl+Alt+M)",
+      "next.rev.split": "Böl",
+      "next.rev.splitTitle": "Yan yana referans bölmesini aç/kapat (Ctrl+\\)",
+      "next.rev.barSuggesting": "Öneri modu — düzenlemeler kabul edilene kadar incelenebilir kalır",
+      "next.rev.barEditing": "Editör notları",
+      "next.rev.summary": "{s} öneri · {c} yorum",
+      "next.rev.prev": "Önceki öğe",
+      "next.rev.next": "Sonraki öğe",
+      "next.rev.accept": "Kabul et",
+      "next.rev.acceptTip": "Bu önerilen düzenlemeyi bölüme uygula",
+      "next.rev.reject": "Reddet",
+      "next.rev.rejectTip": "Bölümü değiştirmeden bu öneriyi reddet",
+      "next.rev.acceptAll": "Tümünü kabul et",
+      "next.rev.acceptAllTip": "Bu bölümdeki tüm açık önerileri uygula",
+      "next.rev.rejectAll": "Tümünü reddet",
+      "next.rev.rejectAllTip": "Bu bölümdeki tüm açık önerileri reddet",
+      "next.rev.acceptedToast": "{n} öneri kabul edildi",
+      "next.rev.rejectedToast": "{n} öneri reddedildi",
+      "next.rev.openFeed": "İnceleme bölmesi",
+      "next.rev.openFeedTip": "Yan yana düzeltmeler ve yorumlar bölmesini aç",
+      "next.rev.closeSplit": "Bölünmüş görünümü kapat",
+      "next.rev.resizeSplit": "Boyutlandırmak için sürükleyin · sıfırlamak için çift tıklayın",
+      "next.rev.tabRevisions": "Düzeltmeler",
+      "next.rev.tabChapter": "Bölüm",
+      "next.rev.tabBible": "Evren",
+      "next.rev.tabNotes": "Taslak",
+      "next.rev.filterAll": "Tümü",
+      "next.rev.filterSuggestions": "Öneriler",
+      "next.rev.filterComments": "Yorumlar",
+      "next.rev.filterResolved": "Çözülen",
+      "next.rev.emptyRevisions": "Bu bölümde henüz düzeltme notu yok. Yorum eklemek için bir pasaj seçin veya Öner moduna geçin.",
+      "next.rev.composerTitle": "Satır içi yorum ekle",
+      "next.rev.composerPh": "Bir düzeltme notu veya süreklilik hatırlatması yazın…",
+      "next.rev.saveComment": "Yorumu kaydet",
+      "next.rev.cancel": "İptal",
+      "next.rev.replyPh": "Yanıt ekle…",
+      "next.rev.reply": "Yanıtla",
+      "next.rev.resolve": "Çözüldü",
+      "next.rev.reopen": "Yeniden aç",
+      "next.rev.delete": "Sil",
+      "next.rev.jump": "Pasaja git",
+      "next.rev.detached": "Bağlantı düzenlendi — özgün bağlam korundu",
+      "next.rev.kindInsert": "Ekleme",
+      "next.rev.kindDelete": "Silme",
+      "next.rev.kindReplace": "Değiştirme",
+      "next.rev.cat.general": "Genel",
+      "next.rev.cat.prose": "Üslup",
+      "next.rev.cat.plot": "Kurgu",
+      "next.rev.cat.continuity": "Süreklilik",
+      "next.rev.cat.fact": "Doğrulama",
+      "next.rev.pickChapter": "Referans bölüm",
+      "next.rev.openForEdit": "Bölümü düzenle",
+      "next.rev.searchChapterPh": "Paragrafları filtrele…",
+      "next.rev.emptyChapter": "Bu bölümde henüz metin yok.",
+      "next.rev.searchBiblePh": "Karakter, yer, nesne ara…",
+      "next.rev.emptyBible": "Eşleşen Evren kaydı bulunamadı.",
+      "next.rev.synopsisLabel": "Bölüm özeti",
+      "next.rev.sceneCardsLabel": "Sahne kartları",
+      "next.rev.notebookLabel": "Not defteri",
+      "next.rev.emptyNotes": "Henüz özet, sahne kartı veya not yok.",
+      "next.rev.sceneFallback": "Sahne {n}",
+      "next.rev.timeJustNow": "az önce",
+      "next.rev.timeMinAgo": "{n} dk önce",
+      "next.rev.timeHrAgo": "{n} sa önce",
+      "next.rev.clickComment": "Satır içi yorum — görüntülemek veya yanıtlamak için tıklayın",
+      "next.rev.clickSuggestion": "Önerilen düzenleme — kabul veya reddetmek için tıklayın",
+      "next.selBar.aria": "Seçim biçimlendirme",
+      "next.rev.openInCovenant": "Ahit’te aç",
+      "next.rev.openInCovenantTip": "Bu kaydı Ahit hikâye ansiklopedisinde düzenle"
+    },
+    "ar": {
+      "next.textWarning": "{n} حرف تالف في «{chapter}» تعذّر حفظه وصار �.",
+      "next.textWarningPlural": "عدد الأحرف التالفة في «{chapter}» التي تعذّر حفظها وصارت �: {n}.",
+      "next.markRefused": "لا يمكن أن يكون هذا مائلًا أو عريضًا هنا — فنجماته ستُقرأ لاحقًا على أنها شيء آخر.",
+      "next.snapshotGone": "هذه اللقطة لم تعد هنا — استُبدل الكتاب أو أُزيلت اللقطة. لم يتغيّر شيء.",
+      "next.bookReplaced": "استُبدل الكتاب في علامة تبويب أخرى بينما كانت هذه تسأل. لم يتغيّر شيء.",
+      "next.themes.everyH": "سمات لكل كتاب",
+      "next.themes.everySub": "سمات تحتفظ بها لنفسك، بمعزل عن أي كتاب. نقرة واحدة تنسخ سمة — بخطوطها وزخارفها — إلى هذا الكتاب وتطبّقها. إزالة سمة من هنا لا تغيّر أي كتاب أبدًا.",
+      "next.themes.account": "محفوظة مع حسابك: تتبعك إلى كل جهاز تسجّل الدخول عليه.",
+      "next.themes.deviceOnly": "محفوظة على هذا الجهاز فقط. سجّل الدخول وستتبعك إلى كل جهاز.",
+      "next.themes.empty": "لا شيء محفوظًا لكل كتاب بعد. استخدم «احتفظ بها لكل كتاب» على إحدى سمات هذا الكتاب، أو في منشئ السمات.",
+      "next.themes.keep": "احتفظ بها لكل كتاب",
+      "next.themes.kept": "السمة «{name}» محفوظة لكل كتاب",
+      "next.themes.removed": "السمة «{name}» لم تعد محفوظة لكل كتاب — لم يتغيّر أي كتاب",
+      "next.themes.offer": "لهذا الكتاب سمات خاصة به. هل تحتفظ بها لكل كتاب أيضًا؟",
+      "next.themes.offerYes": "احتفظ بها",
+      "next.themes.offerNo": "لا، شكرًا",
+      "next.themes.moveOffer": "بعض السمات محفوظة على هذا الجهاز فقط. هل تنقلها إلى حسابك لتتبعك إلى كل جهاز؟",
+      "next.themes.moveYes": "انقلها",
+      "next.themes.deviceSuffix": " (هذا الجهاز)",
+      "next.themes.conflict": "السمة «{name}» تغيّرت على جهاز آخر أيضًا. حُفظت النسختان: تحمل نسخة هذا الجهاز اسم «(هذا الجهاز)».",
+      "next.themes.full": "تتّسع «سمات لكل كتاب» لـ 200 سمة على الأكثر. أزل واحدة، ثم احتفظ بـ«{name}» مرة أخرى.",
+      "next.themes.refused": "تعذّر حفظ السمة «{name}» مع حسابك، لذا تبقى على هذا الجهاز فقط.",
+      "next.bodyNotArrived": "لم يصل نص هذا الفصل إلى علامة التبويب هذه بعد. يمكنك الكتابة فيه حالما يصل.",
+      "next.notArrived": "لم يصل جزء من هذا الكتاب إلى علامة التبويب هذه بعد: {what}. لم يُصدَّر شيء — حاول مرة أخرى بعد لحظة.",
+      "next.notArrivedStamp": "لم يصل جزء من هذا الكتاب إلى علامة التبويب هذه بعد: {what}. لم يُختم هذا التنزيل باسمك.",
+      "next.notArrivedPicture": "صورة",
+      "next.arriving": "لا يزال في الطريق إلى علامة التبويب هذه: {what}.",
+      "next.arrivingShort": "في الطريق…",
+      "next.partial": "حُسب دون ما لا يزال في الطريق إلى علامة التبويب هذه: {what}.",
+      "next.notArrivedWait": "لم يصل جزء من هذا الكتاب إلى علامة التبويب هذه بعد: {what}. حاول مرة أخرى حين يصل.",
+      "next.shelfWaits": "ينتظر الحفظ على رفّك وصول جزء من هذا الكتاب إلى علامة التبويب هذه: {what}.",
+      "next.panelFailed": "تعذّر عرض هذا الجزء من الاستوديو الآن. كتابك في أمان على هذا الجهاز.",
+      "next.panelRetry": "اعرضه مرة أخرى",
+      "next.compareWaits": "تنتظر مقارنة هذا الكتاب بنسختك على الرف وصول جزء منه إلى علامة التبويب هذه: {what}.",
+      "next.goalsWait": "تُحفظ أهدافك حالما يصل هذا الكتاب كله إلى علامة التبويب هذه: {what}.",
+      "next.goalsNotSaved": "لم يُحفظ تغيير أهدافك لكتاب «{title}»: أُغلق الكتاب قبل أن يصل كله إلى علامة التبويب هذه.",
+      "next.neverStored": "لم يحفظ هذا الجهاز نص: {what}. فُتح هنا فارغًا؛ وإن كانت علامة تبويب أخرى لا تزال تحتفظ بهذا النص، فإنه يُدمج ولا يُستبدل أبدًا.",
+      "next.kerning.settingToggle": "إظهار أداة ضبط أزواج الأحرف في شريط الكاتب",
+      "next.kerning.settingDesc": "يضبط تقارب أزواج الأحرف مثل AV وTo لتحقيق إخراج طباعي متوازن. فعّل هذا الخيار لإظهار أداة الضبط في شريط أدوات الكاتب.",
+      "next.kerning.title": "ضبط أزواج الأحرف ({state})",
+      "next.kerning.sampleLabel": "معاينة الأزواج",
+      "next.ol.searchPh": "ابحث في الفصول والملخصات والوسوم…",
+      "next.ol.searchAria": "البحث في المخطط",
+      "next.ol.addChapter": "فصل جديد",
+      "next.ol.wordsTotal": "{n} كلمة",
+      "next.ol.progressAria": "توزيع حالات المخطوطة",
+      "next.ws.useBook": "من هذا الكتاب",
+      "next.ws.useBookTip": "ملء الفكرة من نبذة الكتاب أو الفصل النشط أو الشخصيات",
+      "next.ws.noBookContext": "أضف نبذة للكتاب أو ملخصًا للفصل أولًا.",
+      "next.ws.imageMood": "الأجواء",
+      "next.ws.mood.auto": "افتراضي الحقبة",
+      "next.ws.mood.atmospheric": "مُشبَع بالأجواء",
+      "next.ws.mood.dramatic": "درامي",
+      "next.ws.mood.quiet": "هادئ وحميمي",
+      "next.ws.mood.luminous": "مُشرِق",
+      "next.ws.mood.noir": "قاتم ومظلل",
+      "next.kerning.btnLabel": "الأحرف",
+      "next.kerning.popTitle": "تقارب الأحرف والتباعد",
+      "next.kerning.close": "إغلاق",
+      "next.kerning.specimenLabel": "نموذج العنوان",
+      "next.kerning.specimenReadout": "التقارب {state} · {em}",
+      "next.kerning.fallbackTitle": "الفصل الأول",
+      "next.kerning.opticalLabel": "تقارب بصري للأحرف",
+      "next.kerning.opticalDesc": "مسافات OpenType لأزواج AV وTo وWa",
+      "next.kerning.headingsLabel": "عناوين الفصول",
+      "next.kerning.selectedLabel": "النص المحدد",
+      "next.kerning.highlightHint": "ظلّل نصاً لضبط تباعده",
+      "next.kerning.selectedCount": "تم تحديد {n} حرفاً",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "متقارب",
+      "next.kerning.stepDisplay": "عرض",
+      "next.kerning.clear": "مسح",
+      "next.kerning.reset": "إعادة ضبط",
+      "next.rev.writeMode": "كتابة",
+      "next.rev.writeTitle": "وضع الكتابة — التعديلات تُغيّر الفصل مباشرةً (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "اقتراح",
+      "next.rev.suggestTitle": "وضع الاقتراح — تتبّع التعديلات كمقترحات قابلة للمراجعة (Ctrl+Shift+E)",
+      "next.rev.comment": "تعليق",
+      "next.rev.commentTitle": "أضف تعليقًا مضمّنًا على المقطع المحدد (Ctrl+Alt+M)",
+      "next.rev.split": "تقسيم",
+      "next.rev.splitTitle": "إظهار أو إخفاء لوحة المرجع الجانبية (Ctrl+\\)",
+      "next.rev.barSuggesting": "وضع الاقتراح — تبقى التعديلات قيد المراجعة حتى قبولها",
+      "next.rev.barEditing": "ملاحظات تحريرية",
+      "next.rev.summary": "{s} مقترحات · {c} تعليقات",
+      "next.rev.prev": "العنصر السابق",
+      "next.rev.next": "العنصر التالي",
+      "next.rev.accept": "قبول",
+      "next.rev.acceptTip": "تطبيق هذا الاقتراح على الفصل",
+      "next.rev.reject": "رفض",
+      "next.rev.rejectTip": "تجاهل هذا الاقتراح دون تغيير الفصل",
+      "next.rev.acceptAll": "قبول الكل",
+      "next.rev.acceptAllTip": "تطبيق جميع المقترحات المفتوحة في هذا الفصل",
+      "next.rev.rejectAll": "رفض الكل",
+      "next.rev.rejectAllTip": "تجاهل جميع المقترحات المفتوحة في هذا الفصل",
+      "next.rev.acceptedToast": "تم قبول {n} مقترح(ات)",
+      "next.rev.rejectedToast": "تم رفض {n} مقترح(ات)",
+      "next.rev.openFeed": "لوحة المراجعة",
+      "next.rev.openFeedTip": "افتح اللوحة الجانبية للمراجعات والتعليقات",
+      "next.rev.closeSplit": "إغلاق العرض المقسّم",
+      "next.rev.resizeSplit": "اسحب لتغيير العرض · انقر مرتين لإعادة الضبط",
+      "next.rev.tabRevisions": "المراجعات",
+      "next.rev.tabChapter": "الفصل",
+      "next.rev.tabBible": "المرجع",
+      "next.rev.tabNotes": "المخطط",
+      "next.rev.filterAll": "الكل",
+      "next.rev.filterSuggestions": "مقترحات",
+      "next.rev.filterComments": "تعليقات",
+      "next.rev.filterResolved": "محلول",
+      "next.rev.emptyRevisions": "لا توجد ملاحظات مراجعة في هذا الفصل بعد. حدد أي مقطع لإضافة تعليق أو بدّل إلى وضع الاقتراح.",
+      "next.rev.composerTitle": "إضافة تعليق مضمّن",
+      "next.rev.composerPh": "اكتب ملاحظة مراجعة أو تذكيرًا بالاستمرارية…",
+      "next.rev.saveComment": "حفظ التعليق",
+      "next.rev.cancel": "إلغاء",
+      "next.rev.replyPh": "أضف ردًا…",
+      "next.rev.reply": "رد",
+      "next.rev.resolve": "حل",
+      "next.rev.reopen": "إعادة فتح",
+      "next.rev.delete": "حذف",
+      "next.rev.jump": "انتقل إلى المقطع",
+      "next.rev.detached": "تم تعديل الموضع — تم الاحتفاظ بالسياق الأصلي",
+      "next.rev.kindInsert": "إدراج",
+      "next.rev.kindDelete": "حذف",
+      "next.rev.kindReplace": "استبدال",
+      "next.rev.cat.general": "عام",
+      "next.rev.cat.prose": "الأسلوب",
+      "next.rev.cat.plot": "الحبكة",
+      "next.rev.cat.continuity": "الاستمرارية",
+      "next.rev.cat.fact": "تحقق من الحقائق",
+      "next.rev.pickChapter": "فصل مرجعي",
+      "next.rev.openForEdit": "تحرير الفصل",
+      "next.rev.searchChapterPh": "تصفية الفقرات…",
+      "next.rev.emptyChapter": "لا يحتوي هذا الفصل على نص بعد.",
+      "next.rev.searchBiblePh": "ابحث عن الشخصيات والأماكن والأشياء…",
+      "next.rev.emptyBible": "لا توجد عناصر مطابقة في مرجع القصة بعد.",
+      "next.rev.synopsisLabel": "ملخص الفصل",
+      "next.rev.sceneCardsLabel": "بطاقات المشاهد",
+      "next.rev.notebookLabel": "المفكرة",
+      "next.rev.emptyNotes": "لا يوجد ملخص أو بطاقات مشاهد أو ملاحظات بعد.",
+      "next.rev.sceneFallback": "المشهد {n}",
+      "next.rev.timeJustNow": "الآن",
+      "next.rev.timeMinAgo": "منذ {n} د",
+      "next.rev.timeHrAgo": "منذ {n} س",
+      "next.rev.clickComment": "تعليق مضمّن — انقر للعرض أو الرد",
+      "next.rev.clickSuggestion": "تعديل مقترح — انقر للقبول أو الرفض",
+      "next.selBar.aria": "تنسيق التحديد",
+      "next.rev.openInCovenant": "فتح في العهد",
+      "next.rev.openInCovenantTip": "تحرير هذا الإدخال في مرجع القصة العهد"
+    },
+    "hi": {
+      "next.textWarning": "“{chapter}” में {n} टूटा हुआ अक्षर रखा नहीं जा सका और � बन गया।",
+      "next.textWarningPlural": "“{chapter}” में {n} टूटे हुए अक्षर रखे नहीं जा सके और � बन गए।",
+      "next.markRefused": "यहाँ इसे इटैलिक या बोल्ड नहीं किया जा सकता — इसके स्टार (*) चिह्न दोबारा पढ़े जाने पर कुछ और बन जाएँगे।",
+      "next.snapshotGone": "वह स्नैपशॉट अब यहाँ नहीं है — किताब बदल दी गई या स्नैपशॉट हटा दिया गया। कुछ नहीं बदला गया।",
+      "next.bookReplaced": "जब यह टैब पूछ रहा था, तभी दूसरे टैब में किताब बदल दी गई। कुछ नहीं बदला गया।",
+      "next.themes.everyH": "हर किताब के लिए थीम",
+      "next.themes.everySub": "वे थीम जो आप अपने लिए रखते हैं, किसी एक किताब से अलग। एक क्लिक से थीम — उसके फ़ॉन्ट और सजावटी चिह्नों के साथ — इस किताब में कॉपी होकर लागू हो जाती है। यहाँ से किसी थीम को हटाने पर कोई किताब कभी नहीं बदलती।",
+      "next.themes.account": "आपके अकाउंट के साथ रखी गई: आप जिस भी डिवाइस पर साइन इन करें, ये वहाँ आपके साथ रहती हैं।",
+      "next.themes.deviceOnly": "सिर्फ़ इसी डिवाइस पर रखी गई। साइन इन करें, तो ये हर डिवाइस पर आपके साथ रहेंगी।",
+      "next.themes.empty": "अभी तक हर किताब के लिए कुछ नहीं रखा गया। इस किताब की किसी थीम पर, या थीम क्रिएटर में, “हर किताब के लिए रखें” इस्तेमाल करें।",
+      "next.themes.keep": "हर किताब के लिए रखें",
+      "next.themes.kept": "“{name}” हर किताब के लिए रख ली गई है",
+      "next.themes.removed": "“{name}” अब हर किताब के लिए नहीं रखी गई — कोई किताब नहीं बदली गई",
+      "next.themes.offer": "इस किताब की अपनी थीम हैं। इन्हें हर किताब के लिए भी रखें?",
+      "next.themes.offerYes": "हाँ, रखें",
+      "next.themes.offerNo": "नहीं, धन्यवाद",
+      "next.themes.moveOffer": "कुछ थीम सिर्फ़ इसी डिवाइस पर रखी हैं। इन्हें अपने अकाउंट में ले जाएँ, ताकि ये हर डिवाइस पर आपके साथ रहें?",
+      "next.themes.moveYes": "हाँ, ले जाएँ",
+      "next.themes.deviceSuffix": " (यह डिवाइस)",
+      "next.themes.conflict": "“{name}” दूसरे डिवाइस पर भी बदली गई। दोनों रखी गई हैं: इस डिवाइस वाले संस्करण का नाम “(यह डिवाइस)” है।",
+      "next.themes.full": "“हर किताब के लिए थीम” में ज़्यादा से ज़्यादा 200 थीम रह सकती हैं। एक हटाएँ, फिर “{name}” को दोबारा रखें।",
+      "next.themes.refused": "“{name}” आपके अकाउंट के साथ नहीं रखी जा सकी, इसलिए यह इसी डिवाइस पर रहेगी।",
+      "next.bodyNotArrived": "इस अध्याय का पाठ अभी इस टैब में नहीं पहुँचा है। जैसे ही पहुँचेगा, आप इसमें लिख सकेंगे।",
+      "next.notArrived": "इस किताब का एक हिस्सा अभी इस टैब में नहीं पहुँचा है: {what}। कुछ भी एक्सपोर्ट नहीं किया गया — थोड़ी देर में फिर से कोशिश करें।",
+      "next.notArrivedStamp": "इस किताब का एक हिस्सा अभी इस टैब में नहीं पहुँचा है: {what}। इस डाउनलोड पर आपके नाम की मुहर नहीं लगी।",
+      "next.notArrivedPicture": "एक चित्र",
+      "next.arriving": "अभी इस टैब में पहुँच रहा है: {what}।",
+      "next.arrivingShort": "पहुँच रहा है…",
+      "next.partial": "इस टैब में अभी पहुँच रहे हिस्से के बिना गिना गया: {what}।",
+      "next.notArrivedWait": "इस किताब का एक हिस्सा अभी इस टैब में नहीं पहुँचा है: {what}। उसके पहुँचने पर फिर से कोशिश करें।",
+      "next.shelfWaits": "शेल्फ़ पर सेव, इस किताब के एक हिस्से के इस टैब में पहुँचने का इंतज़ार कर रहा है: {what}।",
+      "next.panelFailed": "स्टूडियो का यह हिस्सा अभी दिखाया नहीं जा सका। आपकी किताब इस डिवाइस पर सुरक्षित है।",
+      "next.panelRetry": "फिर से दिखाएँ",
+      "next.compareWaits": "इस किताब की शेल्फ़ वाली कॉपी से तुलना, इसके एक हिस्से के इस टैब में पहुँचने का इंतज़ार कर रही है: {what}।",
+      "next.goalsWait": "जैसे ही यह पूरी किताब इस टैब में पहुँचेगी, आपके लक्ष्य सेव हो जाएँगे: {what}।",
+      "next.goalsNotSaved": "“{title}” के लक्ष्यों में किया बदलाव सेव नहीं हुआ: किताब इस टैब में पूरी पहुँचने से पहले ही बंद हो गई।",
+      "next.neverStored": "इस डिवाइस ने इनका पाठ कभी सेव नहीं किया: {what}। यहाँ यह खाली खुला है; अगर किसी दूसरे टैब में वह पाठ अब भी है, तो वह जोड़ दिया जाता है, कभी बदला नहीं जाता।",
+      "next.kerning.settingToggle": "लेखक टूलबार पर कर्निंग नियंत्रण दिखाएँ",
+      "next.kerning.settingDesc": "कर्निंग AV और To जैसे अक्षर-जोड़ों के बीच की दूरी को संतुलित करता है। लिखते समय इसे सीधे नियंत्रित करने के लिए यह विकल्प चालू करें।",
+      "next.kerning.title": "कर्निंग ({state}) — पुस्तक-व्यापी अक्षर-जोड़ी दूरी",
+      "next.kerning.sampleLabel": "जोड़ी पूर्वावलोकन",
+      "next.ol.searchPh": "अध्याय, सारांश, दृष्टिकोण, टैग खोजें…",
+      "next.ol.searchAria": "रूपरेखा में खोजें",
+      "next.ol.addChapter": "नया अध्याय",
+      "next.ol.wordsTotal": "{n} शब्द",
+      "next.ol.progressAria": "पांडुलिपि स्थिति विवरण",
+      "next.ws.useBook": "इस पुस्तक से",
+      "next.ws.useBookTip": "पुस्तक के परिचय, सक्रिय अध्याय या पात्रों से आधार भरें",
+      "next.ws.noBookContext": "संदर्भ लेने के लिए पहले पुस्तक विवरण या अध्याय सारांश जोड़ें।",
+      "next.ws.imageMood": "मिज़ाज",
+      "next.ws.mood.auto": "कालखंड डिफ़ॉल्ट",
+      "next.ws.mood.atmospheric": "वातावरणीय",
+      "next.ws.mood.dramatic": "नाटकीय",
+      "next.ws.mood.quiet": "शांत और आत्मीय",
+      "next.ws.mood.luminous": "उज्ज्वल",
+      "next.ws.mood.noir": "गहरा और छायादार",
+      "next.kerning.btnLabel": "कर्न",
+      "next.kerning.popTitle": "कर्निंग और ट्रैकिंग",
+      "next.kerning.close": "बंद करें",
+      "next.kerning.specimenLabel": "शीर्षक नमूना",
+      "next.kerning.specimenReadout": "कर्न {state} · {em}",
+      "next.kerning.fallbackTitle": "अध्याय एक",
+      "next.kerning.opticalLabel": "ऑप्टिकल कर्निंग",
+      "next.kerning.opticalDesc": "AV, To, Wa के लिए OpenType अक्षर-जोड़ी दूरी",
+      "next.kerning.headingsLabel": "अध्याय शीर्षक",
+      "next.kerning.selectedLabel": "चयनित पाठ",
+      "next.kerning.highlightHint": "ट्रैक करने के लिए पाठ चुनें",
+      "next.kerning.selectedCount": "{n} अक्षर चयनित",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "निकट",
+      "next.kerning.stepDisplay": "डिस्प्ले",
+      "next.kerning.clear": "हटाएँ",
+      "next.kerning.reset": "रीसेट",
+      "next.rev.writeMode": "लिखें",
+      "next.rev.writeTitle": "लेखन मोड — संपादन सीधे अध्याय को बदलते हैं (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "सुझाव",
+      "next.rev.suggestTitle": "सुझाव मोड — संपादनों को समीक्षा योग्य सुझावों के रूप में ट्रैक करें (Ctrl+Shift+E)",
+      "next.rev.comment": "टिप्पणी",
+      "next.rev.commentTitle": "चयनित अंश पर इनलाइन टिप्पणी जोड़ें (Ctrl+Alt+M)",
+      "next.rev.split": "विभाजित",
+      "next.rev.splitTitle": "साथ-साथ संदर्भ पैनल टॉगल करें (Ctrl+\\)",
+      "next.rev.barSuggesting": "सुझाव मोड — स्वीकार करने तक संपादन समीक्षा योग्य रहते हैं",
+      "next.rev.barEditing": "संपादकीय टिप्पणियाँ",
+      "next.rev.summary": "{s} सुझाव · {c} टिप्पणियाँ",
+      "next.rev.prev": "पिछला आइटम",
+      "next.rev.next": "अगला आइटम",
+      "next.rev.accept": "स्वीकार करें",
+      "next.rev.acceptTip": "इस सुझाए गए संपादन को अध्याय में लागू करें",
+      "next.rev.reject": "अस्वीकार करें",
+      "next.rev.rejectTip": "अध्याय बदले बिना इस सुझाव को खारिज करें",
+      "next.rev.acceptAll": "सभी स्वीकार करें",
+      "next.rev.acceptAllTip": "इस अध्याय के सभी खुले सुझाव लागू करें",
+      "next.rev.rejectAll": "सभी अस्वीकार करें",
+      "next.rev.rejectAllTip": "इस अध्याय के सभी खुले सुझाव खारिज करें",
+      "next.rev.acceptedToast": "{n} सुझाव स्वीकार किए गए",
+      "next.rev.rejectedToast": "{n} सुझाव खारिज किए गए",
+      "next.rev.openFeed": "समीक्षा पैनल",
+      "next.rev.openFeedTip": "संशोधन और टिप्पणियों का साइड पैनल खोलें",
+      "next.rev.closeSplit": "विभाजित दृश्य बंद करें",
+      "next.rev.resizeSplit": "आकार बदलने के लिए खींचें · रीसेट करने के लिए डबल-क्लिक करें",
+      "next.rev.tabRevisions": "संशोधन",
+      "next.rev.tabChapter": "अध्याय",
+      "next.rev.tabBible": "कथाकोश",
+      "next.rev.tabNotes": "रूपरेखा",
+      "next.rev.filterAll": "सभी",
+      "next.rev.filterSuggestions": "सुझाव",
+      "next.rev.filterComments": "टिप्पणियाँ",
+      "next.rev.filterResolved": "सुलझाए गए",
+      "next.rev.emptyRevisions": "इस अध्याय में अभी कोई संशोधन नोट नहीं है। टिप्पणी जोड़ने के लिए कोई अंश चुनें या सुझाव मोड चालू करें।",
+      "next.rev.composerTitle": "इनलाइन टिप्पणी जोड़ें",
+      "next.rev.composerPh": "संशोधन नोट या निरंतरता अनुस्मारक लिखें…",
+      "next.rev.saveComment": "टिप्पणी सहेजें",
+      "next.rev.cancel": "रद्द करें",
+      "next.rev.replyPh": "उत्तर जोड़ें…",
+      "next.rev.reply": "उत्तर दें",
+      "next.rev.resolve": "सुलझाएँ",
+      "next.rev.reopen": "पुनः खोलें",
+      "next.rev.delete": "हटाएँ",
+      "next.rev.jump": "अंश पर जाएँ",
+      "next.rev.detached": "एंकर संपादित — मूल संदर्भ सुरक्षित है",
+      "next.rev.kindInsert": "जोड़ें",
+      "next.rev.kindDelete": "हटाना",
+      "next.rev.kindReplace": "बदलें",
+      "next.rev.cat.general": "सामान्य",
+      "next.rev.cat.prose": "शैली",
+      "next.rev.cat.plot": "कथानक",
+      "next.rev.cat.continuity": "निरंतरता",
+      "next.rev.cat.fact": "तथ्य जाँच",
+      "next.rev.pickChapter": "संदर्भ अध्याय",
+      "next.rev.openForEdit": "अध्याय संपादित करें",
+      "next.rev.searchChapterPh": "अनुच्छेद फ़िल्टर करें…",
+      "next.rev.emptyChapter": "इस अध्याय में अभी कोई पाठ नहीं है।",
+      "next.rev.searchBiblePh": "पात्र, स्थान, वस्तुएँ खोजें…",
+      "next.rev.emptyBible": "कथाकोश में कोई मिलान प्रविष्टि नहीं है।",
+      "next.rev.synopsisLabel": "अध्याय सारांश",
+      "next.rev.sceneCardsLabel": "दृश्य कार्ड",
+      "next.rev.notebookLabel": "नोटबुक",
+      "next.rev.emptyNotes": "अभी कोई सारांश, दृश्य कार्ड या नोटबुक नोट नहीं है।",
+      "next.rev.sceneFallback": "दृश्य {n}",
+      "next.rev.timeJustNow": "अभी-अभी",
+      "next.rev.timeMinAgo": "{n} मि पहले",
+      "next.rev.timeHrAgo": "{n} घं पहले",
+      "next.rev.clickComment": "इनलाइन टिप्पणी — देखने या उत्तर देने के लिए क्लिक करें",
+      "next.rev.clickSuggestion": "सुझाया गया संपादन — स्वीकार या अस्वीकार करने के लिए क्लिक करें",
+      "next.selBar.aria": "चयन फ़ॉर्मैटिंग",
+      "next.rev.openInCovenant": "कवनंट में खोलें",
+      "next.rev.openInCovenantTip": "कवनंट कहानी संदर्भ में इस प्रविष्टि को संपादित करें"
+    },
+    "mr": {
+      "next.textWarning": "“{chapter}” मधील {n} बिघडलेले अक्षर ठेवता आले नाही आणि ते � झाले.",
+      "next.textWarningPlural": "“{chapter}” मधील {n} बिघडलेली अक्षरे ठेवता आली नाहीत आणि ती � झाली.",
+      "next.markRefused": "इथे ते इटॅलिक किंवा ठळक करता येत नाही — त्याच्या * चिन्हांचा अर्थ पुन्हा वाचताना वेगळाच लागेल.",
+      "next.snapshotGone": "तो स्नॅपशॉट आता इथे नाही — पुस्तक बदलले गेले किंवा स्नॅपशॉट काढून टाकला. काहीही बदलले नाही.",
+      "next.bookReplaced": "हा टॅब विचारत असतानाच दुसऱ्या टॅबमध्ये पुस्तक बदलले गेले. काहीही बदलले नाही.",
+      "next.themes.everyH": "प्रत्येक पुस्तकासाठी थीम",
+      "next.themes.everySub": "कोणत्याही एका पुस्तकापासून वेगळ्या, तुम्ही स्वतःसाठी ठेवलेल्या थीम. एका क्लिकने थीम — तिच्या फॉन्ट आणि नक्षींसह — या पुस्तकात कॉपी होऊन लागू होते. इथून थीम काढली तरी कोणतेही पुस्तक बदलत नाही.",
+      "next.themes.account": "तुमच्या अकाउंटसोबत ठेवल्या आहेत: तुम्ही ज्या डिव्हाइसवर साइन इन कराल तिथे त्या तुमच्यासोबत येतात.",
+      "next.themes.deviceOnly": "फक्त या डिव्हाइसवर ठेवल्या आहेत. साइन इन करा, म्हणजे त्या प्रत्येक डिव्हाइसवर तुमच्यासोबत येतील.",
+      "next.themes.empty": "प्रत्येक पुस्तकासाठी अजून काहीही ठेवलेले नाही. या पुस्तकाच्या एखाद्या थीमवर, किंवा “थीम क्रिएटर” मध्ये, “प्रत्येक पुस्तकासाठी ठेवा” वापरा.",
+      "next.themes.keep": "प्रत्येक पुस्तकासाठी ठेवा",
+      "next.themes.kept": "“{name}” प्रत्येक पुस्तकासाठी ठेवली आहे",
+      "next.themes.removed": "“{name}” आता प्रत्येक पुस्तकासाठी ठेवलेली नाही — कोणतेही पुस्तक बदलले नाही",
+      "next.themes.offer": "या पुस्तकाच्या स्वतःच्या थीम आहेत. त्या प्रत्येक पुस्तकासाठीही ठेवायच्या?",
+      "next.themes.offerYes": "ठेवा",
+      "next.themes.offerNo": "नको, धन्यवाद",
+      "next.themes.moveOffer": "काही थीम फक्त या डिव्हाइसवर ठेवल्या आहेत. त्या तुमच्या अकाउंटमध्ये हलवायच्या, म्हणजे त्या प्रत्येक डिव्हाइसवर तुमच्यासोबत येतील?",
+      "next.themes.moveYes": "हलवा",
+      "next.themes.deviceSuffix": " (हे डिव्हाइस)",
+      "next.themes.conflict": "“{name}” दुसऱ्या डिव्हाइसवरही बदलली गेली. दोन्ही ठेवल्या आहेत: या डिव्हाइसवरच्या आवृत्तीचे नाव “(हे डिव्हाइस)” आहे.",
+      "next.themes.full": "“प्रत्येक पुस्तकासाठी थीम” मध्ये जास्तीत जास्त 200 थीम ठेवता येतात. एखादी काढा, मग “{name}” पुन्हा ठेवा.",
+      "next.themes.refused": "“{name}” तुमच्या अकाउंटसोबत ठेवता आली नाही, म्हणून ती या डिव्हाइसवरच राहते.",
+      "next.bodyNotArrived": "या प्रकरणाचा मजकूर अजून या टॅबमध्ये पोहोचलेला नाही. तो पोहोचताच तुम्ही त्यात लिहू शकाल.",
+      "next.notArrived": "या पुस्तकाचा काही भाग अजून या टॅबमध्ये पोहोचलेला नाही: {what}. काहीही एक्सपोर्ट केले नाही — थोड्या वेळाने पुन्हा प्रयत्न करा.",
+      "next.notArrivedStamp": "या पुस्तकाचा काही भाग अजून या टॅबमध्ये पोहोचलेला नाही: {what}. या डाउनलोडवर तुमच्या नावाचा शिक्का लागला नाही.",
+      "next.notArrivedPicture": "एक चित्र",
+      "next.arriving": "अजून या टॅबमध्ये पोहोचत आहे: {what}.",
+      "next.arrivingShort": "पोहोचत आहे…",
+      "next.partial": "या टॅबमध्ये अजून पोहोचत असलेल्या भागाशिवाय मोजले: {what}.",
+      "next.notArrivedWait": "या पुस्तकाचा काही भाग अजून या टॅबमध्ये पोहोचलेला नाही: {what}. तो पोहोचल्यावर पुन्हा प्रयत्न करा.",
+      "next.shelfWaits": "शेल्फवरील सेव्ह, या पुस्तकाचा काही भाग या टॅबमध्ये पोहोचण्याची वाट पाहत आहे: {what}.",
+      "next.panelFailed": "स्टुडिओचा हा भाग आत्ता दाखवता आला नाही. तुमचे पुस्तक या डिव्हाइसवर सुरक्षित आहे.",
+      "next.panelRetry": "पुन्हा दाखवा",
+      "next.compareWaits": "या पुस्तकाची शेल्फवरील प्रतीशी तुलना, त्याचा काही भाग या टॅबमध्ये पोहोचण्याची वाट पाहत आहे: {what}.",
+      "next.goalsWait": "हे संपूर्ण पुस्तक या टॅबमध्ये पोहोचताच तुमची उद्दिष्टे सेव्ह होतील: {what}.",
+      "next.goalsNotSaved": "“{title}” च्या उद्दिष्टांतील बदल सेव्ह झाला नाही: पुस्तक या टॅबमध्ये पूर्ण पोहोचण्याआधीच बंद झाले.",
+      "next.neverStored": "या डिव्हाइसने यांचा मजकूर कधीच सेव्ह केला नाही: {what}. इथे तो रिकामा उघडला आहे; दुसऱ्या टॅबमध्ये तो मजकूर अजून असेल, तर तो जोडला जातो, कधीही बदलला जात नाही.",
+      "next.kerning.settingToggle": "लेखक टूलबारवर कर्निंग नियंत्रण दाखवा",
+      "next.kerning.settingDesc": "कर्निंग AV आणि To सारख्या अक्षर-जोड्यांमधील अंतर संतुलित करते. लिहिताना थेट नियंत्रण मिळवण्यासाठी हा पर्याय सुरू करा.",
+      "next.kerning.title": "कर्निंग ({state}) — पुस्तकव्यापी अक्षर-जोडी अंतर",
+      "next.kerning.sampleLabel": "जोडी पूर्वावलोकन",
+      "next.ol.searchPh": "प्रकरणे, सारांश, दृष्टिकोन, टॅग शोधा…",
+      "next.ol.searchAria": "आराखड्यात शोधा",
+      "next.ol.addChapter": "नवीन प्रकरण",
+      "next.ol.wordsTotal": "{n} शब्द",
+      "next.ol.progressAria": "हस्तलिखित स्थिती विभागणी",
+      "next.ws.useBook": "या पुस्तकातून",
+      "next.ws.useBookTip": "पुस्तकाचा परिचय, सक्रिय प्रकरण किंवा पात्रांमधून कल्पना भरा",
+      "next.ws.noBookContext": "संदर्भ घेण्यासाठी आधी पुस्तक परिचय किंवा प्रकरण सारांश जोडा.",
+      "next.ws.imageMood": "माहौल",
+      "next.ws.mood.auto": "काळानुसार डीफॉल्ट",
+      "next.ws.mood.atmospheric": "वातावरणीय",
+      "next.ws.mood.dramatic": "नाट्यमय",
+      "next.ws.mood.quiet": "शांत आणि जिव्हाळ्याचे",
+      "next.ws.mood.luminous": "प्रकाशमान",
+      "next.ws.mood.noir": "गडद आणि छायामय",
+      "next.kerning.btnLabel": "कर्न",
+      "next.kerning.popTitle": "कर्निंग आणि ट्रॅकिंग",
+      "next.kerning.close": "बंद करा",
+      "next.kerning.specimenLabel": "शीर्षक नमुना",
+      "next.kerning.specimenReadout": "कर्न {state} · {em}",
+      "next.kerning.fallbackTitle": "प्रकरण एक",
+      "next.kerning.opticalLabel": "ऑप्टिकल कर्निंग",
+      "next.kerning.opticalDesc": "AV, To, Wa साठी OpenType अक्षर-जोडी अंतर",
+      "next.kerning.headingsLabel": "प्रकरण शीर्षके",
+      "next.kerning.selectedLabel": "निवडलेला मजकूर",
+      "next.kerning.highlightHint": "ट्रॅक करण्यासाठी मजकूर निवडा",
+      "next.kerning.selectedCount": "{n} अक्षरे निवडली",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "जवळचे",
+      "next.kerning.stepDisplay": "डिस्प्ले",
+      "next.kerning.clear": "काढा",
+      "next.kerning.reset": "रीसेट",
+      "next.rev.writeMode": "लिहा",
+      "next.rev.writeTitle": "लेखन मोड — संपादने थेट प्रकरणात बदल करतात (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "सुचवा",
+      "next.rev.suggestTitle": "सुचवणी मोड — संपादने तपासण्यायोग्य सूचनांप्रमाणे नोंदवा (Ctrl+Shift+E)",
+      "next.rev.comment": "टीप",
+      "next.rev.commentTitle": "निवडलेल्या उताऱ्यावर इनलाइन टीप जोडा (Ctrl+Alt+M)",
+      "next.rev.split": "विभागणी",
+      "next.rev.splitTitle": "शेजारील संदर्भ पटल उघडा किंवा बंद करा (Ctrl+\\)",
+      "next.rev.barSuggesting": "सुचवणी मोड — स्वीकारेपर्यंत संपादने तपासण्यायोग्य राहतात",
+      "next.rev.barEditing": "संपादकीय नोंदी",
+      "next.rev.summary": "{s} सूचना · {c} टीपा",
+      "next.rev.prev": "मागील नोंद",
+      "next.rev.next": "पुढील नोंद",
+      "next.rev.accept": "स्वीकारा",
+      "next.rev.acceptTip": "हे सुचवलेले संपादन प्रकरणात लागू करा",
+      "next.rev.reject": "नाकारा",
+      "next.rev.rejectTip": "प्रकरणात बदल न करता ही सूचना नाकारा",
+      "next.rev.acceptAll": "सर्व स्वीकारा",
+      "next.rev.acceptAllTip": "या प्रकरणातील सर्व उघड्या सूचना लागू करा",
+      "next.rev.rejectAll": "सर्व नाकारा",
+      "next.rev.rejectAllTip": "या प्रकरणातील सर्व उघड्या सूचना नाकारा",
+      "next.rev.acceptedToast": "{n} सूचना स्वीकारल्या",
+      "next.rev.rejectedToast": "{n} सूचना नाकारल्या",
+      "next.rev.openFeed": "पुनरावलोकन पटल",
+      "next.rev.openFeedTip": "सुधारणा आणि टीपांचे शेजारील पटल उघडा",
+      "next.rev.closeSplit": "विभागलेले दृश्य बंद करा",
+      "next.rev.resizeSplit": "आकार बदलण्यासाठी ओढा · रीसेटसाठी डबल-क्लिक करा",
+      "next.rev.tabRevisions": "सुधारणा",
+      "next.rev.tabChapter": "प्रकरण",
+      "next.rev.tabBible": "कथाकोश",
+      "next.rev.tabNotes": "आराखडा",
+      "next.rev.filterAll": "सर्व",
+      "next.rev.filterSuggestions": "सूचना",
+      "next.rev.filterComments": "टीपा",
+      "next.rev.filterResolved": "सोडवलेल्या",
+      "next.rev.emptyRevisions": "या प्रकरणात अद्याप कोणत्याही सुधारणा नोंदी नाहीत. टीप जोडण्यासाठी उतारा निवडा किंवा सुचवणी मोड सुरू करा.",
+      "next.rev.composerTitle": "इनलाइन टीप जोडा",
+      "next.rev.composerPh": "सुधारणा टीप किंवा सातत्याची आठवण लिहा…",
+      "next.rev.saveComment": "टीप जतन करा",
+      "next.rev.cancel": "रद्द करा",
+      "next.rev.replyPh": "प्रतिसाद जोडा…",
+      "next.rev.reply": "उत्तर द्या",
+      "next.rev.resolve": "सोडवा",
+      "next.rev.reopen": "पुन्हा उघडा",
+      "next.rev.delete": "हटवा",
+      "next.rev.jump": "उताऱ्यावर जा",
+      "next.rev.detached": "संदर्भ बदलला — मूळ मजकूर जतन केला आहे",
+      "next.rev.kindInsert": "समाविष्ट",
+      "next.rev.kindDelete": "वगळणे",
+      "next.rev.kindReplace": "बदल",
+      "next.rev.cat.general": "सामान्य",
+      "next.rev.cat.prose": "शैली",
+      "next.rev.cat.plot": "कथानक",
+      "next.rev.cat.continuity": "सातत्य",
+      "next.rev.cat.fact": "तथ्य पडताळणी",
+      "next.rev.pickChapter": "संदर्भ प्रकरण",
+      "next.rev.openForEdit": "प्रकरण संपादित करा",
+      "next.rev.searchChapterPh": "परिच्छेद गाळा…",
+      "next.rev.emptyChapter": "या प्रकरणात अद्याप मजकूर नाही.",
+      "next.rev.searchBiblePh": "पात्रे, ठिकाणे, वस्तू शोधा…",
+      "next.rev.emptyBible": "कथाकोशात जुळणारी नोंद सापडली नाही.",
+      "next.rev.synopsisLabel": "प्रकरण सारांश",
+      "next.rev.sceneCardsLabel": "दृश्य कार्डे",
+      "next.rev.notebookLabel": "नोंदवही",
+      "next.rev.emptyNotes": "अद्याप सारांश, दृश्य कार्डे किंवा नोंदी नाहीत.",
+      "next.rev.sceneFallback": "दृश्य {n}",
+      "next.rev.timeJustNow": "आत्ताच",
+      "next.rev.timeMinAgo": "{n} मि पूर्वी",
+      "next.rev.timeHrAgo": "{n} ता पूर्वी",
+      "next.rev.clickComment": "इनलाइन टीप — पाहण्यासाठी किंवा उत्तर देण्यासाठी क्लिक करा",
+      "next.rev.clickSuggestion": "सुचवलेले संपादन — स्वीकारण्यासाठी किंवा नाकारण्यासाठी क्लिक करा",
+      "next.selBar.aria": "निवड स्वरूपण",
+      "next.rev.openInCovenant": "कव्हनंटमध्ये उघडा",
+      "next.rev.openInCovenantTip": "कव्हनंट कथा संदर्भात ही नोंद संपादित करा"
+    },
+    "ja": {
+      "next.textWarning": "「{chapter}」の壊れた文字 {n} 個を保持できず、� になりました。",
+      "next.textWarningPlural": "「{chapter}」の壊れた文字 {n} 個を保持できず、� になりました。",
+      "next.markRefused": "ここでは斜体や太字にできません — アスタリスクが読み戻されたときに別の意味になってしまいます。",
+      "next.snapshotGone": "そのスナップショットはもうありません — 本が置き換えられたか、スナップショットが削除されました。何も変更していません。",
+      "next.bookReplaced": "このタブが確認している間に、別のタブで本が置き換えられました。何も変更していません。",
+      "next.themes.everyH": "すべての本で使うテーマ",
+      "next.themes.everySub": "特定の本とは別に、自分用に取っておくテーマです。ワンクリックでテーマを — フォントや飾りごと — この本にコピーして適用します。ここで削除しても、本は一切変更されません。",
+      "next.themes.account": "アカウントに保存されます。サインインしたどのデバイスにも付いてきます。",
+      "next.themes.deviceOnly": "このデバイスにのみ保存されます。サインインすれば、どのデバイスにも付いてきます。",
+      "next.themes.empty": "すべての本用に保存したテーマはまだありません。この本のテーマの「すべての本用に保存」か、テーマクリエイターを使ってください。",
+      "next.themes.keep": "すべての本用に保存",
+      "next.themes.kept": "「{name}」をすべての本用に保存しました",
+      "next.themes.removed": "「{name}」はすべての本用の保存から外れました — どの本も変更されていません",
+      "next.themes.offer": "この本には独自のテーマがあります。すべての本用にも保存しますか？",
+      "next.themes.offerYes": "保存する",
+      "next.themes.offerNo": "いいえ、結構です",
+      "next.themes.moveOffer": "一部のテーマはこのデバイスにのみ保存されています。どのデバイスにも付いてくるように、アカウントへ移しますか？",
+      "next.themes.moveYes": "移す",
+      "next.themes.deviceSuffix": " （このデバイス）",
+      "next.themes.conflict": "「{name}」は別のデバイスでも変更されました。両方とも保存してあります。このデバイスの版の名前は「（このデバイス）」です。",
+      "next.themes.full": "「すべての本で使うテーマ」には最大 200 件まで保存できます。1 件削除してから、「{name}」をもう一度保存してください。",
+      "next.themes.refused": "「{name}」をアカウントに保存できなかったため、このデバイスにのみ残ります。",
+      "next.bodyNotArrived": "この章の本文はまだこのタブに届いていません。届きしだい書けるようになります。",
+      "next.notArrived": "この本の一部がまだこのタブに届いていません：{what}。何も書き出されていません。少ししてからもう一度お試しください。",
+      "next.notArrivedStamp": "この本の一部がまだこのタブに届いていません：{what}。このダウンロードには、あなたのものである刻印が付いていません。",
+      "next.notArrivedPicture": "画像",
+      "next.arriving": "このタブにまだ届いている途中です：{what}。",
+      "next.arrivingShort": "届いている途中…",
+      "next.partial": "このタブにまだ届いていないものを除いて数えています：{what}。",
+      "next.notArrivedWait": "この本の一部がまだこのタブに届いていません：{what}。届いてからもう一度お試しください。",
+      "next.shelfWaits": "本棚への保存は、この本の一部がこのタブに届くのを待っています：{what}。",
+      "next.panelFailed": "スタジオのこの部分を今は表示できませんでした。本はこのデバイスに安全に保存されています。",
+      "next.panelRetry": "もう一度表示",
+      "next.compareWaits": "この本と本棚のコピーとの比較は、本の一部がこのタブに届くのを待っています：{what}。",
+      "next.goalsWait": "この本のすべてがこのタブに届きしだい、目標が保存されます：{what}。",
+      "next.goalsNotSaved": "「{title}」の目標の変更は保存されませんでした：本のすべてがこのタブに届く前に、本が閉じられました。",
+      "next.neverStored": "このデバイスには次の本文が一度も保存されていません：{what}。ここでは空の状態で開いています。別のタブにまだその本文があれば、置き換えられることなく統合されます。",
+      "next.kerning.settingToggle": "執筆ツールバーにカーニング操作を表示",
+      "next.kerning.settingDesc": "カーニングは AV や To などの文字ペアの間隔を整えます。オンにすると、執筆ツールバーから本全体のカーニングを切り替えられます。",
+      "next.kerning.title": "カーニング（{state}）— 文字ペア間隔の設定",
+      "next.kerning.sampleLabel": "ペアのプレビュー",
+      "next.ol.searchPh": "章・あらすじ・視点・タグを検索…",
+      "next.ol.searchAria": "アウトラインを検索",
+      "next.ol.addChapter": "新しい章",
+      "next.ol.wordsTotal": "{n}語",
+      "next.ol.progressAria": "原稿の進捗内訳",
+      "next.ws.useBook": "この本から引用",
+      "next.ws.useBookTip": "この本の紹介文・現在の章・登場人物から前提を入力",
+      "next.ws.noBookContext": "先に本の紹介文や章のあらすじを入力してください。",
+      "next.ws.imageMood": "雰囲気",
+      "next.ws.mood.auto": "時代設定に合わせる",
+      "next.ws.mood.atmospheric": "情緒的",
+      "next.ws.mood.dramatic": "劇的",
+      "next.ws.mood.quiet": "静かで親密",
+      "next.ws.mood.luminous": "光に満ちた",
+      "next.ws.mood.noir": "陰影の深い",
+      "next.kerning.btnLabel": "カーン",
+      "next.kerning.popTitle": "カーニングとトラッキング",
+      "next.kerning.close": "閉じる",
+      "next.kerning.specimenLabel": "見出しプレビュー",
+      "next.kerning.specimenReadout": "カーン {state} · {em}",
+      "next.kerning.fallbackTitle": "第一章",
+      "next.kerning.opticalLabel": "オプティカルカーニング",
+      "next.kerning.opticalDesc": "AV・To・Wa の OpenType ペア間隔",
+      "next.kerning.headingsLabel": "章見出し",
+      "next.kerning.selectedLabel": "選択テキスト",
+      "next.kerning.highlightHint": "文字を選択して調整",
+      "next.kerning.selectedCount": "{n} 文字選択中",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "やや詰め",
+      "next.kerning.stepDisplay": "ディスプレイ",
+      "next.kerning.clear": "解除",
+      "next.kerning.reset": "リセット",
+      "next.rev.writeMode": "執筆",
+      "next.rev.writeTitle": "執筆モード — 編集内容を章に直接反映します (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "提案",
+      "next.rev.suggestTitle": "提案モード — 編集内容をレビュー可能な提案として記録します (Ctrl+Shift+E)",
+      "next.rev.comment": "コメント",
+      "next.rev.commentTitle": "選択した箇所にインラインコメントを追加 (Ctrl+Alt+M)",
+      "next.rev.split": "分割",
+      "next.rev.splitTitle": "左右分割の参照ペインを切り替え (Ctrl+\\)",
+      "next.rev.barSuggesting": "提案モード — 承認するまで編集は提案として保持されます",
+      "next.rev.barEditing": "編集ノート",
+      "next.rev.summary": "提案 {s}件 · コメント {c}件",
+      "next.rev.prev": "前の項目",
+      "next.rev.next": "次の項目",
+      "next.rev.accept": "承認",
+      "next.rev.acceptTip": "この提案を章の本文に反映します",
+      "next.rev.reject": "却下",
+      "next.rev.rejectTip": "章を変更せずにこの提案を却下します",
+      "next.rev.acceptAll": "すべて承認",
+      "next.rev.acceptAllTip": "この章の未処理の提案をすべて反映します",
+      "next.rev.rejectAll": "すべて却下",
+      "next.rev.rejectAllTip": "この章の未処理の提案をすべて却下します",
+      "next.rev.acceptedToast": "{n}件の提案を承認しました",
+      "next.rev.rejectedToast": "{n}件の提案を却下しました",
+      "next.rev.openFeed": "レビューペイン",
+      "next.rev.openFeedTip": "校正とコメントのサイドペインを開きます",
+      "next.rev.closeSplit": "分割ビューを閉じる",
+      "next.rev.resizeSplit": "ドラッグで幅を調整 · ダブルクリックでリセット",
+      "next.rev.tabRevisions": "校正",
+      "next.rev.tabChapter": "章",
+      "next.rev.tabBible": "設定集",
+      "next.rev.tabNotes": "構成",
+      "next.rev.filterAll": "すべて",
+      "next.rev.filterSuggestions": "提案",
+      "next.rev.filterComments": "コメント",
+      "next.rev.filterResolved": "解決済み",
+      "next.rev.emptyRevisions": "この章にはまだ校正ノートがありません。箇所を選択してコメントを追加するか、提案モードに切り替えてください。",
+      "next.rev.composerTitle": "インラインコメントを追加",
+      "next.rev.composerPh": "修正メモや整合性の確認事項を入力…",
+      "next.rev.saveComment": "コメントを保存",
+      "next.rev.cancel": "キャンセル",
+      "next.rev.replyPh": "返信を追加…",
+      "next.rev.reply": "返信",
+      "next.rev.resolve": "解決",
+      "next.rev.reopen": "再開",
+      "next.rev.delete": "削除",
+      "next.rev.jump": "該当箇所へ移動",
+      "next.rev.detached": "対象箇所が編集されました — 元の文脈を保持しています",
+      "next.rev.kindInsert": "挿入",
+      "next.rev.kindDelete": "削除",
+      "next.rev.kindReplace": "置換",
+      "next.rev.cat.general": "一般",
+      "next.rev.cat.prose": "文体",
+      "next.rev.cat.plot": "プロット",
+      "next.rev.cat.continuity": "整合性",
+      "next.rev.cat.fact": "事実確認",
+      "next.rev.pickChapter": "参照する章",
+      "next.rev.openForEdit": "この章を編集",
+      "next.rev.searchChapterPh": "段落を絞り込む…",
+      "next.rev.emptyChapter": "この章にはまだ本文がありません。",
+      "next.rev.searchBiblePh": "登場人物・場所・アイテムを検索…",
+      "next.rev.emptyBible": "一致する設定集の項目がありません。",
+      "next.rev.synopsisLabel": "章のあらすじ",
+      "next.rev.sceneCardsLabel": "シーンカード",
+      "next.rev.notebookLabel": "ノート",
+      "next.rev.emptyNotes": "あらすじ・シーンカード・ノートはまだありません。",
+      "next.rev.sceneFallback": "シーン {n}",
+      "next.rev.timeJustNow": "たった今",
+      "next.rev.timeMinAgo": "{n}分前",
+      "next.rev.timeHrAgo": "{n}時間前",
+      "next.rev.clickComment": "インラインコメント — クリックして表示・返信",
+      "next.rev.clickSuggestion": "提案された編集 — クリックして承認または却下",
+      "next.selBar.aria": "選択範囲の書式",
+      "next.rev.openInCovenant": "コヴナントで開く",
+      "next.rev.openInCovenantTip": "物語設定集（コヴナント）でこの項目を編集"
+    },
+    "zh-Hans": {
+      "next.textWarning": "“{chapter}”中有 {n} 个损坏的字符无法保留，已变成 �。",
+      "next.textWarningPlural": "“{chapter}”中有 {n} 个损坏的字符无法保留，已变成 �。",
+      "next.markRefused": "这里不能设为斜体或粗体 — 它的星号读回时会变成别的意思。",
+      "next.snapshotGone": "这份快照已不在 — 书已被替换，或快照已被移除。什么都没有更改。",
+      "next.bookReplaced": "在这个标签页询问期间，书已在另一个标签页中被替换。什么都没有更改。",
+      "next.themes.everyH": "适用于每本书的主题",
+      "next.themes.everySub": "你为自己留存的主题，独立于任何一本书。单击即可把主题——连同字体和装饰——复制到这本书并应用。在这里移除主题不会更改任何书。",
+      "next.themes.account": "保存在你的账户中：会跟随你到登录的每台设备。",
+      "next.themes.deviceOnly": "仅保存在这台设备上。登录后，它们会跟随你到每台设备。",
+      "next.themes.empty": "还没有为每本书保留的主题。请在本书的某个主题上使用“为每本书保留”，或在主题创建器中使用。",
+      "next.themes.keep": "为每本书保留",
+      "next.themes.kept": "“{name}”已为每本书保留",
+      "next.themes.removed": "“{name}”不再为每本书保留 — 没有更改任何书",
+      "next.themes.offer": "这本书有自己的主题。也为每本书保留它们吗？",
+      "next.themes.offerYes": "保留",
+      "next.themes.offerNo": "不用了，谢谢",
+      "next.themes.moveOffer": "有些主题仅保存在这台设备上。把它们移到你的账户，让它们跟随你到每台设备吗？",
+      "next.themes.moveYes": "移动",
+      "next.themes.deviceSuffix": " (这台设备)",
+      "next.themes.conflict": "“{name}”在另一台设备上也被更改了。两份都已保留：这台设备的版本名为“(这台设备)”。",
+      "next.themes.full": "“适用于每本书的主题”最多容纳 200 个主题。请移除一个，然后再次保留“{name}”。",
+      "next.themes.refused": "“{name}”无法保存到你的账户，因此只留在这台设备上。",
+      "next.bodyNotArrived": "本章的正文还没有到达这个标签页。一到达就可以在其中写作。",
+      "next.notArrived": "本书的一部分还没有到达这个标签页：{what}。没有导出任何内容——请稍后再试。",
+      "next.notArrivedStamp": "本书的一部分还没有到达这个标签页：{what}。这次下载没有盖上你的作者印记。",
+      "next.notArrivedPicture": "一张图片",
+      "next.arriving": "仍在传到这个标签页：{what}。",
+      "next.arrivingShort": "正在传来…",
+      "next.partial": "统计时未包括仍在传到这个标签页的内容：{what}。",
+      "next.notArrivedWait": "本书的一部分还没有到达这个标签页：{what}。等它到达后再试。",
+      "next.shelfWaits": "书架保存正在等待本书的一部分到达这个标签页：{what}。",
+      "next.panelFailed": "工作室的这一部分暂时无法显示。你的书在这台设备上是安全的。",
+      "next.panelRetry": "再次显示",
+      "next.compareWaits": "将本书与书架副本比较，正在等待本书的一部分到达这个标签页：{what}。",
+      "next.goalsWait": "本书全部到达这个标签页后，你的目标就会保存：{what}。",
+      "next.goalsNotSaved": "《{title}》的目标更改未保存：本书在全部到达这个标签页之前就已关闭。",
+      "next.neverStored": "这台设备从未保存过以下正文：{what}。这里以空白打开；如果另一个标签页仍保有这些正文，它们会被合并进来，绝不会被替换。",
+      "next.kerning.settingToggle": "在写作工具栏显示字偶间距（Kerning）控制",
+      "next.kerning.settingDesc": "字偶间距会微调 AV、To 等字母组合的间距，使排版更自然。开启后，写作工具栏将显示字偶间距控制按钮。",
+      "next.kerning.title": "字偶间距（{state}）— 调整全书字偶间距",
+      "next.kerning.sampleLabel": "字对预览",
+      "next.ol.searchPh": "搜索章节、梗概、视角、标签…",
+      "next.ol.searchAria": "搜索大纲",
+      "next.ol.addChapter": "新建章节",
+      "next.ol.wordsTotal": "{n} 字",
+      "next.ol.progressAria": "手稿状态分布",
+      "next.ws.useBook": "取自本书",
+      "next.ws.useBookTip": "从本书简介、当前章节或人物列表中提取前提",
+      "next.ws.noBookContext": "请先填写书籍简介或章节梗概，再从本书提取语境。",
+      "next.ws.imageMood": "氛围",
+      "next.ws.mood.auto": "随时代默认",
+      "next.ws.mood.atmospheric": "氛围感",
+      "next.ws.mood.dramatic": "戏剧张力",
+      "next.ws.mood.quiet": "静谧私密",
+      "next.ws.mood.luminous": "明亮通透",
+      "next.ws.mood.noir": "低光冷峻",
+      "next.kerning.btnLabel": "字距",
+      "next.kerning.popTitle": "字偶间距与字距调整",
+      "next.kerning.close": "关闭",
+      "next.kerning.specimenLabel": "标题样本",
+      "next.kerning.specimenReadout": "字偶 {state} · {em}",
+      "next.kerning.fallbackTitle": "第一章",
+      "next.kerning.opticalLabel": "光学字偶间距",
+      "next.kerning.opticalDesc": "适用于 AV、To、Wa 的 OpenType 字对间距",
+      "next.kerning.headingsLabel": "章节标题",
+      "next.kerning.selectedLabel": "所选文本",
+      "next.kerning.highlightHint": "选中文字以调整字距",
+      "next.kerning.selectedCount": "已选 {n} 个字符",
+      "next.kerning.trackedState": "{label} · {em}",
+      "next.kerning.stepSnug": "略紧",
+      "next.kerning.stepDisplay": "展示",
+      "next.kerning.clear": "清除",
+      "next.kerning.reset": "重置",
+      "next.rev.writeMode": "写作",
+      "next.rev.writeTitle": "写作模式 — 编辑将直接修改章节正文 (Ctrl+Shift+E)",
+      "next.rev.suggestMode": "建议",
+      "next.rev.suggestTitle": "建议模式 — 将修改记录为可审阅的修订建议 (Ctrl+Shift+E)",
+      "next.rev.comment": "批注",
+      "next.rev.commentTitle": "为选中段落添加行内批注 (Ctrl+Alt+M)",
+      "next.rev.split": "分屏",
+      "next.rev.splitTitle": "切换并排参考面板 (Ctrl+\\)",
+      "next.rev.barSuggesting": "建议模式 — 修改在接受前保持可审阅状态",
+      "next.rev.barEditing": "编辑批注",
+      "next.rev.summary": "{s} 条建议 · {c} 条批注",
+      "next.rev.prev": "上一项",
+      "next.rev.next": "下一项",
+      "next.rev.accept": "接受",
+      "next.rev.acceptTip": "将此建议应用到章节正文",
+      "next.rev.reject": "拒绝",
+      "next.rev.rejectTip": "忽略此建议且不修改章节正文",
+      "next.rev.acceptAll": "全部接受",
+      "next.rev.acceptAllTip": "应用本章中所有待处理建议",
+      "next.rev.rejectAll": "全部拒绝",
+      "next.rev.rejectAllTip": "忽略本章中所有待处理建议",
+      "next.rev.acceptedToast": "已接受 {n} 条建议",
+      "next.rev.rejectedToast": "已拒绝 {n} 条建议",
+      "next.rev.openFeed": "审阅面板",
+      "next.rev.openFeedTip": "打开并排的修订与批注列表",
+      "next.rev.closeSplit": "关闭分屏视图",
+      "next.rev.resizeSplit": "拖动调整分屏宽度 · 双击重置",
+      "next.rev.tabRevisions": "修订",
+      "next.rev.tabChapter": "章节",
+      "next.rev.tabBible": "设定集",
+      "next.rev.tabNotes": "大纲",
+      "next.rev.filterAll": "全部",
+      "next.rev.filterSuggestions": "建议",
+      "next.rev.filterComments": "批注",
+      "next.rev.filterResolved": "已解决",
+      "next.rev.emptyRevisions": "本章暂无修订记录。选中任意段落即可添加批注，或切换到建议模式跟踪修改。",
+      "next.rev.composerTitle": "添加行内批注",
+      "next.rev.composerPh": "输入修订笔记或连贯性提醒…",
+      "next.rev.saveComment": "保存批注",
+      "next.rev.cancel": "取消",
+      "next.rev.replyPh": "添加跟进回复…",
+      "next.rev.reply": "回复",
+      "next.rev.resolve": "解决",
+      "next.rev.reopen": "重新打开",
+      "next.rev.delete": "删除",
+      "next.rev.jump": "跳转到段落",
+      "next.rev.detached": "锚点已修改 — 已保留原始上下文",
+      "next.rev.kindInsert": "插入",
+      "next.rev.kindDelete": "删除",
+      "next.rev.kindReplace": "替换",
+      "next.rev.cat.general": "常规",
+      "next.rev.cat.prose": "文笔",
+      "next.rev.cat.plot": "情节",
+      "next.rev.cat.continuity": "连贯性",
+      "next.rev.cat.fact": "事实核查",
+      "next.rev.pickChapter": "参考章节",
+      "next.rev.openForEdit": "编辑此章",
+      "next.rev.searchChapterPh": "筛选段落…",
+      "next.rev.emptyChapter": "本章暂无正文内容。",
+      "next.rev.searchBiblePh": "搜索角色、地点、物品…",
+      "next.rev.emptyBible": "暂无匹配的故事设定集条目。",
+      "next.rev.synopsisLabel": "章节梗概",
+      "next.rev.sceneCardsLabel": "场景卡片",
+      "next.rev.notebookLabel": "笔记本",
+      "next.rev.emptyNotes": "暂无梗概、场景卡片或笔记本笔记。",
+      "next.rev.sceneFallback": "场景 {n}",
+      "next.rev.timeJustNow": "刚刚",
+      "next.rev.timeMinAgo": "{n} 分钟前",
+      "next.rev.timeHrAgo": "{n} 小时前",
+      "next.rev.clickComment": "行内批注 — 点击查看或回复",
+      "next.rev.clickSuggestion": "修订建议 — 点击接受或拒绝",
+      "next.selBar.aria": "选中文本格式",
+      "next.rev.openInCovenant": "在契约中打开",
+      "next.rev.openInCovenantTip": "在故事设定集「契约」中编辑此条目"
+    }
+  },
+  "html": {
+    "regions": [
+      {
+        "seq": 834,
+        "kind": "assign",
+        "lang": "en",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 835,
+        "kind": "assign",
+        "lang": "es",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 836,
+        "kind": "assign",
+        "lang": "fr",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 837,
+        "kind": "assign",
+        "lang": "de",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 838,
+        "kind": "assign",
+        "lang": "it",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 839,
+        "kind": "assign",
+        "lang": "pt",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 840,
+        "kind": "assign",
+        "lang": "nl",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 841,
+        "kind": "assign",
+        "lang": "pl",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 842,
+        "kind": "assign",
+        "lang": "ru",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 843,
+        "kind": "assign",
+        "lang": "tr",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 844,
+        "kind": "assign",
+        "lang": "ar",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 845,
+        "kind": "assign",
+        "lang": "ja",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      },
+      {
+        "seq": 846,
+        "kind": "assign",
+        "lang": "zh-Hans",
+        "object": {
+          "indent": "\n        ",
+          "lines": [
+            [
+              "next.textWarning"
+            ],
+            [
+              "next.textWarningPlural"
+            ],
+            [
+              "next.markRefused"
+            ],
+            [
+              "next.snapshotGone"
+            ],
+            [
+              "next.bookReplaced"
+            ],
+            [
+              "next.themes.everyH"
+            ],
+            [
+              "next.themes.everySub"
+            ],
+            [
+              "next.themes.account"
+            ],
+            [
+              "next.themes.deviceOnly"
+            ],
+            [
+              "next.themes.empty"
+            ],
+            [
+              "next.themes.keep"
+            ],
+            [
+              "next.themes.kept"
+            ],
+            [
+              "next.themes.removed"
+            ],
+            [
+              "next.themes.offer"
+            ],
+            [
+              "next.themes.offerYes"
+            ],
+            [
+              "next.themes.offerNo"
+            ],
+            [
+              "next.themes.moveOffer"
+            ],
+            [
+              "next.themes.moveYes"
+            ],
+            [
+              "next.themes.deviceSuffix"
+            ],
+            [
+              "next.themes.conflict"
+            ],
+            [
+              "next.themes.full"
+            ],
+            [
+              "next.themes.refused"
+            ],
+            [
+              "next.bodyNotArrived"
+            ],
+            [
+              "next.notArrived"
+            ],
+            [
+              "next.notArrivedStamp"
+            ],
+            [
+              "next.notArrivedPicture"
+            ],
+            [
+              "next.arriving"
+            ],
+            [
+              "next.arrivingShort"
+            ],
+            [
+              "next.partial"
+            ],
+            [
+              "next.notArrivedWait"
+            ],
+            [
+              "next.shelfWaits"
+            ],
+            [
+              "next.panelFailed"
+            ],
+            [
+              "next.panelRetry"
+            ],
+            [
+              "next.compareWaits"
+            ],
+            [
+              "next.goalsWait"
+            ],
+            [
+              "next.goalsNotSaved"
+            ],
+            [
+              "next.neverStored"
+            ]
+          ],
+          "tail": "\n      "
+        }
+      }
+    ]
+  }
+}

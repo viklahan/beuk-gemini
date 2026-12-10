@@ -1,0 +1,215 @@
+/* Beuk warmth pages (support, thanks, changelog, roadmap) — the Voyage
+   theme of the landing page (Beuk Landing Page.html :root), the same
+   palette as client/help/help.css. The variable names are the old ones
+   (--amber is the accent) so the rules below keep working. Plain CSS,
+   no build step. */
+
+:root {
+  --paper: #f8f4e9;      /* Voyage --bg */
+  --paper-deep: #eef0e2; /* Voyage --bg2 */
+  --ink: #22333a;        /* Voyage --ink */
+  --ink-soft: #5d6d66;   /* Voyage --muted, 5.0:1 */
+  --line: #d5dcc9;       /* Voyage --line */
+  --amber: #14607a;      /* Voyage --accent (the accent, despite the name) */
+  --amber-soft: #dcebee;
+  /* One type system across the site (the same pair as Help, the Changelog
+     and the marketing pages): Literata for headings and reading prose,
+     Karla for the chrome — nav, buttons, footer, forms. */
+  --serif: "Literata", "EB Garamond", "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --ui: "Karla", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--ui);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+button, input, select, textarea { font: inherit; }
+
+.site-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  padding: 1.25rem 1.5rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.subbrand {
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+.site-nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 0.25rem 1.1rem; }
+.site-nav a { color: var(--amber); text-decoration: none; font-size: 0.875rem; }
+.site-nav a:hover { text-decoration: underline; }
+.caife-link { display: inline-flex; align-items: center; gap: 0.3em; }
+.caife-cup { width: 1.05em; height: 1.05em; flex: none; }
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.5rem 2.5rem;
+  font-family: var(--serif);
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0.4em 0 0.5em; }
+h2 { font-size: 1.45rem; margin: 1.6em 0 0.5em; }
+h3 { font-size: 1.2rem; margin: 1.3em 0 0.4em; }
+p { margin: 0.7em 0; }
+a { color: var(--amber); }
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.86em;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.05em 0.35em;
+}
+li { margin: 0.35em 0; }
+hr { border: none; border-top: 1px solid var(--line); margin: 2em 0; }
+blockquote {
+  margin: 1em 0;
+  padding: 0.2em 1em;
+  border-left: 3px solid var(--amber);
+  color: var(--ink-soft);
+  font-style: italic;
+}
+
+.lede { font-size: 1.22rem; color: var(--ink-soft); }
+
+.status-line {
+  border: 1px solid var(--line);
+  background: var(--paper-deep);
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+}
+
+.guide-list { list-style: none; padding: 0; margin: 1rem 0; }
+.guide-list li {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffdf4;
+  margin: 0.6rem 0;
+  padding: 0.8rem 1rem;
+}
+.guide-list a { font-weight: 700; text-decoration: none; font-size: 1.12rem; }
+.guide-list a:hover { text-decoration: underline; }
+.guide-list p { margin: 0.25em 0 0; color: var(--ink-soft); font-size: 1rem; }
+
+.support-block {
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  background: var(--amber-soft);
+  padding: 1rem 1.25rem;
+  margin: 2rem 0;
+}
+.support-block h2 { margin-top: 0.2em; }
+.support-email { font-size: 1.25rem; font-weight: 700; }
+
+.trouble {
+  border-left: 3px solid var(--amber);
+  background: #fffdf4;
+  padding: 0.6rem 1.1rem;
+  margin: 1.2rem 0;
+}
+.trouble h2 { margin-top: 0.4em; }
+
+.error-entry { border-bottom: 1px solid var(--line); padding: 1rem 0; }
+.error-entry h3 { margin-top: 0.2em; }
+.error-entry .says {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  background: var(--paper-deep);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.5rem 0.8rem;
+  display: block;
+  white-space: pre-wrap;
+}
+
+.kofi-jar {
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--amber);
+  border-radius: 8px;
+  background: #fffdf4;
+  padding: 1.1rem 1.4rem 1.25rem;
+  margin: 2.2rem 0 1rem;
+}
+.kofi-jar h2 { margin-top: 0.15em; }
+.kofi-button {
+  display: inline-block;
+  background: var(--amber);
+  color: #f4fbfa;
+  text-decoration: none;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.55rem 1.3rem;
+  margin: 0.4rem 0;
+}
+.kofi-button:hover { background: #0d4a5f; }
+.kofi-note { color: var(--ink-soft); font-size: 0.98rem; font-style: italic; }
+
+.site-foot {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 0 1.5rem 2.5rem;
+}
+.foot-note {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  margin-top: 1.5rem;
+}
+
+.back-link { font-size: 1rem; }
+
+/* Footer links to the legal pages (every warmth page). */
+.foot-links { color: var(--ink-soft); font-size: 0.95rem; margin: 0.4rem 0 0; }
+.foot-links a { color: var(--amber); }
+
+/* Legal pages (/privacy, /terms — src/legal/render.ts). */
+.legal h2 { scroll-margin-top: 1rem; }
+.legal ul { padding-left: 1.3rem; }
+.legal li { margin: 0.35em 0; }
+.legal-date { color: var(--ink-soft); font-style: italic; margin-top: -0.2em; }
+.legal-other { margin-top: 2em; padding-top: 1rem; border-top: 1px solid var(--line); }
+.legal-incomplete {
+  border: 1px solid var(--line);
+  border-left: 4px solid #8a5a12;
+  background: #fbf1dc;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  margin: 1rem 0 1.4rem;
+}
+.legal-incomplete ul { margin: 0.3em 0; }
+.legal-pending {
+  background: #fbf1dc;
+  border-bottom: 1px dashed #8a5a12;
+  color: #5a3a08;
+  padding: 0 0.2em;
+  font-style: italic;
+}
+.legal-who p { margin: 0.4em 0; }
