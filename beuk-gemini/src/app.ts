@@ -27,6 +27,7 @@ import { jobRoutes } from './routes/jobs.js';
 import { manuscriptRoutes } from './routes/manuscripts.js';
 import { seriesCovenantRoutes } from './routes/series-covenants.js';
 import { userThemeRoutes } from './routes/user-themes.js';
+import { userSignatureRoutes } from './routes/user-signatures.js';
 import { pictureRoutes } from './routes/pictures.js';
 import { publicConfigRoutes, statusRoutes } from './routes/public.js';
 import { resetPageRoutes } from './routes/reset-page.js';
@@ -200,6 +201,8 @@ export function buildApp({
   app.use('/api/series-covenants', seriesCovenantRoutes(db, config));
   // My themes (migration 022): the writer's own themes, per account.
   app.use('/api/themes', userThemeRoutes(db, config));
+  // My signatures (migration 034): the writer's forged signature glyph fonts, per account.
+  app.use('/api/signatures', userSignatureRoutes(db, config));
   app.use('/api/pictures', pictureRoutes(db, config));
   app.use('/api/streak', streakRoutes(db, config, now));
   app.use('/api/exports', exportRoutes(db, config, now ?? (() => new Date())));
@@ -360,6 +363,17 @@ export function buildApp({
   app.use(studioRoutes({ classic: config.studioClassic }));
 
   if (serveStaticClient) {
+    app.use(
+      '/dictation-model',
+      express.static(config.dictationModelDir, {
+        index: false,
+        redirect: false,
+        dotfiles: 'ignore',
+        setHeaders(res) {
+          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+        },
+      }),
+    );
     const staticRoot = clientDir();
     const sendSiteFile = (rel: string, extraHeaders?: Record<string, string>) => (_req: Request, res: Response) => {
       res.setHeader('Cache-Control', 'no-cache');

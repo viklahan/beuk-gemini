@@ -36,7 +36,18 @@ import { ERA_PRESETS, detectEraProfile } from '../generators/eras.js';
 import { formatFrameAsContainer } from '../generators/frames';
 import { RenameDialog, type Character } from './RenameDialog';
 import { TakeBackDialog, type TakeBackAsk } from './TakeBackDialog';
-import { applyBookTitleRecorded, applyChapterTitleRecorded, insertRecorded, insertStatuses, titleStatuses } from '../generators/placements';
+import {
+  applyBookTitleRecorded,
+  applyChapterTitleRecorded,
+  attachEpigraphRecorded,
+  epigraphNow,
+  epigraphStatuses,
+  insertRecorded,
+  insertStatuses,
+  sameEpigraph,
+  titleStatuses,
+  undoEpigraphWrite,
+} from '../generators/placements';
 import {
   acceptGenerated,
   readGenerated,
@@ -263,6 +274,42 @@ export function WorkshopPanel({ shown }: { shown: boolean }) {
     } catch (e) {
       toast(t(e instanceof WorkshopWriteError ? WRITE_ERR[e.code] : 'ws.err.unknown'), 'TriangleAlert');
     }
+  };
+
+  /** Snapshot (when replacing or clearing an existing epigraph) + Undo toast for chapter epigraph changes. */
+  const changeEpigraph = async (sectionId: string, next: EpigraphItem | null) => {
+    let c: Closure | null = null;
+    try {
+      c = closureIfLoaded() ?? (await loadClosure());
+    } catch {
+      /* snapshot best-effort if closure unavailable */
+    }
+    const before = epigraphNow(ydoc, sectionId);
+    if (before === 'gone') {
+      toast(t('ws.err.noSection'), 'TriangleAlert');
+      return;
+    }
+    const target: SectionEpigraph | null = next ? { text: next.text.trim(), attributedTo: next.attributedTo.trim() } : null;
+    if (sameEpigraph(before, target)) return;
+    if (c && before !== null) autoSnapshot(c, ydoc, 'wstakeback', deskIsUntouchedSample(c, ydoc));
+    const ms = c?.api.CHOP_TOAST_MS;
+    let placement = null;
+    try {
+      if (next) placement = attachEpigraphRecorded(ydoc, sectionId, next);
+      else setSectionEpigraph(ydoc, sectionId, null);
+    } catch (e) {
+      toast(t(e instanceof WorkshopWriteError ? WRITE_ERR[e.code] : 'ws.err.unknown'), 'TriangleAlert');
+      return;
+    }
+    const snap = t('history.auto.wstakeback');
+    toast(t(next ? 'ws.appliedChapterTitle' : 'ws.clearEpigraph'), next ? 'Check' : 'Eraser', {
+      label: t('chop.undo'),
+      ms,
+      onClick: () => {
+        const ok = undoEpigraphWrite(ydoc, sectionId, before, target, next?.id, placement);
+        toast(ok ? t('chop.undone') : t('wsremove.undoChanged', { snap }), ok ? 'Undo2' : 'History');
+      },
+    });
   };
 
   type Over = Partial<{ genre: string; era: string; premise: string; promptKind: PromptKind; titleStyle: TitleStyle; chapterStyle: ChapterStyle; imageUse: ImageUse; imageMedium: ImageMedium; imageMood: ImageMood }>;
@@ -594,6 +641,23 @@ export function WorkshopPanel({ shown }: { shown: boolean }) {
       );
       return { lines: null, buttons };
     }
+    if (list === 'epigraphs') {
+      const buttons = epigraphStatuses(ydoc, item as { id: string; placements?: never }).map((s, i) =>
+        s.state === 'applies' ? (
+          <button
+            key={'e' + i}
+            type="button"
+            className="tb-btn ws-btn ws-takeback"
+            aria-haspopup="dialog"
+            title={t('wsremove.goesBack', { value: s.placement.before ? s.placement.before.text : t('wsremove.none') })}
+            onClick={() => setTakeBack({ kind: 'epigraph', itemId: item.id, placement: s.placement, chapter: chapterName(s.title) })}
+          >
+            {t('wsremove.restore')}
+          </button>
+        ) : null,
+      );
+      return { lines: null, buttons };
+    }
     return { lines: null, buttons: null };
   };
   const savedActs = (item: GeneratedItem): ReactNode => {
@@ -654,7 +718,7 @@ export function WorkshopPanel({ shown }: { shown: boolean }) {
         const e = item as EpigraphItem;
         return (
           <>
-            <button type="button" className="tb-btn ws-btn" disabled={!active} title={needsChapter ?? t('ws.tip.attachEpigraph')} onClick={() => active && write(() => setSectionEpigraph(ydoc, active.id, e))}>
+            <button type="button" className="tb-btn ws-btn" disabled={!active} title={needsChapter ?? t('ws.tip.attachEpigraph')} onClick={() => active && void changeEpigraph(active.id, e)}>
               {t('ws.attachEpigraph')}
             </button>
             {rm}
@@ -942,7 +1006,7 @@ export function WorkshopPanel({ shown }: { shown: boolean }) {
               {active.epigraph.attributedTo && <p className="ws-meta">— {active.epigraph.attributedTo}</p>}
             </div>
             <div className="ws-acts">
-              <button type="button" className="tb-btn ws-btn" onClick={() => write(() => setSectionEpigraph(ydoc, active.id, null))}>
+              <button type="button" className="tb-btn ws-btn" onClick={() => void changeEpigraph(active.id, null)}>
                 {t('ws.clearEpigraph')}
               </button>
             </div>

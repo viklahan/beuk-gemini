@@ -299,16 +299,18 @@ describe('the Fine-tune controls in the Style tab (1.0\'s handlers on the 2.0 fr
     const back = exportBook(y);
     expect(JSON.stringify(back.theme)).toBe(JSON.stringify(JSON.parse(before).theme));
 
-    // a preset is a whole look: both back to Standard
+    // applying a typography preset preserves the writer's Fine-tune choices (titleScale, titleTracking, kerning)
     click(root.querySelector('#segTitleScale [data-scale="smaller"]')!);
     click(root.querySelector('#segTitleTracking [data-tracking="open"]')!);
-    expect(getMetaValue(y, 'theme')).toMatchObject({ titleScale: 'smaller', titleTracking: 'open' });
+    click(root.querySelector('#segKerning [data-kerning="off"]')!);
+    expect(getMetaValue(y, 'theme')).toMatchObject({ titleScale: 'smaller', titleTracking: 'open', kerning: 'off' });
     act(() => click(root.querySelector('#presetGrid [data-preset="' + c.api.PRESETS[1]!.id + '"]')!));
     const after = exportBook(y);
-    expect('titleScale' in (after.theme as Rec) || 'titleTracking' in (after.theme as Rec)).toBe(false);
+    expect(after.theme).toMatchObject({ ...c.api.PRESETS[1]!.theme, titleScale: 'smaller', titleTracking: 'open', kerning: 'off' });
     expect(after.activePreset).toBe(c.api.PRESETS[1]!.id);
-    expect(pressed(root, 'segTitleScale')).toEqual([[t('type.titleSizeStandard'), 'true']]);
-    expect(pressed(root, 'segTitleTracking')).toEqual([[t('type.titleSpacingStandard'), 'true']]);
+    expect(pressed(root, 'segTitleScale')).toEqual([[t('type.titleSizeSmaller'), 'true']]);
+    expect(pressed(root, 'segTitleTracking')).toEqual([[t('type.titleSpacingOpen'), 'true']]);
+    expect(pressed(root, 'segKerning')).toEqual([[t('type.kerningOff'), 'true']]);
   });
 
   it('a book holding a value that is not a step shows Standard pressed and writes nothing on opening', () => {

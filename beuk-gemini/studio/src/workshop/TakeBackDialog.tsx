@@ -1,8 +1,19 @@
 import { useState } from 'react';
 import type * as Y from 'yjs';
-import type { BookTitlePlacement, ChapterTitlePlacement } from '../../../src/generators/types.js';
+import type { BookTitlePlacement, ChapterTitlePlacement, EpigraphPlacement, SectionEpigraph } from '../../../src/generators/types.js';
 import { closureIfLoaded, loadClosure } from '../closure/index';
-import { insertStatuses, removeInsert, restorePreview, restoreTitle, TakeBackError, undoTakeBack, type TakeBack } from '../generators/placements';
+import {
+  epigraphNow,
+  insertStatuses,
+  removeInsert,
+  restoreEpigraph,
+  restorePreview,
+  restoreTitle,
+  sameEpigraph,
+  TakeBackError,
+  undoTakeBack,
+  type TakeBack,
+} from '../generators/placements';
 import { readGenerated } from '../generators/model';
 import { autoSnapshot } from '../history/history';
 import { useLocale } from '../i18n/LocaleProvider';
@@ -20,9 +31,13 @@ import { useToast } from '../shell/Toasts';
 
 export type TakeBackAsk =
   | { kind: 'insert'; list: 'frames' | 'imagePrompts'; itemId: string; sectionId: string; text: string; chapter: string }
-  | { kind: 'title'; list: 'chapters' | 'titles'; itemId: string; placement: ChapterTitlePlacement | BookTitlePlacement };
+  | { kind: 'title'; list: 'chapters' | 'titles'; itemId: string; placement: ChapterTitlePlacement | BookTitlePlacement }
+  | { kind: 'epigraph'; itemId: string; placement: EpigraphPlacement; chapter: string };
 
 const ERR: Readonly<Record<TakeBackError['code'], UiKey>> = { stale: 'wsremove.stale', noItem: 'wsremove.stale', gone: 'ws.err.noSection', notArrived: 'ws.err.notArrived' };
+
+const formatEpigraph = (e: SectionEpigraph | null, none: string): string =>
+  e ? (e.attributedTo ? `${e.text} — ${e.attributedTo}` : e.text) : none;
 
 export function TakeBackDialog({ ask, onClose, ydoc }: { ask: TakeBackAsk | null; onClose: () => void; ydoc: Y.Doc }) {
   const { t } = useLocale();
@@ -37,6 +52,10 @@ export function TakeBackDialog({ ask, onClose, ydoc }: { ask: TakeBackAsk | null
   /** Whether the book still holds what this window shows (read at the moment the writer confirms). */
   const stillHolds = (): boolean => {
     if (ask.kind === 'title') return restorePreview(ydoc, ask.placement).length > 0;
+    if (ask.kind === 'epigraph') {
+      const now = epigraphNow(ydoc, ask.placement.sectionId);
+      return now !== 'gone' && sameEpigraph(now, ask.placement.after);
+    }
     const item = ((readGenerated(ydoc)[ask.list] ?? []) as { id: string }[]).find((x) => x.id === ask.itemId);
     return !!item && insertStatuses(ydoc, item).some((s) => s.sectionId === ask.sectionId && s.text === ask.text && s.state === 'present');
   };
@@ -50,7 +69,12 @@ export function TakeBackDialog({ ask, onClose, ydoc }: { ask: TakeBackAsk | null
       if (!stillHolds()) throw new TakeBackError('stale'); // before the snapshot: a refusal leaves History as it was
       // History keeps the book as it was first (1.0's autoSnapshot), then the change is one step
       autoSnapshot(c, ydoc, 'wstakeback', deskIsUntouchedSample(c, ydoc));
-      rec = ask.kind === 'insert' ? removeInsert(ydoc, ask.list, ask.itemId, ask.sectionId, ask.text) : restoreTitle(ydoc, ask.list, ask.itemId, ask.placement);
+      rec =
+        ask.kind === 'insert'
+          ? removeInsert(ydoc, ask.list, ask.itemId, ask.sectionId, ask.text)
+          : ask.kind === 'epigraph'
+            ? restoreEpigraph(ydoc, ask.itemId, ask.placement)
+            : restoreTitle(ydoc, ask.list, ask.itemId, ask.placement);
     } catch (e) {
       setBusy(false);
       onClose();
@@ -59,7 +83,12 @@ export function TakeBackDialog({ ask, onClose, ydoc }: { ask: TakeBackAsk | null
     }
     setBusy(false);
     onClose();
-    const done = ask.kind === 'insert' ? t('wsremove.removed', { chapter: ask.chapter }) : t(book ? 'wsremove.restoredBook' : 'wsremove.restored');
+    const done =
+      ask.kind === 'insert'
+        ? t('wsremove.removed', { chapter: ask.chapter })
+        : ask.kind === 'epigraph'
+          ? t('chop.undone')
+          : t(book ? 'wsremove.restoredBook' : 'wsremove.restored');
     toast(done, ask.kind === 'insert' ? 'Eraser' : 'Check', {
       label: t('chop.undo'),
       ms,
@@ -70,7 +99,12 @@ export function TakeBackDialog({ ask, onClose, ydoc }: { ask: TakeBackAsk | null
     });
   };
 
-  const heading = ask.kind === 'insert' ? t('wsremove.removeAsk', { chapter: ask.chapter }) : t(book ? 'wsremove.restoreBookAsk' : 'wsremove.restoreAsk');
+  const heading =
+    ask.kind === 'insert'
+      ? t('wsremove.removeAsk', { chapter: ask.chapter })
+      : ask.kind === 'epigraph'
+        ? `${t('wsremove.restore')} · ${t('ws.currentEpigraph')} (${ask.chapter})`
+        : t(book ? 'wsremove.restoreBookAsk' : 'wsremove.restoreAsk');
   return (
     <Dialog open onClose={onClose} id="modalWsTakeBack" z={70} labelledBy="wsTakeBackH" describedBy="wsTakeBackWhat" modalStyle={{ maxWidth: 560 }}>
       <h2>
@@ -83,6 +117,16 @@ export function TakeBackDialog({ ask, onClose, ydoc }: { ask: TakeBackAsk | null
             <p className="m-sub">{t('wsremove.removeScope')}</p>
             <pre className="ws-take-block">{ask.text}</pre>
           </>
+        ) : ask.kind === 'epigraph' ? (
+          <dl className="ws-take-rows">
+            <div>
+              <dt>{t('ws.currentEpigraph')}</dt>
+              <dd>
+                <span className="ws-take-now">{t('wsremove.isNow', { value: formatEpigraph(ask.placement.after, t('wsremove.none')) })}</span>
+                <span className="ws-take-back">{t('wsremove.goesBack', { value: formatEpigraph(ask.placement.before, t('wsremove.none')) })}</span>
+              </dd>
+            </div>
+          </dl>
         ) : (
           <dl className="ws-take-rows">
             {rows.map((r) => (

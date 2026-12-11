@@ -22,6 +22,7 @@ type Props = {
   onMark: (name: 'strong' | 'em') => void;
   onTool: (kind: SelectionToolKind) => void;
   shown: boolean;
+  poemOn?: boolean;
 };
 
 type RectBox = { x0: number; x1: number; y0: number; y1: number };
@@ -71,7 +72,7 @@ function hasTextSelected(editor: Editor): boolean {
   return editor.state.doc.textBetween(from, to, ' ').trim().length > 0;
 }
 
-export function SelectionToolbar({ editor, host, marks, onMark, onTool, shown }: Props) {
+export function SelectionToolbar({ editor, host, marks, onMark, onTool, shown, poemOn = false }: Props) {
   const { t, dir } = useLocale();
   const revUi = useEditorialUi();
   const barRef = useRef<HTMLDivElement>(null);
@@ -255,28 +256,32 @@ export function SelectionToolbar({ editor, host, marks, onMark, onTool, shown }:
       >
         <Icon name="Link" />
       </button>
-      <button
-        type="button"
-        id="selBtnRedact"
-        className="sel-btn"
-        aria-label={t('tool.redact')}
-        data-tip="tool.redactTitle"
-        onMouseDown={keepFocus}
-        onClick={() => onTool('redact')}
-      >
-        <Icon name="EyeOff" />
-      </button>
-      <button
-        type="button"
-        id="selBtnQuote"
-        className="sel-btn"
-        aria-label={t('tool.blockquote')}
-        data-tip="tool.blockquoteTitle"
-        onMouseDown={keepFocus}
-        onClick={() => onTool('blockquote')}
-      >
-        <Icon name="Quote" />
-      </button>
+      {!poemOn && (
+        <>
+          <button
+            type="button"
+            id="selBtnRedact"
+            className="sel-btn"
+            aria-label={t('tool.redact')}
+            data-tip="tool.redactTitle"
+            onMouseDown={keepFocus}
+            onClick={() => onTool('redact')}
+          >
+            <Icon name="EyeOff" />
+          </button>
+          <button
+            type="button"
+            id="selBtnQuote"
+            className="sel-btn"
+            aria-label={t('tool.blockquote')}
+            data-tip="tool.blockquoteTitle"
+            onMouseDown={keepFocus}
+            onClick={() => onTool('blockquote')}
+          >
+            <Icon name="Quote" />
+          </button>
+        </>
+      )}
       <span className="sel-sep" aria-hidden="true" />
       <button
         type="button"
@@ -289,18 +294,20 @@ export function SelectionToolbar({ editor, host, marks, onMark, onTool, shown }:
       >
         <Icon name="MessageSquareQuote" />
       </button>
-      <button
-        type="button"
-        id="selBtnSuggest"
-        className="sel-btn"
-        aria-label={t('next.rev.suggestMode')}
-        aria-pressed={revUi.mode === 'suggest'}
-        data-tip="next.rev.suggestTitle"
-        onMouseDown={keepFocus}
-        onClick={() => toggleWriteMode()}
-      >
-        <Icon name="FilePenLine" />
-      </button>
+      {!poemOn && (
+        <button
+          type="button"
+          id="selBtnSuggest"
+          className="sel-btn"
+          aria-label={t('next.rev.suggestMode')}
+          aria-pressed={revUi.mode === 'suggest'}
+          data-tip="next.rev.suggestTitle"
+          onMouseDown={keepFocus}
+          onClick={() => toggleWriteMode()}
+        >
+          <Icon name="FilePenLine" />
+        </button>
+      )}
     </div>,
     document.body,
   );

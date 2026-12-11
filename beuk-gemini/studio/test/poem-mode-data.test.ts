@@ -22,16 +22,22 @@ beforeAll(async () => {
 const base = (extra: Rec): Rec => ({ id: 'sPoem001', kind: 'body', type: 'chapter', title: 'A poem', content: 'One line\nand another\n\nA new stanza', ...extra });
 
 describe('Poem Mode: the data model', () => {
-  it('normalizeSection keeps mode only as "verse" and verseAlign only as "left"', () => {
+  it('normalizeSection keeps mode only as "verse", verseAlign only as "left" | "right", and poemFont only from the curated set', () => {
     const n = (extra: Rec) => c.api.normalizeSection(base(extra)) as Rec;
     expect(n({ mode: 'verse' }).mode).toBe('verse');
     expect('verseAlign' in n({ mode: 'verse' })).toBe(false);
+    expect('poemFont' in n({ mode: 'verse' })).toBe(false);
     expect(n({ mode: 'verse', verseAlign: 'left' })).toMatchObject({ mode: 'verse', verseAlign: 'left' });
-    // Poem Mode switched off: the alignment the writer chose is remembered
-    expect(n({ verseAlign: 'left' }).verseAlign).toBe('left');
+    expect(n({ mode: 'verse', verseAlign: 'right' })).toMatchObject({ mode: 'verse', verseAlign: 'right' });
+    // Poem Mode switched off: the alignment and font the writer chose are remembered
+    expect(n({ verseAlign: 'left', poemFont: 'cormorant' })).toMatchObject({ verseAlign: 'left', poemFont: 'cormorant' });
     expect('mode' in n({ verseAlign: 'left' })).toBe(false);
+    for (const okFont of ['cormorant', 'alegreya', 'caslon', 'hand', 'script', 'typewriter']) {
+      expect(n({ mode: 'verse', poemFont: okFont }).poemFont).toBe(okFont);
+    }
     for (const bad of ['prose', 'poem', 'VERSE', '', true, 1, null, ['verse'], { v: 'verse' }]) expect('mode' in n({ mode: bad })).toBe(false);
-    for (const bad of ['center', 'centre', 'right', 'LEFT', '', true, 0, null]) expect('verseAlign' in n({ mode: 'verse', verseAlign: bad })).toBe(false);
+    for (const bad of ['center', 'centre', 'justify', 'LEFT', '', true, 0, null]) expect('verseAlign' in n({ mode: 'verse', verseAlign: bad })).toBe(false);
+    for (const bad of ['default', 'comic', 'CORMORANT', '', true, 1, null]) expect('poemFont' in n({ mode: 'verse', poemFont: bad })).toBe(false);
   });
 
   it('a section without the fields gains neither, and its text is the text it had', () => {

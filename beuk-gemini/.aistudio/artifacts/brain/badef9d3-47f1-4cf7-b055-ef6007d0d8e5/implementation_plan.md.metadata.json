@@ -1,6 +1,6 @@
 {
-  "summary":  "Implementation plan for the Pre-Publication Preflight & Prose Craft Inspector: a dedicated local-first, deterministic center tab in Beuk Studio that audits Editorial Readiness (open suggestions & comments), Continuity & Covenant Name Drift, Prose Craft & Rhythm (with a custom author watchlist), and Typesetting & Accessibility before export, complete with one-click jump-to-fix, persistent dismissals, unified tooltips, and 15-language localization.",
-  "updatedAt":  "2026-12-10T16:36:05.857978550Z",
+  "summary":  "Revised implementation plan adding curated, image-free Poem Page Background Themes (Parchment, Moonlight, Blossom, Sage, Dusk, Linen Frame) that writers type directly over on the desk and that carry cleanly through Preview, EPUB, Print PDF, DOCX, and Markdown exports, alongside the invisible Shift+Enter fix and full Poem Mode upgrade.",
+  "updatedAt":  "2026-12-11T00:04:05.067420599Z",
   "requestFeedback":  true,
   "userFacing":  true
 }

@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-11T04:05:07.067Z",
+  "buildStamp": "dev-5c751c08",
+  "createdBy": "scheduler",
+  "config": {
+    "port": 3000,
+    "timeZone": "UTC",
+    "cookieSecure": false,
+    "sessionTtlDays": 30,
+    "exportMaxBytes": 52428800,
+    "appBaseUrl": "https://ais-dev-32kokfao5ryunn334ld7y6-279733252602.us-east1.run.app",
+    "billingConfigured": false,
+    "treeClean": false,
+    "mailConfigured": false,
+    "mailFrom": null
+  },
+  "excludedSecrets": [
+    "DATABASE_URL",
+    "STRIPE_SECRET_KEY",
+    "STRIPE_WEBHOOK_SECRET",
+    "POSTGRES_PASSWORD",
+    "SMTP_URL",
+    "RESTIC_PASSWORD",
+    "OFFSITE_B2_KEY_ID",
+    "OFFSITE_B2_APPLICATION_KEY",
+    "ALERT_WEBHOOK_URL",
+    "ARIS_KEY_SECRET",
+    "ARC_SMTP_URL",
+    "ARC_SUPPRESSION_SALT"
+  ],
+  "note": "Secret values are excluded by name and never written to a backup."
+}

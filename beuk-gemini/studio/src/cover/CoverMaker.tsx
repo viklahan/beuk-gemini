@@ -10,6 +10,8 @@ import { useToast } from '../shell/Toasts';
 import { guardRoots, styleBegin, styleRun, styleSettle } from '../style/session';
 import { toastIcon } from '../style/StyleTab';
 import { coverReady, coverUi, lucideArrived } from './cover';
+import { bookInstalledFonts, installSignatureInBook, sigList, sigLoad, sigLoaded } from '../signatures/store';
+import { SIG_GLYPH_CHAR } from '../signatures/ttfForge';
 
 /* Step 5 wave 4c (inventory D3, D4): 1.0's cover maker — its dialog's markup, verbatim (client/index.html
    #modalCoverMaker, extracted at build time into src/generated/cover-markup.json): the cover preview and its layouts,
@@ -197,6 +199,47 @@ export function CoverMaker() {
       cc.api.syncWrapControls();
     });
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Inject a quick "Stamp signature" control inside Cover Maker when the writer has signature fonts
+  useEffect(() => {
+    if (!open || !back.current) return;
+    if (!sigLoaded()) void sigLoad();
+    const fontSel = back.current.querySelector<HTMLSelectElement>('#cmElFont');
+    const hostDiv = fontSel?.parentElement;
+    if (!fontSel || !hostDiv) return;
+    const prev = hostDiv.querySelector('[data-cm-sig-stamp]');
+    prev?.remove();
+    const acctSigs = sigList();
+    const bookSigs = bookInstalledFonts().filter((f) => f.kind === 'signature');
+    const primary = acctSigs[0] ? { family: acctSigs[0].doc.family, rec: acctSigs[0] } : bookSigs[0] ? { family: bookSigs[0].family } : null;
+    if (!primary) return;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'tb-btn';
+    btn.setAttribute('data-cm-sig-stamp', '1');
+    btn.style.marginTop = '6px';
+    btn.textContent = 'Stamp Author Signature';
+    btn.addEventListener('click', () => {
+      void (async () => {
+        if (primary.rec) await installSignatureInBook(primary.rec);
+        styleRun((c) => {
+          const rec = c.vars.cmRecipe as { author?: string; elements?: Record<string, { font?: string; size?: number }> } | null;
+          if (!rec || !rec.elements) return;
+          rec.author = SIG_GLYPH_CHAR;
+          if (rec.elements.author) {
+            rec.elements.author.font = primary.family;
+            rec.elements.author.size = Math.max(rec.elements.author.size ?? 44, 58);
+          }
+          c.api.refreshFontPickers?.();
+          c.api.syncMakerControls?.();
+          c.api.drawMakerPreview?.();
+        });
+      })();
+    });
+    hostDiv.appendChild(btn);
+    return () => btn.remove();
+  }, [open]);
 
   const box = { get current() { return back.current?.querySelector<HTMLElement>('.modal') ?? null; } };
   return open && back.current ? createPortal(<StackEntry box={box} onClose={() => back.current?.classList.remove('open')} />, back.current) : null;

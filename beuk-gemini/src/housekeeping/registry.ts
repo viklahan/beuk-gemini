@@ -332,6 +332,7 @@ export const SELF_CHECK_CASES: RegistryCase[] = [
         'Referrer-Policy "strict-origin-when-cross-origin"',
         'X-Frame-Options "SAMEORIGIN"',
         `header ?Content-Security-Policy "default-src 'self'`,
+        "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
         "object-src 'none'",
         "frame-ancestors 'self'",
         'report-uri /api/csp-report',
@@ -345,7 +346,8 @@ export const SELF_CHECK_CASES: RegistryCase[] = [
       // mean the allow-list is not actually in force.
       const live = caddy.replace(/^\s*#.*$/gm, '');
       assert(!live.includes('Content-Security-Policy-Report-Only'), 'Caddyfile still ships a report-only CSP');
-      return 'nosniff, referrer policy, frame protection, the full CSP (enforced, reporting to /api/csp-report) and TLS-only HSTS all present';
+      assert(!live.includes("'unsafe-eval'"), "Caddyfile must not enable JS 'unsafe-eval'");
+      return 'nosniff, referrer policy, frame protection, the full CSP (enforced, wasm-unsafe-eval only, reporting to /api/csp-report) and TLS-only HSTS all present';
     },
   },
   {
@@ -2734,6 +2736,13 @@ export const SELF_CHECK_CASES: RegistryCase[] = [
     kind: 'client-only',
     reason:
       'Dictation runs in the browser’s own SpeechRecognition (stubbed in the client self-check); the pick is client state serialized with the book (serializeBook().dictation). The server never sees speech.',
+  },
+  {
+    id: 'dictation.on-device',
+    title: 'On-device Whisper dictation downloads only after explicit consent from Beuk’s own origin, transcribes locally without sending speech to any server, routes pa/as without fallback, and skips phones',
+    kind: 'client-only',
+    reason:
+      'AudioWorklet capture, energy-based VAD, Whisper Base (q8) Module Worker, and Cache API storage (beuk-dictation-v1) run exclusively inside the writer’s browser (studio/src/dictation/, tested in studio/test/dictation-local.test.tsx). The server never sees speech.',
   },
   {
     id: 'dictation.language-suggest',

@@ -181,7 +181,7 @@ docs/email-setup.md.
 | Backblaze B2 | the server, if off-site backups are configured | encrypted backup snapshots | §6 |
 | Alert webhook (e.g. Slack or Discord), only if ALERT_WEBHOOK_URL is set | the server, when a backup incident opens or closes, or on a test | the server's address (APP_BASE_URL), the time, the red backup check names and their scrubbed detail. No writer data | src/ops/alerts.ts |
 | An outside uptime monitor (not set up; V's choice) | the monitor, on a timer | it fetches /api/health or /api/status/public: no writer data in either | docs/uptime-monitoring.md |
-| CDN scripts | **none**: script-src is 'self' 'unsafe-inline'; the libraries are vendored under /assets/vendor/ | — | Caddyfile CSP comment + header; client/index.html:36-42 |
+| CDN scripts | **none**: script-src is 'self' 'unsafe-inline' 'wasm-unsafe-eval' (WebAssembly for opt-in on-device dictation only; no JS eval, no blob:); all libraries and the optional Whisper speech model are self-hosted on Beuk's own origin | — | Caddyfile CSP comment + header; client/index.html:36-42; studio/src/dictation/worker.ts |
 
 ## 8b. "Download all my data"
 
@@ -216,7 +216,11 @@ are left out (src/account/data.ts `writeAccountExport`, `securityExport`).
   the server, as the series Covenant save (client/index.html,
   BEUK:bible `bibleSeriesCachePut`).
 - **localStorage** (all prefixed `beuk.`): theme.v1, uiLang.v1,
-  sidebar.v1, streak.v1, writelog.v1, dictSeen.v1, zenScene.v1,
+  sidebar.v1, streak.v1, writelog.v1, dictSeen.v1, dictLocal.v1 ("on"
+  when the writer opts into on-device dictation in Project Settings;
+  absent = browser default), dictLocalModel.v1 (pinned Whisper revision
+  hash once the writer explicitly downloads the on-device speech model),
+  zenScene.v1,
   zenSound.v1, errors.v1 ("on" when the writer turns error reports on
   in Project Settings; absent = off), betaTokens.v1 — the share-link tokens the writer made,
   kept so the studio can show the links again (client/index.html:38224-38231) —
@@ -230,7 +234,8 @@ are left out (src/account/data.ts `writeAccountExport`, `securityExport`).
   deskSpacing.v1 ("1.5" or "2" while the desk's line spacing is not
   Standard; absent = Standard). Both are this device's view settings,
   never in the book and never sent to the server
-  (studio/src/editor/specialChars.ts, studio/src/editor/deskSpacing.ts).
+  (studio/src/editor/specialChars.ts, studio/src/editor/deskSpacing.ts,
+  studio/src/dictation/prefs.ts).
   For a signed-in writer whose book names a series, also
   `beuk.bible.series.<account id>`: the series keys this device left or
   renamed on purpose (so a late save never makes them again), the series
@@ -242,6 +247,14 @@ are left out (src/account/data.ts `writeAccountExport`, `securityExport`).
   `bibleSeriesNet.pref`). A series book's own document also carries
   `bible.counts` (per-section mention counts per entry), saved with the
   book like the rest of its Covenant.
+- **On-device speech model cache (`beuk-dictation-v1` in Cache API):**
+  created only when the writer explicitly taps Download for on-device
+  dictation (~103 MB on modern browsers, ~91 MB on Safari < 26). Holds
+  only Beuk's self-hosted Whisper Base quantized weights fetched from
+  `/dictation-model/`. Audio capture and transcription run entirely
+  inside the browser worker; no voice audio or transcript ever leaves the
+  device. The writer can delete this cache at any time via **Remove
+  speech model** in Project Settings (`studio/src/dictation/modelCache.ts`).
 - **Service worker caches**: beuk-shell-v18 (the app shell), beuk-sound-v2
   (ambient sound files), and the self-hosted font files under assets/fonts/ (client/sw.js).
   The shell cache also holds the sample story's 37 pictures (client/assets/sample/*.jpg,

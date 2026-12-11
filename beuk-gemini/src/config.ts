@@ -124,6 +124,10 @@ export interface Config {
    *  /school/media/; the app only reads each manifest. A lesson without a
    *  manifest is shown in Read mode alone. */
   schoolMediaDir: string;
+  /** On-device dictation speech model & ORT WASM folder (DICTATION_MODEL_DIR,
+   *  default ./dictation-model). Caddy serves /dictation-model/* in production;
+   *  Express serves it as a dev fallback when running without Caddy. */
+  dictationModelDir: string;
   /** M5 jobs: path to the EPUBCheck jar (EPUBCHECK_JAR) and the java
    *  binary used to run it (JAVA_BIN, default "java"). A null/missing
    *  jar means EPUBCheck is NOT configured on this server: epubcheck
@@ -449,6 +453,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     supportReplyPromise: env.SUPPORT_REPLY_PROMISE?.trim() || null,
     kofiUrl: env.KOFI_URL || null,
     schoolMediaDir: env.SCHOOL_MEDIA_DIR || path.resolve(process.cwd(), 'school-media'),
+    dictationModelDir: env.DICTATION_MODEL_DIR || path.resolve(process.cwd(), 'dictation-model'),
     epubcheckJar: env.EPUBCHECK_JAR || null,
     javaBin: env.JAVA_BIN || 'java',
     gsBin: env.GS_BIN || null,

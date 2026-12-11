@@ -9,7 +9,7 @@ import { loadClosure, setClosureLang, setClosureT, type Closure, type EpubFile }
 import { desk } from '../src/environment/page';
 import { exportReset, exportRun } from '../src/export/state';
 import { generateDeterministic } from '../src/generators/deterministic';
-import { acceptGenerated, setSectionEpigraph } from '../src/generators/model';
+import { acceptGenerated, appendToSection, setSectionEpigraph } from '../src/generators/model';
 import { translate, type Pack, type PluralForms } from '../src/i18n/translate';
 import { styleRelease } from '../src/style/session';
 
@@ -77,5 +77,30 @@ describe("the Workshop's epigraph in the studio's exports, and the manuscript as
     }
     expect(epub).toContain('class="chapter-epigraph');
     expect(html).toContain('class="chapter-epigraph');
+  });
+
+  it('a Workshop ::: note image brief stays in Markdown but is never printed in EPUB, Word, HTML or counted as words', () => {
+    const { y } = onDesk();
+    const wordsBefore = exportRun((cc) => (cc.api as unknown as Rec & { countWords: (s: string) => number }).countWords('Elena studied the tide chart before dawn.'));
+    const sentinel = 'Woodcut harbour lantern dusk composition';
+    appendToSection(y, 'sec-ch1', `::: note Illustration brief: Quay Lantern\nCover · Woodcut · 2:3\n${sentinel}\nAlt text: Lantern on quay\n:::`);
+    const out = exportRun((cc) => {
+      const a = cc.api as unknown as Rec & Record<string, (...x: unknown[]) => unknown>;
+      const epub = (a.epubFiles('generic') as EpubFile[]).filter((f) => /\.xhtml$/.test(f.path)).map((f) => String(f.content)).join('\n');
+      const docx = (a.buildDocxFiles() as { path: string; content: string }[]).find((f) => f.path === 'word/document.xml')!.content;
+      const st = cc.getState() as unknown as { sections: { id: string; content: string }[] };
+      const ch1 = st.sections.find((s) => s.id === 'sec-ch1')!;
+      return { epub, docx, md: String(a.buildMarkdown()), html: String(a.buildStandaloneHtml()), wordsAfter: Number(a.countWords!(ch1.content)) };
+    });
+    expect(out).toBeTruthy();
+    const { epub, docx, md, html, wordsAfter } = out!;
+    expect(epub).not.toContain(sentinel);
+    expect(docx).not.toContain(sentinel);
+    expect(html).not.toContain(sentinel);
+    expect(epub).toContain('tide chart before dawn.');
+    expect(docx).toContain('tide chart before dawn.');
+    expect(md).toContain('::: note Illustration brief: Quay Lantern');
+    expect(md).toContain(sentinel);
+    expect(wordsAfter).toBe(wordsBefore);
   });
 });

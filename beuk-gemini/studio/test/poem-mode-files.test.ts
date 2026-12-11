@@ -92,14 +92,13 @@ describe('a poem chapter in the files a writer takes away', () => {
     expect(verse(prose.manuscript).length).toBe(0);
   });
 
-  it('Markdown: the lines as the book stores them, a blank line between stanzas; prose lines run on, as they did', () => {
-    expect(centred.markdown).toContain('\n\n' + POEM + '\n');
-    expect(left.markdown).toContain('\n\n' + POEM + '\n');
-    expect(marked.markdown).toContain('\n\n' + MARKED + '\n'); // a mark the writer typed is left where it is
+  it('Markdown: poem chapters fence with ::: verse [args] for lossless round-trip; prose lines run on without fencing', () => {
+    expect(centred.markdown).toContain('::: verse\n' + POEM + '\n:::');
+    expect(left.markdown).toContain('::: verse left\n' + POEM + '\n:::');
+    expect(marked.markdown).toContain('::: verse\n' + MARKED + '\n:::'); // a mark the writer typed is left where it is
     expect(prose.markdown).not.toContain(POEM);
+    expect(prose.markdown).not.toContain('::: verse');
     expect(prose.markdown).toMatch(/The tide comes in on quiet feet\. It counts the \*stones\* along the street\.\n\nThe gulls wake up and start to call\. +The morning light is on the wall\./);
-    // nothing in the file says the chapter is a poem
-    expect(centred.markdown).not.toMatch(/verse|poem/i);
   });
 
   it('the narration script: each line of the poem is a line of the script; prose is a paragraph a block, as it was', () => {
@@ -128,16 +127,99 @@ describe('a poem chapter in the files a writer takes away', () => {
   });
 });
 
-describe('a known limit, written down: a poem brought back from an EPUB', () => {
-  it('arrives as a verse block inside an ordinary chapter (the import reads the verse markup, not the poem\'s classes): the lines are kept, the mode is not', async () => {
-    const body = '<h1>Tide</h1><div class="verse poem poem-center"><p class="stanza"><span class="vl">The tide comes in on quiet feet.</span><br/><span class="vl">It counts the stones along the street.</span></p><p class="stanza"><span class="vl">The gulls wake up and start to call.</span></p></div>';
+describe('poem enhancements across Print, DOCX, and Markdown: right-align, stanza spacing, keep-together, and archival page backgrounds', () => {
+  it('exports right-align, airy spacing, split-allowed stanzas, and parchment/linen backgrounds faithfully across Print, DOCX, and Markdown', () => {
+    const styled = files(POEM, { mode: 'verse', verseAlign: 'right', stanzaGap: 'airy', stanzaKeep: false, poemBg: 'parchment' });
+    expect(styled.print).toContain('poem-page poem-bg-parchment');
+    expect(styled.print).toContain('<div class="verse poem poem-right poem-gap-airy poem-break-ok">');
+    expect(styled.print).toContain('print-color-adjust: exact');
+    expect(styled.word).toContain('<w:jc w:val="right"/>');
+    expect(styled.word).toContain('<w:spacing w:after="340"/>');
+    expect(styled.word).toContain('<w:keepLines w:val="0"/>');
+    expect(styled.word).toContain('<w:shd w:val="clear" w:color="auto" w:fill="FAF4E6"/>');
+    expect(styled.markdown).toContain('::: verse right gap=airy keep=auto bg=parchment\n' + POEM + '\n:::');
+    expect(styled.stored).toBe(POEM);
+
+    const linen = files(POEM, { mode: 'verse', stanzaGap: 'tight', poemBg: 'linen', poemFont: 'cormorant' });
+    expect(linen.print).toContain('poem-page poem-bg-linen');
+    expect(linen.print).toContain('poem-gap-tight');
+    expect(linen.print).toContain('poem-font-cormorant');
+    expect(linen.print).toContain(".verse.poem-font-cormorant { font-family: 'Cormorant Garamond'");
+    expect(linen.word).toContain('<w:spacing w:after="100"/>');
+    expect(linen.word).toContain('<w:shd w:val="clear" w:color="auto" w:fill="FDFCF8"/>');
+    expect(linen.word).toContain('<w:pBdr>');
+    expect(linen.word).toContain('<w:rFonts w:ascii="Cormorant Garamond" w:hAnsi="Cormorant Garamond" w:cs="Cormorant Garamond"/>');
+    expect(linen.markdown).toContain('::: verse gap=tight bg=linen font=cormorant\n' + POEM + '\n:::');
+  });
+});
+
+describe('poem auto-detection & lossless round-trip on import (EPUB, Markdown, plain text)', () => {
+  it('EPUB poem import restores Poem Mode, alignment, spacing, keep-together, background theme, and clean unwrapped text', async () => {
+    const body = '<h1>Tide</h1><div class="poem-page poem-bg-sage"><div class="verse poem poem-left poem-gap-airy poem-break-ok poem-font-script"><p class="stanza"><span class="vl">The tide comes in on quiet feet.</span><br/><span class="vl">It counts the stones along the street.</span></p><p class="stanza"><span class="vl">The gulls wake up and start to call.</span></p></div></div>';
     const got = await importFile('tide.epub', await epub([{ title: 'Tide', body }]), '');
     const secs = written(got) as (Sec & Rec)[];
     const ch = secs.find((s) => String(s.content).includes('quiet feet'))!;
     expect(ch).toBeTruthy();
-    expect(ch.content).toBe('::: verse\nThe tide comes in on quiet feet.\nIt counts the stones along the street.\n\nThe gulls wake up and start to call.\n:::');
-    expect('mode' in ch).toBe(false);
-    expect('verseAlign' in ch).toBe(false);
+    expect(ch.mode).toBe('verse');
+    expect(ch.verseAlign).toBe('left');
+    expect(ch.stanzaGap).toBe('airy');
+    expect(ch.stanzaKeep).toBe(false);
+    expect(ch.poemBg).toBe('sage');
+    expect(ch.poemFont).toBe('script');
+    expect(ch.content).toBe('The tide comes in on quiet feet.\nIt counts the stones along the street.\n\nThe gulls wake up and start to call.');
+  });
+
+  it('Markdown export -> re-import round-trips Poem Mode metadata cleanly with zero unaccounted words', async () => {
+    const exported = files(POEM, { mode: 'verse', verseAlign: 'right', stanzaGap: 'tight', stanzaKeep: false, poemBg: 'moonlight', poemFont: 'typewriter' });
+    const got = await importFile('lines.md', null, exported.markdown);
+    const secs = written(got) as (Sec & Rec)[];
+    const ch = secs.find((s) => String(s.content).includes('quiet feet'))!;
+    expect(ch).toBeTruthy();
+    expect(ch.mode).toBe('verse');
+    expect(ch.verseAlign).toBe('right');
+    expect(ch.stanzaGap).toBe('tight');
+    expect(ch.stanzaKeep).toBe(false);
+    expect(ch.poemBg).toBe('moonlight');
+    expect(ch.poemFont).toBe('typewriter');
+    expect(ch.content).toBe(POEM);
+  });
+
+  it('plain text with clear stanzaic poetry auto-detects Poem Mode and logs it in Import Report, while ordinary prose stays prose', async () => {
+    const txtPoem = [
+      'Chapter 1',
+      '',
+      'The rain taps soft upon the pane',
+      'And traces silver down the glass',
+      'A quiet song of summer rain',
+      'As evening shadows slowly pass',
+      '',
+      'The lantern flickers by the door',
+      'And warms the cedar on the floor',
+      'We listen till the winds subside',
+      'And watch the turning of the tide',
+    ].join('\n');
+    const gotPoem = await importFile('rain.txt', null, txtPoem);
+    const poemSec = (written(gotPoem) as (Sec & Rec)[]).find((s) => String(s.content).includes('lantern flickers'))!;
+    expect(poemSec).toBeTruthy();
+    expect(poemSec.mode).toBe('verse');
+    const poemItems = (gotPoem.rep.items as Rec[]).filter((it) => it.kind === 'poemDetected');
+    expect(poemItems.length).toBeGreaterThanOrEqual(1);
+
+    const txtProse = [
+      'Chapter 1',
+      '',
+      'She walked down the long cobblestone road beside the harbor, carrying the brown satchel under her left arm while the fog rolled steadily across the pier and swallowed the bells.',
+      '',
+      '"Did you lock the boathouse before leaving?" he asked, pulling his collar tight against the salt breeze.',
+      '',
+      '"Of course I locked it," she replied without turning her head. "Nobody gets in there after dark."',
+    ].join('\n');
+    const gotProse = await importFile('harbor.txt', null, txtProse);
+    const proseSec = (written(gotProse) as (Sec & Rec)[]).find((s) => String(s.content).includes('cobblestone'))!;
+    expect(proseSec).toBeTruthy();
+    expect(proseSec.mode).toBeUndefined();
+    const prosePoemItems = (gotProse.rep.items as Rec[]).filter((it) => it.kind === 'poemDetected');
+    expect(prosePoemItems.length).toBe(0);
   });
 });
 
@@ -155,6 +237,6 @@ describe('a known limit, written down: a stanza whose lines open with a list mar
     const word = (api.buildDocxFiles() as File[]).find((f) => f.path === 'word/document.xml')!.content;
     expect(verse(word).length).toBe(4);
     expect(word).toContain(wt('- a dash line') + WBR + wt('- another') + '</w:p>');
-    expect(String(api.buildMarkdown())).toContain(ODD);
+    expect(String(api.buildMarkdown())).toContain('::: verse\n' + ODD + '\n:::');
   });
 });

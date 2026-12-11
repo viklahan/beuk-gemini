@@ -107,19 +107,6 @@ export const NameItemSchema = z.object({
 });
 export type NameItem = z.infer<typeof NameItemSchema>;
 
-export const EpigraphItemSchema = z.object({
-  id: z.string().min(1).max(120),
-  language: BookLanguageSchema,
-  text: z
-    .string()
-    .trim()
-    .min(1)
-    .max(600)
-    .refine((v) => countWords(v) <= 60, { message: 'epigraph text must be at most 60 words' }),
-  attributedTo: z.string().trim().min(1).max(160),
-});
-export type EpigraphItem = z.infer<typeof EpigraphItemSchema>;
-
 /** Section-level epigraph stored on a chapter/section (`section.epigraph`). */
 export const SectionEpigraphSchema = z.object({
   text: z
@@ -131,6 +118,28 @@ export const SectionEpigraphSchema = z.object({
   attributedTo: z.string().trim().min(1).max(160),
 });
 export type SectionEpigraph = z.infer<typeof SectionEpigraphSchema>;
+
+export const EpigraphPlacementSchema = z.object({
+  kind: z.literal('epigraph'),
+  sectionId: z.string().min(1).max(200),
+  before: SectionEpigraphSchema.nullable(),
+  after: SectionEpigraphSchema,
+});
+export type EpigraphPlacement = z.infer<typeof EpigraphPlacementSchema>;
+
+export const EpigraphItemSchema = z.object({
+  id: z.string().min(1).max(120),
+  language: BookLanguageSchema,
+  text: z
+    .string()
+    .trim()
+    .min(1)
+    .max(600)
+    .refine((v) => countWords(v) <= 60, { message: 'epigraph text must be at most 60 words' }),
+  attributedTo: z.string().trim().min(1).max(160),
+  placements: z.array(EpigraphPlacementSchema).optional(),
+});
+export type EpigraphItem = z.infer<typeof EpigraphItemSchema>;
 
 /* ---- placements: what the Workshop wrote into the book from an accepted item, so it can be taken back ----
    V (2026-12-02): "Whatever we insert in the chapter from Workshop should also be deleted from the chapter from
@@ -161,7 +170,7 @@ export const ChapterTitlePlacementSchema = z.object({ kind: z.literal('chapterTi
 export type ChapterTitlePlacement = z.infer<typeof ChapterTitlePlacementSchema>;
 export const BookTitlePlacementSchema = z.object({ kind: z.literal('bookTitle'), ...titleFields });
 export type BookTitlePlacement = z.infer<typeof BookTitlePlacementSchema>;
-export type Placement = InsertPlacement | ChapterTitlePlacement | BookTitlePlacement;
+export type Placement = InsertPlacement | ChapterTitlePlacement | BookTitlePlacement | EpigraphPlacement;
 
 export const FrameKindSchema = z.enum(['letterhead', 'telegram', 'waybill', 'stamp']);
 export type FrameKind = z.infer<typeof FrameKindSchema>;

@@ -18,7 +18,7 @@ import { twoStepStatus, type TwoStepStatus } from '../twostep/store.js';
  * manuscripts, series_covenants, user_themes, exports (+ their bytes at EXPORT_DIR/<user_id>/), jobs,
  * streak_days, streak_freezes, streak_state, shares (+ share_recipients,
  * share_comments, share_readers), arc_campaigns (+ arc_builds, arc_events;
- * ARC readers are share_recipients of the campaign share), school_progress, authorship_stamps, user_two_step,
+ * ARC readers are share_recipients of the campaign share), school_progress, user_tour_state, authorship_stamps, user_two_step,
  * two_step_recovery_codes, sign_in_challenges, billing_subscriptions. billing_events keep their
  * Stripe event id (the webhook dedupe ledger) with user_id set null.
  *
@@ -55,6 +55,8 @@ export const ACCOUNT_DELETED_TABLES = [
   'streak_freezes',
   'streak_state',
   'school_progress',
+  // Guided tour progress (migration 033): per-account onboarding status, cascades with the account.
+  'user_tour_state',
   'shares',
   // ARC campaigns (migration 031): the only new table with an FK to users.
   // arc_builds and arc_events go with their campaign (on delete cascade);
@@ -863,6 +865,7 @@ export async function deleteAccount(
     await del('streak_freezes', 'delete from streak_freezes where user_id = $1', [userId]);
     await del('streak_state', 'delete from streak_state where user_id = $1', [userId]);
     await del('school_progress', 'delete from school_progress where user_id = $1', [userId]);
+    await del('user_tour_state', 'delete from user_tour_state where user_id = $1', [userId]);
     await del('authorship_stamps', 'delete from authorship_stamps where user_id = $1', [userId]);
     await del('sign_in_challenges', 'delete from sign_in_challenges where user_id = $1', [userId]);
     await del('two_step_recovery_codes', 'delete from two_step_recovery_codes where user_id = $1', [userId]);

@@ -1,0 +1,78 @@
+{
+  "name": "scheduled-2026-12-11T04-05-06-998Z",
+  "createdAt": "2026-12-11T04:05:07.070Z",
+  "buildStamp": "dev-5c751c08",
+  "createdBy": "scheduler",
+  "tables": {
+    "users": 0,
+    "authorship_stamps": 0,
+    "user_two_step": 0,
+    "two_step_recovery_codes": 0,
+    "sign_in_challenges": 0,
+    "manuscripts": 0,
+    "series_covenants": 0,
+    "user_themes": 0,
+    "pictures": 0,
+    "manuscript_pictures": 0,
+    "user_theme_pictures": 0,
+    "streak_state": 0,
+    "streak_days": 0,
+    "streak_freezes": 0,
+    "school_progress": 0,
+    "exports": 0,
+    "jobs": 0,
+    "sessions": 0,
+    "oauth_clients": 0,
+    "mcp_writes": 0,
+    "aris_settings": 0,
+    "ai_writes": 0,
+    "founders_applications": 0,
+    "shares": 0,
+    "arc_campaigns": 0,
+    "arc_builds": 0,
+    "share_recipients": 0,
+    "share_comments": 0,
+    "share_readers": 0,
+    "arc_events": 0,
+    "mail_suppressions": 0,
+    "billing_subscriptions": 0,
+    "billing_events": 0
+  },
+  "exportFiles": {
+    "count": 0,
+    "bytes": 0
+  },
+  "files": [
+    {
+      "path": "db.json",
+      "bytes": 847,
+      "sha256": "9478387cd320d3a33c023010f46589433921b58d5c9d99d8e3fdc349553237f2"
+    },
+    {
+      "path": "settings.json",
+      "bytes": 847,
+      "sha256": "26ab617ba624ed002fbf471641307e66d43d95065ef68c40d4318cf4163656ca"
+    }
+  ],
+  "excluded": [
+    "config secrets by name: DATABASE_URL, STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, POSTGRES_PASSWORD, SMTP_URL, RESTIC_PASSWORD, OFFSITE_B2_KEY_ID, OFFSITE_B2_APPLICATION_KEY, ALERT_WEBHOOK_URL, ARIS_KEY_SECRET, ARC_SMTP_URL, ARC_SUPPRESSION_SALT",
+    "password_resets (live credentials (single-use reset tokens); restore deletes every row so no pre-restore reset link keeps working)",
+    "email_confirmations (live credentials (single-use email-confirmation links); restore deletes the users they belong to (on delete cascade), so no pre-restore link keeps working)",
+    "oauth_tokens (live credentials (OAuth consent/code/access/refresh token hashes); restore deletes the users they belong to (on delete cascade), so no pre-restore bearer or refresh token keeps working — the MCP client reconnects through /authorize)",
+    "housekeeping_audit (append-only evidence; a restore must not rewrite history)",
+    "housekeeping_check_runs (append-only evidence; a restore must not rewrite history)",
+    "housekeeping_signoffs (append-only evidence; a restore must not rewrite history)",
+    "schema_migrations (owned by the migration runner)",
+    "help_docs (derived: rebuilt from content/help/ on every boot (H2 search index))",
+    "search_log (anonymous search statistics (query text + result count, no user id, no IP); not user data, and a restore must not rewrite them)",
+    "client_errors (studio error reports (scrubbed message + stack, counts; no user id, no IP); diagnostics kept 30 days, not user data)",
+    "book_format_observations (derived: the latest readBook finding per book, as warning codes, field paths and unknown key names (cut to 80-120 characters, capped at 200 / 50), upgrade step names and a timing; no book text and no values; rewritten on the next save of each book, and a restore that replaces manuscripts drops its rows with them (on delete cascade))",
+    "usage_daily (daily aggregate counters (one number per day per counter; no identifiers); a restore must not rewrite them)",
+    "aris_keys (provider keys are re-pasted by the writer after a restore; they never leave the box, even encrypted)",
+    "ops_alerts (backup alert state (open incident, last alert); operational state of this server, not data)"
+  ],
+  "consistency": {
+    "isolation": "repeatable read",
+    "readOnly": true
+  }
+}

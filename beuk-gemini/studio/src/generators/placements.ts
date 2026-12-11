@@ -9,11 +9,14 @@ import type {
   BookTitlePlacement,
   ChapterNameItem,
   ChapterTitlePlacement,
+  EpigraphItem,
+  EpigraphPlacement,
   GeneratedBookData,
   InsertPlacement,
   Placement,
+  SectionEpigraph,
 } from '../../../src/generators/types.js';
-import { appendToSection, applyBookTitle, applyChapterTitle, readGenerated, WorkshopWriteError } from './model';
+import { appendToSection, applyBookTitle, applyChapterTitle, readGenerated, setSectionEpigraph, WorkshopWriteError } from './model';
 
 /* The way back from what the Workshop wrote into the book (V, 2026-12-02: "Whatever we insert in the chapter from
    Workshop should also be deleted from the chapter from Workshop").
@@ -43,7 +46,7 @@ import { appendToSection, applyBookTitle, applyChapterTitle, readGenerated, Work
    what the take-back wrote is still what the book holds; otherwise nothing is written and it says so. */
 
 type Rec = Record<string, unknown>;
-export type PlacedList = 'frames' | 'imagePrompts' | 'chapters' | 'titles';
+export type PlacedList = 'frames' | 'imagePrompts' | 'chapters' | 'titles' | 'epigraphs';
 type PlacedItem = { id: string; placements?: Placement[] };
 
 export class TakeBackError extends Error {
@@ -154,6 +157,41 @@ export function titleStatuses(ydoc: Y.Doc, item: PlacedItem): TitleStatus[] {
   return out;
 }
 
+export type EpigraphStatus = { state: 'applies' | 'changed' | 'gone'; placement: EpigraphPlacement; title: string };
+
+const normEpigraph = (v: unknown): SectionEpigraph | null => {
+  if (!v || typeof v !== 'object') return null;
+  const o = v as Rec;
+  const text = typeof o.text === 'string' ? o.text.trim() : '';
+  if (!text) return null;
+  const attributedTo = typeof o.attributedTo === 'string' ? o.attributedTo.trim() : '';
+  return { text, attributedTo };
+};
+
+export const sameEpigraph = (a: SectionEpigraph | null, b: SectionEpigraph | null): boolean =>
+  a === b || (a !== null && b !== null && a.text === b.text && a.attributedTo === b.attributedTo);
+
+/** What the chapter's epigraph reads now (null: none stored; 'gone': section removed). */
+export function epigraphNow(ydoc: Y.Doc, sectionId: string): SectionEpigraph | null | 'gone' {
+  const key = keyOfId(ydoc, sectionId);
+  const map = key === null ? undefined : sectionByKey(ydoc, key);
+  if (!(map instanceof Y.Map)) return 'gone';
+  return normEpigraph(map.get('epigraph'));
+}
+
+/** One status per epigraph record, newest last (as recorded). */
+export function epigraphStatuses(ydoc: Y.Doc, item: PlacedItem): EpigraphStatus[] {
+  const out: EpigraphStatus[] = [];
+  for (const p of item.placements ?? []) {
+    if (p.kind !== 'epigraph') continue;
+    const title = sectionTitle(ydoc, p.sectionId);
+    const now = epigraphNow(ydoc, p.sectionId);
+    if (now === 'gone' || title === null) out.push({ state: 'gone', placement: p, title: '' });
+    else out.push({ state: sameEpigraph(now, p.after) ? 'applies' : 'changed', placement: p, title });
+  }
+  return out;
+}
+
 /* ---- the item's records ---- */
 
 function itemOf(g: GeneratedBookData, list: PlacedList, id: string): PlacedItem | undefined {
@@ -238,6 +276,40 @@ function record<P extends ChapterTitlePlacement | BookTitlePlacement>(
   return setPlacements(ydoc, list, itemId, [...placementsOf(ydoc, list, itemId), p]) ? p : null;
 }
 
+/** Attach a saved epigraph to a chapter (model.ts setSectionEpigraph) and record what it replaced so it can be restored
+ *  or undone. Returns null when the chapter already holds the exact same epigraph. */
+export function attachEpigraphRecorded(ydoc: Y.Doc, sectionId: string, item: EpigraphItem): EpigraphPlacement | null {
+  const was = epigraphNow(ydoc, sectionId);
+  setSectionEpigraph(ydoc, sectionId, item); // refuses (WorkshopWriteError) a chapter no longer in the book
+  if (was === 'gone') return null;
+  const after = normEpigraph(item);
+  if (!after || sameEpigraph(was, after)) return null;
+  const rec: EpigraphPlacement = { kind: 'epigraph', sectionId, before: was, after };
+  return setPlacements(ydoc, 'epigraphs', item.id, [...placementsOf(ydoc, 'epigraphs', item.id), rec]) ? rec : null;
+}
+
+/** Undo an immediate epigraph attach or clear (only while the chapter still holds `after`). When `placement` is given,
+ *  removes that placement record from the saved epigraph item as well. */
+export function undoEpigraphWrite(
+  ydoc: Y.Doc,
+  sectionId: string,
+  before: SectionEpigraph | null,
+  after: SectionEpigraph | null,
+  itemId?: string,
+  placement?: EpigraphPlacement | null,
+): boolean {
+  if (ydoc.isDestroyed) return false;
+  const now = epigraphNow(ydoc, sectionId);
+  if (now === 'gone' || !sameEpigraph(now, after)) return false;
+  setSectionEpigraph(ydoc, sectionId, before);
+  if (itemId && placement) {
+    const cur = placementsOf(ydoc, 'epigraphs', itemId);
+    const kept = cur.filter((x) => !samePlacement(x, placement));
+    if (kept.length !== cur.length) setPlacements(ydoc, 'epigraphs', itemId, kept);
+  }
+  return true;
+}
+
 /* ---- taking back ---- */
 
 /** What one take-back wrote, held in memory for its Undo. */
@@ -251,6 +323,15 @@ export type TakeBack =
       placement: ChapterTitlePlacement | BookTitlePlacement;
       /** Each field written: what it held, what it holds now (null: not stored). */
       fields: { field: 'title' | 'subtitle'; before: string | null; after: string | null }[];
+      placementsBefore: Placement[];
+      placementsAfter: Placement[];
+    }
+  | {
+      kind: 'epigraph';
+      ydoc: Y.Doc;
+      list: 'epigraphs';
+      itemId: string;
+      placement: EpigraphPlacement;
       placementsBefore: Placement[];
       placementsAfter: Placement[];
     };
@@ -291,6 +372,20 @@ export function restoreTitle(ydoc: Y.Doc, list: 'chapters' | 'titles', itemId: s
   const kept = before.filter((x) => !samePlacement(x, p));
   setPlacements(ydoc, list, itemId, kept);
   return { kind: 'title', ydoc, list, itemId, placement: p, fields, placementsBefore: before, placementsAfter: kept };
+}
+
+/** Put back the previous epigraph (or clear it if the chapter had none) recorded by `p`. Throws TakeBackError when
+ *  the chapter no longer holds the attached epigraph. */
+export function restoreEpigraph(ydoc: Y.Doc, itemId: string, p: EpigraphPlacement): TakeBack {
+  const before = placementsOf(ydoc, 'epigraphs', itemId);
+  if (!before.some((x) => samePlacement(x, p))) throw new TakeBackError('noItem');
+  const now = epigraphNow(ydoc, p.sectionId);
+  if (now === 'gone') throw new TakeBackError('gone');
+  if (!sameEpigraph(now, p.after)) throw new TakeBackError('stale');
+  setSectionEpigraph(ydoc, p.sectionId, p.before);
+  const kept = before.filter((x) => !samePlacement(x, p));
+  setPlacements(ydoc, 'epigraphs', itemId, kept);
+  return { kind: 'epigraph', ydoc, list: 'epigraphs', itemId, placement: p, placementsBefore: before, placementsAfter: kept };
 }
 
 /** What a restore would write: the title, and the subtitle while it still reads as the apply left it. */
@@ -340,6 +435,10 @@ export function undoTakeBack(rec: TakeBack): boolean {
     const ch = chapterText(ydoc, rec.sectionId);
     if (typeof ch === 'string' || ch.text !== rec.after) return false;
     writeChapterText(ydoc, ch.key, rec.before);
+  } else if (rec.kind === 'epigraph') {
+    const now = epigraphNow(ydoc, rec.placement.sectionId);
+    if (now === 'gone' || !sameEpigraph(now, rec.placement.before)) return false;
+    setSectionEpigraph(ydoc, rec.placement.sectionId, rec.placement.after);
   } else {
     const now = titleNow(ydoc, rec.placement);
     if (now === 'gone' || rec.fields.some((f) => now[f.field] !== f.after)) return false;

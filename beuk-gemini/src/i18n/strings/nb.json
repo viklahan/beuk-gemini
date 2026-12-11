@@ -4,7 +4,7 @@
     "en": {
       "nb.open": "Notebook",
       "nb.title": "Notebook",
-      "nb.sub": "Research, ideas and scraps, kept with the book. They are notes for you: never exported, never counted as words.",
+      "nb.sub": "Research, ideas and scraps, kept with the book. They are notes for you: kept out of book exports and word counts, and only included when you export a Project archive.",
       "nb.new": "New note",
       "nb.search": "Find in notes",
       "nb.close": "Close",
@@ -39,7 +39,7 @@
     "es": {
       "nb.open": "Cuaderno",
       "nb.title": "Cuaderno",
-      "nb.sub": "Documentación, ideas y retazos, guardados con el libro. Son notas para ti: nunca se exportan ni cuentan como palabras.",
+      "nb.sub": "Documentación, ideas y retazos, guardados con el libro. Son notas para ti: quedan fuera de las exportaciones del libro y del recuento de palabras, y solo se incluyen al exportar un archivo de proyecto.",
       "nb.new": "Nueva nota",
       "nb.search": "Buscar en las notas",
       "nb.close": "Cerrar",
@@ -74,7 +74,7 @@
     "fr": {
       "nb.open": "Carnet",
       "nb.title": "Carnet",
-      "nb.sub": "Recherches, idées et bribes, gardées avec le livre. Ce sont des notes pour vous : jamais exportées, jamais comptées comme mots.",
+      "nb.sub": "Recherches, idées et bribes, gardées avec le livre. Ce sont des notes pour vous : absentes des exports du livre et du nombre de mots, et incluses uniquement lorsque vous exportez une archive de projet.",
       "nb.new": "Nouvelle note",
       "nb.search": "Chercher dans les notes",
       "nb.close": "Fermer",
@@ -109,7 +109,7 @@
     "de": {
       "nb.open": "Notizbuch",
       "nb.title": "Notizbuch",
-      "nb.sub": "Recherche, Ideen und Schnipsel, beim Buch aufbewahrt. Es sind Notizen für Sie: nie exportiert, nie als Wörter gezählt.",
+      "nb.sub": "Recherche, Ideen und Schnipsel, beim Buch aufbewahrt. Es sind Notizen für Sie: sie bleiben außerhalb von Buchexporten und Wortzahlen und sind nur enthalten, wenn Sie ein Projektarchiv exportieren.",
       "nb.new": "Neue Notiz",
       "nb.search": "In Notizen suchen",
       "nb.close": "Schließen",
@@ -144,7 +144,7 @@
     "it": {
       "nb.open": "Taccuino",
       "nb.title": "Taccuino",
-      "nb.sub": "Ricerche, idee e frammenti, tenuti con il libro. Sono note per te: mai esportate, mai contate come parole.",
+      "nb.sub": "Ricerche, idee e frammenti, tenuti con il libro. Sono note per te: restano esclusi dagli export del libro e dal conteggio parole, e sono inclusi solo quando esporti un archivio di progetto.",
       "nb.new": "Nuova nota",
       "nb.search": "Cerca nelle note",
       "nb.close": "Chiudi",
@@ -179,7 +179,7 @@
     "pt": {
       "nb.open": "Caderno",
       "nb.title": "Caderno",
-      "nb.sub": "Pesquisa, ideias e fragmentos, guardados com o livro. São notas para si: nunca exportadas, nunca contadas como palavras.",
+      "nb.sub": "Pesquisa, ideias e fragmentos, guardados com o livro. São notas para si: ficam fora das exportações do livro e da contagem de palavras, e só são incluídos ao exportar um arquivo de projeto.",
       "nb.new": "Nova nota",
       "nb.search": "Procurar nas notas",
       "nb.close": "Fechar",
@@ -214,7 +214,7 @@
     "nl": {
       "nb.open": "Notitieboek",
       "nb.title": "Notitieboek",
-      "nb.sub": "Onderzoek, ideeën en snippers, bewaard bij het boek. Het zijn notities voor jou: nooit geëxporteerd, nooit als woorden geteld.",
+      "nb.sub": "Onderzoek, ideeën en snippers, bewaard bij het boek. Het zijn notities voor jou: ze blijven buiten boekexports en woordentellingen, en gaan alleen mee wanneer je een projectarchief exporteert.",
       "nb.new": "Nieuwe notitie",
       "nb.search": "Zoeken in notities",
       "nb.close": "Sluiten",
@@ -249,7 +249,7 @@
     "pl": {
       "nb.open": "Notatnik",
       "nb.title": "Notatnik",
-      "nb.sub": "Materiały, pomysły i skrawki, przechowywane razem z książką. To notatki dla ciebie: nigdy nie trafiają do eksportu ani do liczby słów.",
+      "nb.sub": "Materiały, pomysły i skrawki, przechowywane razem z książką. To notatki dla ciebie: nie trafiają do eksportu książki ani do liczby słów, a są dołączane wyłącznie podczas eksportu archiwum projektu.",
       "nb.new": "Nowa notatka",
       "nb.search": "Szukaj w notatkach",
       "nb.close": "Zamknij",
@@ -284,7 +284,7 @@
     "ru": {
       "nb.open": "Записная книжка",
       "nb.title": "Записная книжка",
-      "nb.sub": "Материалы, идеи и обрывки, хранящиеся вместе с книгой. Это заметки для вас: они не попадают в экспорт и в подсчёт слов.",
+      "nb.sub": "Материалы, идеи и обрывки, хранящиеся вместе с книгой. Это заметки для вас: они не попадают в экспорт книги и подсчёт слов, а включаются только при экспорте архива проекта.",
       "nb.new": "Новая заметка",
       "nb.search": "Искать в заметках",
       "nb.close": "Закрыть",
@@ -319,7 +319,7 @@
     "tr": {
       "nb.open": "Defter",
       "nb.title": "Defter",
-      "nb.sub": "Araştırma, fikirler ve kırıntılar, kitapla birlikte saklanır. Bunlar sizin için notlardır: asla dışa aktarılmaz, sözcük olarak sayılmaz.",
+      "nb.sub": "Araştırma, fikirler ve kırıntılar, kitapla birlikte saklanır. Bunlar sizin için notlardır: kitap dışa aktarmalarına ve sözcük sayımına dahil edilmez, yalnızca Proje arşivi dışa aktarıldığında yer alır.",
       "nb.new": "Yeni not",
       "nb.search": "Notlarda ara",
       "nb.close": "Kapat",
@@ -354,7 +354,7 @@
     "ar": {
       "nb.open": "الدفتر",
       "nb.title": "الدفتر",
-      "nb.sub": "بحوث وأفكار وقصاصات، محفوظة مع الكتاب. إنها ملاحظات لك: لا تُصدَّر أبدًا ولا تُعدّ كلماتٍ.",
+      "nb.sub": "بحوث وأفكار وقصاصات، محفوظة مع الكتاب. إنها ملاحظات لك: تبقى خارج تصديرات الكتاب وعدد كلماته، ولا تُضمَّن إلا عند تصدير أرشيف المشروع.",
       "nb.new": "ملاحظة جديدة",
       "nb.search": "ابحث في الملاحظات",
       "nb.close": "إغلاق",
@@ -389,7 +389,7 @@
     "hi": {
       "nb.open": "नोटबुक",
       "nb.title": "नोटबुक",
-      "nb.sub": "रिसर्च, विचार और छोटे-मोटे टुकड़े, किताब के साथ रखे हुए। ये आपके लिए नोट्स हैं: कभी एक्सपोर्ट नहीं होते, कभी शब्दों में नहीं गिने जाते।",
+      "nb.sub": "रिसर्च, विचार और छोटे-मोटे टुकड़े, किताब के साथ रखे हुए। ये आपके लिए नोट्स हैं: किताब के एक्सपोर्ट और शब्द गिनती से बाहर रहते हैं, और केवल प्रोजेक्ट आर्काइव एक्सपोर्ट करने पर शामिल होते हैं।",
       "nb.new": "नया नोट",
       "nb.search": "नोट्स में खोजें",
       "nb.close": "बंद करें",
@@ -424,7 +424,7 @@
     "mr": {
       "nb.open": "नोटबुक",
       "nb.title": "नोटबुक",
-      "nb.sub": "संशोधन, कल्पना आणि सुटे तुकडे, पुस्तकासोबत ठेवलेले. या तुमच्यासाठी टिपा आहेत: कधीही एक्सपोर्ट होत नाहीत, कधीही शब्दांत मोजल्या जात नाहीत.",
+      "nb.sub": "संशोधन, कल्पना आणि सुटे तुकडे, पुस्तकासोबत ठेवलेले. या तुमच्यासाठी टिपा आहेत: त्या पुस्तकाच्या एक्सपोर्ट आणि शब्दमोजणीपासून दूर राहतात आणि फक्त प्रकल्प संग्रह एक्सपोर्ट करताना समाविष्ट होतात.",
       "nb.new": "नवी टीप",
       "nb.search": "टिपांमध्ये शोधा",
       "nb.close": "बंद करा",
@@ -459,7 +459,7 @@
     "ja": {
       "nb.open": "ノート",
       "nb.title": "ノート",
-      "nb.sub": "資料、アイデア、断片を本と一緒に保管します。あなたのためのメモなので、書き出されることも語数に数えられることもありません。",
+      "nb.sub": "資料、アイデア、断片を本と一緒に保管します。あなたのためのメモなので、書籍の書き出しや語数には含まれず、プロジェクトアーカイブを書き出すときにのみ含まれます。",
       "nb.new": "新しいメモ",
       "nb.search": "メモを検索",
       "nb.close": "閉じる",
@@ -494,7 +494,7 @@
     "zh-Hans": {
       "nb.open": "笔记本",
       "nb.title": "笔记本",
-      "nb.sub": "资料、想法和片段，与书一起保存。这些是写给你自己的笔记：不会被导出，也不计入字数。",
+      "nb.sub": "资料、想法和片段，与书一起保存。这些是写给你自己的笔记：不会进入书籍导出或字数统计，仅在导出项目归档时包含。",
       "nb.new": "新建笔记",
       "nb.search": "在笔记中查找",
       "nb.close": "关闭",

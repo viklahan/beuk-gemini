@@ -4,6 +4,30 @@ What changed, in the order writers met it. Every entry exists because
 someone asked, in so many words, for the book on their desk to be easier
 to make well.
 
+## 2026-12-10 — On-device dictation (Whisper Base fallback, opt-in and Punjabi / Assamese)
+
+- **Dictation without a browser speech service — or without sending your voice away.** Beuk 2.0 Studio on desktop
+  and tablet now includes an optional on-device speech engine (Whisper Base quantized, running inside your browser in
+  a Web Worker). Your browser's own `SpeechRecognition` remains the default when available.
+- **Explicit download, never automatic.** Zero model bytes are downloaded until you tap **Download** (~103 MB once
+  from Beuk on modern browsers, ~91 MB on Safari < 26 without WebGPU). After that, the model stays in its own browser
+  cache (`beuk-dictation-v1`) and works offline. Your voice never leaves your device.
+- **Per-device control.** Project Settings → *Beuk on this device* adds **Dictate on this device** (stored only in
+  this browser, never in the book) and **Remove speech model** to clear the cached model without touching anything
+  else. Hidden on phones (`<= 600px`).
+- **Punjabi (`pa`) and Assamese (`as`).** Both book languages are missing from browser `DICT_LANGS` but supported by
+  Whisper Base, so desktop and tablet writers can dictate in them via the on-device engine (after agreeing to the
+  download). Odia (`or`) is not in Whisper and continues to show the honest fallback notice.
+- **Security policy & hosting.** `Caddyfile` adds `'wasm-unsafe-eval'` to `script-src` (no JS `'unsafe-eval'`, no
+  `blob:` scripts, no `COOP`/`COEP`) and serves `/dictation-model/*` from a read-only `./dictation-model` volume
+  populated and SHA-256-verified by `studio/scripts/fetch-dictation-model.mjs`. The 18 new interface strings are
+  UNSIGNED drafts in 14 languages (`docs/strings-pending-signoff.md` §51).
+- **Not verified:** live microphone capture and real Whisper Base transcription accuracy/latency on Chrome, Firefox,
+  and Safari (desktop and iPad); WebGPU vs WASM throughput and memory usage on real hardware; a live Caddy container
+  serving `/dictation-model/*` under the enforced CSP with zero `/api/csp-report` events (automated Vitest and Node
+  server tests verified the VAD gate, language routing, CSP header pin, same-origin fetch guard, cache lifecycle,
+  consent dialog, settings, and `LocalSpeechRecognition` contract with stubbed audio and worker).
+
 ## 2026-12-09 — Beta readers: the book's Contents page, and a tap to any chapter
 
 - **A shared book opens on its Contents page**, in the book's own look, and every entry opens its chapter with a

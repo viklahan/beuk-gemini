@@ -312,8 +312,18 @@ body.zen .pane-fold { display: none; }
 .ms-editor p { margin: 0 0 .9em; }
 .ms-editor .ms-fndef::before { content: "[" attr(data-caret) attr(data-n) "]: "; color: var(--muted); }
 .ms-editor .ms-fnref { color: var(--accent); }
-/* BEUK:breaksshown — the mark of a line break the writer made (Shift+Enter): the backslash, shown dimmed; the page shows the break and no backslash */
-.ms-editor .ms-brmark { color: var(--muted); opacity: .6; }
+/* BEUK:breaksshown — Shift+Enter stores \\\n so every export preserves the forced line break, while visually hiding the backslash on the writing desk */
+.ms-editor .ms-brmark {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  vertical-align: top;
+  user-select: none;
+  pointer-events: none;
+}
 .ms-editor .ms-scene { text-align: center; color: var(--muted); margin: 0 0 .9em; letter-spacing: .3em; }
 .ms-editor .ms-image { margin: 0 0 .9em; padding: 10px 12px; border: 1px dashed var(--line-2); border-radius: 8px; color: var(--muted); font-size: .8em; }
 .ms-editor .ms-image figcaption { font-style: italic; }
@@ -323,6 +333,7 @@ body.zen .pane-fold { display: none; }
 .ms-editor .ms-container { margin: 0 0 .9em; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
 .ms-editor .ms-container[data-open*="center"] { text-align: center; }
 .ms-editor .ms-container[data-open*="right"] { text-align: end; }
+.ms-editor .ms-container[data-open^="::: note"] { padding: 8px 12px; border: 1px dashed var(--line-2); border-inline-start: 3px solid var(--accent-soft, var(--line-2)); border-radius: 6px; background: var(--panel-3); color: var(--muted); font-size: .92em; }
 .ms-editor .ms-raw {
   margin: 0 0 .9em; padding: 8px 10px; background: var(--panel-3); border-radius: 6px;
   font-family: var(--mono-font); font-size: .72em; line-height: 1.5; white-space: pre-wrap;

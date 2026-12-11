@@ -1,3 +1,6 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { spawn } from 'node:child_process';
 import { applyUpstreamKeepAlive } from './http-server.js';
 import type { Server } from 'node:http';
 import { buildApp } from './app.js';
@@ -135,6 +138,32 @@ setTimeout(trialTick, 90_000).unref();
 const server = applyUpstreamKeepAlive(
   app.listen(config.port, '0.0.0.0', () => {
     console.log(`beuk-api listening on http://0.0.0.0:${config.port} (timezone ${config.timeZone})`);
+    // On dev/sandbox cold starts, gitignored client/next/ may be absent even though studio/ is on disk.
+    // Never unpack studio/node_modules inside the workspace (keeps sandbox sync fast); build in /tmp instead.
+    const rootDir = process.cwd();
+    const studioDir = path.join(rootDir, 'studio');
+    const studioIndex = path.join(rootDir, 'client', 'next', 'index.html');
+    if (process.env.BEUK_AUTO_BUILD_STUDIO === '1' && !existsSync(studioIndex) && existsSync(path.join(studioDir, 'package.json'))) {
+      const cmd = existsSync(path.join(studioDir, 'node_modules'))
+        ? 'npm --prefix studio run build'
+        : [
+            'rm -rf /tmp/beuk-studio-build && mkdir -p /tmp/beuk-studio-build/client',
+            'for f in "$PWD"/*; do b=$(basename "$f"); [ "$b" != "studio" ] && [ "$b" != "client" ] && ln -s "$f" "/tmp/beuk-studio-build/$b"; done',
+            'for f in "$PWD"/client/*; do b=$(basename "$f"); [ "$b" != "next" ] && ln -s "$f" "/tmp/beuk-studio-build/client/$b"; done',
+            'cp -a "$PWD/studio" /tmp/beuk-studio-build/studio',
+            'npm --prefix /tmp/beuk-studio-build/studio ci --no-audit --no-fund --ignore-scripts',
+            'rm -rf /tmp/beuk-studio-build/studio/node_modules/onnxruntime-node /tmp/beuk-studio-build/studio/node_modules/@img /tmp/beuk-studio-build/studio/node_modules/sharp',
+            'npm --prefix /tmp/beuk-studio-build/studio run build',
+            'rm -rf "$PWD/client/next" && cp -a /tmp/beuk-studio-build/client/next "$PWD/client/next"',
+            'rm -rf /tmp/beuk-studio-build',
+          ].join(' && ');
+      console.log('[studio] client/next/index.html missing — building studio in background');
+      const child = spawn(cmd, { cwd: rootDir, shell: true, stdio: 'inherit' });
+      child.on('exit', (code) => {
+        console.log(`[studio] background build exited with code ${code ?? 'null'}`);
+      });
+      child.unref();
+    }
   }),
 );
 

@@ -1,8 +1,8 @@
 # Interface strings waiting for V's sign-off
 
-**Sections 1 to 13, 25 to 31, 37, 38 and 40 to 50 are not approved.** Every translation in them is a draft: it is not approved, has not been reviewed by a
+**Sections 1 to 13, 25 to 31, 37, 38 and 40 to 51 are not approved.** Every translation in them is a draft: it is not approved, has not been reviewed by a
 native speaker, and has not been signed off. V signs off every UI translation personally; until he does, each draft stays on this list.
-Sections 14 to 24, 32 to 36 and 39 are signed off: see "Signed off" below. Sections 25 to 31, 37, 38 and 40 to 50 are not: V's sign-off covers 14 to 24, 32 to 36 and 39 only. English text is the source; it is the only column that is final wording.
+Sections 14 to 24, 32 to 36 and 39 are signed off: see "Signed off" below. Sections 25 to 31, 37, 38 and 40 to 51 are not: V's sign-off covers 14 to 24, 32 to 36 and 39 only. English text is the source; it is the only column that is final wording.
 
 ## Signed off
 
@@ -22481,3 +22481,331 @@ English wording is for V to confirm; the 14 other languages are unapproved draft
 - **mr** मराठी: `Beuk मध्ये संपूर्ण पुस्तक पुन्हा उघडण्यासाठी बॅकअप उघडा वापरा आणि .beuk-backup.json फाइल निवडा.`
 - **ja** 日本語: `Beuk で本全体を開き直すには、「バックアップを開く」から .beuk-backup.json ファイルを選んでください。`
 - **zh-Hans** 简体中文: `要在 Beuk 中重新打开整本书，请使用“打开备份”并选择 .beuk-backup.json 文件。`
+
+## 51. On-device dictation (18 keys, 2026-12-10) — unapproved
+
+18 keys in `src/i18n/strings/dictlocal.json`: English source and 14 UNSIGNED drafts (not reviewed by native speakers; European Portuguese `pt`, formal/informal register matched to neighbouring `dict.*` strings, RTL Arabic placeholders kept byte for byte).
+
+### `dictlocal.dlTitle`
+
+- **en** (source): Download speech model for this device
+- **es** (UNSIGNED draft): Descargar modelo de voz para este dispositivo
+- **fr** (UNSIGNED draft): Télécharger le modèle vocal sur cet appareil
+- **de** (UNSIGNED draft): Sprachmodell für dieses Gerät herunterladen
+- **it** (UNSIGNED draft): Scarica il modello vocale per questo dispositivo
+- **pt** (UNSIGNED draft): Descarregar modelo de voz para este dispositivo
+- **nl** (UNSIGNED draft): Spraakmodel voor dit apparaat downloaden
+- **pl** (UNSIGNED draft): Pobierz model mowy na to urządzenie
+- **ru** (UNSIGNED draft): Загрузить речевую модель на это устройство
+- **tr** (UNSIGNED draft): Bu cihaz için konuşma modelini indir
+- **ar** (UNSIGNED draft): تنزيل نموذج الصوت على هذا الجهاز
+- **hi** (UNSIGNED draft): इस डिवाइस के लिए स्पीच मॉडल डाउनलोड करें
+- **mr** (UNSIGNED draft): या डिव्हाइससाठी स्पीच मॉडेल डाउनलोड करा
+- **ja** (UNSIGNED draft): この端末用に音声モデルをダウンロード
+- **zh-Hans** (UNSIGNED draft): 为此设备下载语音模型
+
+### `dictlocal.dlReasonFallback`
+
+- **en** (source): This browser doesn't have built-in speech recognition. You can dictate on this device instead using an open speech model.
+- **es** (UNSIGNED draft): Este navegador no tiene reconocimiento de voz integrado. Puedes dictar en este dispositivo con un modelo de voz abierto.
+- **fr** (UNSIGNED draft): Ce navigateur ne dispose pas de reconnaissance vocale intégrée. Vous pouvez dicter sur cet appareil grâce à un modèle vocal ouvert.
+- **de** (UNSIGNED draft): Dieser Browser bietet keine eingebaute Spracherkennung. Sie können stattdessen mit einem offenen Sprachmodell direkt auf diesem Gerät diktieren.
+- **it** (UNSIGNED draft): Questo browser non dispone di riconoscimento vocale integrato. Puoi dettare su questo dispositivo usando un modello vocale aperto.
+- **pt** (UNSIGNED draft): Este navegador não tem reconhecimento de voz integrado. Podes ditar neste dispositivo com um modelo de voz aberto.
+- **nl** (UNSIGNED draft): Deze browser heeft geen ingebouwde spraakherkenning. U kunt in plaats daarvan op dit apparaat dicteren met een open spraakmodel.
+- **pl** (UNSIGNED draft): Ta przeglądarka nie ma wbudowanego rozpoznawania mowy. Możesz dyktować na tym urządzeniu za pomocą otwartego modelu mowy.
+- **ru** (UNSIGNED draft): В этом браузере нет встроенного распознавания речи. Вы можете диктовать на этом устройстве с помощью открытой речевой модели.
+- **tr** (UNSIGNED draft): Bu tarayıcıda yerleşik konuşma tanıma yok. Bunun yerine açık bir konuşma modeliyle bu cihazda dikte edebilirsiniz.
+- **ar** (UNSIGNED draft): لا يوفّر هذا المتصفح التعرّف على الصوت مدمجاً. يمكنك الإملاء على هذا الجهاز بدلاً من ذلك باستخدام نموذج صوت مفتوح.
+- **hi** (UNSIGNED draft): इस ब्राउज़र में अंतर्निहित वाक् पहचान नहीं है। आप एक खुले स्पीच मॉडल के साथ इसी डिवाइस पर बोलकर लिख सकते हैं।
+- **mr** (UNSIGNED draft): या ब्राउझरमध्ये अंगभूत वाक् ओळख नाही. तुम्ही खुल्या स्पीच मॉडेलसह याच डिव्हाइसवर बोलून लिहू शकता.
+- **ja** (UNSIGNED draft): このブラウザーには音声認識が組み込まれていません。代わりにオープンな音声モデルを使って、この端末上で音声入力できます。
+- **zh-Hans** (UNSIGNED draft): 此浏览器没有内置语音识别。你可以改用开放的语音模型在这台设备上听写。
+
+### `dictlocal.dlReasonOptIn`
+
+- **en** (source): You chose to dictate on this device. Download the speech model once to transcribe locally.
+- **es** (UNSIGNED draft): Elegiste dictar en este dispositivo. Descarga el modelo de voz una sola vez para transcribir localmente.
+- **fr** (UNSIGNED draft): Vous avez choisi de dicter sur cet appareil. Téléchargez le modèle vocal une seule fois pour transcrire localement.
+- **de** (UNSIGNED draft): Sie haben das Diktieren auf diesem Gerät gewählt. Laden Sie das Sprachmodell einmalig herunter, um lokal zu transkribieren.
+- **it** (UNSIGNED draft): Hai scelto di dettare su questo dispositivo. Scarica il modello vocale una sola volta per trascrivere in locale.
+- **pt** (UNSIGNED draft): Escolheste ditar neste dispositivo. Descarrega o modelo de voz uma única vez para transcrever localmente.
+- **nl** (UNSIGNED draft): U hebt ervoor gekozen op dit apparaat te dicteren. Download het spraakmodel eenmalig om lokaal te transcriberen.
+- **pl** (UNSIGNED draft): Wybrano dyktowanie na tym urządzeniu. Pobierz model mowy raz, aby transkrybować lokalnie.
+- **ru** (UNSIGNED draft): Вы выбрали диктовку на этом устройстве. Загрузите речевую модель один раз для локальной расшифровки.
+- **tr** (UNSIGNED draft): Bu cihazda dikte etmeyi seçtiniz. Yerel olarak yazıya dökmek için konuşma modelini bir kez indirin.
+- **ar** (UNSIGNED draft): اخترت الإملاء على هذا الجهاز. نزّل نموذج الصوت مرة واحدة للتحويل محلياً.
+- **hi** (UNSIGNED draft): आपने इसी डिवाइस पर बोलकर लिखना चुना है। स्थानीय रूप से लिखने के लिए स्पीच मॉडल एक बार डाउनलोड करें।
+- **mr** (UNSIGNED draft): तुम्ही याच डिव्हाइसवर बोलून लिहिणे निवडले आहे. स्थानिक पातळीवर लिहिण्यासाठी स्पीच मॉडेल एकदा डाउनलोड करा.
+- **ja** (UNSIGNED draft): この端末での音声入力を選択しました。ローカルで文字起こしするために音声モデルを一度だけダウンロードしてください。
+- **zh-Hans** (UNSIGNED draft): 你选择了在这台设备上听写。只需下载一次语音模型即可本地转写。
+
+### `dictlocal.dlReasonLang`
+
+- **en** (source): This browser has no dictation voice for this language, so Beuk can listen on this device instead.
+- **es** (UNSIGNED draft): Este navegador no tiene voz de dictado para este idioma, así que Beuk puede escuchar en este dispositivo.
+- **fr** (UNSIGNED draft): Ce navigateur n'a pas de voix de dictée pour cette langue : Beuk peut écouter sur cet appareil à la place.
+- **de** (UNSIGNED draft): Dieser Browser hat keine Diktierstimme für diese Sprache — Beuk kann stattdessen auf diesem Gerät zuhören.
+- **it** (UNSIGNED draft): Questo browser non ha una voce di dettatura per questa lingua: Beuk può ascoltare su questo dispositivo.
+- **pt** (UNSIGNED draft): Este navegador não tem voz de ditado para este idioma, por isso o Beuk pode ouvir neste dispositivo.
+- **nl** (UNSIGNED draft): Deze browser heeft geen dicteerstem voor deze taal; Beuk kan in plaats daarvan op dit apparaat meeluisteren.
+- **pl** (UNSIGNED draft): Ta przeglądarka nie ma głosu dyktowania dla tego języka — Beuk może zamiast tego słuchać na tym urządzeniu.
+- **ru** (UNSIGNED draft): В этом браузере нет голоса диктовки для этого языка — Beuk может распознавать речь прямо на этом устройстве.
+- **tr** (UNSIGNED draft): Bu tarayıcıda bu dil için dikte sesi yok; Beuk bunun yerine bu cihazda dinleyebilir.
+- **ar** (UNSIGNED draft): لا يملك هذا المتصفح صوت إملاء لهذه اللغة، لذا يمكن لـ Beuk الاستماع على هذا الجهاز بدلاً منه.
+- **hi** (UNSIGNED draft): इस ब्राउज़र में इस भाषा के लिए बोलकर लिखने की सुविधा नहीं है, इसलिए Beuk इसी डिवाइस पर सुन सकता है।
+- **mr** (UNSIGNED draft): या ब्राउझरमध्ये या भाषेसाठी बोलून लिहिण्याची सुविधा नाही, म्हणून Beuk याच डिव्हाइसवर ऐकू शकते.
+- **ja** (UNSIGNED draft): このブラウザーはこの言語の音声入力に対応していないため、代わりに Beuk がこの端末上で聞き取れます。
+- **zh-Hans** (UNSIGNED draft): 此浏览器不支持该语言的听写语音，Beuk 可以改在这台设备上为你收听。
+
+### `dictlocal.dlBody`
+
+- **en** (source): This is a one-time download of about {mb} MB from Beuk. Once saved in this browser, dictation works offline without downloading again.
+- **es** (UNSIGNED draft): Es una descarga única de unos {mb} MB desde Beuk. Una vez guardado en este navegador, el dictado funciona sin conexión y sin volver a descargarlo.
+- **fr** (UNSIGNED draft): Il s'agit d'un téléchargement unique d'environ {mb} Mo depuis Beuk. Une fois enregistré dans ce navigateur, la dictée fonctionne hors ligne sans nouveau téléchargement.
+- **de** (UNSIGNED draft): Dies ist ein einmaliger Download von etwa {mb} MB von Beuk. Einmal im Browser gespeichert, funktioniert das Diktieren offline ohne erneutes Herunterladen.
+- **it** (UNSIGNED draft): È un download unico di circa {mb} MB da Beuk. Una volta salvato in questo browser, la dettatura funziona offline senza scaricarlo di nuovo.
+- **pt** (UNSIGNED draft): Trata-se de uma transferência única de cerca de {mb} MB a partir do Beuk. Depois de guardado neste navegador, o ditado funciona offline sem voltar a descarregar.
+- **nl** (UNSIGNED draft): Dit is een eenmalige download van ongeveer {mb} MB vanaf Beuk. Eenmaal opgeslagen in deze browser werkt dicteren offline zonder opnieuw te downloaden.
+- **pl** (UNSIGNED draft): To jednorazowe pobranie około {mb} MB z Beuk. Po zapisaniu w tej przeglądarce dyktowanie działa offline bez ponownego pobierania.
+- **ru** (UNSIGNED draft): Это разовая загрузка около {mb} МБ с сервера Beuk. После сохранения в браузере диктовка работает офлайн без повторной загрузки.
+- **tr** (UNSIGNED draft): Bu, Beuk'tan yaklaşık {mb} MB boyutunda tek seferlik bir indirmedir. Bu tarayıcıya kaydedildikten sonra dikte yeniden indirilmeden çevrimdışı çalışır.
+- **ar** (UNSIGNED draft): هذا تنزيل لمرة واحدة بحجم نحو {mb} ميغابايت من Beuk. بعد حفظه في هذا المتصفح، يعمل الإملاء دون اتصال ودون إعادة تنزيل.
+- **hi** (UNSIGNED draft): यह Beuk से लगभग {mb} MB का एक बार का डाउनलोड है। इस ब्राउज़र में सहेजे जाने के बाद, बोलकर लिखना बिना दोबारा डाउनलोड किए ऑफ़लाइन काम करता है।
+- **mr** (UNSIGNED draft): हे Beuk कडून सुमारे {mb} MB चे एकदाच होणारे डाउनलोड आहे. या ब्राउझरमध्ये जतन झाल्यावर पुन्हा डाउनलोड न करता ऑफलाइन बोलून लिहिता येते.
+- **ja** (UNSIGNED draft): Beuk から約 {mb} MB を一度だけダウンロードします。このブラウザーに保存されると、再ダウンロードなしでオフラインでも音声入力できます。
+- **zh-Hans** (UNSIGNED draft): 这是从 Beuk 进行的一次性下载，约 {mb} MB。保存到此浏览器后，听写即可离线使用，无需再次下载。
+
+### `dictlocal.privacy`
+
+- **en** (source): Dictation runs on this device. Your voice is never sent to Beuk or any other server.
+- **es** (UNSIGNED draft): El dictado se ejecuta en este dispositivo. Tu voz nunca se envía a Beuk ni a ningún otro servidor.
+- **fr** (UNSIGNED draft): La dictée s'exécute sur cet appareil. Votre voix n'est jamais envoyée à Beuk ni à aucun autre serveur.
+- **de** (UNSIGNED draft): Das Diktieren läuft auf diesem Gerät. Ihre Stimme wird niemals an Beuk oder einen anderen Server gesendet.
+- **it** (UNSIGNED draft): La dettatura gira su questo dispositivo. La tua voce non viene mai inviata a Beuk né ad altri server.
+- **pt** (UNSIGNED draft): O ditado corre neste dispositivo. A tua voz nunca é enviada para o Beuk nem para qualquer outro servidor.
+- **nl** (UNSIGNED draft): Dicteren draait op dit apparaat. Uw stem wordt nooit naar Beuk of een andere server verzonden.
+- **pl** (UNSIGNED draft): Dyktowanie działa na tym urządzeniu. Twój głos nigdy nie jest wysyłany do Beuk ani na żaden inny serwer.
+- **ru** (UNSIGNED draft): Диктовка работает на этом устройстве. Ваш голос никогда не отправляется в Beuk или на какой-либо другой сервер.
+- **tr** (UNSIGNED draft): Dikte bu cihazda çalışır. Sesiniz asla Beuk'a veya başka bir sunucuya gönderilmez.
+- **ar** (UNSIGNED draft): يعمل الإملاء على هذا الجهاز. لا يُرسل صوتك أبداً إلى Beuk أو أي خادم آخر.
+- **hi** (UNSIGNED draft): बोलकर लिखना इसी डिवाइस पर चलता है। आपकी आवाज़ कभी Beuk या किसी अन्य सर्वर को नहीं भेजी जाती।
+- **mr** (UNSIGNED draft): बोलून लिहिणे याच डिव्हाइसवर चालते. तुमचा आवाज कधीही Beuk किंवा इतर कोणत्याही सर्व्हरवर पाठवला जात नाही.
+- **ja** (UNSIGNED draft): 音声入力はこの端末上で行われます。音声が Beuk や他のサーバーに送信されることはありません。
+- **zh-Hans** (UNSIGNED draft): 听写在这台设备上本地运行。你的声音绝不会发送到 Beuk 或任何其他服务器。
+
+### `dictlocal.download`
+
+- **en** (source): Download ({mb} MB)
+- **es** (UNSIGNED draft): Descargar ({mb} MB)
+- **fr** (UNSIGNED draft): Télécharger ({mb} Mo)
+- **de** (UNSIGNED draft): Herunterladen ({mb} MB)
+- **it** (UNSIGNED draft): Scarica ({mb} MB)
+- **pt** (UNSIGNED draft): Descarregar ({mb} MB)
+- **nl** (UNSIGNED draft): Downloaden ({mb} MB)
+- **pl** (UNSIGNED draft): Pobierz ({mb} MB)
+- **ru** (UNSIGNED draft): Загрузить ({mb} МБ)
+- **tr** (UNSIGNED draft): İndir ({mb} MB)
+- **ar** (UNSIGNED draft): تنزيل ({mb} ميغابايت)
+- **hi** (UNSIGNED draft): डाउनलोड करें ({mb} MB)
+- **mr** (UNSIGNED draft): डाउनलोड करा ({mb} MB)
+- **ja** (UNSIGNED draft): ダウンロード（{mb} MB）
+- **zh-Hans** (UNSIGNED draft): 下载（{mb} MB）
+
+### `dictlocal.retry`
+
+- **en** (source): Try again
+- **es** (UNSIGNED draft): Volver a intentarlo
+- **fr** (UNSIGNED draft): Réessayer
+- **de** (UNSIGNED draft): Erneut versuchen
+- **it** (UNSIGNED draft): Riprova
+- **pt** (UNSIGNED draft): Tentar novamente
+- **nl** (UNSIGNED draft): Opnieuw proberen
+- **pl** (UNSIGNED draft): Spróbuj ponownie
+- **ru** (UNSIGNED draft): Повторить
+- **tr** (UNSIGNED draft): Tekrar dene
+- **ar** (UNSIGNED draft): حاول مجدداً
+- **hi** (UNSIGNED draft): फिर से कोशिश करें
+- **mr** (UNSIGNED draft): पुन्हा प्रयत्न करा
+- **ja** (UNSIGNED draft): 再試行
+- **zh-Hans** (UNSIGNED draft): 重试
+
+### `dictlocal.cancel`
+
+- **en** (source): Cancel
+- **es** (UNSIGNED draft): Cancelar
+- **fr** (UNSIGNED draft): Annuler
+- **de** (UNSIGNED draft): Abbrechen
+- **it** (UNSIGNED draft): Annulla
+- **pt** (UNSIGNED draft): Cancelar
+- **nl** (UNSIGNED draft): Annuleren
+- **pl** (UNSIGNED draft): Anuluj
+- **ru** (UNSIGNED draft): Отмена
+- **tr** (UNSIGNED draft): İptal
+- **ar** (UNSIGNED draft): إلغاء
+- **hi** (UNSIGNED draft): रद्द करें
+- **mr** (UNSIGNED draft): रद्द करा
+- **ja** (UNSIGNED draft): キャンセル
+- **zh-Hans** (UNSIGNED draft): 取消
+
+### `dictlocal.dlProgress`
+
+- **en** (source): Downloading… {pct}%
+- **es** (UNSIGNED draft): Descargando… {pct}%
+- **fr** (UNSIGNED draft): Téléchargement… {pct} %
+- **de** (UNSIGNED draft): Wird heruntergeladen… {pct} %
+- **it** (UNSIGNED draft): Download… {pct}%
+- **pt** (UNSIGNED draft): A descarregar… {pct}%
+- **nl** (UNSIGNED draft): Downloaden… {pct}%
+- **pl** (UNSIGNED draft): Pobieranie… {pct}%
+- **ru** (UNSIGNED draft): Загрузка… {pct}%
+- **tr** (UNSIGNED draft): İndiriliyor… %{pct}
+- **ar** (UNSIGNED draft): جارٍ التنزيل… {pct}%
+- **hi** (UNSIGNED draft): डाउनलोड हो रहा है… {pct}%
+- **mr** (UNSIGNED draft): डाउनलोड होत आहे… {pct}%
+- **ja** (UNSIGNED draft): ダウンロード中… {pct}%
+- **zh-Hans** (UNSIGNED draft): 正在下载… {pct}%
+
+### `dictlocal.dlSize`
+
+- **en** (source): About {mb} MB
+- **es** (UNSIGNED draft): Unos {mb} MB
+- **fr** (UNSIGNED draft): Environ {mb} Mo
+- **de** (UNSIGNED draft): Etwa {mb} MB
+- **it** (UNSIGNED draft): Circa {mb} MB
+- **pt** (UNSIGNED draft): Cerca de {mb} MB
+- **nl** (UNSIGNED draft): Ongeveer {mb} MB
+- **pl** (UNSIGNED draft): Około {mb} MB
+- **ru** (UNSIGNED draft): Около {mb} МБ
+- **tr** (UNSIGNED draft): Yaklaşık {mb} MB
+- **ar** (UNSIGNED draft): نحو {mb} ميغابايت
+- **hi** (UNSIGNED draft): लगभग {mb} MB
+- **mr** (UNSIGNED draft): सुमारे {mb} MB
+- **ja** (UNSIGNED draft): 約 {mb} MB
+- **zh-Hans** (UNSIGNED draft): 约 {mb} MB
+
+### `dictlocal.dlError`
+
+- **en** (source): The speech model could not be downloaded. Check your connection and free space, then try again.
+- **es** (UNSIGNED draft): No se pudo descargar el modelo de voz. Comprueba tu conexión y el espacio libre, y vuelve a intentarlo.
+- **fr** (UNSIGNED draft): Impossible de télécharger le modèle vocal. Vérifiez votre connexion et l'espace disponible, puis réessayez.
+- **de** (UNSIGNED draft): Das Sprachmodell konnte nicht heruntergeladen werden. Prüfen Sie Ihre Verbindung und den freien Speicherplatz und versuchen Sie es erneut.
+- **it** (UNSIGNED draft): Impossibile scaricare il modello vocale. Controlla la connessione e lo spazio disponibile, poi riprova.
+- **pt** (UNSIGNED draft): Não foi possível descarregar o modelo de voz. Verifica a tua ligação e o espaço livre e tenta novamente.
+- **nl** (UNSIGNED draft): Het spraakmodel kon niet worden gedownload. Controleer uw verbinding en vrije schijfruimte en probeer het opnieuw.
+- **pl** (UNSIGNED draft): Nie udało się pobrać modelu mowy. Sprawdź połączenie oraz wolne miejsce i spróbuj ponownie.
+- **ru** (UNSIGNED draft): Не удалось загрузить речевую модель. Проверьте соединение и свободное место и попробуйте снова.
+- **tr** (UNSIGNED draft): Konuşma modeli indirilemedi. Bağlantınızı ve boş alanı kontrol edip tekrar deneyin.
+- **ar** (UNSIGNED draft): تعذّر تنزيل نموذج الصوت. تحقّق من اتصالك والمساحة المتاحة ثم حاول مجدداً.
+- **hi** (UNSIGNED draft): स्पीच मॉडल डाउनलोड नहीं हो सका। अपना कनेक्शन और खाली जगह जांचें, फिर दोबारा कोशिश करें।
+- **mr** (UNSIGNED draft): स्पीच मॉडेल डाउनलोड होऊ शकले नाही. तुमचे कनेक्शन आणि मोकळी जागा तपासा, नंतर पुन्हा प्रयत्न करा.
+- **ja** (UNSIGNED draft): 音声モデルをダウンロードできませんでした。接続と空き容量を確認して、もう一度お試しください。
+- **zh-Hans** (UNSIGNED draft): 无法下载语音模型。请检查网络连接和可用空间后再试。
+
+### `dictlocal.settingLabel`
+
+- **en** (source): Dictate on this device
+- **es** (UNSIGNED draft): Dictar en este dispositivo
+- **fr** (UNSIGNED draft): Dicter sur cet appareil
+- **de** (UNSIGNED draft): Auf diesem Gerät diktieren
+- **it** (UNSIGNED draft): Detta su questo dispositivo
+- **pt** (UNSIGNED draft): Ditar neste dispositivo
+- **nl** (UNSIGNED draft): Op dit apparaat dicteren
+- **pl** (UNSIGNED draft): Dyktuj na tym urządzeniu
+- **ru** (UNSIGNED draft): Диктовать на этом устройстве
+- **tr** (UNSIGNED draft): Bu cihazda dikte et
+- **ar** (UNSIGNED draft): الإملاء على هذا الجهاز
+- **hi** (UNSIGNED draft): इसी डिवाइस पर बोलकर लिखें
+- **mr** (UNSIGNED draft): याच डिव्हाइसवर बोलून लिहा
+- **ja** (UNSIGNED draft): この端末で音声入力する
+- **zh-Hans** (UNSIGNED draft): 在这台设备上听写
+
+### `dictlocal.settingDesc`
+
+- **en** (source): Use the on-device speech model (about {mb} MB, downloaded once) instead of your browser's speech service. Stored on this device only, never in the book.
+- **es** (UNSIGNED draft): Usa el modelo de voz local (unos {mb} MB, descarga única) en lugar del servicio de voz de tu navegador. Solo se guarda en este dispositivo, nunca en el libro.
+- **fr** (UNSIGNED draft): Utiliser le modèle vocal local (environ {mb} Mo, téléchargé une fois) au lieu du service vocal du navigateur. Enregistré sur cet appareil uniquement, jamais dans le livre.
+- **de** (UNSIGNED draft): Das lokale Sprachmodell (etwa {mb} MB, einmaliger Download) statt des Sprachdienstes Ihres Browsers verwenden. Nur auf diesem Gerät gespeichert, nie im Buch.
+- **it** (UNSIGNED draft): Usa il modello vocale locale (circa {mb} MB, scaricato una volta) al posto del servizio vocale del browser. Salvato solo su questo dispositivo, mai nel libro.
+- **pt** (UNSIGNED draft): Usar o modelo de voz local (cerca de {mb} MB, descarregado uma vez) em vez do serviço de voz do navegador. Guardado apenas neste dispositivo, nunca no livro.
+- **nl** (UNSIGNED draft): Gebruik het lokale spraakmodel (ongeveer {mb} MB, eenmalig gedownload) in plaats van de spraakdienst van uw browser. Alleen op dit apparaat opgeslagen, nooit in het boek.
+- **pl** (UNSIGNED draft): Używaj lokalnego modelu mowy (około {mb} MB, pobierany raz) zamiast usługi mowy przeglądarki. Zapisywane tylko na tym urządzeniu, nigdy w książce.
+- **ru** (UNSIGNED draft): Использовать локальную речевую модель (около {mb} МБ, загружается один раз) вместо речевой службы браузера. Хранится только на этом устройстве, никогда не попадает в книгу.
+- **tr** (UNSIGNED draft): Tarayıcınızın konuşma hizmeti yerine cihaz içi konuşma modelini (yaklaşık {mb} MB, bir kez indirilir) kullanın. Yalnızca bu cihazda saklanır, asla kitapta saklanmaz.
+- **ar** (UNSIGNED draft): استخدم نموذج الصوت المحلي (نحو {mb} ميغابايت، يُنزّل مرة واحدة) بدلاً من خدمة الصوت في المتصفح. يُحفظ على هذا الجهاز فقط، ولا يُحفظ في الكتاب أبداً.
+- **hi** (UNSIGNED draft): ब्राउज़र की वाक् सेवा के बजाय इसी डिवाइस का स्पीच मॉडल (लगभग {mb} MB, एक बार डाउनलोड) उपयोग करें। केवल इस डिवाइस पर सहेजा जाता है, किताब में कभी नहीं।
+- **mr** (UNSIGNED draft): ब्राउझरच्या वाक् सेवेऐवजी डिव्हाइसवरील स्पीच मॉडेल (सुमारे {mb} MB, एकदा डाउनलोड) वापरा. फक्त या डिव्हाइसवर जतन होते, पुस्तकात कधीच नाही.
+- **ja** (UNSIGNED draft): ブラウザーの音声サービスの代わりに、端末内の音声モデル（約 {mb} MB、一度だけダウンロード）を使います。この端末にのみ保存され、書籍には保存されません。
+- **zh-Hans** (UNSIGNED draft): 使用本地语音模型（约 {mb} MB，仅下载一次），代替浏览器的语音服务。仅保存在此设备，绝不写入书稿。
+
+### `dictlocal.modelReady`
+
+- **en** (source): Speech model saved on this device (~{mb} MB).
+- **es** (UNSIGNED draft): Modelo de voz guardado en este dispositivo (~{mb} MB).
+- **fr** (UNSIGNED draft): Modèle vocal enregistré sur cet appareil (~{mb} Mo).
+- **de** (UNSIGNED draft): Sprachmodell auf diesem Gerät gespeichert (~{mb} MB).
+- **it** (UNSIGNED draft): Modello vocale salvato su questo dispositivo (~{mb} MB).
+- **pt** (UNSIGNED draft): Modelo de voz guardado neste dispositivo (~{mb} MB).
+- **nl** (UNSIGNED draft): Spraakmodel opgeslagen op dit apparaat (~{mb} MB).
+- **pl** (UNSIGNED draft): Model mowy zapisany na tym urządzeniu (~{mb} MB).
+- **ru** (UNSIGNED draft): Речевая модель сохранена на этом устройстве (~{mb} МБ).
+- **tr** (UNSIGNED draft): Konuşma modeli bu cihaza kaydedildi (~{mb} MB).
+- **ar** (UNSIGNED draft): نموذج الصوت محفوظ على هذا الجهاز (~{mb} ميغابايت).
+- **hi** (UNSIGNED draft): स्पीच मॉडल इस डिवाइस पर सहेजा गया है (~{mb} MB)।
+- **mr** (UNSIGNED draft): स्पीच मॉडेल या डिव्हाइसवर जतन आहे (~{mb} MB).
+- **ja** (UNSIGNED draft): 音声モデルはこの端末に保存されています（約 {mb} MB）。
+- **zh-Hans** (UNSIGNED draft): 语音模型已保存在此设备（约 {mb} MB）。
+
+### `dictlocal.removeModel`
+
+- **en** (source): Remove speech model
+- **es** (UNSIGNED draft): Eliminar modelo de voz
+- **fr** (UNSIGNED draft): Supprimer le modèle vocal
+- **de** (UNSIGNED draft): Sprachmodell entfernen
+- **it** (UNSIGNED draft): Rimuovi modello vocale
+- **pt** (UNSIGNED draft): Remover modelo de voz
+- **nl** (UNSIGNED draft): Spraakmodel verwijderen
+- **pl** (UNSIGNED draft): Usuń model mowy
+- **ru** (UNSIGNED draft): Удалить речевую модель
+- **tr** (UNSIGNED draft): Konuşma modelini kaldır
+- **ar** (UNSIGNED draft): إزالة نموذج الصوت
+- **hi** (UNSIGNED draft): स्पीच मॉडल हटाएं
+- **mr** (UNSIGNED draft): स्पीच मॉडेल काढा
+- **ja** (UNSIGNED draft): 音声モデルを削除
+- **zh-Hans** (UNSIGNED draft): 移除语音模型
+
+### `dictlocal.removedToast`
+
+- **en** (source): Speech model removed from this device.
+- **es** (UNSIGNED draft): Modelo de voz eliminado de este dispositivo.
+- **fr** (UNSIGNED draft): Modèle vocal supprimé de cet appareil.
+- **de** (UNSIGNED draft): Sprachmodell von diesem Gerät entfernt.
+- **it** (UNSIGNED draft): Modello vocale rimosso da questo dispositivo.
+- **pt** (UNSIGNED draft): Modelo de voz removido deste dispositivo.
+- **nl** (UNSIGNED draft): Spraakmodel van dit apparaat verwijderd.
+- **pl** (UNSIGNED draft): Usunięto model mowy z tego urządzenia.
+- **ru** (UNSIGNED draft): Речевая модель удалена с этого устройства.
+- **tr** (UNSIGNED draft): Konuşma modeli bu cihazdan kaldırıldı.
+- **ar** (UNSIGNED draft): أُزيل نموذج الصوت من هذا الجهاز.
+- **hi** (UNSIGNED draft): इस डिवाइस से स्पीच मॉडल हटा दिया गया।
+- **mr** (UNSIGNED draft): या डिव्हाइसवरून स्पीच मॉडेल काढले.
+- **ja** (UNSIGNED draft): この端末から音声モデルを削除しました。
+- **zh-Hans** (UNSIGNED draft): 已从此设备移除语音模型。
+
+### `dictlocal.slowNotice`
+
+- **en** (source): On-device dictation is taking a while on this machine. Pause briefly between sentences to let it catch up.
+- **es** (UNSIGNED draft): El dictado en este dispositivo está tardando un poco. Haz una breve pausa entre frases para darle tiempo.
+- **fr** (UNSIGNED draft): La dictée sur cet appareil prend un peu de temps. Marquez une courte pause entre vos phrases pour le laisser suivre.
+- **de** (UNSIGNED draft): Das lokale Diktieren dauert auf diesem Gerät etwas länger. Machen Sie zwischen Sätzen eine kurze Pause.
+- **it** (UNSIGNED draft): La dettatura su questo dispositivo richiede un po' di tempo. Fai una breve pausa tra le frasi.
+- **pt** (UNSIGNED draft): O ditado neste dispositivo está a demorar um pouco. Faz uma breve pausa entre frases para acompanhar.
+- **nl** (UNSIGNED draft): Lokaal dicteren duurt even op dit apparaat. Pauzeer kort tussen zinnen om het bij te laten blijven.
+- **pl** (UNSIGNED draft): Lokalne dyktowanie działa wolniej na tym urządzeniu. Rób krótkie przerwy między zdaniami.
+- **ru** (UNSIGNED draft): Локальная диктовка на этом устройстве работает медленно. Делайте короткие паузы между фразами.
+- **tr** (UNSIGNED draft): Cihaz içi dikte bu bilgisayarda biraz zaman alıyor. Yetişebilmesi için cümleler arasında kısa duraklamalar yapın.
+- **ar** (UNSIGNED draft): يستغرق الإملاء على هذا الجهاز بعض الوقت. توقّف قليلاً بين الجمل ليتمكّن من المتابعة.
+- **hi** (UNSIGNED draft): इस मशीन पर डिवाइस में बोलकर लिखना थोड़ा समय ले रहा है। वाक्यों के बीच थोड़ा रुकें।
+- **mr** (UNSIGNED draft): या मशीनवर डिव्हाइसमधील बोलून लिहिण्याला थोडा वेळ लागत आहे. वाक्यांदरम्यान थोडा विराम घ्या.
+- **ja** (UNSIGNED draft): この端末での音声入力に時間がかかっています。文と文の間で少し間を置いてください。
+- **zh-Hans** (UNSIGNED draft): 本地听写在这台设备上速度较慢。请在句间稍作停顿以便跟上。

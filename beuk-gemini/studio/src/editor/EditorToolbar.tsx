@@ -12,6 +12,7 @@ import { isMac } from '../findreplace/state';
 import { activeEditor } from './active';
 import { applyTextEdit, editorText, textArea } from './insert';
 import { ImageDialog } from '../pictures/ImageDialog';
+import { InsertSignatureDialog } from '../signatures/InsertSignatureDialog';
 import { IMG_AUTO_REFUSED } from '../pictures/scene';
 import { PoemButton, type Poem } from './PoemMode';
 import { CharPaletteButton } from './CharPalette';
@@ -135,7 +136,7 @@ type Props = {
   /** Optional ref filled with the toolbar's tool runner so SelectionToolbar shares the same dialogs & edits. */
   actionRef?: MutableRefObject<((kind: ToolKind) => void) | null>;
 };
-const NO_POEM: Poem = { can: false, on: false, align: 'center' };
+const NO_POEM: Poem = { can: false, on: false, align: 'center', gap: 'normal', keep: true, bg: '', font: '' };
 
 function withClosure(fn: (c: ClosureApi, whole: Closure) => void): void {
   const c = closureIfLoaded();
@@ -150,6 +151,7 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
   const [lnk, setLnk] = useState<{ words: string } | null>(null);
   const [mn, setMn] = useState<{ name: string; words: string } | null>(null);
   const [img, setImg] = useState(false);
+  const [sigOpen, setSigOpen] = useState(false);
   const spacing = useDeskSpacing();
   const revUi = useEditorialUi();
   const { comments, revisions } = useSectionEditorial(sectionMap);
@@ -178,6 +180,10 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
       const k = e.key.toLowerCase();
       if (e.shiftKey && !e.altKey && k === 'e') {
         e.preventDefault();
+        if (poem.on) {
+          toast(t('poem.suggestBlocked'), 'Info');
+          return;
+        }
         toggleWriteMode();
       } else if (e.altKey && !e.shiftKey && (k === 'm' || e.code === 'KeyM')) {
         e.preventDefault();
@@ -193,7 +199,7 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
     };
     window.addEventListener('keydown', on, true);
     return () => window.removeEventListener('keydown', on, true);
-  }, [editor]);
+  }, [editor, poem.on, t, toast]);
 
   const live = (): Editor | null => (editor && !editor.isDestroyed ? editor : null);
   const back = () => {
@@ -211,6 +217,11 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
       if (kind === 'link') return setLnk({ words: linkWordsOf(cur) });
       if (kind === 'margin') return setMn({ name: marginLastName(c, sectionTexts()), words: marginWordsOf(cur) });
       if (kind === 'autoformat') {
+        if (poem.on) {
+          toast(t('poem.autoformatBlocked'), 'Info');
+          ed.view.focus();
+          return;
+        }
         // 1.0's state for this book: its language picks the quotes. A display read (R37): Auto-format changes only the
         // open chapter, so a chapter of another tab still arriving here never stops it
         if (ydoc) bookState(whole, ydoc, { display: true });
@@ -296,12 +307,12 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
           {showPoem && <span className="tool-sep" aria-hidden="true" />}
           {button({ kind: 'bold', icon: 'Bold', label: 'tool.bold', title: 'tool.boldTitle' }, 1)}
           {button({ kind: 'italic', icon: 'Italic', label: 'tool.italic', title: 'tool.italicTitle' }, 1)}
-          {FORMAT.map((b) => button(b, 1))}
+          {(poem.on ? FORMAT.filter((b) => b.kind === 'link') : FORMAT).map((b) => button(b, 1))}
         </div>
         <span className="tool-break" aria-hidden="true" />
         <div className="tool-group" data-tg="structure">
           <span className="tool-sep" aria-hidden="true" />
-          {STRUCTURE.map((b) =>
+          {(poem.on ? STRUCTURE.filter((b) => b.kind === 'emdash' || b.kind === 'endnote') : STRUCTURE).map((b) =>
             b.kind === 'emdash' ? (
               // BEUK:charpalette — the split button: the Em dash tool as it was, and its ▾
               <div className="cp-wrap" key={b.kind}>
@@ -313,11 +324,15 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
             ),
           )}
         </div>
-        <span className="tool-break" aria-hidden="true" />
-        <div className="tool-group" data-tg="blocks">
-          <span className="tool-sep" aria-hidden="true" />
-          {BLOCKS.map((b) => button(b, 2))}
-        </div>
+        {!poem.on && (
+          <>
+            <span className="tool-break" aria-hidden="true" />
+            <div className="tool-group" data-tg="blocks">
+              <span className="tool-sep" aria-hidden="true" />
+              {BLOCKS.map((b) => button(b, 2))}
+            </div>
+          </>
+        )}
         <span className="tool-break" aria-hidden="true" />
         <div className="tool-group" data-tg="assist">
           <span className="tool-sep" aria-hidden="true" />
@@ -338,6 +353,23 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
           >
             <Icon name="ImagePlus" />
             <span className="tl">{t('tool.insertImage')}</span>
+          </button>
+          <button
+            type="button"
+            className="tool-btn"
+            data-collapse={3}
+            id="btnInsertSignature"
+            title={t('sig.toolbarTitle')}
+            onMouseDown={(e) => e.preventDefault()}
+            onClick={() => {
+              withClosure((c) => {
+                if (c.AUTO_TYPES.includes(String(sectionType() ?? ''))) toast(IMG_AUTO_REFUSED, 'Signature');
+                else setSigOpen(true);
+              });
+            }}
+          >
+            <Icon name="Signature" />
+            <span className="tl">{t('sig.toolbarLabel')}</span>
           </button>
           {/* wave 3a: 1.0's Dictate (dictToggle; right-click: the language picker); dictSyncUi keeps its state */}
           <button
@@ -387,20 +419,22 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
           <SnippetButton ydoc={ydoc} editor={live} sectionType={sectionType} />
           {/* Kerning & tracking control — shown when Project Settings enables meta.kerningToolbar */}
           <KerningButton ydoc={ydoc} editor={editor} sectionMap={sectionMap} />
-          {/* Editorial Revision Studio: Suggesting mode, inline comments, and side-by-side Split View */}
-          <button
-            type="button"
-            className="tool-btn"
-            data-collapse={3}
-            id="btnSuggestMode"
-            aria-pressed={revUi.mode === 'suggest'}
-            data-tip="next.rev.suggestTitle"
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={() => toggleWriteMode()}
-          >
-            <Icon name="FilePenLine" />
-            <span className="tl">{t('next.rev.suggestMode')}</span>
-          </button>
+          {/* Editorial Revision Studio: Suggesting mode (disabled in Poem Mode), inline comments, and side-by-side Split View */}
+          {!poem.on && (
+            <button
+              type="button"
+              className="tool-btn"
+              data-collapse={3}
+              id="btnSuggestMode"
+              aria-pressed={revUi.mode === 'suggest'}
+              data-tip="next.rev.suggestTitle"
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={() => toggleWriteMode()}
+            >
+              <Icon name="FilePenLine" />
+              <span className="tl">{t('next.rev.suggestMode')}</span>
+            </button>
+          )}
           <button
             type="button"
             className="tool-btn"
@@ -427,10 +461,12 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
             <Icon name="Columns2" />
             <span className="tl">{t('next.rev.split')}</span>
           </button>
-          <button type="button" className="tool-btn accent" id="btnBeautify" title={t('tool.autoFormatTitle')} onMouseDown={(e) => e.preventDefault()} onClick={() => run('autoformat')}>
-            <Icon name="WandSparkles" />
-            <span className="tl">{t('tool.autoFormat')}</span>
-          </button>
+          {!poem.on && (
+            <button type="button" className="tool-btn accent" id="btnBeautify" title={t('tool.autoFormatTitle')} onMouseDown={(e) => e.preventDefault()} onClick={() => run('autoformat')}>
+              <Icon name="WandSparkles" />
+              <span className="tl">{t('tool.autoFormat')}</span>
+            </button>
+          )}
         </div>
         <span className="tool-break" aria-hidden="true" />
         {/* wave 3a: 1.0's read & focus cluster — Read Aloud (its popover, drawn by 1.0's raRefresh) and Zen */}
@@ -503,6 +539,26 @@ export const EditorToolbar = forwardRef<HTMLDivElement, Props>(function EditorTo
           }}
         />
       )}
+      <InsertSignatureDialog
+        open={sigOpen}
+        onClose={() => {
+          setSigOpen(false);
+          back();
+        }}
+        onInsert={(blockText) => {
+          const ed = live();
+          if (!ed) return;
+          withClosure((c) => {
+            const cur = editorText(ed);
+            const area = textArea(cur.text, cur.start, cur.end);
+            const padBefore = area.selectionStart > 0 && area.value[area.selectionStart - 1] !== '\n' ? '\n\n' : '';
+            const padAfter = area.selectionEnd < area.value.length && area.value[area.selectionEnd] !== '\n' ? '\n\n' : '\n';
+            c.insertAtCursor(area, padBefore + blockText + padAfter);
+            applyTextEdit(ed, { text: area.value, start: area.selectionStart, end: area.selectionEnd });
+            ed.view.focus();
+          });
+        }}
+      />
       {fn && (
         <FootnoteDialog
           n={fn.n}

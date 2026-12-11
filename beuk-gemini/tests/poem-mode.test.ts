@@ -109,3 +109,19 @@ test('poem mode: only a body chapter is a poem (a mode stored on a Part or on fr
   assert.ok(!all.includes('class="verse'), 'no verse anywhere');
   assert.ok(all.includes('harbour master, and to the ferrymen.'));
 });
+
+test('poem mode: a poem typeface emits scoped CSS and embeds display fonts in the server EPUB (zero extra CSS when unset)', async () => {
+  const plainFiles = await build(book(true));
+  const plainCss = String(plainFiles.find((f) => f.path === 'OEBPS/Styles/blitz.css')!.content);
+  assert.ok(!plainCss.includes('poem-font-'), 'no poem-font CSS emitted when no poem picks a typeface');
+
+  const styledFiles = await build(
+    book(true, [sec('schap005', 'body', 'chapter', 'Calligraphy', { number: '4', content: POEM, mode: 'verse', poemFont: 'script' })]),
+  );
+  const styledCss = String(styledFiles.find((f) => f.path === 'OEBPS/Styles/blitz.css')!.content);
+  const styledCh = chapters(styledFiles).find((c) => c.includes('Calligraphy'))!;
+  assert.ok(styledCh.includes('class="verse poem poem-center poem-font-script"'), 'chapter carries poem-font-script class');
+  assert.ok(styledCss.includes(".verse.poem-font-script { font-family: 'Pinyon Script'"), 'stylesheet emits poem-font-script rule');
+  assert.ok(styledFiles.some((f) => /^OEBPS\/Fonts\/.*pinyon/i.test(f.path)), 'Pinyon Script TTF embedded in OEBPS/Fonts');
+});
+

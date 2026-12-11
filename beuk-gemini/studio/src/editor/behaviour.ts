@@ -1,5 +1,5 @@
 import { Extension, type Editor } from '@tiptap/core';
-import { Plugin, PluginKey, type EditorState, type Transaction } from '@tiptap/pm/state';
+import { Plugin, PluginKey, TextSelection, type EditorState, type Transaction } from '@tiptap/pm/state';
 import type { Node as PMNode, MarkType } from '@tiptap/pm/model';
 import { Decoration, DecorationSet } from '@tiptap/pm/view';
 import { ySyncPluginKey } from '@tiptap/y-tiptap';
@@ -311,20 +311,102 @@ export const BookBehaviour = Extension.create<BehaviourOptions>({
       view.dispatch(state.tr.insertText(parent.type.name === 'paragraph' && !poemState(state).on ? LINE_BREAK : '\n').scrollIntoView());
       return true;
     };
-    /* straight after a mark: the mark and its new line go together (one alone would leave a backslash on the page) */
+    /* straight after (or inside) a mark: the mark and its new line go together (one alone would leave a stray backslash) */
     const unbreak = (): boolean => {
+      const { state, view } = this.editor;
+      const { empty, $from } = state.selection;
+      const at = $from.parentOffset;
+      if (!empty || $from.parent.type.name !== 'paragraph') return false;
+      if (at >= LINE_BREAK.length && $from.parent.textBetween(at - LINE_BREAK.length, at) === LINE_BREAK) {
+        view.dispatch(state.tr.delete($from.pos - LINE_BREAK.length, $from.pos).scrollIntoView());
+        return true;
+      }
+      if (at >= 1 && at < $from.parent.content.size && $from.parent.textBetween(at - 1, at + 1) === LINE_BREAK) {
+        view.dispatch(state.tr.delete($from.pos - 1, $from.pos + 1).scrollIntoView());
+        return true;
+      }
+      return false;
+    };
+    const deleteBreakForward = (): boolean => {
+      const { state, view } = this.editor;
+      const { empty, $from } = state.selection;
+      const at = $from.parentOffset;
+      if (!empty || $from.parent.type.name !== 'paragraph') return false;
+      if (at + LINE_BREAK.length <= $from.parent.content.size && $from.parent.textBetween(at, at + LINE_BREAK.length) === LINE_BREAK) {
+        view.dispatch(state.tr.delete($from.pos, $from.pos + LINE_BREAK.length).scrollIntoView());
+        return true;
+      }
+      return false;
+    };
+    const stepLeftOverBreak = (): boolean => {
       const { state, view } = this.editor;
       const { empty, $from } = state.selection;
       const at = $from.parentOffset;
       if (!empty || $from.parent.type.name !== 'paragraph' || at < LINE_BREAK.length) return false;
       if ($from.parent.textBetween(at - LINE_BREAK.length, at) !== LINE_BREAK) return false;
-      view.dispatch(state.tr.delete($from.pos - LINE_BREAK.length, $from.pos).scrollIntoView());
+      view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, $from.pos - LINE_BREAK.length)).scrollIntoView());
+      return true;
+    };
+    const stepRightOverBreak = (): boolean => {
+      const { state, view } = this.editor;
+      const { empty, $from } = state.selection;
+      const at = $from.parentOffset;
+      if (!empty || $from.parent.type.name !== 'paragraph' || at + LINE_BREAK.length > $from.parent.content.size) return false;
+      if ($from.parent.textBetween(at, at + LINE_BREAK.length) !== LINE_BREAK) return false;
+      view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, $from.pos + LINE_BREAK.length)).scrollIntoView());
+      return true;
+    };
+    /* BEUK:poemmode — clean 4-space Tab / Shift-Tab indentation for stepped verse inside a poem chapter */
+    const POEM_INDENT = '    ';
+    const poemIndent = (outdent: boolean): boolean => {
+      const { state, view } = this.editor;
+      if (!poemState(state).on) return false;
+      const { from, to, $from } = state.selection;
+      if (!$from.parent.isTextblock) return false;
+      const tr = state.tr;
+      const edits: { at: number; remove: number; insert: string }[] = [];
+      state.doc.nodesBetween(from, to, (node, pos) => {
+        if (!node.isTextblock) return true;
+        const blockStart = pos + 1;
+        const text = node.textContent;
+        const relFrom = Math.max(0, from - blockStart);
+        const relTo = Math.min(text.length, to - blockStart);
+        let lineStart = text.lastIndexOf('\n', Math.max(0, relFrom - 1)) + 1;
+        while (lineStart <= relTo) {
+          if (outdent) {
+            let rm = 0;
+            if (text[lineStart] === '\t') rm = 1;
+            else {
+              while (rm < POEM_INDENT.length && text[lineStart + rm] === ' ') rm += 1;
+            }
+            if (rm > 0) edits.push({ at: blockStart + lineStart, remove: rm, insert: '' });
+          } else {
+            edits.push({ at: blockStart + lineStart, remove: 0, insert: POEM_INDENT });
+          }
+          const nextNl = text.indexOf('\n', lineStart);
+          if (nextNl === -1 || nextNl >= relTo) break;
+          lineStart = nextNl + 1;
+        }
+        return false;
+      });
+      if (!edits.length) return true;
+      for (let i = edits.length - 1; i >= 0; i--) {
+        const e = edits[i]!;
+        if (e.remove > 0) tr.delete(e.at, e.at + e.remove);
+        if (e.insert) tr.insertText(e.insert, e.at);
+      }
+      view.dispatch(tr.scrollIntoView());
       return true;
     };
     return {
       Enter: newline,
       'Shift-Enter': lineBreak,
       Backspace: unbreak,
+      Delete: deleteBreakForward,
+      ArrowLeft: stepLeftOverBreak,
+      ArrowRight: stepRightOverBreak,
+      Tab: () => poemIndent(false),
+      'Shift-Tab': () => poemIndent(true),
       'Mod-b': () => toggleBookMark(this.editor, 'strong', this.options.onRefuse) || true,
       'Mod-i': () => toggleBookMark(this.editor, 'em', this.options.onRefuse) || true,
     };

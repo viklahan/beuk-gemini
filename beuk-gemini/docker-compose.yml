@@ -206,12 +206,15 @@ services:
       # Beuk School: the app reads each lesson's manifest.json from here;
       # Caddy serves the media files themselves (same host folder below).
       SCHOOL_MEDIA_DIR: /data/school-media
+      DICTATION_MODEL_DIR: /data/dictation-model
     volumes:
       - exportdata:/data/exports
       - backupdata:/data/backups
       # Beuk School lesson media (video, audio, screenshots), produced by
       # tools/school-media and copied onto the box. Read-only to the app.
       - ./school-media:/data/school-media:ro
+      # On-device dictation speech model & ORT WASM, fetched by studio/scripts/fetch-dictation-model.mjs.
+      - ./dictation-model:/data/dictation-model:ro
     depends_on:
       db:
         condition: service_healthy
@@ -294,6 +297,8 @@ services:
       - ./client:/srv/client:ro
       # Beuk School lesson media, served at /school/media/ (see the Caddyfile).
       - ./school-media:/srv/school-media:ro
+      # On-device dictation speech model & ORT WASM, served at /dictation-model/ (see the Caddyfile).
+      - ./dictation-model:/srv/dictation-model:ro
       - caddy_data:/data
       - caddy_config:/config
     depends_on:

@@ -2781,6 +2781,66 @@ Self-checks: `dictation.language-picker`, `dictation.language-suggest`,
 server registry). The 12 non-English translations of these strings were
 written by an agent and have not yet been reviewed by native speakers.
 
+## Studio: on-device dictation (Whisper Base fallback, client-only)
+
+Browsers without `SpeechRecognition`, writers who opt in via **Dictate on
+this device**, and books in Punjabi (`pa`) or Assamese (`as`) (missing
+from `DICT_LANGS` but listed in Whisper's 99-language vocabulary) can use
+an on-device Whisper engine in Beuk 2.0 Studio (`studio/src/dictation/`).
+Phones (`width <= 600`, matching `beukErrDevice()`) skip the on-device
+engine; desktop and tablet browsers are eligible.
+
+- **Hard privacy invariant:** the server never sees speech. Zero audio
+  and zero transcripts leave the device. `@huggingface/transformers`
+  (`4.3.2`, pinned in `studio/package.json`) runs inside a dedicated
+  same-origin Module Worker (`studio/src/dictation/worker.ts`) with
+  `env.allowRemoteModels = false`, `env.localModelPath = '/dictation-model/'`,
+  `env.useWasmCache = false`, `env.backends.onnx.wasm.numThreads = 1`,
+  `env.backends.onnx.wasm.proxy = false`, and a same-origin `env.fetch`
+  guard that throws on any external host.
+- **CSP (`'wasm-unsafe-eval'` only):** `Caddyfile` adds `'wasm-unsafe-eval'`
+  to `script-src` (pinned by `tests/studio.test.ts` and
+  `infra.deploy.security-headers` in `src/housekeeping/registry.ts`).
+  `'unsafe-eval'` is not added, `worker-src` stays `'self'`, and no
+  `blob:` script or `COOP`/`COEP` header is added. Disabling
+  `env.useWasmCache` is mandatory because Transformers.js 4.x otherwise
+  wraps the ORT `.mjs` loader in a `blob:` URL blocked by `script-src`.
+- **Self-hosted model & SHA-256 verification:**
+  `onnx-community/whisper-base` quantized (`q8` encoder + decoder,
+  revision `27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c`) and the matching
+  `onnxruntime-web` `.wasm`/`.mjs` files are never committed to git
+  (`/dictation-model/` is gitignored). Operators populate `./dictation-model`
+  with `node studio/scripts/fetch-dictation-model.mjs`, which verifies
+  byte size and SHA-256 of every file against
+  `studio/scripts/dictation-model.manifest.json`. Caddy serves
+  `/dictation-model/*` from `./dictation-model:/srv/dictation-model:ro`
+  with `Cache-Control: public, max-age=31536000, immutable` (mirroring
+  `/school/media/*`); Express serves `DICTATION_MODEL_DIR` as a local
+  fallback when running without Caddy.
+- **Browser cache & consent:** zero bytes are fetched until the writer
+  explicitly taps **Download** in `DictationDownloadDialog.tsx` (~103 MB
+  on modern browsers, ~91 MB on Safari < 26 without WebGPU). Weights are
+  stored in a dedicated Cache API bucket (`beuk-dictation-v1`) so
+  **Remove speech model** in Project Settings deletes only the model and
+  leaves `beuk-next-*` precaches untouched.
+- **Audio & `SpeechRecognition` seam:** `studio/public/dictation-worklet.js`
+  downsamples microphone PCM to 16 kHz mono off the main thread;
+  `SpeechGate` (`vad.ts`) tracks an adaptive noise floor with 700 ms
+  hangover, 25 s max utterance cap, and 10 s idle timeout.
+  `LocalSpeechRecognition` implements `SpeechRecognition` and plugs into
+  `dictLocalBridge` / `envRecognition`, keeping the worker warm and
+  holding the mic stream for a 1.5 s grace window across `dictOnEnd`'s
+  300 ms restart so 7 silent windows naturally trigger `dict.errNoSpeech`.
+  `stop()` flushes buffered speech before `onend`; `abort()` increments a
+  session generation guard to drop in-flight replies on language or
+  chapter switch.
+- **Languages (`BEUK:dictlocal`):** Punjabi (`pa`) and Assamese (`as`)
+  route to the on-device engine on desktop/tablet; Odia (`or`) is absent
+  from Whisper and remains on honest `dict.hearFallback`.
+
+Self-check: `dictation.on-device` (client-only in the server registry;
+unit and Studio integration coverage in `studio/test/dictation-local.test.tsx`).
+
 ## Studio: Zen day cycle (client-only)
 
 Zen's harbour sketch (horizon, distant harbour, still-water lines and

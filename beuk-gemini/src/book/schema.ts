@@ -170,6 +170,12 @@ const Theme = obj({
   // anything else as on)
   kerning: str.optional(),
   header: obj({ number: HeaderElement, title: HeaderElement, subtitle: HeaderElement }).optional(),
+  // Optional author signature font rendered on the book's Title Page
+  titlePageSignature: obj({
+    family: str,
+    placement: z.enum(['below-author', 'above-author', 'replace-author']).optional(),
+    size: z.enum(['sm', 'md', 'lg']).optional(),
+  }).optional(),
 });
 
 const Colour = obj({ accent: str, tint: str, dropCap: str.optional(), printBlack: bool.optional() }); // CI:19425; dropCap: BEUK:dropcapcolour, written only when chosen
@@ -236,7 +242,15 @@ const Image = obj({
 
 const Cover = obj({ data: binaryString, mediaType: str, ext: str, name: str }); // CI:42195, 43563
 
-const Font = obj({ id: str, name: str, family: str, ext: z.enum(['ttf', 'otf']), mediaType: str, data: binaryString }); // CI:19660-19669
+const Font = obj({
+  id: str, name: str, family: str, ext: z.enum(['ttf', 'otf']), mediaType: str, data: binaryString,
+  kind: z.enum(['signature']).optional(),
+  signatureKey: str.optional(),
+  aspectRatio: num.optional(),
+  svgPath: str.optional(),
+  svgWidth: num.optional(),
+  svgHeight: num.optional(),
+}); // CI:19660-19669
 
 const ResearchFile = obj({ id: str, name: str, mediaType: str, data: binaryString, bytes: num, at: str.optional() }); // CI:26557-26570
 
@@ -400,6 +414,8 @@ const InsertPlacement = obj({ kind: z.literal('insert'), sectionId: str, text: s
 const titlePlacement = { titleBefore: strOrNull, titleAfter: str, subtitleBefore: strOrNull.optional(), subtitleAfter: str.optional() };
 const ChapterTitlePlacement = obj({ kind: z.literal('chapterTitle'), sectionId: str, ...titlePlacement });
 const BookTitlePlacement = obj({ kind: z.literal('bookTitle'), ...titlePlacement });
+const EpigraphSnapshot = obj({ text: str, attributedTo: str });
+const EpigraphPlacement = obj({ kind: z.literal('epigraph'), sectionId: str, before: EpigraphSnapshot.nullable(), after: EpigraphSnapshot });
 
 const GeneratedName = obj({
   id: str,
@@ -417,6 +433,7 @@ const GeneratedEpigraph = obj({
   language: str,
   text: str,
   attributedTo: str,
+  placements: z.array(EpigraphPlacement).optional(),
 });
 
 const GeneratedFrame = obj({

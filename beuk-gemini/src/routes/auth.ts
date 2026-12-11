@@ -1,5 +1,6 @@
 import { randomBytes } from 'node:crypto';
 import { Router, type Request, type Response } from 'express';
+import { z } from 'zod';
 import type { Config } from '../config.js';
 import type { Db } from '../db.js';
 import { checkPassword, dummyPasswordHash, hashPassword, verifyAgainstDummy } from '../password.js';
@@ -17,6 +18,12 @@ import { initStreakState } from '../streak.js';
 import { accessSummary, accountAccess, type AccessDeps } from '../access.js';
 import { twoStepOn, twoStepStatus, verifySecondFactor } from '../twostep/store.js';
 import { deviceLabel } from '../account/device.js';
+import { readAccountTourSnapshot, writeAccountTourState } from '../tour-state.js';
+
+const tourPatchSchema = z.object({
+  track: z.enum(['login', 'import']),
+  status: z.enum(['pending', 'done', 'skipped']),
+});
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -324,16 +331,51 @@ export function authRoutes(
       // (oauthScopes is only set for bearers; undefined serializes to
       // nothing).
       const scopes = req.oauthScopes;
-      if (!access || !req.user) return res.json({ user: req.user, scopes });
+      const emailVerificationRequired = Boolean(config.smtpUrl && config.mailFrom);
+      let emailConfirmed: boolean | undefined;
+      let tour: { login: string; import: string } | undefined;
+      if (req.user) {
+        try {
+          const snap = await readAccountTourSnapshot(db, req.user.id);
+          emailConfirmed = snap.emailConfirmed;
+          tour = snap.tour;
+        } catch {
+          // Non-fatal: never block boot if tour table is absent in an isolated test mock.
+        }
+      }
+      if (!access || !req.user) {
+        return res.json({ user: req.user, scopes, emailConfirmed, emailVerificationRequired, tour });
+      }
       // A failed access lookup must never sign the writer out: the studio
       // boots on this answer. Say who they are, leave `access` out, log it.
       try {
         const found = await accountAccess({ db, config, billing: access.billing, now: access.now }, req.user.id);
-        return res.json({ user: req.user, scopes, access: found ? accessSummary(found) : undefined });
+        return res.json({
+          user: req.user,
+          scopes,
+          access: found ? accessSummary(found) : undefined,
+          emailConfirmed,
+          emailVerificationRequired,
+          tour,
+        });
       } catch (err) {
         console.log(JSON.stringify({ event: 'auth.me.access_failed', at: new Date().toISOString(), userId: req.user.id, error: err instanceof Error ? err.message : String(err) }));
-        return res.json({ user: req.user, scopes });
+        return res.json({ user: req.user, scopes, emailConfirmed, emailVerificationRequired, tour });
       }
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  router.patch('/tour', requireSessionOrBearer(db, config), async (req, res, next) => {
+    try {
+      if (!req.user) return res.status(401).json({ error: 'authentication required' });
+      const parsed = tourPatchSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: 'invalid tour status update' });
+      }
+      const tour = await writeAccountTourState(db, req.user.id, parsed.data.track, parsed.data.status);
+      return res.json({ ok: true, tour });
     } catch (err) {
       return next(err);
     }
