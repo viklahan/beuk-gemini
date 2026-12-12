@@ -1,130 +1,168 @@
-# Signature Font Studio — Implementation Plan
+# Agora Part 1 — Live Co-Writing for Beuk
 
-Give writers a dedicated **Signature Font Studio** inside Beuk that turns an uploaded scan/photo or a hand-drawn signature into a crisp, standards-compliant **TrueType (`.ttf`) vector glyph font**. Each created signature font is saved to the writer's account library so it can be reused across every book they write, installed into **Your Fonts** (with one-click `.ttf` download), stamped into chapters, letters, and front/back matter, and placed directly on the **Title Page** and **Cover Maker**.
+Build **Agora Part 1** (live multi-writer co-writing around one book) as a clean, drop-in plug-in for Beuk covering both the **server core (Part 1a)** and the **Studio 2.0 writer experience (Part 1b)**. Writers can start a circle on any shelf book, invite paid collaborators by email, write together in real time with live carets and calm paragraph presence, keep writing offline with automatic merge, and stay protected by honest sync status, strict membership enforcement, and full backup and deletion safeguards.
+
+---
 
 ## User Review & Critical Decisions
 
 > [!IMPORTANT]
-> **Confirmed Requirements from Discovery**
-> - **Font Type**: Signature glyph font — a single-glyph vector TrueType (`.ttf`) font capturing the writer's authentic handwritten signature as crisp scalable curves.
-> - **Input Methods**: Both **Upload** (photo, scan, PNG, JPG, WebP, or SVG) and **Draw** (smooth ink canvas with mouse, trackpad, touch, or stylus).
-> - **Where Usable**:
->   1. Inserted inside chapters, letters, dedications, epilogues, and front/back matter.
->   2. Added to **Your Fonts** inside the book, with direct **`.ttf` download** so writers can also use their signature font outside Beuk.
->   3. Available on the **Title Page** (signature beneath or alongside the author name) and inside **Cover Maker** (selectable for cover typography or as a signed edition mark).
-> - **Account Scope**: Saved to an account-wide **My Signatures** library (with offline local backup on the device) so any signature created once is immediately reusable across all books in the writer's account, while also embedding the `.ttf` inside each book that uses it so exports and backups remain self-contained.
+> Please review three workspace findings and confirm how you would like us to proceed before we start writing code.
 
-**Key Defaults Proposed for Your Review**
-- **Glyph Mapping**: The generated `.ttf` maps the vector signature to a dedicated Private Use Area glyph (`U+E090`, used automatically by Beuk's signature placements) **and** also maps it to the letter `S` (and an author-name ligature preview) so if a writer downloads the `.ttf` and tests it in another app or Cover Maker, typing `S` immediately stamps their signature.
-- **Word (`.docx`) Compatibility**: Because Microsoft Word does not reliably embed arbitrary custom `.ttf` files across platforms, EPUB, Print/PDF, standalone HTML, Preview, and Cover Maker render the embedded `.ttf` vector glyph directly (inheriting book ink colour and dark/light reading mode), while `.docx` exports render a high-resolution crisp signature graphic with matching sizing and alignment so the manuscript still looks right in Word.
-- **100% On-Device Font Forging**: Image cleanup, vector tracing, curve smoothing, and `.ttf` binary assembly run entirely in the browser with zero external API dependencies — keeping handwriting private and working even offline.
+- **Workspace Stop-Condition Findings**: In this workspace snapshot, there is no `.git` commit history and no vendored patched Yjs folder (stock `yjs 13.6.33` and `@tiptap/y-tiptap 3.0.10` are installed). We will keep both packages untouched at their exact pins and record this honestly on the first line of the final hand-off report.
+- **Building Both Part 1a (Server) and Part 1b (Studio) Together** *(Recommended)*: Because the server Agora layer is not yet present in the repo and both Part 1a and Part 1b specifications were provided, we will deliver both halves cleanly decoupled behind the plug-in boundary (with separate wiring diff sheets for server and studio) so the studio calls the exact Part 1a route and socket contract.
+- **Strict Plug-In Boundary + Isolated Live Preview** *(Recommended)*: We will strictly obey Hand-off Rule 2 (zero edits to protected server entrypoints, routes, migrations, Docker/Caddy files, or package manifests; every required edit is delivered as an exact unified diff in the wiring sheets). To let you immediately inspect and love the live Agora UI in this workspace without polluting the delivery, we can include a single isolated, deletable preview bootstrap file at the root that turns on a live preview circle in Studio 2.0, while keeping `AGORA_ENABLED` strictly off by default in production code.
+- **Open Cases Preserved Without Inventing Designs**: Per the authoritative design, the four named open cases (undo of a block rebuild deleting others' typing, twin concurrent rebuilds of one paragraph, refusing older studio builds, and remote caret placement in the brief gap between a rebuild and the next awareness tick) will be captured as honest tests documenting today's behavior rather than invented rules.
 
 ---
 
 ## 1. Overview & Core Concept
 
-Handwritten signatures give books a rare, tactile permanence — signing a dedication, closing an in-world letter, authenticating a limited-edition title page, or embossing an author's mark on a cover. Today, writers have to rely on blurry bitmap PNGs that pixelate at print resolution, clash in dark reading mode, or break across books.
-
-The **Signature Font Studio** solves this by treating a signature as real book typography:
-1. **Capture** — Upload a phone photo/scan of ink on paper, import an SVG, or sign directly on a responsive, pressure- and velocity-aware ink pad.
-2. **Refine** — Clean away paper grain and shadows with live ink-threshold, speck-removal, straightening (deskew), crop, and stroke-smoothing controls, previewed instantaneously on both warm book paper and dark reading mode.
-3. **Forge `.ttf`** — Trace the ink silhouette into smooth quadratic Bézier outlines (TrueType's native curve format), preserve interior loops in cursive strokes, normalize baseline and metrics, and assemble a valid `.ttf` font file verified live via the browser's `FontFace` engine.
-4. **Reuse Everywhere** — Save to the writer's **My Signatures** account library, install into the current book's **Your Fonts** (with `.ttf` download), stamp into any manuscript section via a clean editor block, toggle onto the **Title Page**, and apply inside **Cover Maker**.
+- **What It Does**: Turns any solo shelf book into an **Agora circle** where up to 25 paid writers (owners, co-authors, and read-only viewers) co-write the same manuscript simultaneously—down to the same sentence—with offline resilience, honest sync indicators, live carets, email invitations, server-managed History snapshots, and instant revocation.
+- **Target Audience / Persona**: Co-authors drafting a novel together, indie authors collaborating with editors, and small publishing teams working inside Beuk Studio 2.0 without handing manuscripts to third-party cloud editors.
+- **Key Value**: Brings Google-Docs-grade real-time co-writing to Beuk's local-first, book-grade writing studio while guaranteeing that no writer's words, settings, pictures, or History are ever silently overwritten or lost—and that every shared book still produces byte-identical v1 exports, EPUBs, and backups.
 
 ---
 
 ## 2. User Experience & Visual Design
 
-The interface stays native to Beuk's warm **Paper** and **Candlelight** editorial aesthetic — uncluttered neutral surfaces, sharp structural hairlines, generous breathing room, and a single warm focal accent — avoiding badge clutter or jarring utility styling.
+### Key User Flows
 
-### Entry Points
-- **Style Tab — My Signatures & Your Fonts**: Directly beside **Your Fonts** in the Style tab, a new **Signature Fonts** section lists the writer's saved account signatures (each rendered live in its own forged `.ttf` glyph on a crisp paper card) alongside a primary **Create signature font** button. Each signature card offers direct actions: **Add to this book / Installed**, **Use on Title Page**, **Download `.ttf`**, **Edit / Retrace**, and **Delete**.
-- **Editor Toolbar — Insert Signature**: Inside the editor's Blocks group (next to Letter and Attribution), a **Signature** tool opens a compact picker showing the writer's available signature fonts (with a quick link to open the Signature Font Studio if none exist yet), alignment (**Left**, **Centre**, **Right**), size (**Small**, **Medium**, **Large**), and an optional printed caption/date line underneath (e.g., *"April Carooke — Gullwick, 1924"*).
-- **Title Page Settings**: A clean **Author signature** selector lets the writer pick any installed signature font to appear on the Title Page (with size and placement choice: above author name, below author name, or replacing the plain author line while keeping accessible screen-reader text).
-- **Cover Maker**: Any signature font installed in the book automatically appears in Cover Maker's font selector, plus a one-click **Stamp signature** option in Cover Maker so authors can place their signature cleanly on the front cover, spine, or back flap without hunting for characters.
+1. **Starting a Circle (Shelf → Live Book)**:
+   - On any owned shelf book, a paid writer chooses **"Start a circle…"** (trial or lapsed accounts see *"Agora is part of the paid plan"* with a clear path to subscribe).
+   - Studio performs a **forced save first** and waits for the shelf to confirm it holds the device's latest revision; if saving fails, conversion is refused with the exact reason.
+   - The server converts the manuscript once into a spine document plus per-chapter documents and returns the Agora ID. The device switches cleanly to the Agora copy (addressed locally by Agora ID while preserving `meta.bookId`), and solo cloud save turns off.
+   - Other devices belonging to the owner learn from the shelf list that the book is now in a circle. If another device holds unsaved solo edits the shelf never received, Studio preserves them automatically as a **separate solo book** and tells the writer clearly—never merging blindly or dropping work.
+2. **Inviting & Managing the Circle**:
+   - Clicking the **Agora badge** in the editor or shelf opens the calm **Circle Drawer / Popover** showing live active members, everyone's role, and pending invitations.
+   - Only the **Owner** sees working controls to invite by email (choosing Co-author or Viewer), change a member's role, revoke pending invites, remove members, restore a snapshot, or end the circle.
+   - Creating an invite sends a branded Olive & Cream invitation email through Beuk's mailer and reveals the one-time invite link once so the owner can also share it directly.
+   - Opening the invite link lands on a dedicated **Agora Invite Landing Page** (*"You're invited into the circle of \<book\>"*) that walks the invitee through sign-in/sign-up, verifies a paid plan (keeping the invite alive for 14 days if they need to subscribe first), and places the book on their shelf.
+3. **Co-Writing Live with Calm Presence**:
+   - Connected writers appear as an understated avatar rail showing initials, curated ink color, and which chapter each person is currently viewing (also surfaced subtly next to chapters in the outline).
+   - Inside the chapter, each co-author's live **named caret** tracks smoothly without jitter, and the paragraph another writer is currently editing receives a whisper-faint warm tint derived from Beuk's existing theme tokens—never locking anyone out.
+   - A **Viewer** (or a **lapsed member** whose subscription paused) immediately gets a non-editable editor with a clear explanation of why writing is paused, while reading and exporting remain open. When a lapsed member renews, writing returns automatically without reopening the book.
+4. **Honest Sync Status & Offline Recovery**:
+   - The sync line reports only verified states: **In the circle**, **Connecting…**, **Offline — N changes waiting** (exact count from unsynced changes), **Not in this circle** (with the server's reason), and **Saved to the circle** strictly after server acknowledgement (screen-reader label: *"Agora: saved to the circle"*).
+   - When a writer returns from offline, local Yjs edits merge automatically and the keystroke rescue protects in-flight letters across concurrent block rebuilds.
+5. **Removal & Deletion Safeguards**:
+   - Before removing someone, the owner confirms with exact, unsoftened wording: *"\<Name\> loses access now. Beuk removes the book from their devices the next time they open it. What they wrote stays in the book."*
+   - The removed writer receives an immediate email and, on their next connection, a blocking single-button notice naming who removed them and when—plus the exact count of any unsynced local changes that will be lost—before clearing the local copy upon acknowledgement.
 
-### The Signature Font Studio Modal
-A calm, two-column editorial workshop modal (stacking cleanly on narrow screens, full keyboard navigation, `Esc` to close):
-- **Header**: Concise title (*Signature Font Studio*), editable **Signature Name** field (auto-filled from the book's author name on first launch, e.g., *"April Carooke Signature"*), and high-contrast close button.
-- **Left Column — Capture & Refine**:
-  - **Segmented Mode Switch**: **Draw** | **Upload Photo / Scan**.
-  - **Draw Mode**: Expansive warm-paper drawing canvas with subtle baseline rule, smooth velocity-weighted fountain-pen strokes (thicker on slower turns, tapered on quick flicks), **Pen Weight** slider (Fine / Medium / Broad), **Undo Stroke**, and **Clear**.
-  - **Upload Mode**: Drag-and-drop / file picker dropzone accepting PNG, JPG, WebP, or SVG. Once loaded, reveals precision cleanup controls: **Ink Contrast / Threshold** slider (with automatic Otsu initial threshold so phone photos on cream paper separate cleanly on first load), **Despeckle** toggle (removes stray dust/paper dots), **Straighten** slider (`-15°` to `+15°`), and **Curve Smoothness** slider (Crisp ink vs. Flowing calligraphy).
-- **Right Column — Live Typeset Specimen**:
-  - **Real `.ttf` Verification Preview**: Renders the *actual compiled `.ttf` font* (not just the source canvas) in real time as controls change, with a surface toggle (**Book Paper** / **Dark Candlelight**) so the writer immediately verifies that the vector glyph adapts cleanly to both light and dark reading modes.
-  - **In-Context Specimen Strip**: Switches cleanly between three authentic book previews — **Letter sign-off**, **Title Page**, and **Dedication** — showing realistic scale alongside the book's actual body and heading fonts.
-  - **Technical Summary Line** (clean unboxed typographic text, no pills): Glyph vector contour count, file size in KB, and `.ttf` validity status.
-- **Footer Actions**: **Download `.ttf`** (secondary) and **Save to My Signatures & Add to Book** (primary).
+### Visual Identity & Theme
+
+- **Aesthetic Direction — Quiet Literary Salon**: Restrained, tactile editorial craft that feels native to Beuk's Paper and Candlelight themes. Generous breathing room, crisp hairline borders, single-level surface elevation, and zero mechanical clutter or candy-colored pill capsules.
+- **Strict Brand Palette Discipline**:
+  - **Agora's Own Surfaces ONLY** (the Agora book badge, the invite email, and the invite landing page): Deep Olive `#45450C`, Warm Cream `#F9F1DD`, and Ink `#2B2B1E` (using a dedicated named image slot for the supplied `ãgØra` wordmark with `alt="Agora"`, never drawing a substitute logo).
+  - **Everywhere Else in Studio**: Inherits Beuk's existing Paper and Candlelight CSS tokens (`--bg`, `--panel`, `--ink`, `--muted`, `--line`, `--accent`) so co-writing never clashes with the writer's chosen desk atmosphere.
+- **Curated Co-Author Presence Inks**: A calm bookbinding palette (terracotta, botanical sage, slate indigo, warm ochre, plum, cedar) calibrated for WCAG AA legibility in both Paper and Candlelight modes, paired with a whisper-faint tinted wash on active remote paragraphs.
+- **Typography & Hierarchy**: Classical editorial serif display headings on the Agora invite landing page and email paired with Beuk's clean interface sans for controls and tabular numerals (`tabular-nums`) for member counts, pending change counters, and snapshot timestamps.
+- **Interactive Feedback & Motion**: Compositor-only `opacity`/`transform` transitions settling in under 180 ms (`prefers-reduced-motion` honored), subtle entrance/exit notices (*"\<Name\> joined the circle"*, *"\<Name\> left the circle"*), and zero decorative pulsing dots on static labels.
 
 ---
 
 ## 3. Key Product Decisions & Trade-Offs
 
-| Decision | Chosen Approach | Trade-Off & Rationale |
-| :--- | :--- | :--- |
-| **Vector `.ttf` Generation** | Pure client-side TypeScript vectorizer (marching-squares contour extraction with loop/hole preservation + Douglas–Peucker simplification + quadratic Bézier fitting + binary TrueType table writer). | Zero server CPU load, zero external API cost, complete handwriting privacy, instant live preview, and works offline. Curves use TrueType's native quadratic splines directly, avoiding cubic-to-quadratic loss. |
-| **Account Reusability vs. Portable Books** | Dual storage: account-wide **My Signatures** library synced via Beuk's existing content-addressed asset store + per-book embedding in `book.fonts` whenever a signature is used. | Writers create their signature once and reuse it across a whole series, yet every book's EPUB, Print/PDF, standalone HTML, and `.beuk-backup.json` stays 100% self-contained even if the signature is later edited or deleted from the account library. |
-| **Manuscript Syntax** | Dedicated container block `::: signature <family> [align] [size]` with optional printed caption/name line inside the block, rendering via `font-family` on the dedicated glyph `U+E090` with `aria-label` carrying the writer's name. | Fits Beuk's existing `::: letter`, `::: verse`, and `::: attribution` model seamlessly; degrades gracefully in plain-text view, stays fully undoable in one transaction, works inside letters/chapters/front-back matter, and excludes the glyph from word count while keeping caption text accessible. |
-| **Your Fonts & Cover Maker Compatibility** | Map the forged signature glyph to both `U+E090` (for structured signature blocks and Title Page) and ASCII `S` (plus display a signature swatch inside Your Fonts instead of gibberish letters). | In Your Fonts, standard font rows show the family name typed in that font; for signature fonts, showing the actual rendered signature glyph beside the readable family label avoids unreadable boxes while keeping `.ttf` download and Cover Maker selection effortless. |
-| **Word (`.docx`) Export** | Render a crisp high-DPI PNG/SVG image of the signature glyph into the `.docx` run (preserving alignment, scale, and caption) rather than relying on `.docx` font embedding. | Word across macOS, Windows, Google Docs, and Pages ignores or strips embedded custom `.ttf` files; emitting a crisp vector-derived graphic guarantees the signature always appears accurately in Word manuscripts. |
+- **Decision 1 — One Shared WebSocket, Multiple Named Documents**
+  - *Chosen Approach*: Spine document (`book/<bookId>/spine`) plus one document per chapter (`book/<bookId>/sec/<sectionKey>`) multiplexed over a single `/agora` Hocuspocus socket, each backed locally by `y-indexeddb` with the solo one-writer-per-device Web Lock disabled for Agora books.
+  - *Why*: Enables per-document authorization (ready for Part 5 chapter rights), keeps memory light on long novels, and allows instant offline opens across multiple tabs.
+  - *Alternatives Considered*: One monolithic Yjs document per book (rejected—cannot enforce per-chapter access and forces every collaborator to download the entire book upfront).
+
+- **Decision 2 — Debounced Binary Persistence + Byte-Identical JSON Mirror**
+  - *Chosen Approach*: Debounced persistence of Yjs document state to `agora_docs`, immediately followed by rebuilding and mirroring the v1 manuscript JSON into the owner's `manuscripts.doc` row.
+  - *Why*: Guarantees EPUB builds, Print/PDF, beta-reader shares, and v1 backups stay byte-identical to `exportBook` without rewriting Beuk's entire publishing pipeline.
+  - *Alternatives Considered*: Reading Yjs directly in every export route (rejected—duplicates normalization logic and risks drift from Beuk's tested export closures).
+
+- **Decision 3 — Paid-Member Enforcement Across Three Checkpoints**
+  - *Chosen Approach*: Every role (owner, co-author, viewer) requires `subscribed` or `grace` access (free `trial` is not paid), checked on the server when starting a circle, accepting an invite, and establishing or maintaining any socket connection. Lapsed members drop to read-only immediately while keeping reading, export (P4), and their seat.
+  - *Why*: Matches V's explicit billing policy while upholding P4 so writers never lose access to their own manuscripts.
+
+- **Decision 4 — Three-Way Outside Writes & Server-Side Keystroke Rescue**
+  - *Chosen Approach*: External writes (MCP whole-book PUTs, Aris edits) compare incoming text against the mirrored ETag copy the caller originally read and apply only changed sections via `openDirectConnection` three-way; meanwhile, the server's `beforeHandleMessage` inspects each sender's raw delete set to rescue unseen cascade-deleted letters that the server held.
+  - *Why*: Prevents an external tool or relay re-encoding from silently erasing letters writers typed moments earlier.
+
+- **Decision 5 — Server-Held History Snapshots & 30-Day Owner Picture Store**
+  - *Chosen Approach*: Automatic and manual History snapshots live on the server (never bloating the shared spine); "Use on every chapter" awaits a server snapshot confirmation before writing; pictures live in the owner's store, served by hash to members, and are swept only after 30 days unreferenced.
+  - *Why*: Eliminates client pruning races, avoids duplicating image megabytes in Yjs state, and prevents one collaborator's cleanup from deleting another's newly added plate.
 
 ---
 
-## 4. Technical Architecture & Data Strategy
+## 4. Technical Architecture & Data Strategy *(Technical Reference)*
 
-### High-Level System Architecture
+### System Architecture & Component Hierarchy
 
+```text
+┌────────────────────────────────────────────────────────────────────────────┐
+│                           BEUK STUDIO 2.0 (CLIENT)                         │
+│                                                                            │
+│  ┌──────────────────────┐   ┌───────────────────────┐   ┌───────────────┐  │
+│  │  Top Bar & Shelf     │   │  Chapter Editor       │   │ Circle Drawer │  │
+│  │  • Olive/Cream Badge │   │  • Live Named Carets  │   │ • Member List │  │
+│  │  • Honest Sync Line  │   │  • Remote Para Tint   │   │ • Invite Flow │  │
+│  │  • Avatar Rail       │   │  • Read-Only Guard    │   │ • Role/Remove │  │
+│  └──────────┬───────────┘   │  • Caret Keeper +     │   └───────┬───────┘  │
+│             │               │    Keystroke Rescue   │           │          │
+│             │               └───────────┬───────────┘           │          │
+│             └───────────────────────────┼───────────────────────┘          │
+│                                         ▼                                  │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │                     Agora Studio Session Manager                     │  │
+│  │  • Shared Hocuspocus Socket + Per-Doc Providers (Spine + Chapters)   │  │
+│  │  • y-indexeddb Local Cache (Addressed by Agora ID; Solo Save OFF)    │  │
+│  │  • Awareness Store (Chapter Presence, Carets, Active Paragraphs)     │  │
+│  │  • Conversion Orchestrator (Forced Save → Convert → Solo Split Guard)│  │
+│  │  • Blocking Removal Notice + Server History & Hash Picture Loader    │  │
+│  └──────────────────────────┬───────────────────────────┬───────────────┘  │
+└─────────────────────────────┼───────────────────────────┼──────────────────┘
+                              │ WebSocket (/agora)        │ REST (/api/agora/*)
+                              │ Cookie + Origin Check     │ Cookie Auth
+                              ▼                           ▼
+┌────────────────────────────────────────────────────────────────────────────┐
+│                        BEUK SERVER — AGORA PLUG-IN                         │
+│                                                                            │
+│  ┌────────────────────────────────────┐  ┌──────────────────────────────┐  │
+│  │  In-Process Hocuspocus Engine      │  │  Agora HTTP & Page Routes    │  │
+│  │  • Double-Check Upgrade (Origin +  │  │  • Circle Convert & Lifecycle│  │
+│  │    beuk_session via sessionUser)   │  │  • Members, Roles & Removal  │  │
+│  │  • Paid & Role Guard (readOnly)    │  │  • Invites + Olive/Cream     │  │
+│  │  • Payload, Queue & Per-User Caps  │  │    Email & Landing Page      │  │
+│  │  • Server Keystroke Rescue Hook    │  │  • Server History & In-Place │  │
+│  │  • Direct Connection (3-Way Merge) │  │    Owner Restore             │  │
+│  └─────────────────┬──────────────────┘  │  • Owner Picture Hash Proxy  │  │
+│                    │                     └──────────────┬───────────────┘  │
+│                    ▼                                    ▼                  │
+│  ┌──────────────────────────────────────────────────────────────────────┐  │
+│  │              Storage, JSON Mirror & Access Control Core              │  │
+│  │  • agora_books  • agora_docs  • agora_members  • agora_invites       │  │
+│  │  • Debounced Store → Byte-Identical JSON Mirror to manuscripts.doc   │  │
+│  │  • Unified "Owner or Member with Right" Access Helper                │  │
+│  │  • Backup & Account-Deletion Classifications + Privacy Inventory     │  │
+│  └──────────────────────────────────────────────────────────────────────┘  │
+└────────────────────────────────────────────────────────────────────────────┘
 ```
-+-----------------------------------------------------------------------------+
-|                       Studio 2.0 (Browser — Client)                         |
-|                                                                             |
-|  +---------------------------+        +----------------------------------+  |
-|  |  Signature Font Studio    |        |      Client Vectorizer &         |  |
-|  |  - Draw Pad (stylus/mouse)|------->|      TrueType (.ttf) Forge       |  |
-|  |  - Photo/Scan/SVG Cleanup |        |  - Otsu threshold & despeckle    |  |
-|  |  - Live FontFace Specimen |<-------|  - Contour trace (with holes)    |  |
-|  +-------------+-------------+        |  - Quadratic Bézier fitting      |  |
-|                |                      |  - Binary TTF table assembler    |  |
-|                v                      +----------------------------------+  |
-|  +---------------------------+                                              |
-|  |  My Signatures Store      |---- Offline IndexedDB cache (per user/device)|
-|  |  (Account-Synced Library) |                                              |
-|  +------+-------------+------+                                              |
-|         |             |                                                     |
-|         | Install     | Sync (when signed in)                               |
-|         v             v                                                     |
-|  +-------------+   +-----------------------------------------------------+  |
-|  | Active Book |   |  Express Server & PostgreSQL (Account Persistence)  |  |
-|  | book.fonts  |   |  - /api/signatures (GET, PUT, DELETE, optimistic    |  |
-|  | book.theme  |   |    concurrency via revision/ETag)                   |  |
-|  | chapters    |   |  - /api/pictures/:sha256 (existing content-addressed|  |
-|  | coverRecipe |   |    font/ttf byte store + reference GC protection)   |  |
-|  +------+------+   +-----------------------------------------------------+  |
-|         |                                                                   |
-|         +--> Live Preview / Print PDF / EPUB 3 / Standalone HTML / Cover    |
-|         +--> Word (.docx) Exporter (renders high-DPI signature graphic)     |
-+-----------------------------------------------------------------------------+
-```
 
-### Data Model & State
-- **Account Signature Record (`user_signatures` table + IndexedDB mirror)**:
-  - Stores `signature_key` (stable ID), `user_id` (session owner), `name` (display label), `family` (sanitized CSS font family name), `sha256` (content hash pointing to the `.ttf` bytes stored in the account's existing `pictures` store with `media_type = 'font/ttf'`), `aspect_ratio` (width-to-height ratio so preview & Word sizing stay proportional), `glyph_code` (`0xE090`), `revision` (for optimistic concurrency), and `updated_at`.
-  - A join table (`user_signature_pictures`) references the `.ttf` SHA-256 so background garbage collection never deletes an active signature font while referenced by a writer's account.
-- **Book Font Entry (`book.fonts`)**:
-  - Uses Beuk's existing custom font schema (`{ id, name, family, ext: 'ttf', mediaType: 'font/ttf', data: <base64> }`) extended with optional metadata (`kind: 'signature'`, `signatureKey`, `aspectRatio`) that older readers and exporters safely ignore.
-  - Because it lives in `book.fonts`, Beuk's existing `registerUploadedFont`, `usedUploadedFonts`, `fontFaceCss`, EPUB `OEBPS/Fonts/` packager, Print/PDF builder, and backup serializer embed it automatically (extending `usedUploadedFonts` to detect families referenced by `::: signature` blocks and Title Page settings).
-- **Title Page & Cover State**:
-  - `book.theme.titlePageSignature`: optional `{ family, placement: 'below-author' | 'above-author' | 'replace-author', size: 'sm' | 'md' | 'lg' }`.
-  - Cover Maker uses the installed signature font directly through its existing uploaded-font picker and optional quick-insert signature element (storing `U+E090` or `S` with the signature family).
+### Data Model & Lifecycle Classification
+
+| Entity | Purpose | Backup Classification | Account Deletion Behavior |
+| :--- | :--- | :--- | :--- |
+| **Agora Books** (`agora_books`) | Maps Agora ID to the owner's shelf manuscript, owner ID, and creation timestamp | Included in backups (`BACKUP_TABLES`) | Deleted with owner's account (cascading docs, members, invites; members notified by email) |
+| **Agora Documents** (`agora_docs`) | Binary Yjs state (`bytea`) per named spine and chapter document, plus `updated_at` | Included in backups (`BACKUP_TABLES`) | Deleted with parent Agora book |
+| **Agora Members** (`agora_members`) | Membership rows linking book, user, role (`owner`, `co_author`, `viewer`, future-ready for `editor`/`reviewer`), inviter, `added_at`, and `removed_at` / reason metadata | Included in backups (`BACKUP_TABLES`) | Member's own rows deleted on member account deletion; all rows deleted with parent book |
+| **Agora Invites** (`agora_invites`) | Pending/accepted/revoked email invites storing only the SHA-256 hash of a 32-character URL-safe token, role, and 14-day expiry | Included in backups (`BACKUP_TABLES`) | Inviter reference detached (`SET NULL`) on inviter deletion; deleted with parent book |
+
+*(History snapshots for Agora books and 30-day picture retention metadata sit alongside these records with full backup and deletion coverage.)*
 
 ### Interactive Component & State Mapping
-- **Signature Font Forge Engine**: Pure deterministic module handling bitmap preprocessing (grayscale, Otsu/manual thresholding, morphological speck removal, rotation), contour extraction with hole winding rules (clockwise outer paths, counter-clockwise inner loops per TrueType winding rules), quadratic curve fitting, binary `.ttf` emission (`head`, `hhea`, `maxp`, `OS/2`, `hmtx`, `cmap` Format 4, `loca`, `glyf`, `name`, `post`, valid table checksums and `checkSumAdjustment`), and `FontFace` verification.
-- **Account Signature Library Client**: Follows the same offline-first architecture as Beuk's **My Themes** library — owner-partitioned IndexedDB (`u:<userId>` when signed in, `device` when signed out), background retry sync on reconnect, SHA-256 upload via `/api/pictures`, and seamless book installation (deduplicating or refreshing by family/signature key).
-- **Signature Font Studio Modal**: React workshop component with Draw Canvas (pointer events with smooth quadratic stroke interpolation and pressure/velocity width modulation), Upload/Cleanup Panel, Live `.ttf` Specimen Preview, and Save/Download actions.
-- **Style Tab Integration**: Adds the **Signature Fonts** gallery and **Title Page Signature** controls inside the Style tab, upgrades **Your Fonts** rows so signature fonts preview their actual signature glyph and include a **Download `.ttf`** button alongside Remove.
-- **Editor & Export Pipeline**: Adds the **Signature** toolbar button and insertion dialog in Studio 2.0, extends the book renderer (`contentBlocksToHtml`, `frontBackHtml`, `usedUploadedFonts`, EPUB/Print CSS, and word-count exclusion) for `::: signature` blocks and Title Page signatures, adds the `.docx` signature graphic renderer, and wires Cover Maker's font list and quick signature stamp. All new UI strings will be localized across Beuk's supported language bundles.
 
-### Security & Input Safety Safeguards
-- **Owner-Scoped API & Parameterized Queries**: All `/api/signatures` endpoints require an authenticated session and scope every query to the authenticated user ID using parameterized SQL, returning `404` for unknown or other users' keys so account data cannot be enumerated or modified across users.
-- **Safe File & Font Handling**: Uploaded images and SVGs are bounded in file size and rasterized onto an offscreen canvas with capped dimensions (stripping any scripts or external references from SVGs before tracing). Generated and uploaded `.ttf` payloads are verified for valid TrueType magic headers, bounded byte size, and content SHA-256 hashes before saving to the account store.
-- **Safe Family Names & Markup Escaping**: Signature font family names are strictly sanitized against Beuk's safe font-family allowlist before entering CSS `@font-face` rules, and all signature labels, captions, and `aria-label` attributes are HTML-escaped across Preview, EPUB, Print, standalone HTML, and Cover Maker.
+- **Agora Feature Gate**: Studio reads capability flags from the server (`AGORA_ENABLED` + `AGORA_ALLOWLIST`). When off or unlisted, zero Agora UI mounts, no WebSocket opens, and Beuk runs identically to solo mode.
+- **Circle Conversion Flow**: `StartCircleDialog` → triggers `forceSaveToShelf()` → verifies matching ETag → calls server conversion endpoint → migrates local registry entry to Agora ID → switches active session to live providers (and splits any unpushed solo edits on secondary devices into a clearly labeled solo book).
+- **Live Sync & Presence Controller**: Tracks socket lifecycle (`connecting`, `connected`, `disconnected`, `refused`), server acknowledgement timestamps, `unsyncedChanges` count, active `readOnly` state (role or lapsed plan), and per-chapter awareness map feeding the Top Bar avatar rail, Outline chapter dots, CollaborationCaret overlays, and ProseMirror paragraph-tint decorations.
+- **Invite & Member Manager**: Validates email and role, enforces the configurable 25-member cap from server responses, displays the one-time invite URL with copy feedback, handles live role updates and revocations, and triggers V's exact confirmation copy before removal.
+- **Removal & Account-Deletion Gate**: Checks membership revocation metadata before opening a cached Agora book, presents the blocking single-button notice with the exact unsynced change count, and wipes the local Agora databases only after acknowledgement.
+- **History & Bulk Chapter Guard**: Routes History open/snapshot/copy/restore-in-place and "Use on every chapter" pre-write snapshots to the server endpoints when the active book is an Agora circle.
+
+### Key Security Safeguards
+
+- **Twice-Checked WebSocket Authentication**: Every `/agora` upgrade verifies that the `Origin` header matches Beuk's configured origin before validating the HttpOnly `beuk_session` cookie via `sessionUser`, enforcing payload size limits, rate limits, and per-user connection caps.
+- **Server-Enforced Authorization & Instant Revocation**: Role permissions, paid-plan access (`subscribed` or `grace`), and member caps are enforced exclusively on the server across HTTP routes and WebSocket hooks; removing a member immediately terminates all of their active sockets and revokes their beta-reader shares for that book.
+- **Hashed One-Time Invite Tokens & Parameterized Queries**: Invitation tokens are generated with 32 cryptographically random URL-safe characters, shown once, stored solely as SHA-256 hashes with 14-day expiry, and every database query uses parameterized SQL with safe HTML escaping on the email template and landing page.
