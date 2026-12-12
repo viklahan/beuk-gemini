@@ -1,0 +1,1043 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - link "Skip to content" [ref=e4] [cursor=pointer]:
+      - /url: "#start-of-content"
+    - banner [ref=e9]:
+      - heading "Navigation Menu" [level=2] [ref=e10]
+      - generic [ref=e11]:
+        - link "Homepage" [ref=e14] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e17]:
+          - navigation "Global" [ref=e18]:
+            - list [ref=e19]:
+              - listitem [ref=e20]:
+                - button "Products" [ref=e22] [cursor=pointer]
+              - listitem [ref=e25]:
+                - button "Developers" [ref=e27] [cursor=pointer]
+              - listitem [ref=e30]:
+                - button "Businesses" [ref=e32] [cursor=pointer]
+              - listitem [ref=e35]:
+                - button "Resources" [ref=e37] [cursor=pointer]
+              - listitem [ref=e40]:
+                - link "Pricing" [ref=e41] [cursor=pointer]:
+                  - /url: https://github.com/pricing
+          - generic [ref=e42]:
+            - button "Search or jump to, type / to search" [ref=e44] [cursor=pointer]:
+              - generic [ref=e47]:
+                - generic [ref=e48]: Search
+                - generic [aria-hidden] [ref=e49]: /
+            - generic [ref=e50]:
+              - link "Sign in" [ref=e52] [cursor=pointer]:
+                - /url: /login?return_to=https%3A%2F%2Fgithub.com%2Fviklahan%2Fbeuk%2Fblob%2Fdocs%2Freadme-help-file%2FREADME.md
+              - link "Sign up" [ref=e55] [cursor=pointer]:
+                - /url: /signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E%2Fblob%2Fshow&source=header-repo&source_repo=viklahan%2Fbeuk
+              - button "Appearance settings" [ref=e58] [cursor=pointer]
+  - main [ref=e65]:
+    - generic "Global navigation menu" [ref=e68]:
+      - navigation "Breadcrumbs" [ref=e71]:
+        - list [ref=e72]:
+          - listitem [ref=e73]:
+            - link "viklahan" [ref=e74] [cursor=pointer]:
+              - /url: /viklahan
+          - listitem [ref=e76]:
+            - link "beuk" [ref=e77] [cursor=pointer]:
+              - /url: /viklahan/beuk
+      - heading "Repository navigation" [level=2] [ref=e80]
+      - navigation "Repository" [ref=e81]:
+        - list [ref=e82]:
+          - listitem [ref=e83]:
+            - link "Code" [ref=e84] [cursor=pointer]:
+              - /url: /viklahan/beuk
+          - listitem [ref=e89]:
+            - link "Issues" [ref=e90] [cursor=pointer]:
+              - /url: /viklahan/beuk/issues
+          - listitem [ref=e96]:
+            - link "Pull requests (7)" [ref=e97] [cursor=pointer]:
+              - /url: /viklahan/beuk/pulls
+              - generic [ref=e101]: Pull requests
+              - generic [ref=e102]:
+                - generic [aria-hidden] [ref=e103]: "7"
+                - generic [ref=e104]: (7)
+          - listitem [ref=e105]:
+            - link "Actions" [ref=e106] [cursor=pointer]:
+              - /url: /viklahan/beuk/actions
+          - listitem [ref=e111]:
+            - link "Projects" [ref=e112] [cursor=pointer]:
+              - /url: /viklahan/beuk/projects
+          - listitem [ref=e117]:
+            - link "Security and quality" [ref=e118] [cursor=pointer]:
+              - /url: /viklahan/beuk/security
+          - listitem [ref=e123]:
+            - link "Insights" [ref=e124] [cursor=pointer]:
+              - /url: /viklahan/beuk/pulse
+    - generic [ref=e136]:
+      - generic [ref=e138]:
+        - generic [ref=e141]:
+          - generic [ref=e142]:
+            - generic [ref=e143]:
+              - heading "Collapse file tree" [level=2] [ref=e144]:
+                - button "Collapse file tree" [expanded] [ref=e145] [cursor=pointer]
+              - heading "Files" [level=2] [ref=e149]
+            - generic [ref=e150]:
+              - generic [ref=e152]:
+                - link "View file on default branch" [ref=e154] [cursor=pointer]:
+                  - /url: /viklahan/beuk/blob/main/README.md
+                - button "docs/readme-help-file branch" [ref=e158] [cursor=pointer]:
+                  - generic [ref=e159]: docs/readme-help-file
+              - button "Search this repository (forward slash)" [ref=e164] [cursor=pointer]
+          - combobox "Go to file" [ref=e172]
+          - navigation "File Tree Navigation" [ref=e178]:
+            - tree "Files" [ref=e180]:
+              - treeitem ".github" [level=1] [ref=e181]
+              - treeitem "client" [level=1] [ref=e193]
+              - treeitem "content" [level=1] [ref=e205]
+              - treeitem "deploy" [level=1] [ref=e217]
+              - treeitem "docs" [level=1] [ref=e229]
+              - treeitem "migrations" [level=1] [ref=e241]
+              - treeitem "src" [level=1] [ref=e253]
+              - treeitem "studio" [level=1] [ref=e265]
+              - treeitem "tests" [level=1] [ref=e277]
+              - treeitem "tools" [level=1] [ref=e289]
+              - treeitem ".dockerignore" [level=1] [ref=e301]
+              - treeitem ".env.example" [level=1] [ref=e309]
+              - treeitem ".gitattributes" [level=1] [ref=e317]
+              - treeitem ".gitignore" [level=1] [ref=e325]
+              - treeitem "CHANGELOG.md" [level=1] [ref=e333]
+              - treeitem "CLAUDE.md" [level=1] [ref=e341]
+              - treeitem "Caddyfile" [level=1] [ref=e349]
+              - treeitem "Dockerfile" [level=1] [ref=e357]
+              - treeitem "README.md" [level=1] [ref=e365]
+              - treeitem "docker-compose.yml" [level=1] [ref=e373]
+              - treeitem "package-lock.json" [level=1] [ref=e381]
+              - treeitem "package.json" [level=1] [ref=e389]
+              - treeitem "start-local.ps1" [level=1] [ref=e397]
+              - treeitem "tsconfig.json" [level=1] [ref=e405]
+        - slider "Draggable pane splitter" [ref=e414]
+      - generic [ref=e417]:
+        - generic [ref=e421]:
+          - generic [ref=e423]:
+            - navigation "Breadcrumbs" [ref=e424]:
+              - heading "Breadcrumbs" [level=2] [ref=e425]
+              - list [ref=e426]:
+                - listitem [ref=e427]:
+                  - link "beuk" [ref=e428] [cursor=pointer]:
+                    - /url: /viklahan/beuk/tree/docs/readme-help-file
+            - generic [ref=e429]:
+              - text: /
+              - heading "README.md" [level=1] [ref=e430]
+            - button "Copy path" [ref=e431] [cursor=pointer]
+          - button "More file actions" [ref=e438] [cursor=pointer]
+        - generic [ref=e441]:
+          - generic [ref=e443]:
+            - heading "Latest commit" [level=2] [ref=e444]
+            - generic [ref=e445]:
+              - generic [ref=e446]:
+                - generic [ref=e448]:
+                  - img "viklahan" [ref=e449]
+                  - img "claude" [ref=e450]
+                - link "commits by viklahan" [ref=e452] [cursor=pointer]:
+                  - /url: /viklahan/beuk/commits?author=viklahan
+                  - text: viklahan
+                - generic [ref=e453]: and
+                - link "commits by claude" [ref=e455] [cursor=pointer]:
+                  - /url: /viklahan/beuk/commits?author=claude
+                  - text: claude
+              - generic [ref=e456]:
+                - 'link "README: V''s help file in a form GitHub shows, with today''s screenshots" [ref=e459] [cursor=pointer]':
+                  - /url: /viklahan/beuk/commit/4368b02aaa5c09d74d931e66224cc9de94c04fe5
+                - button "Open commit details" [ref=e460] [cursor=pointer]
+            - generic [ref=e463]:
+              - generic [ref=e465]:
+                - link "Commit 4368b02" [ref=e466] [cursor=pointer]:
+                  - /url: /viklahan/beuk/commit/4368b02aaa5c09d74d931e66224cc9de94c04fe5
+                  - text: 4368b02
+                - text: ·
+                - generic "Dec 4, 2026, 6:42 AM PST" [ref=e467]: now
+              - generic [ref=e468]:
+                - heading "History" [level=2] [ref=e469]
+                - link "History" [ref=e470] [cursor=pointer]:
+                  - /url: /viklahan/beuk/commits/docs/readme-help-file/README.md
+          - generic [ref=e474]:
+            - generic [ref=e476]:
+              - heading "File metadata and controls" [level=2] [ref=e477]
+              - generic [ref=e478]:
+                - list "File view" [ref=e479]:
+                  - listitem [ref=e480]:
+                    - button "Preview" [pressed] [ref=e481] [cursor=pointer]
+                  - listitem [ref=e484]:
+                    - button "Code" [ref=e485] [cursor=pointer]
+                  - listitem [ref=e488]:
+                    - button "Blame" [ref=e489] [cursor=pointer]
+                - generic "37 KB" [ref=e494]: 301 lines (202 loc) · 37 KB
+              - generic [ref=e495]:
+                - generic [ref=e496]:
+                  - generic [ref=e497]:
+                    - link "Raw" [ref=e499] [cursor=pointer]:
+                      - /url: https://github.com/viklahan/beuk/raw/refs/heads/docs/readme-help-file/README.md
+                    - button "Copy raw file" [ref=e503] [cursor=pointer]
+                    - button "Download raw file" [ref=e508] [cursor=pointer]
+                  - generic [ref=e512]:
+                    - button "You must be signed in to make or propose changes" [disabled] [ref=e514]
+                    - button "More edit options" [ref=e518] [cursor=pointer]
+                - button "Outline" [ref=e521] [cursor=pointer]
+            - region "README.md" [ref=e525]:
+              - article [ref=e527]:
+                - generic [ref=e528]:
+                  - heading "Beuk" [level=1] [ref=e529]
+                  - 'link "Permalink: Beuk" [ref=e530] [cursor=pointer]':
+                    - /url: "#beuk"
+                - paragraph [ref=e533]:
+                  - strong [ref=e534]: Your EPUB & print studio, in the browser.
+                - paragraph [ref=e535]: "Write, typeset, and ship store-ready books — EPUB for the stores, PDF/X-1a for the printers — from one quiet studio. This is the complete, updated help file: how every part works, with real screenshots from the live studio and a full architecture map for engineers."
+                - paragraph [ref=e536]:
+                  - subscript [ref=e537]:
+                    - text: Help file — updated 3 December 2026 · Checked against
+                    - link "beuk.studio" [ref=e538] [cursor=pointer]:
+                      - /url: https://beuk.studio
+                    - text: live & the GitHub README
+                - paragraph [ref=e539]:
+                  - link [ref=e540] [cursor=pointer]:
+                    - /url: https://beuk.studio
+                    - strong [ref=e541]: Open →
+                    - text: beuk.studio
+                  - text: ·
+                  - link [ref=e542] [cursor=pointer]:
+                    - /url: https://beuk.studio/studio
+                    - strong [ref=e543]: Studio →
+                    - text: beuk.studio/studio
+                  - text: ·
+                  - link [ref=e544] [cursor=pointer]:
+                    - /url: https://beuk.studio/help
+                    - strong [ref=e545]: Live help →
+                    - text: beuk.studio/help
+                  - text: ·
+                  - link [ref=e546] [cursor=pointer]:
+                    - /url: https://beuk.studio/school
+                    - strong [ref=e547]: School →
+                    - text: free courses & Bowmarket
+                  - text: ·
+                  - link [ref=e548] [cursor=pointer]:
+                    - /url: https://github.com/viklahan/beuk
+                    - strong [ref=e549]: Source →
+                    - text: github.com/viklahan/beuk
+                - paragraph [ref=e550]:
+                  - link [ref=e551] [cursor=pointer]:
+                    - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/typography.webp
+                    - img "The Typography Studio tab with the Romance and Flourish theme chosen among cards for Classic Literary, Modern Minimalist, Noir and Thriller, Epic Fantasy and Gothic and Horror, each with a sample line set in its own fonts; on the right a Kobo Clara BW preview of Chapter Two, The House at Gull Terrace, opening in the chosen theme with a framed title and a drop cap." [ref=e552]
+                  - link [ref=e553] [cursor=pointer]:
+                    - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/print-interior.webp
+                    - 'img "Print Interior View of the sample at 6 by 9 inches, 125 pages: a two-page spread with a full-bleed painting of the harbourmaster at her desk of ledgers on the left, and Chapter Four, The Tide Table for Next Year, opening on the right with a drop cap and small capitals. Margin guides are drawn over the text, and rulers with a handle for each margin run along the spread." [ref=e554]'
+                  - link [ref=e555] [cursor=pointer]:
+                    - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/cover-maker.webp
+                    - 'img "The Cover Maker open on the sample''s own cover: the Ornate Framed layout, a double frame over a watercolour of a harbour at dusk with a lighthouse, quayside houses and gulls, with the title The Lantern Coast, the subtitle A novella of Gullwick and the author April Carooke. Beside it the fields for title, subtitle, author, series line and tagline, the background choices with My Art chosen, and a grid of the book''s own artwork." [ref=e556]'
+                - generic [ref=e557]:
+                  - paragraph [ref=e558]: Important
+                  - paragraph [ref=e561]:
+                    - strong [ref=e562]: Accuracy note — read first.
+                    - text: "This file was rebuilt on 3 Dec 2026 from the live site and the current GitHub README, not copied from the old help copy. Two things differ from older descriptions:"
+                    - strong [ref=e563]: (1) Pricing
+                    - text: — the site now publishes
+                    - strong [ref=e564]: 21 days free, then $20/month
+                    - text: (see
+                    - link "Account & pricing" [ref=e565] [cursor=pointer]:
+                      - /url: "#account-trial--pricing"
+                    - text: for what pauses after the trial, and a live billing-status caveat).
+                    - strong [ref=e566]: (2) Imports
+                    - text: "— the live studio accepts more than the old “Word, Markdown, text and PDF” line: Word, OpenDocument, web page, Markdown, plain text, RTF, PDF"
+                    - emphasis [ref=e567]: and
+                    - text: EPUB. Where a README claim could not be verified live, it is flagged with a
+                    - code [ref=e568]: Verify
+                    - text: badge instead of being stated as fact.
+                - generic [ref=e569]:
+                  - heading "Contents" [level=2] [ref=e570]
+                  - 'link "Permalink: Contents" [ref=e571] [cursor=pointer]':
+                    - /url: "#contents"
+                - paragraph [ref=e574]:
+                  - strong [ref=e575]: Start here
+                  - text: —
+                  - link "What Beuk is" [ref=e576] [cursor=pointer]:
+                    - /url: "#what-beuk-is"
+                  - text: ·
+                  - link "Quick start — the six ports" [ref=e577] [cursor=pointer]:
+                    - /url: "#quick-start--the-six-ports"
+                  - text: ·
+                  - link "The studio, in pictures" [ref=e578] [cursor=pointer]:
+                    - /url: "#the-studio-in-pictures"
+                - paragraph [ref=e579]:
+                  - strong [ref=e580]: Using Beuk
+                  - text: —
+                  - link "Write & typeset" [ref=e581] [cursor=pointer]:
+                    - /url: "#write--typeset"
+                  - text: ·
+                  - link "Import a manuscript" [ref=e582] [cursor=pointer]:
+                    - /url: "#import-a-manuscript"
+                  - text: ·
+                  - link "Covers, wrap & 3D" [ref=e583] [cursor=pointer]:
+                    - /url: "#covers-wrap--3d"
+                  - text: ·
+                  - link "Check it — validation & EPUBCheck" [ref=e584] [cursor=pointer]:
+                    - /url: "#check-it--validation--epubcheck"
+                  - text: ·
+                  - link "Export — 11 stores & print" [ref=e585] [cursor=pointer]:
+                    - /url: "#export--11-stores--print"
+                  - text: ·
+                  - link "Beta readers" [ref=e586] [cursor=pointer]:
+                    - /url: "#beta-readers-built-in"
+                  - text: ·
+                  - link "Insights, Covenant, Goals & History" [ref=e587] [cursor=pointer]:
+                    - /url: "#insights-covenant-goals--history"
+                  - text: ·
+                  - link "Languages" [ref=e588] [cursor=pointer]:
+                    - /url: "#languages"
+                  - text: ·
+                  - link "Account, trial & pricing" [ref=e589] [cursor=pointer]:
+                    - /url: "#account-trial--pricing"
+                  - text: ·
+                  - link "Errors & where to get help" [ref=e590] [cursor=pointer]:
+                    - /url: "#errors--where-to-get-help"
+                - paragraph [ref=e591]:
+                  - strong [ref=e592]: Reference
+                  - text: —
+                  - link "Architecture map" [ref=e593] [cursor=pointer]:
+                    - /url: "#architecture-map"
+                  - text: ·
+                  - link "Beuk from Claude" [ref=e594] [cursor=pointer]:
+                    - /url: "#beuk-from-claude-not-shipped"
+                  - text: ·
+                  - link "Books printed by Beuk" [ref=e595] [cursor=pointer]:
+                    - /url: "#books-printed-by-beuk-open-on-the-table"
+                  - text: ·
+                  - link "Sources & verification" [ref=e596] [cursor=pointer]:
+                    - /url: "#sources--verification"
+                - generic [ref=e597]:
+                  - heading "What Beuk is" [level=2] [ref=e598]
+                  - 'link "Permalink: What Beuk is" [ref=e599] [cursor=pointer]':
+                    - /url: "#what-beuk-is"
+                - paragraph [ref=e602]: "Beuk is a browser-based book studio. You write on a plain page; Beuk typesets the real book beside you — live, on real e-reader profiles and real print trim sizes — and exports files the stores actually accept:"
+                - list [ref=e603]:
+                  - listitem [ref=e604]:
+                    - strong [ref=e605]: EPUB 3 with real validation
+                    - text: — server-side
+                    - strong [ref=e606]: EPUBCheck
+                    - text: runs against your actual file (with an account), and every finding maps to a plain-language fix in Beuk's error dictionary.
+                  - listitem [ref=e607]:
+                    - strong [ref=e608]: Print interiors as PDF/X-1a:2001
+                    - text: — converted on the server through a real press profile, with facing pages, running heads, footnotes set at the page foot, and bleed done the way KDP and IngramSpark ask for it.
+                  - listitem [ref=e609]:
+                    - strong [ref=e610]: Store-ready? reports
+                    - text: for Amazon KDP and IngramSpark — trim, page count, margins, spine, ink coverage, font embedding — every row pass/fail with the store's own rule cited and a one-click fix where Beuk can make it.
+                  - listitem [ref=e611]:
+                    - strong [ref=e612]: Word, Markdown, standalone HTML, ACX audio scripts, and Shunn-format submission manuscripts
+                    - text: ", all built from the same book."
+                - paragraph [ref=e613]:
+                  - text: Your words are
+                  - strong [ref=e614]: local-first
+                  - text: ": every book saves on your device as you type, signed in or not, online or not. An account adds a synced shelf, an export archive, and beta-reader links. The studio installs as an app and keeps working without a network."
+                - table [ref=e616]:
+                  - rowgroup [ref=e617]:
+                    - row [ref=e618]:
+                      - columnheader "11" [ref=e619]
+                      - columnheader "24" [ref=e620]
+                      - columnheader "45 / 15" [ref=e621]
+                  - rowgroup [ref=e622]:
+                    - row [ref=e623]:
+                      - cell "Store export presets — KDP, Apple Books, Kobo, Nook, Draft2Digital, Smashwords, OverDrive, Tolino, Scribd, Google Play Books, plus a generic EPUB." [ref=e624]
+                      - cell "Print trim sizes for print-on-demand, paperback or hardback — plus any custom size from 2–24 in per side." [ref=e625]
+                      - cell "45 book languages (auto-recognised) in a studio that itself speaks 15 languages, right-to-left books included." [ref=e626]
+                - generic [ref=e627]:
+                  - heading "Quick start — the six ports" [level=2] [ref=e628]
+                  - 'link "Permalink: Quick start — the six ports" [ref=e629] [cursor=pointer]':
+                    - /url: "#quick-start--the-six-ports"
+                - paragraph [ref=e632]: "The live site charts Beuk as one voyage in six ports. It is also the fastest way to learn the studio:"
+                - list [ref=e633]:
+                  - listitem [ref=e634]:
+                    - strong [ref=e635]: Embarkation — Bring your manuscript.
+                    - text: Import a Word, Markdown, plain-text, RTF, PDF or EPUB file, or start from an empty desk. Language (one of 45) is recognised automatically.
+                  - listitem [ref=e636]:
+                    - strong [ref=e637]: The writing sea — Write & typeset.
+                    - text: Studio fonts and themes, chapter tools, footnotes and images, previews on Kindle, phone and print, zen mode, and a gentle streak.
+                  - listitem [ref=e638]:
+                    - strong [ref=e639]: The shipyard — Design the cover.
+                    - text: Cover maker for the front, a full print wrap with the spine calculated from page count and paper stock, and a 3D book you can turn before launch.
+                  - listitem [ref=e640]:
+                    - strong [ref=e641]: Customs — Check it.
+                    - text: Structural validation and the package inspector read the exact package; with an account, the official EPUBCheck runs on Beuk's server.
+                  - listitem [ref=e642]:
+                    - strong [ref=e643]: Eleven ports of call — Send it everywhere.
+                    - text: Eleven export presets, plus Markdown, HTML and DOCX, print-ready interiors, and ACX narrator scripts.
+                  - listitem [ref=e644]:
+                    - strong [ref=e645]: Home port — Your shelf.
+                    - text: An account keeps the log synced to a cloud shelf, with an export archive, beta-reader links and the official EPUBCheck. The first 21 days are free.
+                - generic [ref=e646]:
+                  - heading "The studio, in pictures" [level=2] [ref=e647]
+                  - 'link "Permalink: The studio, in pictures" [ref=e648] [cursor=pointer]':
+                    - /url: "#the-studio-in-pictures"
+                - paragraph [ref=e651]: Real captures from the live studio (the same shots published on beuk.studio). Tap any picture to enlarge it.
+                - paragraph [ref=e652]:
+                  - link [ref=e653] [cursor=pointer]:
+                    - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/desk.webp
+                    - 'img "The Beuk studio with the sample open: on the left the chapter list, Chapter One, The Ferry Crossing, selected at 1,603 words; in the middle the Chapter Content tab beside Typography Studio, Outline and Workshop, the formatting toolbar and the chapter''s opening paragraphs; on the right the device menu set to Kindle Paperwhite, the chapter''s ferry plate drawn in shades of grey as that e-ink screen shows it, and about 127 pages on that device." [ref=e654]'
+                - paragraph [ref=e655]:
+                  - strong [ref=e656]: The writing desk.
+                  - text: Write in plain text with light marks on the left; the preview page-turns the typeset result on Kindle, Kobo, iPad and phone profiles — line and page breaks as the device would set them, with a measured page count per device.
+                - table [ref=e658]:
+                  - rowgroup [ref=e659]:
+                    - row [ref=e660]:
+                      - cell [ref=e661]:
+                        - link [ref=e662] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/typography.webp
+                          - img "The Typography Studio tab with the Romance and Flourish theme chosen among cards for Classic Literary, Modern Minimalist, Noir and Thriller, Epic Fantasy and Gothic and Horror, each with a sample line set in its own fonts; on the right a Kobo Clara BW preview of Chapter Two, The House at Gull Terrace, opening in the chosen theme with a framed title and a drop cap." [ref=e663]
+                        - strong [ref=e664]: Typography Studio
+                        - text: — 23 studio typefaces (20 text faces + 3 display faces), 15 named book themes, drop caps, ornaments, and a one-colour book accent with contrast checked before it's accepted. Your own TTF/OTF fonts can join them and travel inside the EPUB.
+                      - cell [ref=e665]:
+                        - link [ref=e666] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/print-interior.webp
+                          - 'img "Print Interior View of the sample at 6 by 9 inches, 125 pages: a two-page spread with a full-bleed painting of the harbourmaster at her desk of ledgers on the left, and Chapter Four, The Tide Table for Next Year, opening on the right with a drop cap and small capitals. Margin guides are drawn over the text, and rulers with a handle for each margin run along the spread." [ref=e667]'
+                        - strong [ref=e668]: Print Interior View
+                        - text: "— the real paginated book at trim size: facing pages, painted spreads, footnotes at the page foot, bleed."
+                    - row [ref=e669]:
+                      - cell [ref=e670]:
+                        - link [ref=e671] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/cover-maker.webp
+                          - 'img "The Cover Maker open on the sample''s own cover: the Ornate Framed layout, a double frame over a watercolour of a harbour at dusk with a lighthouse, quayside houses and gulls, with the title The Lantern Coast, the subtitle A novella of Gullwick and the author April Carooke. Beside it the fields for title, subtitle, author, series line and tagline, the background choices with My Art chosen, and a grid of the book''s own artwork." [ref=e672]'
+                        - strong [ref=e673]: Cover maker
+                        - text: — seven layouts (Classic Centred, Modern Stacked, Editorial, Banded, Ornate Framed, Minimal, Free), stock photo search, or your own art.
+                      - cell [ref=e674]:
+                        - link [ref=e675] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/print-wrap.webp
+                          - 'img "The sample''s print wrap: the back cover with the blurb, the author''s name, a harbour painting with a white lighthouse, a barcode area and the imprint Quiet Shelf Studio; a narrow spine; and the front cover; with bleed, trim and spine-fold guides. The readout says spine 0.23 inches, full wrap 12.48 by 9.25 inches." [ref=e676]'
+                        - strong [ref=e677]: Print wrap
+                        - text: "— front, spine and back as one sheet at trim + 0.125 in bleed. Spine = page count × paper thickness (KDP factors: white 0.002252″, cream 0.0025″ per page). Below 0.5 in the spine carries no text. Hardcover case-laminate and dust-jacket wraps use IngramSpark's published formula."
+                    - row [ref=e678]:
+                      - cell [ref=e679]:
+                        - link [ref=e680] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/insights.webp
+                          - 'img "Story Insights for the sample: 25,933 words, 15 chapters and 5 more sections, 1 hour 49 minutes of reading at 238 words a minute, about 85 pages on an Android tablet, sentences of 19.1 words on average, 23 percent dialogue; the twenty most-used words, led by chart, water and Mara; and the top of a bar chart of chapter lengths around their average of 1,268 words." [ref=e681]'
+                        - strong [ref=e682]: Story Insights
+                        - text: — rhythm, cadence, dialogue share, crutch words, echoes, and a heatmap of the names your book keeps returning to. Computed on your device, never guessed.
+                      - cell [ref=e683]:
+                        - link [ref=e684] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/export.webp
+                          - 'img "The Export dialog as it opens. At the top, See the whole book first, with two buttons: Read the whole book on screen, and Turn the print pages. Under it, a Store-ready? check for KDP and IngramSpark. Then six closed groups: E-book (EPUB), Print, Manuscript and other files, Audiobook script, Box set, and Archive and sharing." [ref=e685]'
+                        - strong [ref=e686]: Export
+                        - text: — the offer to read the whole book first, then the Store-ready? report and every format, grouped.
+                    - row [ref=e687]:
+                      - cell [ref=e688]:
+                        - link [ref=e689] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/goals.webp
+                          - 'img "Goals for the sample: a project target of 60,000 words with 25,933 written and a bar a little under halfway, a deadline of March 31, 2027 with 118 days left, the line 289 words a day from here will land it, On pace with the straight line from Dec 3, 2026, and a writing streak of 0 days." [ref=e690]'
+                        - strong [ref=e691]: Goals
+                        - text: — a daily target computed from your deadline and writing days; the road-so-far chart draws only the days the studio actually saw the book.
+                      - cell [ref=e692]:
+                        - link [ref=e693] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/history.webp
+                          - 'img "A History snapshot called Before the ledger rewrite, 25,933 words and 32 sections, with a Restore the whole book button and a Since this snapshot list of the two chapters changed since, each with a Compare button: Five, The Harbourmaster''s Ledger, plus 27 words, and Nine, Harrow and Venn, minus 6 words; below, every section with Read and Restore." [ref=e694]'
+                        - strong [ref=e695]: History
+                        - text: — named snapshots, automatic snapshots before every big change, word-by-word compare, and restore of the whole book or one section.
+                - generic [ref=e696]:
+                  - heading "Write & typeset" [level=2] [ref=e697]
+                  - 'link "Permalink: Write & typeset" [ref=e698] [cursor=pointer]':
+                    - /url: "#write--typeset"
+                - generic [ref=e701]:
+                  - heading "The typesetting engine" [level=3] [ref=e702]
+                  - 'link "Permalink: The typesetting engine" [ref=e703] [cursor=pointer]':
+                    - /url: "#the-typesetting-engine"
+                - paragraph [ref=e706]:
+                  - text: Twenty text faces (17 serve as both body and headings) — Libre Baskerville, EB Garamond, Playfair Display, Newsreader, Spectral, Cormorant Garamond, Merriweather, Lora, Crimson Pro, Alegreya, Libre Caslon Text, PT Serif, Inter, Source Sans 3, Source Serif 4, Gentium Book Plus, Literata and more — plus three display faces for headings only (Pinyon Script, Patrick Hand, Abril Fatface) and Cinzel, Montserrat and Oswald for headings. Fifteen themes set faces, size, leading, chapter opening, drop cap and scene-break ornament in one click; everything stays editable afterwards. The studio itself works in
+                  - strong [ref=e707]: Paper
+                  - text: (light) or
+                  - strong [ref=e708]: Candlelight
+                  - text: (dark).
+                - generic [ref=e709]:
+                  - heading "Chapters & structure" [level=3] [ref=e710]
+                  - 'link "Permalink: Chapters & structure" [ref=e711] [cursor=pointer]':
+                    - /url: "#chapters--structure"
+                - list [ref=e714]:
+                  - listitem [ref=e715]: Delete, duplicate, split and merge chapters from a chapter's menu — each with Undo and an automatic History snapshot.
+                  - listitem [ref=e716]: Footnotes and endnotes that link both ways; in print, footnotes are set at the foot of the page they belong to.
+                  - listitem [ref=e717]: Containers for verse, letters, text messages, transcripts, logs, redacted passages, margin notes, tables, and back matter — plus a dedicated Poem Mode.
+                  - listitem [ref=e718]: Outline view with cards, status, tags and saved filters; box sets built from whole books with dividers and one combined contents.
+                - generic [ref=e719]:
+                  - heading "Zen mode & the streak" [level=3] [ref=e720]
+                  - 'link "Permalink: Zen mode & the streak" [ref=e721] [cursor=pointer]':
+                    - /url: "#zen-mode--the-streak"
+                - paragraph [ref=e724]: "Zen mode fills the screen with the manuscript; settings fold away and the word count waits for a hover. The streak simply notices you showed up: signed-in days are stamped by the server's own date, a new account starts with one freeze, a pause covers up to 30 days, your longest streak is kept — and there is no leaderboard and no streak emails."
+                - generic [ref=e725]:
+                  - heading "Import a manuscript" [level=2] [ref=e726]
+                  - 'link "Permalink: Import a manuscript" [ref=e727] [cursor=pointer]':
+                    - /url: "#import-a-manuscript"
+                - paragraph [ref=e730]:
+                  - text: Bring a book in from
+                  - strong [ref=e731]: Word (.docx), OpenDocument, a web page, Markdown, plain text, RTF, PDF or EPUB
+                  - text: — and see what Beuk tidies on the way in. Every import is followed by a
+                  - emphasis [ref=e732]: “Here's what we changed”
+                  - text: report with per-item undo, and Beuk takes a History snapshot before it starts.
+                - list [ref=e733]:
+                  - listitem [ref=e734]: Word import keeps italic, bold and links; a heading stays a heading at its own depth; the book's title, subtitle and author are picked up from the file.
+                  - listitem [ref=e735]: A PDF's chapters are detected as its chapters — nothing else is promoted to a chapter by mistake.
+                  - listitem [ref=e736]: Names never arrive with their words run together (the importer's glue-fix pass).
+                  - listitem [ref=e737]: Back-matter starters are offered for the pages only you can fill; empty starter pages are left out of the book.
+                - generic [ref=e738]:
+                  - paragraph [ref=e739]: Note
+                  - paragraph [ref=e742]:
+                    - strong [ref=e743]: "Correction to the old help copy:"
+                    - text: older Beuk Press Studio notes said imports were limited and that PDF “fails”. That described a different, older importer. The live Beuk studio imports PDF and EPUB as listed above — use this list.
+                - generic [ref=e744]:
+                  - heading "Covers, wrap & 3D" [level=2] [ref=e745]
+                  - 'link "Permalink: Covers, wrap & 3D" [ref=e746] [cursor=pointer]':
+                    - /url: "#covers-wrap--3d"
+                - paragraph [ref=e749]:
+                  - strong [ref=e750]: Cover maker
+                  - text: — seven layouts, stock photo search, your own art.
+                  - strong [ref=e751]: Print wrap
+                  - text: — back, spine and front as one sheet; the spine is arithmetic (page count × the paper's thickness per page, or your printer's published factor), and Store-ready? checks it against the store's own formula. With an account, Beuk's server renders the wrap as a PDF or JPG.
+                  - strong [ref=e752]: The 3D book
+                  - text: — cover, spine and page block, turned by drag or arrow keys, so you can inspect the book before it exists. Try all three live on the home page's “helm” demos and in the
+                  - link "Bowmarket" [ref=e753] [cursor=pointer]:
+                    - /url: https://beuk.studio/school/bowmarket
+                  - text: .
+                - generic [ref=e754]:
+                  - heading "Check it — validation & EPUBCheck" [level=2] [ref=e755]
+                  - 'link "Permalink: Check it — validation & EPUBCheck" [ref=e756] [cursor=pointer]':
+                    - /url: "#check-it--validation--epubcheck"
+                - generic [ref=e759]:
+                  - heading "Structural validation — thirteen plain-language checks, in the browser" [level=3] [ref=e760]
+                  - 'link "Permalink: Structural validation — thirteen plain-language checks, in the browser" [ref=e761] [cursor=pointer]':
+                    - /url: "#structural-validation--thirteen-plain-language-checks-in-the-browser"
+                - paragraph [ref=e764]: "Run from Export for the store preset you picked. Each check reads pass, warning or error, and every non-pass links to its code in the error dictionary:"
+                - list [ref=e765]:
+                  - listitem [ref=e766]: Mimetype leads the archive, stored uncompressed · container.xml points at a package document that is there · every XML/XHTML file well-formed
+                  - listitem [ref=e767]: Manifest and package files agree, both ways · spine reading order resolves · navigation document with contents and landmarks · NCX for older readers, targets resolving
+                  - listitem [ref=e768]: Every internal link and anchor resolves · manifest properties match the content · every linked document is in the reading order
+                  - listitem [ref=e769]: Every image carries alt text · required metadata present · description present (warning) · ISBN as identifier (warning when the book's UUID stands in) · cover declared as the cover · no starter-page blanks left in the text
+                - generic [ref=e770]:
+                  - heading "Accessibility check" [level=3] [ref=e771]
+                  - 'link "Permalink: Accessibility check" [ref=e772] [cursor=pointer]':
+                    - /url: "#accessibility-check"
+                - paragraph [ref=e775]: A second pass reads the same package for pictures without descriptions, skipped heading levels, unreachable sections, incomplete landmarks, textless links, undeclared language, missing title/author, and contents that disagree with the reading order. It follows EPUB Accessibility 1.1 and WCAG 2.1 AA as far as a browser check can — it is not DAISY Ace and never calls a book “certified”.
+                - generic [ref=e776]:
+                  - heading "Package inspector & the official EPUBCheck" [level=3] [ref=e777]
+                  - 'link "Permalink: Package inspector & the official EPUBCheck" [ref=e778] [cursor=pointer]':
+                    - /url: "#package-inspector--the-official-epubcheck"
+                - paragraph [ref=e781]:
+                  - text: The inspector shows the file tree, each file's size and highlighted text — the package exactly as a store receives it. With an account, W3C's
+                  - strong [ref=e782]: EPUBCheck runs on Beuk's server
+                  - text: "(from Store-ready? or from your export archive). Server jobs are time-boxed: EPUBCheck and the print renderer get 2 minutes by default; PDF/X conversion gets 30 minutes total, converted 40 pages at a time on long books. You may have 2 jobs waiting or running at once."
+                - generic [ref=e783]:
+                  - heading "Store-ready? report" [level=3] [ref=e784]
+                  - 'link "Permalink: Store-ready? report" [ref=e785] [cursor=pointer]':
+                    - /url: "#store-ready-report"
+                - paragraph [ref=e788]: "Before a print file goes to the printer, Store-ready? checks the book against KDP's or IngramSpark's own published rules: trim, page count, margins, picture resolution, bleed, fonts, PDF/X, and the wrap's spine, barcode area and artwork. Nothing shows as passed unless it was actually checked."
+                - generic [ref=e789]:
+                  - heading "Export — 11 stores & print" [level=2] [ref=e790]
+                  - 'link "Permalink: Export — 11 stores & print" [ref=e791] [cursor=pointer]':
+                    - /url: "#export--11-stores--print"
+                - generic [ref=e794]:
+                  - heading "Eleven EPUB presets" [level=3] [ref=e795]
+                  - 'link "Permalink: Eleven EPUB presets" [ref=e796] [cursor=pointer]':
+                    - /url: "#eleven-epub-presets"
+                - table [ref=e800]:
+                  - rowgroup [ref=e801]:
+                    - row [ref=e802]:
+                      - columnheader "#" [ref=e803]
+                      - columnheader "Preset" [ref=e804]
+                      - columnheader "Note" [ref=e805]
+                  - rowgroup [ref=e806]:
+                    - row [ref=e807]:
+                      - cell "01" [ref=e808]
+                      - cell "Amazon KDP" [ref=e809]
+                      - cell "Preset aboard" [ref=e810]
+                    - row [ref=e811]:
+                      - cell "02" [ref=e812]
+                      - cell "Apple Books" [ref=e813]
+                      - cell "Preset aboard" [ref=e814]
+                    - row [ref=e815]:
+                      - cell "03" [ref=e816]
+                      - cell "Kobo" [ref=e817]
+                      - cell "Preset aboard" [ref=e818]
+                    - row [ref=e819]:
+                      - cell "04" [ref=e820]
+                      - cell "Barnes & Noble Nook" [ref=e821]
+                      - cell "Preset aboard" [ref=e822]
+                    - row [ref=e823]:
+                      - cell "05" [ref=e824]
+                      - cell "Draft2Digital" [ref=e825]
+                      - cell "Preset aboard" [ref=e826]
+                    - row [ref=e827]:
+                      - cell "06" [ref=e828]
+                      - cell "Smashwords" [ref=e829]
+                      - cell "Preset aboard" [ref=e830]
+                    - row [ref=e831]:
+                      - cell "07" [ref=e832]
+                      - cell "OverDrive" [ref=e833]
+                      - cell "Libraries included" [ref=e834]
+                    - row [ref=e835]:
+                      - cell "08" [ref=e836]
+                      - cell "Tolino" [ref=e837]
+                      - cell "Preset aboard" [ref=e838]
+                    - row [ref=e839]:
+                      - cell "09" [ref=e840]
+                      - cell "Scribd" [ref=e841]
+                      - cell "Preset aboard" [ref=e842]
+                    - row [ref=e843]:
+                      - cell "10" [ref=e844]
+                      - cell "Google Play Books" [ref=e845]
+                      - cell "Preset aboard" [ref=e846]
+                    - row [ref=e847]:
+                      - cell "11" [ref=e848]
+                      - cell "Everywhere else" [ref=e849]
+                      - cell "The generic EPUB" [ref=e850]
+                - generic [ref=e851]:
+                  - heading "Print interiors — 24 trim sizes" [level=3] [ref=e852]
+                  - 'link "Permalink: Print interiors — 24 trim sizes" [ref=e853] [cursor=pointer]':
+                    - /url: "#print-interiors--24-trim-sizes"
+                - paragraph [ref=e856]:
+                  - strong [ref=e857]: "Pocket & mass-market:"
+                  - text: 4.25×7, 5×7, 5×8, 5.06×7.81 in.
+                  - strong [ref=e858]: "Trade paperback:"
+                  - text: 5.25×8, 5.5×8.5, 5.83×8.27 (A5), 6×9, 6.14×9.21 (Royal), 6.69×9.61 in.
+                  - strong [ref=e859]: "Large & illustrated:"
+                  - text: 7×10, 7.44×9.69, 7.5×9.25, 7×9, 6.63×10.25, 8×10, 8.27×11.69 (A4), 8.5×11 in.
+                  - strong [ref=e860]: "Square & landscape:"
+                  - text: 8×8, 8.25×8.25, 8.5×8.5, 8.25×6, 10×8, 11×8.5 in. Or type your own size in in/mm/cm. With an account, the server builds the print-ready PDF and converts the interior to
+                  - strong [ref=e861]: PDF/X-1a
+                  - text: .
+                - generic [ref=e862]:
+                  - heading "Also in the hold" [level=3] [ref=e863]
+                  - 'link "Permalink: Also in the hold" [ref=e864] [cursor=pointer]':
+                    - /url: "#also-in-the-hold"
+                - list [ref=e867]:
+                  - listitem [ref=e868]:
+                    - strong [ref=e869]: Markdown (.md)
+                    - text: — manuscript as plain text with front matter (title, subtitle, author, publisher, ISBN, language, year, rights, description); download or copy.
+                  - listitem [ref=e870]:
+                    - strong [ref=e871]: Standalone HTML
+                    - text: — the whole typeset book as one page, styles and uploaded fonts inside it.
+                  - listitem [ref=e872]:
+                    - strong [ref=e873]: Word (.docx)
+                    - text: — Word's own Title/Subtitle/Heading styles in the book's fonts, with styles for quotes, verse, letters, messages and transcripts; endnotes gathered at the end.
+                  - listitem [ref=e874]:
+                    - strong [ref=e875]: Submission manuscript
+                    - text: "— Shunn standard format: 12 pt Times New Roman, double-spaced, one-inch margins, title page with contact details and word count, each chapter on a new page."
+                  - listitem [ref=e876]:
+                    - strong [ref=e877]: ACX narrator scripts
+                    - text: "— one zip (Word, text, or both): 00 Opening Credits, one numbered file per chapter, Closing Credits; pictures become their descriptions, scene breaks become pauses, footnotes become narrator notes; a pronunciation guide Beuk drafts from names, accented and italic words; lengths estimated at ACX's 9,300 words/hour with a warning over 120 minutes per file."
+                  - listitem [ref=e878]:
+                    - text: The Word file, submission manuscript and print PDF can each be downloaded
+                    - strong [ref=e879]: locked with a password
+                    - text: .
+                - generic [ref=e880]:
+                  - heading "Beta readers, built in" [level=2] [ref=e881]
+                  - 'link "Permalink: Beta readers, built in" [ref=e882] [cursor=pointer]':
+                    - /url: "#beta-readers-built-in"
+                - table [ref=e886]:
+                  - rowgroup [ref=e887]:
+                    - row [ref=e888]:
+                      - cell [ref=e889]:
+                        - link [ref=e890] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/readers-reader.webp
+                          - 'img "The reading copy of The Lantern Coast in a reader''s browser, below the end of Chapter Three: under Comments on this chapter, two comments from readers named Ruth and Sam, each with the passage it quotes, then a third reader, Jo, writing a comment on the passage they selected, with a Send to the writer button." [ref=e891]'
+                        - strong [ref=e892]: The reader's page
+                        - text: — a clean reading view; select a passage and comment on exactly that passage (up to 2,000 characters), or comment on the chapter. No account needed, and readers never see your email address.
+                      - cell [ref=e893]:
+                        - link [ref=e894] [cursor=pointer]:
+                          - /url: /viklahan/beuk/blob/docs/readme-help-file/client/site/shots/readers-studio.webp
+                          - 'img "The studio''s Reader comments window over the desk: the comments from Ruth and Sam grouped under Chapter Three, The Wrong-Way Water, each with its quoted passage, the reader''s name and date, a Jump to passage button and a Resolve button." [ref=e895]'
+                        - strong [ref=e896]: Reader comments, back at your desk
+                        - text: — grouped by section, each with a jump straight to the passage it quotes.
+                - list [ref=e897]:
+                  - listitem [ref=e898]:
+                    - text: Share a
+                    - strong [ref=e899]: frozen, read-only copy
+                    - text: by link — your later edits stay with you until you republish.
+                  - listitem [ref=e900]:
+                    - text: "Choose when a link expires and whether comments are on. Named links: up to"
+                    - strong [ref=e901]: 50 readers per copy
+                    - text: ", each with their own link, closable one by one; a named reader sees only their own comments."
+                  - listitem [ref=e902]: Revoke a link and readers see that the copy is closed. Links you already made keep working for readers even if your plan pauses (see pricing).
+                - generic [ref=e903]:
+                  - heading "Insights, Covenant, Goals & History" [level=2] [ref=e904]
+                  - 'link "Permalink: Insights, Covenant, Goals & History" [ref=e905] [cursor=pointer]':
+                    - /url: "#insights-covenant-goals--history"
+                - generic [ref=e908]:
+                  - heading [level=3] [ref=e909]:
+                    - text: Story Insights
+                    - code [ref=e910]: On your device
+                  - 'link "Permalink: Story Insights On your device" [ref=e911] [cursor=pointer]':
+                    - /url: "#story-insights-on-your-device"
+                - paragraph [ref=e914]:
+                  - text: Words, chapters, reading time at 238 wpm, pages on your reading device, average sentence length and dialogue share; chapter rhythm, cadence and dialogue/narration chapter by chapter; an approximate Flesch reading-ease score for English books; “words to look at” (filter and hedge words, and where they gather); and
+                  - strong [ref=e915]: Names on stage
+                  - text: — each name the book keeps returning to, section by section. Offered as things to look at, never as grades.
+                - generic [ref=e916]:
+                  - heading "Covenant" [level=3] [ref=e917]
+                  - 'link "Permalink: Covenant" [ref=e918] [cursor=pointer]':
+                    - /url: "#covenant"
+                - paragraph [ref=e921]: The people, places and things of your book — and your series — kept with the book and found in the text on your device. AI-free.
+                - generic [ref=e922]:
+                  - heading "Goals & History" [level=3] [ref=e923]
+                  - 'link "Permalink: Goals & History" [ref=e924] [cursor=pointer]':
+                    - /url: "#goals--history"
+                - paragraph [ref=e927]: "Goals: a daily target, a project target, a deadline and your writing days; with a target and a deadline the daily target can be worked out for you. History: a named snapshot whenever you like, plus automatic ones before an import, a restore, opening a backup, loading the sample story, removing a picture, and deleting, duplicating, splitting or merging a chapter — and whenever the shelf and this device disagree. Restore the whole book or one section; a whole-book restore snapshots first. Deleting a chapter or picture always comes with Undo."
+                - generic [ref=e928]:
+                  - heading "Saving & conflicts" [level=3] [ref=e929]
+                  - 'link "Permalink: Saving & conflicts" [ref=e930] [cursor=pointer]':
+                    - /url: "#saving--conflicts"
+                - paragraph [ref=e933]:
+                  - text: "About a second after you pause, the whole book — text, settings, cover, pictures, uploaded fonts and History — is saved in this browser. The save mark in the header says whether the browser promised to keep it. Signed in, the book also saves to your shelf; when both changed, nothing is overwritten until you choose:"
+                  - emphasis [ref=e934]: Keep mine · Use the shelf copy · Keep both
+                  - text: . A backup file can be exported, and locked with a password.
+                - generic [ref=e935]:
+                  - heading "Notebook & research" [level=3] [ref=e936]
+                  - 'link "Permalink: Notebook & research" [ref=e937] [cursor=pointer]':
+                    - /url: "#notebook--research"
+                - paragraph [ref=e940]: A notebook kept with the book, research files, and web pages or Word documents gathered as research — all stored with the project, not scattered across your downloads.
+                - generic [ref=e941]:
+                  - heading "Languages" [level=2] [ref=e942]
+                  - 'link "Permalink: Languages" [ref=e943] [cursor=pointer]':
+                    - /url: "#languages"
+                - paragraph [ref=e946]:
+                  - text: Your manuscript's language is
+                  - strong [ref=e947]: recognised automatically
+                  - text: at import — 44 of the 45 from the text itself (a .docx can also declare its language; English (UK) is chosen by hand, and a hand-picked language is never overridden). One table per language drives the EPUB's language tags, right-to-left pages, hyphenation in the preview, the smart quotes Auto-Format sets, and how the book is counted (Thai, Japanese and Chinese are counted in characters).
+                - paragraph [ref=e948]:
+                  - strong [ref=e949]: "Families:"
+                  - text: Latin (19) · Greek (1) · Cyrillic (4) · Hebrew (1, RTL) · Arabic script — Arabic, Persian, Urdu (RTL; Amiri, Noto Nastaliq Urdu) · Devanagari — Hindi, Marathi, Nepali (Noto Serif Devanagari) · Bengali–Assamese (Noto Serif Bengali) · Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam (each with its Noto Serif face embedded in the EPUB) · Thai · Japanese · Chinese Simplified & Traditional · Korean.
+                - paragraph [ref=e950]:
+                  - strong [ref=e951]: "The studio itself speaks 15 languages:"
+                  - text: English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Russian, Turkish, Arabic (RTL), Hindi, Marathi, Japanese and Chinese (Simplified). Hindi and Marathi are complete drafts still being read by native speakers; in other languages some recently added words are also still in review — the site says so openly.
+                - generic [ref=e952]:
+                  - heading "Account, trial & pricing" [level=2] [ref=e953]
+                  - 'link "Permalink: Account, trial & pricing" [ref=e954] [cursor=pointer]':
+                    - /url: "#account-trial--pricing"
+                - paragraph [ref=e957]:
+                  - text: An account is needed from the start. It gives you
+                  - strong [ref=e958]: 21 days of everything
+                  - text: — the shelf, beta-reader links, the official EPUBCheck and the store-ready files. After that it is
+                  - strong [ref=e959]: $20 a month
+                  - text: ", one price for everything, paid through Stripe. Choose the plan during the trial with at least 49 hours left and the first charge waits until the trial ends. The 21 days start when the account is made; Beuk's server keeps the clock; one reminder email comes before they end."
+                - table [ref=e961]:
+                  - rowgroup [ref=e962]:
+                    - row [ref=e963]:
+                      - columnheader "After day 21 without a plan, these pause" [ref=e964]
+                      - columnheader "These never pause" [ref=e965]
+                    - row [ref=e966]:
+                      - cell [ref=e967]:
+                        - list [ref=e968]:
+                          - listitem [ref=e969]: Adding new books to your shelf
+                          - listitem [ref=e970]: New beta-reader links
+                          - listitem [ref=e971]: Server EPUBCheck checks
+                          - listitem [ref=e972]: Saving new files to your export archive
+                          - listitem [ref=e973]: Store-ready EPUB files
+                          - listitem [ref=e974]: Print-ready PDFs
+                          - listitem [ref=e975]: Cover wraps
+                          - listitem [ref=e976]: New authorship stamps
+                          - listitem [ref=e977]: Turning on two-step sign-in
+                      - cell [ref=e978]:
+                        - list [ref=e979]:
+                          - listitem [ref=e980]: Writing, typesetting and preview
+                          - listitem [ref=e981]: The backup file, Word (.docx) and Markdown
+                          - listitem [ref=e982]: Books already on your shelf, which keep saving
+                          - listitem [ref=e983]: Downloads from your export archive
+                          - listitem [ref=e984]: Beta-reader links you already made
+                          - listitem [ref=e985]: Download all my data, and your authorship record
+                          - listitem [ref=e986]: Signing in — and two-step sign-in once it's on
+                - generic [ref=e987]:
+                  - paragraph [ref=e988]: Warning
+                  - paragraph [ref=e991]:
+                    - strong [ref=e992]: "Live billing status, checked 3 Dec 2026:"
+                    - text: beuk.studio's own billing endpoint currently reports
+                    - code [ref=e993]: "live: false · configured: false · checkout: false · priceLabel: null"
+                    - text: "(trial 21 days, grace 7 days). In plain terms: the $20/month price is published on the site, but"
+                    - strong [ref=e994]: checkout is not switched on yet
+                    - text: — you cannot be charged today. This help file will be updated when that status flips to live.
+                - generic [ref=e995]:
+                  - heading "Accounts, in brief" [level=3] [ref=e996]
+                  - 'link "Permalink: Accounts, in brief" [ref=e997] [cursor=pointer]':
+                    - /url: "#accounts-in-brief"
+                - paragraph [ref=e1000]: Sign-in uses an http-only session cookie; passwords are hashed with argon2id. Password reset and account email are built in, two-step sign-in is available, and “Download all my data” is always available. The server health reading on the live Help page showed app and database up, with the job queue idle, at the time this file was checked.
+                - generic [ref=e1001]:
+                  - heading "Errors & where to get help" [level=2] [ref=e1002]
+                  - 'link "Permalink: Errors & where to get help" [ref=e1003] [cursor=pointer]':
+                    - /url: "#errors--where-to-get-help"
+                - paragraph [ref=e1006]:
+                  - text: Every failure Beuk knows about has a
+                  - strong [ref=e1007]: BEUK- code
+                  - text: ", mapped to the EPUBCheck code, studio or server message, HTTP status or store rule you might actually see. Paste the exact message a store or the studio gave you into the search on"
+                  - link "beuk.studio/help" [ref=e1008] [cursor=pointer]:
+                    - /url: https://beuk.studio/help
+                  - text: — every code in it is looked up for you. The live Help page also carries task guides (Write · Ship · Keep), the full error dictionary, and a live “Lighthouse” server reading.
+                - table [ref=e1010]:
+                  - rowgroup [ref=e1011]:
+                    - row [ref=e1012]:
+                      - columnheader "Code family" [ref=e1013]
+                      - columnheader "Means" [ref=e1014]
+                      - columnheader "First fix" [ref=e1015]
+                  - rowgroup [ref=e1016]:
+                    - row [ref=e1017]:
+                      - cell [ref=e1018]:
+                        - code [ref=e1019]: BEUK-P1xx
+                      - cell "Package problems — e.g. P101 the mimetype entry is wrong (PKG-006/007), P102 the package file can't be found, P103 manifest properties don't match" [ref=e1020]
+                      - cell "Re-export from Beuk; never re-zip an EPUB with an ordinary zip tool" [ref=e1021]
+                    - row [ref=e1022]:
+                      - cell [ref=e1023]:
+                        - code [ref=e1024]: BEUK-X201
+                      - cell "A chapter isn't well-formed XML (RSC-005/016)" [ref=e1025]
+                      - cell "Fix the first error first — later lines are usually echoes of the same tag; re-import hand-edited chapters so the sanitizer can clean them" [ref=e1026]
+                    - row [ref=e1027]:
+                      - cell [ref=e1028]:
+                        - code [ref=e1029]: BEUK-R3xx
+                      - cell "References — R301 a referenced file isn't in the package, R302 manifest and files disagree, R303 the reading order (spine) is broken, R304 an internal link goes nowhere, R305 a linked document is outside the reading order" [ref=e1030]
+                      - cell "Open the Package Inspector and compare what chapters reference with what the package holds; insert images through the image library" [ref=e1031]
+                    - row [ref=e1032]:
+                      - cell [ref=e1033]:
+                        - code [ref=e1034]: BEUK-A601 / M5xx
+                      - cell "Accessibility & metadata — image with no alt text, missing required metadata, no ISBN (warning), no description (warning), cover missing or not declared, a template blank left in the book" [ref=e1035]
+                      - cell [ref=e1036]:
+                        - text: Fill in Project Settings; declare the cover; find the
+                        - code [ref=e1037]: "[[blank]]"
+                        - text: the message names
+                    - row [ref=e1038]:
+                      - cell [ref=e1039]:
+                        - code [ref=e1040]: BEUK-S5xx
+                      - cell "Store rules, not EPUB errors — e.g. S501 KDP cover too small (ideal 2,560×1,600 px, minimum 500 px longest side), S502 Apple Books large image (5.6M-pixel interior limit)" [ref=e1041]
+                      - cell "Follow the store rule cited in the entry" [ref=e1042]
+                    - row [ref=e1043]:
+                      - cell [ref=e1044]:
+                        - code [ref=e1045]: BEUK-J7xx
+                      - 'cell "Server jobs — J701 a check ran out of time, J702 too many jobs waiting (limit: 2 per user; HTTP 429/503)" [ref=e1046]'
+                      - cell "Wait for a running job to finish, then retry" [ref=e1047]
+                - paragraph [ref=e1048]:
+                  - strong [ref=e1049]: "Guides on the live Help page:"
+                  - text: Import a manuscript · Typeset a chapter · Add a cover · Footnotes, endnotes & images · Delete, split & merge chapters · Story Insights & Goals · Export for a store (presets) · Build a box set · Print interiors & trim sizes · Check your book (the validator) · The EPUB error decoder · Exports & your archive · Your writing streak · Saving, devices & conflicts · Beta-reader share links.
+                - generic [ref=e1050]:
+                  - heading "Architecture map" [level=2] [ref=e1051]
+                  - 'link "Permalink: Architecture map" [ref=e1052] [cursor=pointer]':
+                    - /url: "#architecture-map"
+                - paragraph [ref=e1055]:
+                  - text: How Beuk is actually built, from the repository's own engineering reference (
+                  - code [ref=e1056]: docs/ENGINEERING.md
+                  - text: "on GitHub) and the live deployment. The guiding split:"
+                  - strong [ref=e1057]: everything that can happen on your device, does
+                  - text: — the server exists for accounts, sync, and the heavy certified jobs.
+                - region "mermaid rendered output container" [ref=e1058]:
+                  - generic [ref=e1059]:
+                    - generic [ref=e1060]:
+                      - group [ref=e1061]:
+                        - button "Open dialog" [ref=e1062] [cursor=pointer]
+                      - button "Copy mermaid code" [ref=e1065] [cursor=pointer]
+                    - iframe [ref=e1070]:
+                      - generic [ref=f1e7]:
+                        - button "Zoom in" [ref=f1e8] [cursor=pointer]
+                        - button "Zoom out" [ref=f1e12] [cursor=pointer]
+                        - button "Reset view" [ref=f1e16] [cursor=pointer]
+                        - button "Pan up" [ref=f1e19] [cursor=pointer]
+                        - button "Pan down" [ref=f1e22] [cursor=pointer]
+                        - button "Pan left" [ref=f1e25] [cursor=pointer]
+                        - button "Pan right" [ref=f1e28] [cursor=pointer]
+                  - generic [ref=e1071]: Loading
+                - table [ref=e1077]:
+                  - rowgroup [ref=e1078]:
+                    - row [ref=e1079]:
+                      - columnheader "Part" [ref=e1080]
+                      - columnheader "What it is" [ref=e1081]
+                  - rowgroup [ref=e1082]:
+                    - row [ref=e1083]:
+                      - cell [ref=e1084]:
+                        - strong [ref=e1085]: The Studio — in your browser
+                      - 'cell "Local-first. Books save in the browser ~1s after you pause. Writing, typesetting, device previews, structural validation (thirteen plain-language checks), accessibility check, package inspector, Story Insights, Covenant, Goals, History, ACX scripts, submission manuscripts, Markdown / HTML / DOCX export — all client-side, offline-complete, installable as an app. Book model v3: one spine + one document per chapter, merge-safe for two writers (Yjs / ProseMirror carets)." [ref=e1086]'
+                    - row [ref=e1087]:
+                      - cell [ref=e1088]:
+                        - strong [ref=e1089]: The Reader — beta links
+                      - cell "Frozen, read-only copies served by link. Readers comment on a selected passage with no account; comments return to the studio anchored to the quoted passage." [ref=e1090]
+                    - row [ref=e1091]:
+                      - cell "↓" [ref=e1092]
+                      - cell [ref=e1093]:
+                        - emphasis [ref=e1094]:
+                          - text: HTTPS · http-only session cookie (
+                          - code [ref=e1095]: beuk_session
+                          - text: ", token stored server-side as SHA-256 hash) · JSON API"
+                    - row [ref=e1096]:
+                      - cell [ref=e1097]:
+                        - strong [ref=e1098]: Caddy
+                      - cell "Reverse proxy + automatic HTTPS (Let's Encrypt in production, internal CA in dev). Serves the static web client, sets the security headers, handles the www redirect." [ref=e1099]
+                    - row [ref=e1100]:
+                      - cell "↓" [ref=e1101]
+                      - cell [ref=e1102]
+                    - row [ref=e1103]:
+                      - cell [ref=e1104]:
+                        - strong [ref=e1105]: App server
+                      - cell [ref=e1106]:
+                        - text: Node 24 + TypeScript · Express ·
+                        - code [ref=e1107]: pg
+                        - text: "· argon2id password hashing · Zod. Milestones M1–M5: accounts + cloud manuscripts + server-verified streak (M1) · export archive + billing hooks (M2) · Housekeeping admin (M3) · Warmth surfaces (M4) · EPUBCheck + PDF/X jobs (M5). Plain-SQL migrations in"
+                        - code [ref=e1108]: migrations/
+                        - text: ", applied on boot."
+                    - row [ref=e1109]:
+                      - cell [ref=e1110]:
+                        - strong [ref=e1111]: PostgreSQL 16
+                      - cell "Accounts, sessions, cloud shelf (manuscripts), export archive metadata, streak ledger, beta-reader links & comments, billing state. Scheduled + off-site backups run from Housekeeping." [ref=e1112]
+                    - row [ref=e1113]:
+                      - cell "↓" [ref=e1114]
+                      - cell [ref=e1115]:
+                        - emphasis [ref=e1116]: Queued server jobs — max 2 waiting/running per user · EPUBCheck & renderer 2 min default · PDF/X 30 min total
+                    - row [ref=e1117]:
+                      - cell [ref=e1118]:
+                        - strong [ref=e1119]: EPUBCheck job
+                      - cell "W3C EPUBCheck runs server-side against the exact exported file; findings map to BEUK- codes and plain-language fixes." [ref=e1120]
+                    - row [ref=e1121]:
+                      - cell [ref=e1122]:
+                        - strong [ref=e1123]: Print pipeline
+                      - cell "Sandboxed print-HTML → PDF renderer (facing pages, painted spreads, running heads, footnotes at page foot, bleed), then Ghostscript converts to PDF/X-1a:2001 — 40 pages at a time on long books, transparency flattened." [ref=e1124]
+                    - row [ref=e1125]:
+                      - cell [ref=e1126]:
+                        - strong [ref=e1127]: Wrap painter
+                      - cell "Server paints the full print wrap (front / spine / back, store-formula spine) as PDF or JPG." [ref=e1128]
+                    - row [ref=e1129]:
+                      - cell "↓" [ref=e1130]
+                      - cell [ref=e1131]
+                    - row [ref=e1132]:
+                      - cell [ref=e1133]:
+                        - strong [ref=e1134]: Stripe
+                      - cell [ref=e1135]:
+                        - text: "One plan: 21-day trial → $20/month. Access states:"
+                        - code [ref=e1136]: open · trial · subscribed · grace (7 days) · paused
+                        - text: .
+                        - strong [ref=e1137]: "Currently: checkout not yet configured live"
+                        - text: (see pricing note).
+                    - row [ref=e1138]:
+                      - cell [ref=e1139]:
+                        - strong [ref=e1140]: Deployment
+                      - cell [ref=e1141]:
+                        - text: Docker Compose stack (app + db + caddy) shaped for self-hosting on Hetzner Cloud.
+                        - code [ref=e1142]: start-local.ps1
+                        - text: brings the whole stack up locally on port 8090 — never start part of it, or the studio opens while the API answers 502.
+                - generic [ref=e1143]:
+                  - heading "Key API surface (all JSON)" [level=3] [ref=e1144]
+                  - 'link "Permalink: Key API surface (all JSON)" [ref=e1145] [cursor=pointer]':
+                    - /url: "#key-api-surface-all-json"
+                - table [ref=e1149]:
+                  - rowgroup [ref=e1150]:
+                    - row [ref=e1151]:
+                      - columnheader "Endpoint" [ref=e1152]
+                      - columnheader "What it does" [ref=e1153]
+                  - rowgroup [ref=e1154]:
+                    - row [ref=e1155]:
+                      - cell [ref=e1156]:
+                        - code [ref=e1157]: POST /api/auth/register
+                        - text: ·
+                        - code [ref=e1158]: /login
+                        - text: ·
+                        - code [ref=e1159]: /logout
+                      - 'cell "Account + session. Register: password ≥ 8 chars, 409 on existing email. Login: same message and same argon2 work for wrong password or unknown email. Both rate-limited per IP (429 + Retry-After)." [ref=e1160]'
+                    - row [ref=e1161]:
+                      - cell [ref=e1162]:
+                        - code [ref=e1163]: GET /api/auth/me
+                      - cell [ref=e1164]:
+                        - code [ref=e1165]: "{user, access}"
+                        - text: — access is
+                        - code [ref=e1166]: "{state, daysLeft, locked}"
+                        - text: ": the trial/subscription state and exactly which features are paused."
+                    - row [ref=e1167]:
+                      - cell [ref=e1168]:
+                        - code [ref=e1169]: GET /api/health
+                      - cell [ref=e1170]:
+                        - code [ref=e1171]: "{\"ok\":true,\"db\":\"up\"}"
+                        - text: — answers 200 only when its database query succeeds. Verified live for this file.
+                    - row [ref=e1172]:
+                      - cell [ref=e1173]:
+                        - code [ref=e1174]: GET /api/billing/status
+                      - cell "Public billing state — the endpoint quoted in the pricing note above." [ref=e1175]
+                    - row [ref=e1176]:
+                      - cell "Shelf, archive & jobs APIs" [ref=e1177]
+                      - cell "Cloud manuscript sync with conflict choice (keep mine / shelf copy / both), the per-user export archive, and the M5 job queue for EPUBCheck, store-ready EPUB, wrap painting and PDF/X." [ref=e1178]
+                - generic [ref=e1179]:
+                  - heading "What deliberately stays client-only" [level=3] [ref=e1180]
+                  - 'link "Permalink: What deliberately stays client-only" [ref=e1181] [cursor=pointer]':
+                    - /url: "#what-deliberately-stays-client-only"
+                - paragraph [ref=e1184]:
+                  - text: ACX scripts, submission manuscripts, dictation language, the Zen day cycle and ambient sound, Goals/History presentation, Story Insights and Covenant are all computed in the studio on your device — the engineering reference marks each “client-only”, which is why Insights can honestly say
+                  - emphasis [ref=e1185]: computed on your device, never guessed
+                  - text: . A simulation harness (
+                  - code [ref=e1186]: tools/sim
+                  - text: ) exercises many writers, series and readers against the model to find gaps before users do, and the test suite runs in CI on GitHub.
+                - paragraph [ref=e1187]:
+                  - text: "Full reference:"
+                  - link "docs/ENGINEERING.md" [ref=e1188] [cursor=pointer]:
+                    - /url: https://github.com/viklahan/beuk/blob/main/docs/ENGINEERING.md
+                  - text: in the repo — stack, API, jobs pipeline, renderer sandbox, billing plumbing, backup/restore evidence, and the simulation harness.
+                - generic [ref=e1189]:
+                  - heading [level=2] [ref=e1190]:
+                    - text: Beuk from Claude
+                    - code [ref=e1191]: Not shipped
+                  - 'link "Permalink: Beuk from Claude Not shipped" [ref=e1192] [cursor=pointer]':
+                    - /url: "#beuk-from-claude-not-shipped"
+                - paragraph [ref=e1195]:
+                  - text: No Claude plugin was found on the live site or in
+                  - code [ref=e1196]: docs/ENGINEERING.md
+                  - text: when this file was checked. One was built in November 2026 (a remote MCP connector and a skill) and moved to its own repository, which is private, so it cannot be installed yet. Install commands must not be published until the plugin actually ships.
+                - generic [ref=e1197]:
+                  - heading "Books printed by Beuk, open on the table" [level=2] [ref=e1198]
+                  - 'link "Permalink: Books printed by Beuk, open on the table" [ref=e1199] [cursor=pointer]':
+                    - /url: "#books-printed-by-beuk-open-on-the-table"
+                - paragraph [ref=e1202]:
+                  - text: "Real page pairs from books typeset in the studio and printed by Beuk's own renderer — no mockups. The spreads themselves are shown on Beuk's own Ramp page rather than reproduced here: turn through whole books in the full-screen reader at"
+                  - link "beuk.studio/ramp" [ref=e1203] [cursor=pointer]:
+                    - /url: https://beuk.studio/ramp
+                  - text: ", and walk around the 3D editions in the"
+                  - link "Bowmarket" [ref=e1204] [cursor=pointer]:
+                    - /url: https://beuk.studio/school/bowmarket
+                  - text: .
+                - paragraph [ref=e1205]:
+                  - text: The complete sample novella on the live site,
+                  - emphasis [ref=e1206]: The Lantern Coast
+                  - text: by April Carooke (25,933 words, typeset in Beuk), is offered there in the forms it actually ships in — EPUB on readers, the wrapped paperback, and the turning 3D book.
+                - generic [ref=e1207]:
+                  - heading "Sources & verification" [level=2] [ref=e1208]
+                  - 'link "Permalink: Sources & verification" [ref=e1209] [cursor=pointer]':
+                    - /url: "#sources--verification"
+                - list [ref=e1212]:
+                  - listitem [ref=e1213]:
+                    - strong [ref=e1214]: Live site
+                    - text: —
+                    - link "beuk.studio" [ref=e1215] [cursor=pointer]:
+                      - /url: https://beuk.studio
+                    - text: home page (the six ports, manifest, trim tables, language tables, typeface and theme lists, ACX and streak details) and
+                    - link "beuk.studio/help" [ref=e1216] [cursor=pointer]:
+                      - /url: https://beuk.studio/help
+                    - text: (guides list, error dictionary, Lighthouse server reading), both read 3–4 Dec 2026.
+                  - listitem [ref=e1217]:
+                    - strong [ref=e1218]: Live endpoints
+                    - text: —
+                    - code [ref=e1219]: /api/health
+                    - text: returned
+                    - code [ref=e1220]: "{\"ok\":true,\"db\":\"up\"}"
+                    - text: ;
+                    - code [ref=e1221]: /api/billing/status
+                    - text: returned the not-yet-live billing state quoted above.
+                  - listitem [ref=e1222]:
+                    - strong [ref=e1223]: GitHub
+                    - text: —
+                    - link "github.com/viklahan/beuk" [ref=e1224] [cursor=pointer]:
+                      - /url: https://github.com/viklahan/beuk
+                    - text: README (at commit beab60a, 1,878 commits) and
+                    - code [ref=e1225]: docs/ENGINEERING.md
+                    - text: "(stack, API table, jobs pipeline, renderer sandbox, billing, backups, simulation harness). The studio screenshots in this file are the site's own published images:"
+                    - code [ref=e1226]: client/site/shots
+                    - text: ", the same files beuk.studio serves."
+                  - listitem [ref=e1227]:
+                    - strong [ref=e1228]: "Not verified:"
+                    - text: the Claude plugin (no trace on the live site or in
+                    - code [ref=e1229]: docs/ENGINEERING.md
+                    - text: ; it was built in November 2026 and lives in its own private repository — see its section); exact store-side wording for KDP/Apple rejections (the error dictionary itself notes where no source wording could be taken).
+                  - listitem [ref=e1230]:
+                    - strong [ref=e1231]: "More from Beuk:"
+                    - link "School" [ref=e1232] [cursor=pointer]:
+                      - /url: https://beuk.studio/school
+                    - text: — free courses, the weekly broadsheet and the Bowmarket bookshop ·
+                    - link "Ramp" [ref=e1233] [cursor=pointer]:
+                      - /url: https://beuk.studio/ramp
+                    - text: — whole books in a full-screen reader.
+                - separator [ref=e1234]
+                - paragraph [ref=e1235]:
+                  - subscript [ref=e1236]: Beuk is a product of its maker, not an open-source project; the source is published for transparency, not for reuse. © Beuk. All rights reserved. · This help file is a snapshot checked on 3 December 2026 — the live Help page at beuk.studio/help is always the freshest copy.

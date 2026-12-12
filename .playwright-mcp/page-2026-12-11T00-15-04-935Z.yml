@@ -1,0 +1,602 @@
+- generic [ref=e1]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e9]:
+          - generic [ref=e10]: beuk
+          - generic [ref=e11]: beuk.studio
+        - generic [ref=e12]: your EPUB & print studio
+      - generic [ref=e14]:
+        - 'button "Book Title: The Lantern Coast" [ref=e205]':
+          - generic [ref=e148]: The Lantern Coast
+        - generic [ref=e206]: by April Carooke
+      - status [ref=e152]:
+        - button "Saved on this device ✓ — Your book is saved in this browser on this device each time you pause. Last saved 4:14:59 PM. The browser has not granted lasting storage, so it may clear its copy if the device runs short of space — export a backup now and then. — Saving on this device — details" [ref=e207] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e154]: "!"
+          - generic [aria-hidden] [ref=e20]: Saved · back up
+          - generic [ref=e21]: Saved on this device ✓
+      - button "Interface language" [ref=e23] [cursor=pointer]:
+        - generic [ref=e24]: English
+      - button "Account and your shelf" [ref=e156] [cursor=pointer]:
+        - generic [ref=e159]: Sign in
+      - button "Toggle Paper / Candlelight theme" [ref=e27] [cursor=pointer]:
+        - generic [ref=e31]: Candlelight
+      - button "Homeport — Beuk’s home page (new tab)" [ref=e32] [cursor=pointer]:
+        - generic [ref=e36]: Homeport
+      - button "Open the help reading room (new tab)" [ref=e37] [cursor=pointer]:
+        - generic [ref=e45]: Help
+      - button "Support — write to a human (new tab)" [ref=e160] [cursor=pointer]:
+        - generic [ref=e164]: Support
+      - button "Export book" [ref=e46] [cursor=pointer]:
+        - generic [ref=e50]: Export
+    - main [ref=e51]:
+      - button "Hide the left column" [expanded] [ref=e52] [cursor=pointer]
+      - button "Hide the reader" [expanded] [ref=e55] [cursor=pointer]
+      - complementary [ref=e58]:
+        - generic [ref=e59]:
+          - button "Import Document" [ref=e60] [cursor=pointer]
+          - button "Project Settings" [ref=e65] [cursor=pointer]
+        - paragraph [ref=e166]: Bringing a whole library? Bulk import lives on your shelf — sign in to use it.
+        - generic [ref=e167]:
+          - button "Remove sample story" [active] [ref=e208] [cursor=pointer]
+          - paragraph [ref=e171]: The Lantern Coast is open — 25,933 words. Remove clears the desk completely, back to empty.
+          - button "Start a new book" [ref=e172] [cursor=pointer]
+          - button "Show the quick tour" [ref=e173] [cursor=pointer]
+        - button "Add a page" [ref=e213] [cursor=pointer]
+        - generic "Structure" [ref=e218]:
+          - button "Front Matter — 8 sections" [expanded] [ref=e219] [cursor=pointer]:
+            - generic [ref=e222]: Front Matter
+            - generic [aria-hidden] [ref=e223]: "8"
+          - generic [ref=e224]:
+            - button "Cover 0 w" [ref=e225] [cursor=pointer]:
+              - generic [ref=e231]: Cover
+              - generic [ref=e232]: 0 w
+            - button "Half Title 29 w" [ref=e233] [cursor=pointer]:
+              - generic [ref=e238]: Half Title
+              - generic [ref=e239]: 29 w
+            - button "Title Page 29 w" [ref=e240] [cursor=pointer]:
+              - generic [ref=e245]: Title Page
+              - generic [ref=e246]: 29 w
+            - button "Copyright 29 w" [ref=e247] [cursor=pointer]:
+              - generic [ref=e252]: Copyright
+              - generic [ref=e253]: 29 w
+            - button "Epigraph 37 w" [ref=e254] [cursor=pointer]:
+              - generic [ref=e259]: Epigraph
+              - generic [ref=e260]: 37 w
+            - button "Dedication 32 w" [ref=e261] [cursor=pointer]:
+              - generic [ref=e266]: Dedication
+              - generic [ref=e267]: 32 w
+            - button "Table of Contents 64 w" [ref=e268] [cursor=pointer]:
+              - generic [ref=e273]: Table of Contents
+              - generic [ref=e274]: 64 w
+            - button "Frontispiece 9 w" [ref=e275] [cursor=pointer]:
+              - generic [ref=e280]: Frontispiece
+              - generic [ref=e281]: 9 w
+          - button "Body — 20 sections" [expanded] [ref=e282] [cursor=pointer]:
+            - generic [ref=e285]: Body
+            - generic [aria-hidden] [ref=e286]: "20"
+          - generic [ref=e287]:
+            - button "Prologue 763 w Move up Move down Include in export More actions for Prologue" [ref=e288] [cursor=pointer]:
+              - generic [ref=e297]: Prologue
+              - generic [ref=e298]: 763 w
+              - generic [ref=e299]:
+                - button "Move up" [ref=e300]
+                - button "Move down" [ref=e303]
+                - button "Include in export" [ref=e306]
+                - button "More actions for Prologue" [ref=e310]
+            - button "Part One — Ebb 0 w" [ref=e315] [cursor=pointer]:
+              - generic [ref=e319]: Part One — Ebb
+              - generic [ref=e320]: 0 w
+            - button "Ch. One — The Ferry Crossing 1,603 w" [ref=e321] [cursor=pointer]:
+              - generic [ref=e330]: Ch. One — The Ferry Crossing
+              - generic [ref=e331]: 1,603 w
+            - button "Ch. Two — The House at Gull Terrace 1,457 w" [ref=e332] [cursor=pointer]:
+              - generic [ref=e341]: Ch. Two — The House at Gull Terrace
+              - generic [ref=e342]: 1,457 w
+            - button "Ch. Three — The Wrong-Way Water 1,450 w" [ref=e343] [cursor=pointer]:
+              - generic [ref=e352]: Ch. Three — The Wrong-Way Water
+              - generic [ref=e353]: 1,450 w
+            - button "Ch. Four — The Tide Table for Next Year 1,827 w" [ref=e354] [cursor=pointer]:
+              - generic [ref=e363]: Ch. Four — The Tide Table for Next Year
+              - generic [ref=e364]: 1,827 w
+            - button "Ch. Five — The Harbourmaster's Ledger 1,468 w" [ref=e365] [cursor=pointer]:
+              - generic [ref=e374]: Ch. Five — The Harbourmaster's Ledger
+              - generic [ref=e375]: 1,468 w
+            - button "Part Two — Slack Water 0 w" [ref=e376] [cursor=pointer]:
+              - generic [ref=e380]: Part Two — Slack Water
+              - generic [ref=e381]: 0 w
+            - button "Ch. Six — A Light East of the Beacon 1,586 w" [ref=e382] [cursor=pointer]:
+              - generic [ref=e391]: Ch. Six — A Light East of the Beacon
+              - generic [ref=e392]: 1,586 w
+            - button "Ch. Seven — The Keeper's Letter 1,682 w" [ref=e393] [cursor=pointer]:
+              - generic [ref=e402]: Ch. Seven — The Keeper's Letter
+              - generic [ref=e403]: 1,682 w
+            - button "Ch. Eight — Soundings at Low Water 1,938 w" [ref=e404] [cursor=pointer]:
+              - generic [ref=e413]: Ch. Eight — Soundings at Low Water
+              - generic [ref=e414]: 1,938 w
+            - button "Ch. Nine — Harrow and Venn 1,391 w" [ref=e415] [cursor=pointer]:
+              - generic [ref=e424]: Ch. Nine — Harrow and Venn
+              - generic [ref=e425]: 1,391 w
+            - button "Ch. Ten — The Ferry That Did Not Run 1,677 w" [ref=e426] [cursor=pointer]:
+              - generic [ref=e435]: Ch. Ten — The Ferry That Did Not Run
+              - generic [ref=e436]: 1,677 w
+            - button "Part Three — Flood 0 w" [ref=e437] [cursor=pointer]:
+              - generic [ref=e441]: Part Three — Flood
+              - generic [ref=e442]: 0 w
+            - button "Ch. Eleven — Nell 1,646 w" [ref=e443] [cursor=pointer]:
+              - generic [ref=e452]: Ch. Eleven — Nell
+              - generic [ref=e453]: 1,646 w
+            - button "Ch. Twelve — The Council of Pilots 1,638 w" [ref=e454] [cursor=pointer]:
+              - generic [ref=e463]: Ch. Twelve — The Council of Pilots
+              - generic [ref=e464]: 1,638 w
+            - button "Ch. Thirteen — The Channel Runs East 1,429 w" [ref=e465] [cursor=pointer]:
+              - generic [ref=e474]: Ch. Thirteen — The Channel Runs East
+              - generic [ref=e475]: 1,429 w
+            - button "Ch. Fourteen — What the Chart Cost 1,666 w" [ref=e476] [cursor=pointer]:
+              - generic [ref=e485]: Ch. Fourteen — What the Chart Cost
+              - generic [ref=e486]: 1,666 w
+            - button "Ch. Fifteen — The Fair Sheet 1,480 w" [ref=e487] [cursor=pointer]:
+              - generic [ref=e496]: Ch. Fifteen — The Fair Sheet
+              - generic [ref=e497]: 1,480 w
+            - button "Epilogue 651 w" [ref=e498] [cursor=pointer]:
+              - generic [ref=e507]: Epilogue
+              - generic [ref=e508]: 651 w
+            - generic [ref=e509]:
+              - button "Add Chapter" [ref=e510] [cursor=pointer]
+              - button "Add Part" [ref=e512] [cursor=pointer]
+          - button "Back Matter — 4 sections" [expanded] [ref=e515] [cursor=pointer]:
+            - generic [ref=e518]: Back Matter
+            - generic [aria-hidden] [ref=e519]: "4"
+          - generic [ref=e520]:
+            - button "Acknowledgments 194 w" [ref=e521] [cursor=pointer]:
+              - generic [ref=e526]: Acknowledgments
+              - generic [ref=e527]: 194 w
+            - button "About the Author 61 w" [ref=e528] [cursor=pointer]:
+              - generic [ref=e533]: About the Author
+              - generic [ref=e534]: 61 w
+            - button "Also by the Author 18 w" [ref=e535] [cursor=pointer]:
+              - generic [ref=e540]: Also by the Author
+              - generic [ref=e541]: 18 w
+            - button "Colophon 79 w" [ref=e542] [cursor=pointer]:
+              - generic [ref=e547]: Colophon
+              - generic [ref=e548]: 79 w
+        - generic [ref=e68]:
+          - group "Book tools" [ref=e69]:
+            - button "Story Insights" [ref=e70] [cursor=pointer]:
+              - generic [ref=e73]: Insights
+            - button "Goals" [ref=e74] [cursor=pointer]
+            - button "History" [ref=e80] [cursor=pointer]
+            - button "Reader comments" [ref=e175] [cursor=pointer]:
+              - generic [ref=e553]: Comments
+            - button "Covenant" [ref=e86] [cursor=pointer]
+            - button "Notebook" [ref=e91] [cursor=pointer]:
+              - generic [ref=e95]: Notes
+          - generic [ref=e554]:
+            - button "Book statistics 25,933 words · ~84 pages · 1h 49m" [ref=e555] [cursor=pointer]:
+              - generic [ref=e556]: Book statistics
+              - generic [ref=e557]: 25,933 words · ~84 pages · 1h 49m
+            - paragraph [ref=e560]: Beuk 86ea9b1 · Dec 10, 2026
+      - generic [ref=e96]:
+        - tablist [ref=e97]:
+          - tab "Chapter Content" [selected] [ref=e98] [cursor=pointer]
+          - tab "Typography Studio" [ref=e101] [cursor=pointer]
+          - tab "Outline" [ref=e104] [cursor=pointer]
+          - tab "Workshop" [ref=e110] [cursor=pointer]
+        - tabpanel [ref=e113]:
+          - generic [ref=e562]:
+            - generic [ref=e564]:
+              - generic [ref=e565]:
+                - generic [ref=e566]: Section type
+                - text: What this piece of the book is — the contents list follows its type.
+              - combobox "Section type" [ref=e567]:
+                - option "Cover"
+                - option "Half Title"
+                - option "Title Page"
+                - option "Copyright page"
+                - option "Epigraph"
+                - option "Dedication"
+                - option "Table of Contents"
+                - option "Foreword"
+                - option "Preface"
+                - option "Prologue" [selected]
+                - option "Chapter"
+                - option "Epigraph"
+                - option "Epilogue"
+                - option "Part"
+                - option "Acknowledgments"
+                - option "About the Author"
+                - option "Also by the Author"
+                - option "Colophon"
+                - option "Appendix"
+                - option "Call to Action"
+            - generic [ref=e568]:
+              - generic [ref=e569]:
+                - generic [ref=e570]:
+                  - generic [ref=e571]: Chapter №
+                  - textbox "Chapter №" [ref=e572]:
+                    - /placeholder: One
+                - generic [ref=e573]:
+                  - generic [ref=e574]: Chapter Title
+                  - textbox "Chapter Title" [ref=e575]:
+                    - /placeholder: The Departure
+                    - text: Prologue
+                - generic [ref=e576]:
+                  - generic [ref=e577]: Subtitle (optional)
+                  - textbox "Subtitle (optional)" [ref=e578]:
+                    - /placeholder: In which a journey begins
+                - generic [ref=e579]:
+                  - generic [ref=e580]: Short running head (optional)
+                  - textbox "Short running head (optional)" [ref=e581]:
+                    - /placeholder: Prologue
+              - generic [ref=e582]:
+                - generic [ref=e583]:
+                  - generic [ref=e584]:
+                    - generic [ref=e585]: Drop cap
+                    - text: Open this chapter with a large initial letter.
+                  - button "Toggle drop cap" [pressed] [ref=e586] [cursor=pointer]
+                - generic [ref=e587]:
+                  - generic [ref=e588]:
+                    - generic [ref=e589]: Small-caps lead-in
+                    - text: Set the first words of the chapter in small capitals.
+                  - button "Toggle small caps lead-in" [pressed] [ref=e590] [cursor=pointer]
+                - generic [ref=e591]:
+                  - generic [ref=e592]:
+                    - generic [ref=e593]: Opening plate
+                    - text: An illustration on its own page, just before this chapter opens.
+                  - combobox "Opening plate" [ref=e594]:
+                    - option "No plate"
+                    - option "Harbour at dawn — cover artwork"
+                    - option "The harbour chart — frontispiece"
+                    - option "The beacon at first light — left page" [selected]
+                    - option "The beacon at first light — right page"
+                    - option "The ferry spread — left page"
+                    - option "The ferry spread — right page"
+                    - option "The house at Gull Terrace — left page"
+                    - option "The house at Gull Terrace — right page"
+                    - option "The wrong-way water — left page"
+                    - option "The wrong-way water — right page"
+                    - option "The tide table — left page"
+                    - option "The tide table — right page"
+                    - option "The harbourmaster’s ledger — left page"
+                    - option "The harbourmaster’s ledger — right page"
+                    - option "A light east of the beacon — left page"
+                    - option "A light east of the beacon — right page"
+                    - option "The keeper’s letter — left page"
+                    - option "The keeper’s letter — right page"
+                    - option "Soundings at low water — left page"
+                    - option "Soundings at low water — right page"
+                    - option "Harrow and Venn — left page"
+                    - option "Harrow and Venn — right page"
+                    - option "The ferry that did not run — left page"
+                    - option "The ferry that did not run — right page"
+                    - option "Nell — left page"
+                    - option "Nell — right page"
+                    - option "The Council of Pilots — left page"
+                    - option "The Council of Pilots — right page"
+                    - option "April Carooke — author portrait"
+                    - option "The channel runs east — left page"
+                    - option "The channel runs east — right page"
+                    - option "For the keepers of unlisted channels — dedication plate"
+                    - option "What the chart cost — left page"
+                    - option "What the chart cost — right page"
+                    - option "The fair sheet — left page"
+                    - option "The fair sheet — right page"
+                    - option "Upload an image…"
+                - generic [ref=e595]:
+                  - generic [ref=e596]:
+                    - generic [ref=e597]: Fit
+                    - text: Fill the page and the picture is cropped to the page's shape; show it whole and all of it stays, inside the margins.
+                  - combobox "Fit" [ref=e598]:
+                    - option "Fill the page" [selected]
+                    - option "Show the whole picture"
+                    - option "Across both pages"
+                - generic [ref=e599]:
+                  - generic [ref=e600]:
+                    - generic [ref=e601]: Plate alt text
+                    - text: Describe the plate for readers who cannot see it — a plate needs its description to appear.
+                  - textbox "The harbour at first light" [ref=e602]: The beacon on its rock at the harbour mouth at first light, a ferry leaving past the drying sand bank, gulls overhead — the left half of one painting, continued on the prologue's opening page
+                - generic [ref=e603]:
+                  - generic [ref=e604]:
+                    - generic [ref=e605]: Chapter backdrop
+                    - text: Art that lies behind this chapter's opening, beneath the words.
+                  - combobox "Chapter backdrop" [ref=e606]:
+                    - option "No backdrop"
+                    - option "Harbour at dawn — cover artwork"
+                    - option "The harbour chart — frontispiece"
+                    - option "The beacon at first light — left page"
+                    - option "The beacon at first light — right page" [selected]
+                    - option "The ferry spread — left page"
+                    - option "The ferry spread — right page"
+                    - option "The house at Gull Terrace — left page"
+                    - option "The house at Gull Terrace — right page"
+                    - option "The wrong-way water — left page"
+                    - option "The wrong-way water — right page"
+                    - option "The tide table — left page"
+                    - option "The tide table — right page"
+                    - option "The harbourmaster’s ledger — left page"
+                    - option "The harbourmaster’s ledger — right page"
+                    - option "A light east of the beacon — left page"
+                    - option "A light east of the beacon — right page"
+                    - option "The keeper’s letter — left page"
+                    - option "The keeper’s letter — right page"
+                    - option "Soundings at low water — left page"
+                    - option "Soundings at low water — right page"
+                    - option "Harrow and Venn — left page"
+                    - option "Harrow and Venn — right page"
+                    - option "The ferry that did not run — left page"
+                    - option "The ferry that did not run — right page"
+                    - option "Nell — left page"
+                    - option "Nell — right page"
+                    - option "The Council of Pilots — left page"
+                    - option "The Council of Pilots — right page"
+                    - option "April Carooke — author portrait"
+                    - option "The channel runs east — left page"
+                    - option "The channel runs east — right page"
+                    - option "For the keepers of unlisted channels — dedication plate"
+                    - option "What the chart cost — left page"
+                    - option "What the chart cost — right page"
+                    - option "The fair sheet — left page"
+                    - option "The fair sheet — right page"
+                    - option "Upload a picture…"
+                - generic [ref=e607]:
+                  - generic [ref=e608]:
+                    - generic [ref=e609]: Backdrop strength
+                    - text: Some e-readers ignore backdrops; the words always carry the page.
+                  - combobox "Backdrop strength" [ref=e610]:
+                    - option "Whisper" [selected]
+                    - option "Soft"
+                    - option "Strong"
+                    - option "Spread — across the gutter"
+                - generic [ref=e611]:
+                  - button "Use on every chapter…" [ref=e612] [cursor=pointer]
+                  - button "Remove from every chapter…" [ref=e616] [cursor=pointer]
+            - toolbar [ref=e620]:
+              - button "Poem Mode" [ref=e622] [cursor=pointer]:
+                - generic [aria-hidden] [ref=e623]: P
+              - generic [ref=e624]:
+                - button "Bold" [ref=e625] [cursor=pointer]
+                - button "Italic" [ref=e629] [cursor=pointer]
+                - button "Link" [ref=e633] [cursor=pointer]
+                - button "Redact" [ref=e638] [cursor=pointer]
+              - generic [ref=e645]:
+                - button "Blockquote" [ref=e646] [cursor=pointer]
+                - button "Attribution" [ref=e651] [cursor=pointer]
+                - button "List" [ref=e655] [cursor=pointer]
+                - button "Numbered" [ref=e658] [cursor=pointer]
+                - button "Scene Break" [ref=e663] [cursor=pointer]
+                - generic [ref=e667]:
+                  - button "Em Dash —" [ref=e668] [cursor=pointer]
+                  - button "Special characters" [ref=e671] [cursor=pointer]
+                - button "Footnote" [ref=e674] [cursor=pointer]
+              - generic [ref=e679]:
+                - button "Columns" [ref=e680] [cursor=pointer]
+                - button "Hanging indent" [ref=e684] [cursor=pointer]
+                - button "Verse" [ref=e688] [cursor=pointer]
+                - button "Centre" [ref=e693] [cursor=pointer]
+                - button "Right" [ref=e696] [cursor=pointer]
+                - button "Texts" [ref=e699] [cursor=pointer]
+                - button "Letter" [ref=e704] [cursor=pointer]
+                - button "Transcript" [ref=e709] [cursor=pointer]
+                - button "Log" [ref=e715] [cursor=pointer]
+                - button "Insert" [ref=e720] [cursor=pointer]
+                - button "Margin Note" [ref=e725] [cursor=pointer]
+                - button "Sideways" [ref=e729] [cursor=pointer]
+                - button "Upside Down" [ref=e734] [cursor=pointer]
+              - generic [ref=e739]:
+                - button "Insert Image" [ref=e740] [cursor=pointer]
+                - button "Dictate" [ref=e746] [cursor=pointer]
+                - button "Find" [ref=e751] [cursor=pointer]
+                - button "Spacing" [ref=e756] [cursor=pointer]
+                - button "Snippets" [ref=e762] [cursor=pointer]
+                - button "Comment" [ref=e767] [cursor=pointer]
+                - button "Split" [ref=e773] [cursor=pointer]
+                - button "Auto-Format" [ref=e777] [cursor=pointer]
+              - generic [ref=e782]:
+                - button "Read this section aloud" [ref=e784] [cursor=pointer]:
+                  - generic [ref=e789]: Read Aloud
+                - button "Zen mode — hide everything but the page" [ref=e790] [cursor=pointer]:
+                  - generic [ref=e794]: Zen
+            - generic [ref=e795]:
+              - generic [ref=e796]: 763 words in this section
+              - generic [aria-hidden] [ref=e797]: ·
+              - generic [ref=e798]: 25,933 words in the book
+            - group "First-line indent ruler" [ref=e799]:
+              - generic [ref=e800]:
+                - generic [ref=e802]: "0"
+                - generic [ref=e807]: "1"
+                - generic [ref=e812]: "2"
+                - generic [ref=e817]: "3"
+                - generic [ref=e822]: "4"
+                - generic [ref=e825]: "5"
+                - generic [ref=e828]: "6"
+                - generic [ref=e831]: "7"
+                - generic [ref=e834]: "8"
+                - generic [ref=e837]: "9"
+                - generic [ref=e840]: "10"
+                - generic [ref=e843]: "11"
+                - generic [ref=e846]: "12"
+                - generic [ref=e849]: "13"
+                - generic [ref=e852]: "14"
+                - generic [ref=e855]: "15"
+                - generic [ref=e858]: "16"
+                - generic [ref=e861]: "17"
+                - generic [ref=e864]: "18"
+                - generic [ref=e867]: "19"
+                - generic [ref=e870]: "20"
+                - generic [ref=e873]: "21"
+                - generic [ref=e876]: "22"
+                - generic [ref=e879]: "23"
+                - generic [ref=e882]: "24"
+                - generic [ref=e885]: "25"
+                - generic [ref=e888]: "26"
+                - generic [ref=e891]: "27"
+                - generic [ref=e894]: "28"
+                - generic [ref=e897]: "29"
+                - generic [ref=e900]: "30"
+                - generic [ref=e903]: "31"
+                - generic [ref=e906]: "32"
+                - generic [ref=e909]: "33"
+                - generic [ref=e912]: "34"
+                - 'slider "First-line indent: 1.5 em" [ref=e914]'
+              - generic [aria-hidden] [ref=e915]: 1.5 em
+            - textbox "Prologue" [ref=e917]:
+              - paragraph [ref=e918]: Every chart is a promise the sea never signed. The Admiralty drew the coast in confident ink — soundings, shoals, the safe water inked blue — and for a hundred long years the ferries ran the channel the charts described, and mostly the charts were right.
+              - paragraph [ref=e919]: Mostly is a word that drowns people by inches.
+              - paragraph [ref=e920]: "East of the beacon, where the fair sheet promised a bank of sand no deeper than a man’s waist at low water, there ran on certain tides a different sea altogether: a trench of deep, cold water sliding east against the set of the tide, patient as a long held breath, wide enough for a ship and deep enough for her sins. The pilots knew it. The pilots had always known it. They kept it the way misers keep gold and priests keep confessions, because a channel that is not on the chart belongs to whoever remembers it, and memory, in Gullwick, was a trade."
+              - paragraph [ref=e921]: The man who kept it longest was Elias Vane, master pilot, who could read a tide the way other men read a letter from a brother. He kept the meridian chart in a case of oiled teak, in ink that never quite dried, and he kept its counsel for thirty years — through fogs, through gales, through the long embarrassed silences of the Channel Board, who paid for the secret and called the payment a retainer.
+              - paragraph [ref=e922]: Then came the November night when the Cormorant, ore-laden and running from the weather, struck the East Bank within sight of the beacon light, in water the fair sheet swore was safe. Elias Vane went out to her in the pilot boat with the meridian chart under his oilskin, meaning to bring her off through the deep water only he could find in the dark. He very nearly did it. The sea, which had never signed anything, collected its due from the man, not the ship.
+              - paragraph [ref=e923]: They buried him in the churchyard above the harbour, where the stone faces the water he had spent his life translating. His widow sold the charts that could be sold. The meridian chart, the one map he had refused every buyer, went into the chart case, and the chart case went to his daughter.
+              - paragraph [ref=e924]: Eleven years later, Mara Vane came back across the water with the case held against her ribs like a shield, and the channel — which had waited, deep and wrong-way and patient — began, again, to run east.
+              - generic [ref=e925]: "***"
+              - paragraph [ref=e926]: "This is the story of that chart, and of the keeping of it: of lead lines and ledgers, of a harbour that sold its own sea back to itself for sixty years, and of the spring tide when the bill came due. It is not a story about villains, or not only. The men who buried the channel were not pirates. They were ratepayers, fathers, vestrymen; they kept the light lit and the lifeboat manned and the school roof mended out of the same receipts that paid for the silence, which is how a town’s conscience, like a channel, can silt up by inches in perfectly navigable weather. Nor is it a story about heroes. The woman who dug the channel out again did so with a pencil, a tide table, and a talent for arithmetic she had spent eleven years using on coasts she did not care about — which is perhaps the only way such work ever gets done: by someone who has run out of other coasts."
+              - paragraph [ref=e927]: "Begin, then, where she began: on the morning ferry, in the first light, with the case against her ribs and the coast assembling out of the murk ahead — the beacon first, black and white as a chess piece; then the harbour wall; then the terraces climbing the hill like spectators who have waited eleven years for the second act."
+              - generic [ref=e928]: "***"
+              - paragraph [ref=e929]: "Let the figures be entered first, in the manner the story itself will teach: the channel ran, at the equinox of that year, six fathoms and a half where the printed sheet promised a wading man wet knees. Sixty years it had run so, unsounded by any instrument its keepers would sign. Four ships it had taken in toll, and one man’s name, and one woman’s eleven years. And when the reckoning came, it came as reckonings at sea generally do — not in a storm, but at a table, in a ledger, in the plain figures of a tide table for next year, in a hand the whole town recognised."
+              - paragraph [ref=e930]: This is that reckoning, written out fair.
+      - region "Preview" [ref=e117]:
+        - combobox "Preview device" [ref=e119] [cursor=pointer]:
+          - option "Kindle Paperwhite"
+          - option "Apple Books · iPad"
+          - option "Kobo Clara BW"
+          - option "Phone · OLED"
+          - option "Kindle Oasis"
+          - option "Kindle"
+          - option "Kindle Colorsoft"
+          - option "iPhone"
+          - option "Kobo Forma"
+          - option "Android Tablet" [selected]
+          - option "Hardcover"
+        - generic [ref=e120]:
+          - generic [ref=e123]:
+            - generic [ref=e124]:
+              - generic [ref=e931]: The Lantern Coast
+              - generic [ref=e932]: Prologue
+            - generic [ref=e126]:
+              - figure [ref=e933]:
+                - img "The beacon on its rock at the harbour mouth at first light, a ferry leaving past the drying sand bank, gulls overhead — the left half of one painting, continued on the prologue's opening page" [ref=e934]
+              - generic [ref=e935]:
+                - heading "Prologue" [level=1] [ref=e937]
+                - paragraph [ref=e946]:
+                  - generic [ref=e947]:
+                    - generic [ref=e948]: E
+                    - text: very chart is
+                  - text: a promise the sea never signed. The Admiralty drew the coast in confident ink — soundings, shoals, the safe water inked blue — and for a hundred long years the ferries ran the channel the charts described, and mostly the charts were right.
+                - paragraph [ref=e949]: Mostly is a word that drowns people by inches.
+                - paragraph [ref=e950]: "East of the beacon, where the fair sheet promised a bank of sand no deeper than a man’s waist at low water, there ran on certain tides a different sea altogether: a trench of deep, cold water sliding east against the set of the tide, patient as a long held breath, wide enough for a ship and deep enough for her sins. The pilots knew it. The pilots had always known it. They kept it the way misers keep gold and priests keep confessions, because a channel that is not on the chart belongs to whoever remembers it, and memory, in Gullwick, was a trade."
+                - paragraph [ref=e951]: The man who kept it longest was Elias Vane, master pilot, who could read a tide the way other men read a letter from a brother. He kept the meridian chart in a case of oiled teak, in ink that never quite dried, and he kept its counsel for thirty years — through fogs, through gales, through the long embarrassed silences of the Channel Board, who paid for the secret and called the payment a retainer.
+                - paragraph [ref=e952]: Then came the November night when the Cormorant, ore-laden and running from the weather, struck the East Bank within sight of the beacon light, in water the fair sheet swore was safe. Elias Vane went out to her in the pilot boat with the meridian chart under his oilskin, meaning to bring her off through the deep water only he could find in the dark. He very nearly did it. The sea, which had never signed anything, collected its due from the man, not the ship.
+                - paragraph [ref=e953]: They buried him in the churchyard above the harbour, where the stone faces the water he had spent his life translating. His widow sold the charts that could be sold. The meridian chart, the one map he had refused every buyer, went into the chart case, and the chart case went to his daughter.
+                - paragraph [ref=e954]: Eleven years later, Mara Vane came back across the water with the case held against her ribs like a shield, and the channel — which had waited, deep and wrong-way and patient — began, again, to run east.
+                - paragraph [ref=e963]: "This is the story of that chart, and of the keeping of it: of lead lines and ledgers, of a harbour that sold its own sea back to itself for sixty years, and of the spring tide when the bill came due. It is not a story about villains, or not only. The men who buried the channel were not pirates. They were ratepayers, fathers, vestrymen; they kept the light lit and the lifeboat manned and the school roof mended out of the same receipts that paid for the silence, which is how a town’s conscience, like a channel, can silt up by inches in perfectly navigable weather. Nor is it a story about heroes. The woman who dug the channel out again did so with a pencil, a tide table, and a talent for arithmetic she had spent eleven years using on coasts she did not care about — which is perhaps the only way such work ever gets done: by someone who has run out of other coasts."
+                - paragraph [ref=e964]: "Begin, then, where she began: on the morning ferry, in the first light, with the case against her ribs and the coast assembling out of the murk ahead — the beacon first, black and white as a chess piece; then the harbour wall; then the terraces climbing the hill like spectators who have waited eleven years for the second act."
+                - paragraph [ref=e973]: "Let the figures be entered first, in the manner the story itself will teach: the channel ran, at the equinox of that year, six fathoms and a half where the printed sheet promised a wading man wet knees. Sixty years it had run so, unsounded by any instrument its keepers would sign. Four ships it had taken in toll, and one man’s name, and one woman’s eleven years. And when the reckoning came, it came as reckonings at sea generally do — not in a storm, but at a table, in a ledger, in the plain figures of a tide table for next year, in a hand the whole town recognised."
+                - paragraph [ref=e974]: This is that reckoning, written out fair.
+            - generic [ref=e127]: Android Tablet · 10.1 in
+          - generic [ref=e129]:
+            - button "Prev" [disabled] [ref=e130]
+            - generic [ref=e187]: Page 1 of 3
+            - button "Next" [ref=e133] [cursor=pointer]
+            - button "Full screen" [ref=e136] [cursor=pointer]
+          - generic [ref=e980]: "Previewing: Prologue"
+          - button "Chapters and page counts" [expanded] [ref=e142] [cursor=pointer]
+          - generic [ref=e146]:
+            - generic [ref=e981]: The Lantern Coast · about 84 pages on Android Tablet
+            - generic [ref=e982]: Estimated for a 720 × 1176 px reading area with 17 px text. A reader’s own text size and margins change the count.
+            - list "Sections and page counts on this device" [ref=e983]:
+              - listitem [ref=e984] [cursor=pointer]:
+                - generic [ref=e985]: Cover
+                - generic [ref=e986]: ≈ 1 page
+              - listitem [ref=e987] [cursor=pointer]:
+                - generic [ref=e988]: Half Title
+                - generic [ref=e989]: ≈ 1 page
+              - listitem [ref=e990] [cursor=pointer]:
+                - generic [ref=e991]: Title Page
+                - generic [ref=e992]: ≈ 2 pages
+              - listitem [ref=e993] [cursor=pointer]:
+                - generic [ref=e994]: Copyright
+                - generic [ref=e995]: ≈ 1 page
+              - listitem [ref=e996] [cursor=pointer]:
+                - generic [ref=e997]: Epigraph
+                - generic [ref=e998]: ≈ 1 page
+              - listitem [ref=e999] [cursor=pointer]:
+                - generic [ref=e1000]: Dedication
+                - generic [ref=e1001]: ≈ 2 pages
+              - listitem [ref=e1002] [cursor=pointer]:
+                - generic [ref=e1003]: Table of Contents
+                - generic [ref=e1004]: ≈ 1 page
+              - listitem [ref=e1005] [cursor=pointer]:
+                - generic [ref=e1006]: Frontispiece
+                - generic [ref=e1007]: ≈ 1 page
+              - listitem [ref=e1008] [cursor=pointer]:
+                - generic [ref=e1009]: Prologue
+                - generic [ref=e1010]: ≈ 3 pages
+              - listitem [ref=e1011] [cursor=pointer]:
+                - generic [ref=e1012]: Part One — Ebb
+                - generic [ref=e1013]: ≈ 1 page
+              - listitem [ref=e1014] [cursor=pointer]:
+                - generic [ref=e1015]: Chapter One — The Ferry Crossing
+                - generic [ref=e1016]: ≈ 4 pages
+              - listitem [ref=e1017] [cursor=pointer]:
+                - generic [ref=e1018]: Chapter Two — The House at Gull Terrace
+                - generic [ref=e1019]: ≈ 4 pages
+              - listitem [ref=e1020] [cursor=pointer]:
+                - generic [ref=e1021]: Chapter Three — The Wrong-Way Water
+                - generic [ref=e1022]: ≈ 4 pages
+              - listitem [ref=e1023] [cursor=pointer]:
+                - generic [ref=e1024]: Chapter Four — The Tide Table for Next Year
+                - generic [ref=e1025]: ≈ 6 pages
+              - listitem [ref=e1026] [cursor=pointer]:
+                - generic [ref=e1027]: Chapter Five — The Harbourmaster's Ledger
+                - generic [ref=e1028]: ≈ 4 pages
+              - listitem [ref=e1029] [cursor=pointer]:
+                - generic [ref=e1030]: Part Two — Slack Water
+                - generic [ref=e1031]: ≈ 1 page
+              - listitem [ref=e1032] [cursor=pointer]:
+                - generic [ref=e1033]: Chapter Six — A Light East of the Beacon
+                - generic [ref=e1034]: ≈ 4 pages
+              - listitem [ref=e1035] [cursor=pointer]:
+                - generic [ref=e1036]: Chapter Seven — The Keeper's Letter
+                - generic [ref=e1037]: ≈ 4 pages
+              - listitem [ref=e1038] [cursor=pointer]:
+                - generic [ref=e1039]: Chapter Eight — Soundings at Low Water
+                - generic [ref=e1040]: ≈ 4 pages
+              - listitem [ref=e1041] [cursor=pointer]:
+                - generic [ref=e1042]: Chapter Nine — Harrow and Venn
+                - generic [ref=e1043]: ≈ 4 pages
+              - listitem [ref=e1044] [cursor=pointer]:
+                - generic [ref=e1045]: Chapter Ten — The Ferry That Did Not Run
+                - generic [ref=e1046]: ≈ 4 pages
+              - listitem [ref=e1047] [cursor=pointer]:
+                - generic [ref=e1048]: Part Three — Flood
+                - generic [ref=e1049]: ≈ 1 page
+              - listitem [ref=e1050] [cursor=pointer]:
+                - generic [ref=e1051]: Chapter Eleven — Nell
+                - generic [ref=e1052]: ≈ 4 pages
+              - listitem [ref=e1053] [cursor=pointer]:
+                - generic [ref=e1054]: Chapter Twelve — The Council of Pilots
+                - generic [ref=e1055]: ≈ 5 pages
+              - listitem [ref=e1056] [cursor=pointer]:
+                - generic [ref=e1057]: Chapter Thirteen — The Channel Runs East
+                - generic [ref=e1058]: ≈ 4 pages
+              - listitem [ref=e1059] [cursor=pointer]:
+                - generic [ref=e1060]: Chapter Fourteen — What the Chart Cost
+                - generic [ref=e1061]: ≈ 4 pages
+              - listitem [ref=e1062] [cursor=pointer]:
+                - generic [ref=e1063]: Chapter Fifteen — The Fair Sheet
+                - generic [ref=e1064]: ≈ 4 pages
+              - listitem [ref=e1065] [cursor=pointer]:
+                - generic [ref=e1066]: Epilogue
+                - generic [ref=e1067]: ≈ 1 page
+              - listitem [ref=e1068] [cursor=pointer]:
+                - generic [ref=e1069]: Acknowledgments
+                - generic [ref=e1070]: ≈ 1 page
+              - listitem [ref=e1071] [cursor=pointer]:
+                - generic [ref=e1072]: About the Author
+                - generic [ref=e1073]: ≈ 1 page
+              - listitem [ref=e1074] [cursor=pointer]:
+                - generic [ref=e1075]: Also by the Author
+                - generic [ref=e1076]: ≈ 1 page
+              - listitem [ref=e1077] [cursor=pointer]:
+                - generic [ref=e1078]: Colophon
+                - generic [ref=e1079]: ≈ 1 page
+  - generic: ▸ ▸

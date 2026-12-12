@@ -1,0 +1,89 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e9]:
+          - generic [ref=e10]: beuk
+          - generic [ref=e11]: beuk.studio
+        - generic [ref=e12]: your EPUB & print studio
+      - 'button "Book Title: Untitled Book" [ref=e147]':
+        - generic [ref=e148]: Untitled Book
+      - status [ref=e152]:
+        - button "Saved on this device ✓ — Your book is saved in this browser on this device each time you pause. The browser has not granted lasting storage, so it may clear its copy if the device runs short of space — export a backup now and then. — Saving on this device — details" [ref=e153] [cursor=pointer]:
+          - generic [aria-hidden] [ref=e154]: "!"
+          - generic [aria-hidden] [ref=e20]: Saved · back up
+          - generic [ref=e21]: Saved on this device ✓
+      - button "Interface language" [ref=e23] [cursor=pointer]:
+        - generic [ref=e24]: English
+      - button "Account and your shelf" [ref=e156] [cursor=pointer]:
+        - generic [ref=e159]: Sign in
+      - button "Toggle Paper / Candlelight theme" [ref=e27] [cursor=pointer]:
+        - generic [ref=e31]: Candlelight
+      - button "Homeport — Beuk’s home page (new tab)" [ref=e32] [cursor=pointer]:
+        - generic [ref=e36]: Homeport
+      - button "Open the help reading room (new tab)" [ref=e37] [cursor=pointer]:
+        - generic [ref=e45]: Help
+      - button "Support — write to a human (new tab)" [ref=e160] [cursor=pointer]:
+        - generic [ref=e164]: Support
+      - button "Export book" [disabled] [ref=e46]:
+        - generic [ref=e50]: Export
+    - main [ref=e51]:
+      - button "Hide the left column" [expanded] [ref=e52] [cursor=pointer]
+      - button "Hide the reader" [expanded] [ref=e55] [cursor=pointer]
+      - complementary [ref=e58]:
+        - generic [ref=e59]:
+          - button "Import Document" [ref=e60] [cursor=pointer]
+          - button "Project Settings" [disabled] [ref=e65]
+        - paragraph [ref=e166]: Bringing a whole library? Bulk import lives on your shelf — sign in to use it.
+        - generic [ref=e167]:
+          - button "Load the sample story (25,933 words)" [ref=e168] [cursor=pointer]
+          - paragraph [ref=e171]: A complete novella, The Lantern Coast, at real book scale. Load puts it on the desk in a snap; Remove clears the desk completely, back to empty.
+          - button "Start a new book" [ref=e172] [cursor=pointer]
+          - button "Show the quick tour" [active] [ref=e173] [cursor=pointer]
+        - generic [ref=e67]:
+          - generic "Structure"
+        - group "Book tools" [ref=e69]:
+          - button "Story Insights" [disabled] [ref=e70]:
+            - generic [ref=e73]: Insights
+          - button "Goals" [disabled] [ref=e74]
+          - button "History" [disabled] [ref=e80]
+          - button "Reader comments" [ref=e175] [cursor=pointer]:
+            - generic [ref=e180]: Comments
+          - button "Covenant" [disabled] [ref=e86]
+          - button "Notebook" [disabled] [ref=e91]:
+            - generic [ref=e95]: Notes
+      - generic [ref=e96]:
+        - tablist [ref=e97]:
+          - tab "Chapter Content" [selected] [ref=e98] [cursor=pointer]
+          - tab "Typography Studio" [disabled] [ref=e101] [cursor=pointer]
+          - tab "Outline" [disabled] [ref=e104] [cursor=pointer]
+          - tab "Workshop" [disabled] [ref=e110] [cursor=pointer]
+        - tabpanel [ref=e113]:
+          - generic [ref=e115]:
+            - paragraph [ref=e116]:
+              - button "Start writing…" [ref=e181]
+            - button "Open a backup…" [ref=e183] [cursor=pointer]
+      - region "Preview" [ref=e117]:
+        - combobox "Preview device" [ref=e119] [cursor=pointer]:
+          - option "Kindle Paperwhite"
+          - option "Apple Books · iPad"
+          - option "Kobo Clara BW"
+          - option "Phone · OLED"
+          - option "Kindle Oasis"
+          - option "Kindle"
+          - option "Kindle Colorsoft"
+          - option "iPhone"
+          - option "Kobo Forma"
+          - option "Android Tablet" [selected]
+          - option "Hardcover"
+        - generic [ref=e120]:
+          - generic [ref=e121]: Android Tablet · 10.1 in
+          - generic [ref=e129]:
+            - button "Prev" [disabled] [ref=e130]
+            - generic [ref=e187]: Page 1 of 1
+            - button "Next" [disabled] [ref=e133]
+            - button "Full screen" [ref=e136] [cursor=pointer]
+          - button "Chapters and page counts" [expanded] [ref=e142] [cursor=pointer]
+          - generic [ref=e146]:
+            - list
+  - generic: The tour is closed. “Show the quick tour”, under the sample story, brings it back.

@@ -1,0 +1,77 @@
+[
+  {
+    "id": "T1 attach+auth",
+    "ok": true,
+    "detail": "alice synced and mounted in 41 ms through Express's own port"
+  },
+  {
+    "id": "T1b late joiner",
+    "ok": true,
+    "detail": "bob mounted (55 ms) and saw alice's existing text"
+  },
+  {
+    "id": "T2 live latency",
+    "ok": true,
+    "detail": "alice→bob over 20 edits: median 2 ms, worst 23 ms (poll step 5 ms, localhost)"
+  },
+  {
+    "id": "T3 diag",
+    "ok": null,
+    "detail": "bob's page received keydowns \"BBBBBBBBBB\"; bob's OWN screen right after typing holds B×10"
+  },
+  {
+    "id": "T3 same paragraph at once",
+    "ok": true,
+    "detail": "converged=true; A×11 B×10; tail \"8§19AAAAAAAAAABBBBBBBBBB\""
+  },
+  {
+    "id": "T4 presence",
+    "ok": true,
+    "detail": "alice sees bob in awareness [\"alice\",\"bob\"] and his caret label [\"bob\"]"
+  },
+  {
+    "id": "T5 offline merge",
+    "ok": true,
+    "detail": "bob's offline edit stayed local (unsynced=14), merged 26 ms after reconnect, both edits kept"
+  },
+  {
+    "id": "T6 undo is per writer",
+    "ok": true,
+    "detail": "after alice's undo: XYZ gone=true, bob's QRS kept=true, converged=true"
+  },
+  {
+    "id": "T7 viewer read-only",
+    "ok": true,
+    "detail": "server and alice never got it; vera's own screen shows it=true (product must make the viewer's editor non-editable)"
+  },
+  {
+    "id": "T8 per-chapter rights",
+    "ok": true,
+    "detail": "carol refused on ch2 (true) while her ch1 kept syncing on the same socket (3 ms)"
+  },
+  {
+    "id": "T9 no session",
+    "ok": true,
+    "detail": "events: [\"85 authfail book1/ch1 permission-denied\",\"85 authfail book1/ch2 permission-denied\"]"
+  },
+  {
+    "id": "T10 caret through a block rewrite",
+    "ok": false,
+    "detail": "bob's \"#\" landed: \"…h is here.\n\n#…\" (expected \"Second #paragraph\"); migration records in alice's doc: 0"
+  },
+  {
+    "id": "T11 growth note",
+    "ok": null,
+    "detail": "doc 454 → 2808 bytes after 15 heading-toggle+undo cycles; migration records now 0; converged=true"
+  },
+  {
+    "id": "T12 persistence",
+    "ok": true,
+    "detail": "text after server restart equals text before (159 chars); stores=0"
+  },
+  {
+    "id": "T13 rejections logged",
+    "ok": null,
+    "detail": "[]"
+  }
+]

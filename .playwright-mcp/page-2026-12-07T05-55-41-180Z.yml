@@ -1,0 +1,651 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://www.smashwords.com/
+        - img "Smashwords" [ref=e7]
+      - generic [ref=e8]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: Search
+          - generic [ref=e12]:
+            - textbox "Search" [ref=e13]:
+              - /placeholder: Search for books, authors, or series.
+            - button "" [ref=e15] [cursor=pointer]
+        - generic [ref=e17]:
+          - link "" [ref=e19] [cursor=pointer]:
+            - /url: "#showTop"
+          - generic [ref=e21]:
+            - generic [ref=e22]:
+              - generic [ref=e23]: Sign In
+              - generic "Sign in or Create an Account" [ref=e24] [cursor=pointer]: 
+            - generic "Manage Anonymous."
+            - text:         
+      - generic [ref=e26]:
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link "Home" [ref=e30] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e31]:
+            - link "About" [ref=e32] [cursor=pointer]:
+              - /url: /about
+          - listitem [ref=e33]:
+            - link "FAQ" [ref=e34] [cursor=pointer]:
+              - /url: /about/readerfaq
+          - listitem [ref=e35]:
+            - link "Sign Up" [ref=e36] [cursor=pointer]:
+              - /url: /signup
+          - listitem [ref=e37]:
+            - generic "Language controls" [ref=e39]: Language
+          - listitem [ref=e40]:
+            - generic "Erotica controls" [ref=e42]: Filtering
+        - text:    
+    - main [ref=e71]:
+      - generic [ref=e72]:
+        - generic [ref=e73]:
+          - generic [ref=e74]:
+            - button [ref=e75] [cursor=pointer]:
+              - img "Smashwords Style Guide" [ref=e76]
+            - link [ref=e77] [cursor=pointer]:
+              - /url: /extreader/readEpub/52/
+              - img "book" [ref=e78]: 
+              - text: Read this book online
+          - generic [ref=e79]:
+            - heading "Smashwords Style Guide" [level=1] [ref=e80]
+            - generic [ref=e81]:
+              - text: "Series:"
+              - generic [ref=e82]:
+                - link "Smashwords Style Guide Translations" [ref=e83] [cursor=pointer]:
+                  - /url: /books/byseries/65
+                - generic [ref=e84]: ", Book 1"
+            - generic [ref=e86]:
+              - text: by
+              - link "Mark Coker" [ref=e88] [cursor=pointer]:
+                - /url: /profile/view/MarkCoker
+            - button "star star star star star 4.59 (355)" [ref=e90] [cursor=pointer]:
+              - generic [ref=e91]:
+                - img "star" [ref=e92]: 
+                - img "star" [ref=e93]: 
+                - img "star" [ref=e94]: 
+                - img "star" [ref=e95]: 
+                - img "star" [ref=e96]: 
+              - generic [ref=e97]: 4.59 (355)
+            - generic [ref=e98]:
+              - generic [ref=e99]: The Smashwords Style Guide has helped thousands of authors produce and publish high-quality ebooks. This free guide offers simple step-by-step instructions to create, format and publish an ebook. It's required reading for any author who wants to distribute their book via Smashwords to major ebook retailers such as Apple iBooks, Barnes & Noble, Scribd, & Kobo. Revised September 24, 2014.
+              - button [ref=e100] [cursor=pointer]:
+                - img "chevron-down" [ref=e101]: 
+                - text: Show Long Description
+            - separator [ref=e102]
+            - generic [ref=e103]: Free!
+            - generic [ref=e105]:
+              - strong [ref=e107]: "Download:"
+              - link " epub" [ref=e110] [cursor=pointer]:
+                - /url: /books/download/52/8/latest/0/0/smashwords-style-guide.epub
+                - generic [ref=e111]:
+                  - generic [ref=e112]: 
+                  - text: epub
+            - separator [ref=e113]
+            - link [ref=e116] [cursor=pointer]:
+              - /url: /library/addBook/52
+              - img "plus" [ref=e117]: 
+              - text: Add to Library
+        - generic [ref=e118]:
+          - list [ref=e119]:
+            - listitem [ref=e120]:
+              - generic [ref=e121]: eBook Details
+          - generic [ref=e124]:
+            - heading "eBook Details" [level=2] [ref=e125]
+            - table [ref=e126]:
+              - rowgroup [ref=e127]:
+                - row [ref=e128]:
+                  - rowheader "Series:" [ref=e129]
+                  - cell "Smashwords Style Guide Translations, Book 1" [ref=e130]:
+                    - generic [ref=e131]:
+                      - link "Smashwords Style Guide Translations" [ref=e132] [cursor=pointer]:
+                        - /url: /books/byseries/65
+                      - generic [ref=e133]: ", Book 1"
+                - row [ref=e135]:
+                  - rowheader "ISBN-13:" [ref=e136]
+                  - cell "9781452300023" [ref=e137]
+                - row [ref=e138]:
+                  - rowheader "Language:" [ref=e139]
+                  - cell [ref=e140]:
+                    - link "English" [ref=e141] [cursor=pointer]:
+                      - /url: /books/search/?wc=any&query=*&lang=eng
+                - row [ref=e142]:
+                  - rowheader "Words:" [ref=e143]
+                  - cell "28,957" [ref=e144]
+                - row [ref=e145]:
+                  - rowheader "Box Set:" [ref=e146]
+                  - cell "No" [ref=e147]
+                - row [ref=e148]:
+                  - rowheader "Originally Published On:" [ref=e149]
+                  - cell "May 5, 2008" [ref=e150]
+                - row [ref=e151]:
+                  - rowheader "Categories:" [ref=e152]
+                  - cell [ref=e153]:
+                    - generic [ref=e154]:
+                      - generic [ref=e155]:
+                        - generic [ref=e156]:
+                          - link "Nonfiction" [ref=e157] [cursor=pointer]:
+                            - /url: /shelves/category/4
+                          - text: »
+                        - generic [ref=e158]:
+                          - link "Reference" [ref=e159] [cursor=pointer]:
+                            - /url: /shelves/category/73
+                          - text: »
+                        - link "Publishing & books" [ref=e161] [cursor=pointer]:
+                          - /url: /shelves/category/289
+                      - generic [ref=e162]:
+                        - generic [ref=e163]:
+                          - link "Nonfiction" [ref=e164] [cursor=pointer]:
+                            - /url: /shelves/category/4
+                          - text: »
+                        - generic [ref=e165]:
+                          - link "Computers & Internet" [ref=e166] [cursor=pointer]:
+                            - /url: /shelves/category/90
+                          - text: »
+                        - link "Digital publishing" [ref=e168] [cursor=pointer]:
+                          - /url: /shelves/category/667
+                - row [ref=e169]:
+                  - rowheader "Publisher:" [ref=e170]
+                  - cell [ref=e171]:
+                    - link "Mark Coker" [ref=e172] [cursor=pointer]:
+                      - /url: /profile/view/mc
+                - row [ref=e173]:
+                  - rowheader "Tags:" [ref=e174]
+                  - cell [ref=e175]:
+                    - generic [ref=e176]:
+                      - link "publishing" [ref=e178] [cursor=pointer]:
+                        - /url: /books/tags/publishing
+                      - link "ebooks" [ref=e180] [cursor=pointer]:
+                        - /url: /books/tags/ebooks
+                      - link "smashwords formatting" [ref=e182] [cursor=pointer]:
+                        - /url: /books/tags/smashwords formatting
+                      - link "smashwords" [ref=e184] [cursor=pointer]:
+                        - /url: /books/tags/smashwords
+                      - link "self publishing" [ref=e186] [cursor=pointer]:
+                        - /url: /books/tags/self publishing
+                      - link "epublishing" [ref=e188] [cursor=pointer]:
+                        - /url: /books/tags/epublishing
+                      - link "style guide" [ref=e190] [cursor=pointer]:
+                        - /url: /books/tags/style guide
+                      - link "formatting tips" [ref=e192] [cursor=pointer]:
+                        - /url: /books/tags/formatting tips
+                      - link "premium catalog" [ref=e194] [cursor=pointer]:
+                        - /url: /books/tags/premium catalog
+                      - link "ebook formatting" [ref=e196] [cursor=pointer]:
+                        - /url: /books/tags/ebook formatting
+        - generic [ref=e199]:
+          - iframe [ref=e201]
+          - iframe [ref=e203]:
+            - link [ref=f2e6] [cursor=pointer]:
+              - /url: /sharer/sharer.php?kid_directed_site=0&u=http%3A%2F%2Fwww.smashwords.com%2Fbooks%2Fview%2F52&display=popup&ref=plugin&src=share_button
+              - button "Share" [ref=f2e8]
+          - link [ref=e205] [cursor=pointer]:
+            - /url: https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.smashwords.com%2Fbooks%2F52&related=markcoker%3AMark%20Coker%2C%20Founder%20of%20Smashwords&text=Looking%20at%20Smashwords%20Style%20Guide%20by%20Mark%20Coker%20at%20%23smashwords
+            - img "Twitter" [ref=e206]
+            - text: Tweet
+          - link [ref=e208] [cursor=pointer]:
+            - /url: http://pinterest.com/pin/create/button/?url=https%3A%2F%2Fwww.smashwords.com%2Fbooks%2F52&media=https%3A%2F%2Fdwtr67e3ikfml.cloudfront.net%2FbookCovers%2Ffbbe191c-f65c-4908-a980-50981818ee9a.jpg-thumb&description=Smashwords%20Style%20Guide%2C%20an%20e%20book%20by%20Mark%20Coker%20by%20Smashwords
+            - img "Pin It" [ref=e209]
+        - generic [ref=e210]:
+          - heading [level=3] [ref=e211]:
+            - link "Also In This Series" [ref=e212] [cursor=pointer]:
+              - /url: /books/byseries/65
+          - separator [ref=e213]
+          - generic [ref=e214]:
+            - generic [ref=e216]:
+              - link [ref=e218] [cursor=pointer]:
+                - /url: /books/byseries/65
+                - img "Smashwords Style Guide Translations" [ref=e219]
+              - generic [ref=e220]:
+                - link [ref=e221] [cursor=pointer]:
+                  - /url: /books/byseries/65
+                  - strong [ref=e222]: Smashwords Style Guide Translations
+                - paragraph
+            - generic [ref=e225]:
+              - list [ref=e228]:
+                - listitem [ref=e229]:
+                  - link "Guide des Styles Smashwords" [ref=e231] [cursor=pointer]:
+                    - /url: /books/95819
+                    - figure [ref=e232]:
+                      - img "Guide des Styles Smashwords" [ref=e233]
+                - listitem [ref=e234]:
+                  - link "Der Smashwords Formatierungs- Leitfaden" [ref=e236] [cursor=pointer]:
+                    - /url: /books/102266
+                    - figure [ref=e237]:
+                      - img "Der Smashwords Formatierungs- Leitfaden" [ref=e238]
+                - listitem [ref=e239]:
+                  - link "Guida allo Stile Smashwords" [ref=e241] [cursor=pointer]:
+                    - /url: /books/108538
+                    - figure [ref=e242]:
+                      - img "Guida allo Stile Smashwords" [ref=e243]
+                - listitem [ref=e244]:
+                  - link "De Smashwords Stijlgids" [ref=e246] [cursor=pointer]:
+                    - /url: /books/116580
+                    - figure [ref=e247]:
+                      - img "De Smashwords Stijlgids" [ref=e248]
+                - listitem [ref=e249]:
+                  - link "Guía de Estilo de Smashwords" [ref=e251] [cursor=pointer]:
+                    - /url: /books/116782
+                    - figure [ref=e252]:
+                      - img "Guía de Estilo de Smashwords" [ref=e253]
+                - listitem [ref=e254]:
+                  - link "Smashwords Formateringsguide" [ref=e256] [cursor=pointer]:
+                    - /url: /books/147044
+                    - figure [ref=e257]:
+                      - img "Smashwords Formateringsguide" [ref=e258]
+                - listitem [ref=e259]:
+                  - link "Smashwords Rachanashaili Nirdeshika (Smashwords Style Guide Bengali)" [ref=e261] [cursor=pointer]:
+                    - /url: /books/154813
+                    - figure [ref=e262]:
+                      - img "Smashwords Rachanashaili Nirdeshika (Smashwords Style Guide Bengali)" [ref=e263]
+                - listitem [ref=e264]:
+                  - link "Guia de estilo do Smashwords" [ref=e266] [cursor=pointer]:
+                    - /url: /books/569841
+                    - figure [ref=e267]:
+                      - img "Guia de estilo do Smashwords" [ref=e268]
+              - list [ref=e269]:
+                - listitem [ref=e270] [cursor=pointer]
+                - listitem [ref=e271] [cursor=pointer]
+              - generic [ref=e273]: 
+        - generic [ref=e276]:
+          - heading [level=3] [ref=e277]:
+            - link "Also By This Author" [ref=e278] [cursor=pointer]:
+              - /url: /profile/view/MarkCoker
+          - separator [ref=e279]
+          - generic [ref=e281]:
+            - list [ref=e284]:
+              - listitem [ref=e285]:
+                - link "The Conclave" [ref=e287] [cursor=pointer]:
+                  - /url: /books/1885865
+                  - figure [ref=e288]:
+                    - img "The Conclave" [ref=e289]
+              - listitem [ref=e290]:
+                - link "Drone Wars" [ref=e292] [cursor=pointer]:
+                  - /url: /books/1885826
+                  - figure [ref=e293]:
+                    - img "Drone Wars" [ref=e294]
+              - listitem [ref=e295]:
+                - link "La Petite Mort" [ref=e297] [cursor=pointer]:
+                  - /url: /books/1885817
+                  - figure [ref=e298]:
+                    - img "La Petite Mort" [ref=e299]
+              - listitem [ref=e300]:
+                - link "The Fish of Terran 19" [ref=e302] [cursor=pointer]:
+                  - /url: /books/1885779
+                  - figure [ref=e303]:
+                    - img "The Fish of Terran 19" [ref=e304]
+              - listitem [ref=e305]:
+                - link "Guia de estilo do Smashwords" [ref=e307] [cursor=pointer]:
+                  - /url: /books/569841
+                  - figure [ref=e308]:
+                    - img "Guia de estilo do Smashwords" [ref=e309]
+              - listitem [ref=e310]:
+                - link "Guía de Smashwords para la Mercadotecnia de Libros" [ref=e312] [cursor=pointer]:
+                  - /url: /books/362203
+                  - figure [ref=e313]:
+                    - img "Guía de Smashwords para la Mercadotecnia de Libros" [ref=e314]
+              - listitem [ref=e315]:
+                - link "Smashwords Rachanashaili Nirdeshika (Smashwords Style Guide Bengali)" [ref=e317] [cursor=pointer]:
+                  - /url: /books/154813
+                  - figure [ref=e318]:
+                    - img "Smashwords Rachanashaili Nirdeshika (Smashwords Style Guide Bengali)" [ref=e319]
+              - listitem [ref=e320]:
+                - link "Smashwords Formateringsguide" [ref=e322] [cursor=pointer]:
+                  - /url: /books/147044
+                  - figure [ref=e323]:
+                    - img "Smashwords Formateringsguide" [ref=e324]
+              - listitem [ref=e325]:
+                - link "The Secrets to Ebook Publishing Success" [ref=e327] [cursor=pointer]:
+                  - /url: /books/145431
+                  - figure [ref=e328]:
+                    - img "The Secrets to Ebook Publishing Success" [ref=e329]
+              - listitem [ref=e330]:
+                - link "Guida all’Ebook Marketing Smashwords" [ref=e332] [cursor=pointer]:
+                  - /url: /books/117079
+                  - figure [ref=e333]:
+                    - img "Guida all’Ebook Marketing Smashwords" [ref=e334]
+              - listitem [ref=e335]:
+                - link "Guía de Estilo de Smashwords" [ref=e337] [cursor=pointer]:
+                  - /url: /books/116782
+                  - figure [ref=e338]:
+                    - img "Guía de Estilo de Smashwords" [ref=e339]
+              - listitem [ref=e340]:
+                - link "De Smashwords Stijlgids" [ref=e342] [cursor=pointer]:
+                  - /url: /books/116580
+                  - figure [ref=e343]:
+                    - img "De Smashwords Stijlgids" [ref=e344]
+              - listitem [ref=e345]:
+                - link "Guida allo Stile Smashwords" [ref=e347] [cursor=pointer]:
+                  - /url: /books/108538
+                  - figure [ref=e348]:
+                    - img "Guida allo Stile Smashwords" [ref=e349]
+              - listitem [ref=e350]:
+                - link "Der Smashwords Formatierungs- Leitfaden" [ref=e352] [cursor=pointer]:
+                  - /url: /books/102266
+                  - figure [ref=e353]:
+                    - img "Der Smashwords Formatierungs- Leitfaden" [ref=e354]
+              - listitem [ref=e355]:
+                - link "Guide des Styles Smashwords" [ref=e357] [cursor=pointer]:
+                  - /url: /books/95819
+                  - figure [ref=e358]:
+                    - img "Guide des Styles Smashwords" [ref=e359]
+              - listitem [ref=e360]:
+                - link "The 10-Minute PR Checklist - Earn the Publicity You Deserve" [ref=e362] [cursor=pointer]:
+                  - /url: /books/58285
+                  - figure [ref=e363]:
+                    - img "The 10-Minute PR Checklist - Earn the Publicity You Deserve" [ref=e364]
+              - listitem [ref=e365]:
+                - link "Smashwords Book Marketing Guide" [ref=e367] [cursor=pointer]:
+                  - /url: /books/305
+                  - figure [ref=e368]:
+                    - img "Smashwords Book Marketing Guide" [ref=e369]
+              - listitem [ref=e370]:
+                - link "Boob Tube (A Soap Opera Novel)" [ref=e372] [cursor=pointer]:
+                  - /url: /books/3
+                  - figure [ref=e373]:
+                    - img "Boob Tube (A Soap Opera Novel)" [ref=e374]
+            - list [ref=e375]:
+              - listitem [ref=e376] [cursor=pointer]
+              - listitem [ref=e377] [cursor=pointer]
+              - listitem [ref=e378] [cursor=pointer]
+            - generic [ref=e380]: 
+        - generic [ref=e383]:
+          - heading [level=2] [ref=e384]:
+            - link "Also By Publisher" [ref=e385] [cursor=pointer]:
+              - /url: /profile/view/mc
+          - separator [ref=e386]
+          - generic [ref=e388]:
+            - list [ref=e391]:
+              - listitem [ref=e392]:
+                - link "The Conclave" [ref=e394] [cursor=pointer]:
+                  - /url: /books/1885865
+                  - figure [ref=e395]:
+                    - img "The Conclave" [ref=e396]
+              - listitem [ref=e397]:
+                - link "Drone Wars" [ref=e399] [cursor=pointer]:
+                  - /url: /books/1885826
+                  - figure [ref=e400]:
+                    - img "Drone Wars" [ref=e401]
+              - listitem [ref=e402]:
+                - link "La Petite Mort" [ref=e404] [cursor=pointer]:
+                  - /url: /books/1885817
+                  - figure [ref=e405]:
+                    - img "La Petite Mort" [ref=e406]
+              - listitem [ref=e407]:
+                - link "The Fish of Terran 19" [ref=e409] [cursor=pointer]:
+                  - /url: /books/1885779
+                  - figure [ref=e410]:
+                    - img "The Fish of Terran 19" [ref=e411]
+              - listitem [ref=e412]:
+                - link "Guia de estilo do Smashwords" [ref=e414] [cursor=pointer]:
+                  - /url: /books/569841
+                  - figure [ref=e415]:
+                    - img "Guia de estilo do Smashwords" [ref=e416]
+              - listitem [ref=e417]:
+                - link "Guía de Smashwords para la Mercadotecnia de Libros" [ref=e419] [cursor=pointer]:
+                  - /url: /books/362203
+                  - figure [ref=e420]:
+                    - img "Guía de Smashwords para la Mercadotecnia de Libros" [ref=e421]
+              - listitem [ref=e422]:
+                - link "Smashwords Rachanashaili Nirdeshika (Smashwords Style Guide Bengali)" [ref=e424] [cursor=pointer]:
+                  - /url: /books/154813
+                  - figure [ref=e425]:
+                    - img "Smashwords Rachanashaili Nirdeshika (Smashwords Style Guide Bengali)" [ref=e426]
+              - listitem [ref=e427]:
+                - link "Smashwords Formateringsguide" [ref=e429] [cursor=pointer]:
+                  - /url: /books/147044
+                  - figure [ref=e430]:
+                    - img "Smashwords Formateringsguide" [ref=e431]
+              - listitem [ref=e432]:
+                - link "The Secrets to Ebook Publishing Success" [ref=e434] [cursor=pointer]:
+                  - /url: /books/145431
+                  - figure [ref=e435]:
+                    - img "The Secrets to Ebook Publishing Success" [ref=e436]
+              - listitem [ref=e437]:
+                - link "Guida all’Ebook Marketing Smashwords" [ref=e439] [cursor=pointer]:
+                  - /url: /books/117079
+                  - figure [ref=e440]:
+                    - img "Guida all’Ebook Marketing Smashwords" [ref=e441]
+              - listitem [ref=e442]:
+                - link "Guía de Estilo de Smashwords" [ref=e444] [cursor=pointer]:
+                  - /url: /books/116782
+                  - figure [ref=e445]:
+                    - img "Guía de Estilo de Smashwords" [ref=e446]
+              - listitem [ref=e447]:
+                - link "De Smashwords Stijlgids" [ref=e449] [cursor=pointer]:
+                  - /url: /books/116580
+                  - figure [ref=e450]:
+                    - img "De Smashwords Stijlgids" [ref=e451]
+              - listitem [ref=e452]:
+                - link "Guida allo Stile Smashwords" [ref=e454] [cursor=pointer]:
+                  - /url: /books/108538
+                  - figure [ref=e455]:
+                    - img "Guida allo Stile Smashwords" [ref=e456]
+              - listitem [ref=e457]:
+                - link "Der Smashwords Formatierungs- Leitfaden" [ref=e459] [cursor=pointer]:
+                  - /url: /books/102266
+                  - figure [ref=e460]:
+                    - img "Der Smashwords Formatierungs- Leitfaden" [ref=e461]
+              - listitem [ref=e462]:
+                - link "Guide des Styles Smashwords" [ref=e464] [cursor=pointer]:
+                  - /url: /books/95819
+                  - figure [ref=e465]:
+                    - img "Guide des Styles Smashwords" [ref=e466]
+              - listitem [ref=e467]:
+                - link "The 10-Minute PR Checklist - Earn the Publicity You Deserve" [ref=e469] [cursor=pointer]:
+                  - /url: /books/58285
+                  - figure [ref=e470]:
+                    - img "The 10-Minute PR Checklist - Earn the Publicity You Deserve" [ref=e471]
+              - listitem [ref=e472]:
+                - link "Flash Fiction 40 Anthology - July 2009" [ref=e474] [cursor=pointer]:
+                  - /url: /books/2942
+                  - figure [ref=e475]:
+                    - img "Flash Fiction 40 Anthology - July 2009" [ref=e476]
+              - listitem [ref=e477]:
+                - link "Smashwords Book Marketing Guide" [ref=e479] [cursor=pointer]:
+                  - /url: /books/305
+                  - figure [ref=e480]:
+                    - img "Smashwords Book Marketing Guide" [ref=e481]
+              - listitem [ref=e482]:
+                - link "Boob Tube (A Soap Opera Novel)" [ref=e484] [cursor=pointer]:
+                  - /url: /books/3
+                  - figure [ref=e485]:
+                    - img "Boob Tube (A Soap Opera Novel)" [ref=e486]
+            - list [ref=e487]:
+              - listitem [ref=e488] [cursor=pointer]
+              - listitem [ref=e489] [cursor=pointer]
+              - listitem [ref=e490] [cursor=pointer]
+            - generic [ref=e492]: 
+        - generic [ref=e495]:
+          - heading "Reader Reviews" [level=2] [ref=e496]
+          - separator [ref=e497]
+          - generic [ref=e498]:
+            - generic [ref=e499]:
+              - button [disabled] [ref=e500]:
+                - img "pencil" [ref=e501]: 
+                - text: Write a Review
+              - button [disabled] [ref=e502]:
+                - img "youtube-play" [ref=e503]: 
+                - text: Post a Video Review
+            - generic [ref=e504]:
+              - heading "Video Reviews" [level=4] [ref=e505]
+              - list [ref=e510]:
+                - listitem [ref=e511]:
+                  - generic [ref=e512]:
+                    - img "Smashwords Style Guide Review" [ref=e513] [cursor=pointer]
+                    - generic [ref=e514]:
+                      - heading "Smashwords Style Guide Review" [level=5] [ref=e515]
+                      - paragraph [ref=e516]: "An Acrostic eBook Review by Conrad Franco, Jr. on Mark Coker's Smashwords Style Guide #ebookreview 013.20171226"
+            - generic [ref=e517]:
+              - generic [ref=e518]:
+                - generic [ref=e519]:
+                  - generic [ref=e520]:
+                    - img "star" [ref=e521]: 
+                    - img "star-empty" [ref=e522]: 
+                    - img "star-empty" [ref=e523]: 
+                    - img "star-empty" [ref=e524]: 
+                    - img "star-empty" [ref=e525]: 
+                  - generic [ref=e527]:
+                    - text: reviewed by
+                    - link "Kenn Brody dba Broken Symmetry Publishing Brody" [ref=e528] [cursor=pointer]:
+                      - /url: /profile/view/kenlbear5982
+                - generic [ref=e529]: reviewed on September 17th, 2024
+                - generic [ref=e530]: Hopelessly out of date. Many version of Word have gone by sine it was published. Mac and PC versions are different. Authors use more ways to write now, such as Ulyssses, others.
+              - generic [ref=e531]:
+                - generic [ref=e532]:
+                  - generic [ref=e533]:
+                    - img "star" [ref=e534]: 
+                    - img "star" [ref=e535]: 
+                    - img "star" [ref=e536]: 
+                    - img "star" [ref=e537]: 
+                    - img "star-empty" [ref=e538]: 
+                  - generic [ref=e540]:
+                    - text: reviewed by
+                    - link "SeaQuake Books" [ref=e541] [cursor=pointer]:
+                      - /url: /profile/view/philmcnulty8357
+                - generic [ref=e542]: reviewed on May 23rd, 2024
+                - generic [ref=e543]: Some of the reviews here seem quite angry. The Style Guide is not 'easy' but why should it be? I agree on first use it can be quite daunting but take it slow and it gets you there. i'm now very familiar with it and find it very helpful. I recommend downloading it as a PDF. The thing that has changed about the site is the quick availability of reading a book online without registering and the loss of statistics on how many have sampled the book. I found both helpful. The Guide is a genuinely written book and it is a genuine site.
+              - generic [ref=e544]:
+                - generic [ref=e545]:
+                  - generic [ref=e546]:
+                    - img "star" [ref=e547]: 
+                    - img "star-empty" [ref=e548]: 
+                    - img "star-empty" [ref=e549]: 
+                    - img "star-empty" [ref=e550]: 
+                    - img "star-empty" [ref=e551]: 
+                  - generic [ref=e553]:
+                    - text: reviewed by
+                    - link "Nancy C. Wilson" [ref=e554] [cursor=pointer]:
+                      - /url: /profile/view/dreamwriter7779059
+                - generic [ref=e555]: reviewed on December 31st, 2023
+                - generic [ref=e556]: Sorry, I can't understand a word of it. It hasn't helped me understand what is wrong with my book? You say it's published, then it isn't, then it is. Now what? I don't understand, I keep fixing it and it's not enough!
+              - generic [ref=e557]:
+                - generic [ref=e558]:
+                  - generic [ref=e559]:
+                    - img "star" [ref=e560]: 
+                    - img "star-empty" [ref=e561]: 
+                    - img "star-empty" [ref=e562]: 
+                    - img "star-empty" [ref=e563]: 
+                    - img "star-empty" [ref=e564]: 
+                  - generic [ref=e566]:
+                    - text: reviewed by
+                    - link "G. Stempien Publishing Company" [ref=e567] [cursor=pointer]:
+                      - /url: /profile/view/Prism9T7745
+                - generic [ref=e568]: reviewed on December 11th, 2023
+                - generic [ref=e569]: Totally incomprehensible. Seems designed to weed out all independent authors who cannot possibly hire the techs needed to produce one of these.
+              - generic [ref=e570]:
+                - generic [ref=e571]:
+                  - text: (no rating)
+                  - generic [ref=e573]:
+                    - text: reviewed by
+                    - link "Hafeez55" [ref=e574] [cursor=pointer]:
+                      - /url: /profile/view/Hafeez55
+                - generic [ref=e575]: reviewed on November 7th, 2023
+                - generic [ref=e576]: nice book on how to upload my book https://pricelaay.com
+              - generic [ref=e577]:
+                - generic [ref=e578]:
+                  - generic [ref=e579]:
+                    - img "star" [ref=e580]: 
+                    - img "star-empty" [ref=e581]: 
+                    - img "star-empty" [ref=e582]: 
+                    - img "star-empty" [ref=e583]: 
+                    - img "star-empty" [ref=e584]: 
+                  - generic [ref=e586]:
+                    - text: reviewed by
+                    - link "Nicola Peterson" [ref=e587] [cursor=pointer]:
+                      - /url: /profile/view/Nplovetowrite1207
+                - generic [ref=e588]: reviewed on July 31st, 2023
+                - generic [ref=e589]: The most confusing book I have ever read in my life! Have no idea of where to start, nothing easy about it.
+              - generic [ref=e590]:
+                - generic [ref=e591]:
+                  - generic [ref=e592]:
+                    - img "star" [ref=e593]: 
+                    - img "star-empty" [ref=e594]: 
+                    - img "star-empty" [ref=e595]: 
+                    - img "star-empty" [ref=e596]: 
+                    - img "star-empty" [ref=e597]: 
+                  - generic [ref=e599]:
+                    - text: reviewed by
+                    - link "Terrence Walsh" [ref=e600] [cursor=pointer]:
+                      - /url: /profile/view/Lite888886669
+                - generic [ref=e601]: reviewed on March 5th, 2023
+                - generic [ref=e602]: This is 2023 ! Is there anything else authors can do FOR Smashwords to put our hard work on your site, amplifying its value ? As a platform, one of many, provide a genuine value add service to your 'clients'. If you truly CARE about your clients as you purport, perhaps you would not have a PRIMITIVE 2014 guide you are attempting to pass off. Wake up mate, this is 2023 NOT 2014. Times change, change with it ! STARS - ZERO
+              - generic [ref=e603]:
+                - generic [ref=e604]:
+                  - text: (no rating)
+                  - generic [ref=e606]:
+                    - text: reviewed by
+                    - link "Mariela Velazco" [ref=e607] [cursor=pointer]:
+                      - /url: /profile/view/Maricusa70853
+                - generic [ref=e608]: reviewed on November 16th, 2022
+                - generic [ref=e609]: No pude enviar el correo a la dirección que indican en la guía para que me hagan llegar la lista de empresas o personas que pueden colocarme en formato mi libro, se devuelve el correo, necesito me hagan llegar un correo actualizado.
+              - generic [ref=e610]:
+                - generic [ref=e611]:
+                  - generic [ref=e612]:
+                    - img "star" [ref=e613]: 
+                    - img "star" [ref=e614]: 
+                    - img "star" [ref=e615]: 
+                    - img "star" [ref=e616]: 
+                    - img "star" [ref=e617]: 
+                  - generic [ref=e619]:
+                    - text: reviewed by
+                    - link "Dead Fish Books" [ref=e620] [cursor=pointer]:
+                      - /url: /profile/view/dragonwriter2709
+                - generic [ref=e621]: reviewed on August 9th, 2022
+                - generic [ref=e622]: This is an amazing book, once you understand how to work the "Styles" section in Word. Mark shows how the Styles section of the Word program can be used to easily format a book. Just work through it, step by step. The techniques he describes here can be used to easily manipulate any Word project.
+              - generic [ref=e623]:
+                - generic [ref=e624]:
+                  - generic [ref=e625]:
+                    - img "star" [ref=e626]: 
+                    - img "star" [ref=e627]: 
+                    - img "star" [ref=e628]: 
+                    - img "star" [ref=e629]: 
+                    - img "star" [ref=e630]: 
+                  - generic [ref=e632]:
+                    - text: reviewed by
+                    - link "Monica Bhalla" [ref=e633] [cursor=pointer]:
+                      - /url: /profile/view/Ieindia3193
+                - generic [ref=e634]: reviewed on June 13th, 2022
+                - generic [ref=e635]: As author I have found this guide helpful in many ways, keep on doing the great works and all the best .
+            - link "View 417 more reviews..." [ref=e637] [cursor=pointer]:
+              - /url: /books/reviews/52
+        - link [ref=e639] [cursor=pointer]:
+          - /url: /books/widgets?bookId=52
+          - img "share" [ref=e640]: 
+          - text: Create Widget
+    - contentinfo [ref=e43]:
+      - navigation [ref=e44]:
+        - list [ref=e45]:
+          - listitem [ref=e46]:
+            - link "About" [ref=e47] [cursor=pointer]:
+              - /url: https://www.smashwords.com/about
+          - listitem [ref=e48]:
+            - link "Blog" [ref=e49] [cursor=pointer]:
+              - /url: http://blog.smashwords.com
+          - listitem [ref=e50]:
+            - link "FAQ" [ref=e51] [cursor=pointer]:
+              - /url: /about/readerfaq
+          - listitem [ref=e52]:
+            - link "Privacy Policy" [ref=e53] [cursor=pointer]:
+              - /url: https://www.smashwords.com/about/privacy
+          - listitem [ref=e54]:
+            - link "Terms of Service" [ref=e55] [cursor=pointer]:
+              - /url: https://www.smashwords.com/about/tos
+          - listitem [ref=e56]:
+            - link "Authors / Publishers" [ref=e57] [cursor=pointer]:
+              - /url: /publishing
+          - listitem [ref=e58]:
+            - link "Support" [ref=e59] [cursor=pointer]:
+              - /url: "#showTop"
+          - listitem [ref=e60]:
+            - link "Language" [ref=e61] [cursor=pointer]:
+              - /url: /about/filtering/#filteringLanguage
+          - listitem [ref=e62]:
+            - generic [ref=e63]: Filtering
+          - listitem [ref=e64]:
+            - link "Sign In / Sign Up" [ref=e65] [cursor=pointer]:
+              - /url: https://www.smashwords.com/signin
+      - generic [ref=e66]: Copyright © 2026 Smashwords, Inc. All rights reserved.
+  - status [ref=e67]

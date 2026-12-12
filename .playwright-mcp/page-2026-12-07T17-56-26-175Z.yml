@@ -1,0 +1,179 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - link "All articles" [ref=f2e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f2e4]: 10 Typography Rules Worth Breaking
+    - navigation "Width" [ref=f2e5]:
+      - link "Desktop" [ref=f2e6] [cursor=pointer]:
+        - /url: "?view=desktop"
+      - link "Phone" [ref=f2e7] [cursor=pointer]:
+        - /url: "?view=phone"
+  - paragraph [ref=f2e8]: Not published yet. This is the draft in _draft-10-typography-rules-worth-breaking; the blog does not show it.
+  - iframe [ref=f2e10]:
+    - generic [ref=f3e1]:
+      - link "Skip to the article" [ref=f3e2] [cursor=pointer]:
+        - /url: "#top"
+      - banner [ref=f3e3]:
+        - generic [ref=f3e4]:
+          - link "Beuk — home" [ref=f3e5] [cursor=pointer]:
+            - /url: /?home
+            - generic [ref=f3e9]:
+              - text: beuk
+              - generic [ref=f3e10]: beuk.studio
+            - generic [ref=f3e11]: your EPUB & print studio
+          - navigation "Site" [ref=f3e12]:
+            - link "Features" [ref=f3e13] [cursor=pointer]:
+              - /url: /features
+            - link "Ramp" [ref=f3e14] [cursor=pointer]:
+              - /url: /ramp
+            - link "Compare" [ref=f3e15] [cursor=pointer]:
+              - /url: /compare
+            - link "School" [ref=f3e16] [cursor=pointer]:
+              - /url: /school
+            - link "Help" [ref=f3e17] [cursor=pointer]:
+              - /url: /help
+            - link "Sign in" [ref=f3e18] [cursor=pointer]:
+              - /url: /studio?signin
+            - link "Start writing" [ref=f3e19] [cursor=pointer]:
+              - /url: /studio
+      - main [ref=f3e20]:
+        - generic [ref=f3e21]:
+          - navigation "The Beuk Blog" [ref=f3e22]:
+            - link "← All articles" [ref=f3e23] [cursor=pointer]:
+              - /url: /blog
+          - article [ref=f3e24]:
+            - generic [ref=f3e25]:
+              - paragraph [ref=f3e26]: Typography
+              - heading "10 Typography Rules Worth Breaking" [level=1] [ref=f3e27]
+              - paragraph [ref=f3e28]: Ten rules typesetting guides repeat, the source each one comes from, and the cases where breaking it makes the book easier to read.
+              - paragraph [ref=f3e29]:
+                - text: The Beuk Blog · Typography ·
+                - time [ref=f3e30]: 5 December 2026
+                - text: · 9 min read
+            - figure [ref=f3e31]:
+              - 'img "Oil still life: a brass ruler, a stack of cream paper and a small inkwell on a walnut table draped with deep green linen" [ref=f3e32]'
+            - generic [ref=f3e33]:
+              - paragraph [ref=f3e34]: You set the body text, step back, and the page still looks wrong. The lines are the right length, the font is a respectable serif, and yet the spread feels cramped, or grey, or oddly hard to follow.
+              - paragraph [ref=f3e35]: Most of them are not laws. Some are agreed judgements, some are one person's working range, some are accessibility requirements. This article names ten of them, gives the source for each, and says when the source allows a break. Where a rule is convention rather than a documented rule, the text says so. All sources were checked in December 2026.
+              - 'heading "The line: how long, how loose" [level=2] [ref=f3e36]'
+              - heading "Rule 1. A line must hold 66 characters." [level=3] [ref=f3e37]
+              - paragraph [ref=f3e38]: Bringhurst, in The Elements of Typographic Style, calls 45 to 75 characters satisfactory for a single-column page, and 66 widely regarded as ideal. He is reporting a consensus among typographers, not announcing the result of an experiment.
+              - complementary [ref=f3e39]:
+                - paragraph [ref=f3e40]: Speed and preference split.
+              - paragraph [ref=f3e41]: Butterick, in Practical Typography, puts the average line at 45 to 90 characters, spaces included, and the United States Web Design System gives the same range, with 66 as a good target for long texts. WCAG success criterion 1.4.8, a level AAA provision, asks for a way to keep lines to no more than 80 characters.
+              - paragraph [ref=f3e42]: Dyson and Kipping, in a 1998 study of reading from a screen, tested lines from 25 to 100 characters and found the longest lines were read faster than the shortest, with comprehension unchanged, while readers rated 55 characters a line as easiest to read.
+              - paragraph [ref=f3e43]: Count the characters on one full line and keep it inside 45 to 90, nearer 66 for a novel.
+              - paragraph [ref=f3e44]: "One trap sits inside this rule. In CSS, 66ch does not give you 66 characters: the ch unit is the width of the digit zero, which in most text faces is wider than the average character in running prose, so a column set to 66ch usually holds around 70 to 75 characters. If you want about 66, start near 60ch and count the real lines."
+              - heading "Rule 2. Line spacing must sit between 120 and 145 percent." [level=3] [ref=f3e45]
+              - paragraph [ref=f3e46]: Butterick gives 120 to 145 percent of the point size for line spacing. At 11 point, 130 percent means leading of 14.3 points. The range is one practitioner's recommendation, and Butterick does not claim otherwise.
+              - paragraph [ref=f3e47]: Two documented figures sit outside it. The Web Design System says longer texts should have a line height of at least 1.5, above Butterick's ceiling. WCAG success criterion 1.4.12, at level AA, requires that no content or function is lost when a reader raises line height to 1.5 times the font size, paragraph spacing to twice the font size, letter spacing to 0.12 times, and word spacing to 0.16 times. The criterion does not require your default to be 1.5. It requires your layout to survive when a reader applies 1.5.
+              - paragraph [ref=f3e48]: Start at 130 percent, then test the page with line height forced to 1.5. If anything clips, the fault is the fixed height, not the leading.
+              - figure "In CSS, 66ch does not give you 66 characters." [ref=f3e49]:
+                - img "Watercolour brush strokes of different lengths in indigo, ochre and rust on cream paper" [ref=f3e50]
+              - 'heading "The edges: justify and centre" [level=2] [ref=f3e58]'
+              - heading "Rule 3. Body text must be justified." [level=3] [ref=f3e59]
+              - paragraph [ref=f3e60]: This is convention, not a documented rule. Butterick writes that justification is a matter of personal preference and is not a signifier of professional typography.
+              - paragraph [ref=f3e61]: "Justified text makes both edges straight by stretching or squeezing the spaces between words. Without hyphenation, the only way to fill a line is to widen its spaces, and when wide spaces on several lines happen to line up, they form pale streaks running down the paragraph, called rivers. Butterick's rule is blunt: always use hyphenation with justified text. The Web Design System adds that justified text does not yet display well enough in a web browser to be considered a best practice, and WCAG 1.4.8 asks for a way to present text that is not justified at all."
+              - paragraph [ref=f3e62]: In a reflowable ebook, set body text flush left. In print, justify only with hyphenation on.
+              - heading "Rule 4. Never centre text." [level=3] [ref=f3e63]
+              - paragraph [ref=f3e64]: "Butterick's version is milder: use centred text sparingly. Flush-left type gives the eye a constant starting point for each line; a centred paragraph does not."
+              - paragraph [ref=f3e65]: Short centred blocks can break the rule safely. A title page, a dedication, an epigraph, and a chapter heading are all centred in well-made books.
+              - paragraph [ref=f3e66]: I would advise you to centre nothing longer than a few lines.
+              - figure "Without hyphenation, the only way to fill a line is to widen its spaces." [ref=f3e67]:
+                - img "Linocut print of a hedgerow, one half clipped straight and the other half wild, with birds perched in it" [ref=f3e68]
+              - 'heading "The faces: serif, sans, and how many" [level=2] [ref=f3e76]'
+              - heading "Rule 5. Serif for print, sans for screen." [level=3] [ref=f3e77]
+              - paragraph [ref=f3e78]: This is convention, and even its sources hedge. The Web Design System says serif faces can be a good choice for long texts and sans faces for interfaces, then adds that the norm is not a hard-and-fast rule.
+              - paragraph [ref=f3e79]: "Bernard and colleagues at Wichita State University compared Times New Roman and Arial on screen at 10 and 12 point and found no significant difference in reading time or in perceived legibility between the two faces. A 2025 systematic review of 42 peer-reviewed studies reached a similar place: serifs are not a significant legibility factor, and no single type size or typeface optimises readability for everyone in every situation. Dyson argued that the Bernard reports had not been peer reviewed, though some also appeared in journals or conference proceedings."
+              - paragraph [ref=f3e80]: Choose the face by its quality at your size, not by its category.
+              - heading "Rule 6. Never use more than two typefaces." [level=3] [ref=f3e81]
+              - paragraph [ref=f3e82]: This is convention too, sometimes stated as two or three. MIT course notes put it at two or three typefaces, one for body text and one for display. Bringhurst advises starting with a single family, and not using a font you do not need. The number is a discipline, not a measurement.
+              - paragraph [ref=f3e83]: Three faces can work when each has a distinct job. Body text, headings, and captions are three jobs. The failure is not the count. It is two similar faces competing for the same job.
+              - paragraph [ref=f3e84]: Write down one job per face before you add a face. If two faces would do the same job, keep one and use size and weight for the contrast instead.
+              - figure "Choose the face by its quality at your size, not by its category." [ref=f3e85]:
+                - img "Three handmade ceramic vessels of different shapes on a pale wooden shelf" [ref=f3e86]
+              - heading "Shouting, quietly" [level=2] [ref=f3e94]
+              - heading "Rule 7. All capitals only for a line." [level=3] [ref=f3e95]
+              - paragraph [ref=f3e96]: "Butterick allows all capitals for less than one line of text, and the Web Design System warns against long sections of uppercase text, calling its effect on readability serious. Tinker and Paterson, in a 1928 study of 640 readers, found lower-case text was read 13.4 percent faster than text set in all capitals. If that gap held, a 50-minute chapter in mixed case would take about 57 minutes in capitals (50 multiplied by 1.134 is 56.7). Capitals flatten the shapes of words: mixed-case words have ascenders and descenders, and capitals give every word the same top and bottom."
+              - paragraph [ref=f3e97]: Short runs can work when they are given room. Butterick recommends 5 to 12 percent extra letterspacing with all capitals and small capitals, and the Web Design System agrees that uppercase text needs looser letterspacing.
+              - paragraph [ref=f3e98]: Keep capitals to headings and labels, add the letterspacing, and never set a paragraph in capitals.
+              - heading "Rule 8. Never underline anything." [level=3] [ref=f3e99]
+              - paragraph [ref=f3e100]: "Butterick's rule is short: never underline, except perhaps for web links. In my experience, an underline in print is a typewriter habit. It adds nothing that italics cannot do better."
+              - paragraph [ref=f3e101]: "On screen, the exception becomes the rule. WCAG success criterion 1.4.1, at level A, says colour must not be the only visual means of conveying information, and the W3C failure technique F73 states the consequence for links within text: removing the underline and leaving only a colour difference is a failure, because a reader who cannot perceive the colour difference has no other way to tell that the words are a link."
+              - paragraph [ref=f3e102]: Keep underlines out of print body text, and keep them on links inside body text in an ebook. If the underline offends you, give the link a second cue that is not colour, such as bold.
+              - figure "Capitals flatten the shapes of words." [ref=f3e103]:
+                - 'img "Embroidered linen in a hoop: neat rows of small stitches broken by one bold zigzag band in rose and mustard" [ref=f3e104]'
+              - heading "Black ink and lonely lines" [level=2] [ref=f3e112]
+              - heading "Rule 9. Body text must be black." [level=3] [ref=f3e113]
+              - paragraph [ref=f3e114]: No source in this article requires pure black. The requirement is a ratio, not a colour. WCAG success criterion 1.4.3, at level AA, asks for a contrast ratio of at least 4.5 to 1 for normal text against its background, and 3 to 1 for large text. The maximum possible is 21 to 1, for pure black on pure white.
+              - paragraph [ref=f3e115]: By my calculation, a dark grey of 595959 on white measures 7.0 to 1, which passes the stricter AAA level of 7 to 1 for normal text. A mid grey of 767676 on white measures 4.54 to 1, which passes AA by a hair. A lighter grey of 999999 on white measures 2.85 to 1, which fails AA.
+              - paragraph [ref=f3e116]: A dark grey body can soften the glare of black on white. The mistake is to choose a grey by eye and never check the ratio.
+              - paragraph [ref=f3e117]: Pick the grey you like, then check the ratio. Anything at 4.5 to 1 or above passes for body text.
+              - heading "Rule 10. Never leave a widow or an orphan." [level=3] [ref=f3e118]
+              - paragraph [ref=f3e119]: A widow is the last line of a paragraph stranded alone at the top of a page, and an orphan is the first line stranded alone at the bottom. The names are argued about, and some sources reverse them; this article uses the Chicago Manual of Style usage, widow at the top and orphan at the bottom. In print, widow and orphan control keeps at least two lines together.
+              - paragraph [ref=f3e120]: "In a reflowable ebook, the rule cannot be guaranteed: there are no fixed pages. An EPUB publication is by default intended to reflow to fit the available screen space, so the pages are recomputed on the device to fit each screen. Do not chase widows with manual line breaks. Those breaks land in the middle of a paragraph on a narrow screen."
+              - paragraph [ref=f3e121]: Fix widows and orphans in the print PDF, and set the widows and orphans properties in the ebook stylesheet as a request.
+              - figure "The requirement is a ratio, not a colour." [ref=f3e122]:
+                - img "Cyanotype print of reeds bending over rippling water, with pale stones along the bottom edge" [ref=f3e123]
+              - generic [ref=f3e131]:
+                - heading "Checklist" [level=2] [ref=f3e132]
+                - list [ref=f3e133]:
+                  - listitem [ref=f3e134]: Count characters on one full line. Keep it inside 45 to 90, nearer 66 for a novel.
+                  - listitem [ref=f3e135]: Force line height to 1.5 and check nothing clips.
+                  - listitem [ref=f3e136]: If you justify, turn hyphenation on. If you cannot, set the text flush left.
+                  - listitem [ref=f3e137]: Centre nothing longer than a few lines.
+                  - listitem [ref=f3e138]: Give each typeface one job, written down.
+                  - listitem [ref=f3e139]: Keep capitals to headings and labels, with extra letterspacing.
+                  - listitem [ref=f3e140]: Underline links in the ebook, not in print.
+                  - listitem [ref=f3e141]: Check body text contrast. It must be 4.5 to 1 or above.
+                  - listitem [ref=f3e142]: Fix widows and orphans in print. In the ebook, leave it to the device.
+            - generic [ref=f3e143]:
+              - img "Beukbinders postage stamp seal" [ref=f3e144]
+              - paragraph [ref=f3e145]: "How this was made: this article was drafted by Beuk correspondent with the help of Claude, an AI model made by Anthropic, and every fact in it was checked against the sources below."
+            - group [ref=f3e147]:
+              - generic [ref=f3e148] [cursor=pointer]:
+                - text: ▸
+                - heading "Sources (18)" [level=2] [ref=f3e149]
+          - navigation "More articles" [ref=f3e150]:
+            - link "← Older What AI Means for Independent Authors" [ref=f3e151] [cursor=pointer]:
+              - /url: /blog/what-ai-means-for-independent-authors
+              - generic [ref=f3e152]: ← Older
+              - text: What AI Means for Independent Authors
+            - link "Newer → The Most Overused Book Fonts" [ref=f3e153] [cursor=pointer]:
+              - /url: /blog/the-most-overused-book-fonts
+              - generic [ref=f3e154]: Newer →
+              - text: The Most Overused Book Fonts
+      - contentinfo [ref=f3e155]:
+        - generic [ref=f3e156]:
+          - generic [ref=f3e157]:
+            - generic [ref=f3e158]:
+              - link "Beuk — home" [ref=f3e159] [cursor=pointer]:
+                - /url: /?home
+                - generic [ref=f3e163]:
+                  - text: beuk
+                  - generic [ref=f3e164]: beuk.studio
+              - paragraph [ref=f3e165]: "Beuk is a writing and typesetting studio: bring a manuscript in, and send a finished book out as an ebook and in print."
+            - navigation "Footer" [ref=f3e166]:
+              - link "Home" [ref=f3e167] [cursor=pointer]:
+                - /url: /?home
+              - link "Features" [ref=f3e168] [cursor=pointer]:
+                - /url: /features
+              - link "Ramp" [ref=f3e169] [cursor=pointer]:
+                - /url: /ramp
+              - link "Compare" [ref=f3e170] [cursor=pointer]:
+                - /url: /compare
+              - link "School" [ref=f3e171] [cursor=pointer]:
+                - /url: /school
+              - link "The studio" [ref=f3e172] [cursor=pointer]:
+                - /url: /studio
+              - link "Help" [ref=f3e173] [cursor=pointer]:
+                - /url: /help
+              - link "Changelog" [ref=f3e174] [cursor=pointer]:
+                - /url: /changelog
+              - link "Roadmap" [ref=f3e175] [cursor=pointer]:
+                - /url: /roadmap
+              - link "Privacy" [ref=f3e176] [cursor=pointer]:
+                - /url: /privacy
+              - link "Terms" [ref=f3e177] [cursor=pointer]:
+                - /url: /terms
+          - paragraph [ref=f3e178]: The Beuk Blog is free to read. Every article lists the sources its facts were checked against. Beuk 2.0.

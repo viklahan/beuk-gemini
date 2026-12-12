@@ -20,6 +20,72 @@
   margin: 1.2rem 0;
 }
 .portal-card h2 { margin: 0.7em 0 0.4em; font-size: 1.3rem; }
+.portal-card { scroll-margin-top: 1rem; }
+.portal-count {
+  font-family: var(--ui);
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 0.55rem;
+  margin-left: 0.35rem;
+  vertical-align: 0.12em;
+}
+
+/* "On this page": a row of links above the cards; beside them, and
+   following the scroll, once the window has the margin for it. */
+.portal-rail ul {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.45rem;
+  font-family: var(--ui);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.portal-rail li { margin: 0; }
+.portal-rail a {
+  display: block;
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fffdf4;
+  color: var(--amber);
+  text-decoration: none;
+}
+.portal-rail a:hover,
+.portal-rail a[aria-current] { background: var(--amber-soft); }
+@media (min-width: 74rem) {
+  .portal-layout { position: relative; }
+  .portal-rail { position: absolute; top: 0; bottom: 0; right: 100%; width: 11rem; margin-right: 2rem; }
+  .portal-rail ul { position: sticky; top: 1.5rem; flex-direction: column; flex-wrap: nowrap; gap: 0.1rem; margin-top: 1.2rem; }
+  .portal-rail a { border: none; border-left: 2px solid var(--line); border-radius: 0; background: none; padding: 0.25rem 0.8rem; }
+  .portal-rail a:hover { background: none; text-decoration: underline; }
+  .portal-rail a[aria-current] { background: none; border-left-color: var(--amber); font-weight: 600; }
+}
+
+/* Two short cards side by side (beta readers, writing streak). */
+.portal-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.2rem; margin: 1.2rem 0; }
+.portal-pair .portal-card { margin: 0; min-width: 0; }
+@media (max-width: 640px) {
+  .portal-pair { grid-template-columns: 1fr; gap: 1.2rem 0; }
+}
+
+/* A part that is one line until opened: its heading is the summary. */
+.portal-fold > summary { cursor: pointer; }
+.portal-fold > summary::marker { color: var(--amber); }
+.portal-fold > summary h2,
+.portal-fold > summary h3 { display: inline; }
+.portal-card > .portal-fold > summary { padding: 0.75rem 0 0.2rem; }
+.portal-sub > .portal-fold > summary { padding: 0.6rem 0 0.1rem; }
+
+/* The rest of a long list, folded under its first rows. */
+.portal-rest { margin: 0; border-top: 1px solid var(--line); padding-top: 0.6rem; }
+.portal-rest[open] > summary { margin-bottom: 0.2rem; }
+.portal-rest .portal-list { margin-bottom: 0; }
 .portal-card.danger { border-color: #d9b8b0; }
 
 .muted { color: var(--ink-soft); }

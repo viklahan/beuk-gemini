@@ -1,0 +1,164 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - generic [ref=f3e3]:
+      - heading "Blog desk" [level=1] [ref=f3e4]
+      - paragraph [ref=f3e5]: Write, preview and publish the articles of beuk.studio/blog. It runs on this machine only.
+    - generic [ref=f3e6]:
+      - link "New article" [ref=f3e7] [cursor=pointer]:
+        - /url: /new
+      - link "Import existing" [ref=f3e8] [cursor=pointer]:
+        - /url: /import
+  - main [ref=f3e9]:
+    - generic [ref=f3e10]:
+      - heading "Drafts" [level=2] [ref=f3e11]
+      - list [ref=f3e12]:
+        - listitem [ref=f3e13]:
+          - link "The Most Overused Book Fonts Typography · 6 December 2026 · 9 min read A copy of the published article Saved 7 December at 11:39" [ref=f3e14] [cursor=pointer]:
+            - /url: /edit/the-most-overused-book-fonts
+            - generic [ref=f3e15]: The Most Overused Book Fonts
+            - generic [ref=f3e16]: Typography · 6 December 2026 · 9 min read
+            - generic [ref=f3e17]: A copy of the published article
+            - generic [ref=f3e18]: Saved 7 December at 11:39
+          - link "Preview" [ref=f3e19] [cursor=pointer]:
+            - /url: /preview/draft/the-most-overused-book-fonts
+        - listitem [ref=f3e20]:
+          - 'link "a-desk-trial This draft cannot be read yet: front matter needs \"category\" Saved 7 December at 11:39" [ref=f3e21] [cursor=pointer]':
+            - /url: /edit/a-desk-trial
+            - generic [ref=f3e22]: a-desk-trial
+            - generic [ref=f3e23]: "This draft cannot be read yet: front matter needs \"category\""
+            - generic [ref=f3e24]: Saved 7 December at 11:39
+          - link "Preview" [ref=f3e25] [cursor=pointer]:
+            - /url: /preview/draft/a-desk-trial
+    - generic [ref=f3e26]:
+      - heading "Published 26" [level=2] [ref=f3e27]
+      - list [ref=f3e28]:
+        - listitem [ref=f3e29]:
+          - link "The Most Overused Book Fonts" [ref=f3e30] [cursor=pointer]:
+            - /url: /preview/post/the-most-overused-book-fonts
+          - generic [ref=f3e31]: Typography · 6 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e33] [cursor=pointer]
+        - listitem [ref=f3e34]:
+          - link "10 Typography Rules Worth Breaking" [ref=f3e35] [cursor=pointer]:
+            - /url: /preview/post/10-typography-rules-worth-breaking
+          - generic [ref=f3e36]: Typography · 5 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e38] [cursor=pointer]
+        - listitem [ref=f3e39]:
+          - link "What AI Means for Independent Authors" [ref=f3e40] [cursor=pointer]:
+            - /url: /preview/post/what-ai-means-for-independent-authors
+          - generic [ref=f3e41]: Publishing · 4 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e43] [cursor=pointer]
+        - listitem [ref=f3e44]:
+          - link "What Books Can Learn from Game Design" [ref=f3e45] [cursor=pointer]:
+            - /url: /preview/post/what-books-can-learn-from-game-design
+          - generic [ref=f3e46]: Design · 3 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e48] [cursor=pointer]
+        - listitem [ref=f3e49]:
+          - link "Which AI to write with, and how to teach it your rules" [ref=f3e50] [cursor=pointer]:
+            - /url: /preview/post/best-llm-skills-writing
+          - generic [ref=f3e51]: Craft & Tools · 2 December 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e53] [cursor=pointer]
+        - listitem [ref=f3e54]:
+          - 'link "EPUB: don''t miss the happy hour" [ref=f3e55] [cursor=pointer]':
+            - /url: /preview/post/epub-happy-hour
+          - generic [ref=f3e56]: Production · 1 December 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e58] [cursor=pointer]
+        - listitem [ref=f3e59]:
+          - 'link "Your first ARC team: finding readers, delivering files" [ref=f3e60] [cursor=pointer]':
+            - /url: /preview/post/arc-team
+          - generic [ref=f3e61]: Launch & marketing · 30 November 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e63] [cursor=pointer]
+        - listitem [ref=f3e64]:
+          - link "Why copying and pasting from Word ruins e-books" [ref=f3e65] [cursor=pointer]:
+            - /url: /preview/post/word-copy-paste
+          - generic [ref=f3e66]: Formatting · 29 November 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e68] [cursor=pointer]
+        - listitem [ref=f3e69]:
+          - 'link "EPUB, PDF or MOBI: the one format your ebook needs" [ref=f3e70] [cursor=pointer]':
+            - /url: /preview/post/epub-pdf-mobi
+          - generic [ref=f3e71]: Formats & Files · 28 November 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e73] [cursor=pointer]
+        - listitem [ref=f3e74]:
+          - 'link "Free or paid formatting tools: where each one stops" [ref=f3e75] [cursor=pointer]':
+            - /url: /preview/post/free-vs-paid-tools
+          - generic [ref=f3e76]: Production · 27 November 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e78] [cursor=pointer]
+        - listitem [ref=f3e79]:
+          - 'link "Before you press Publish: the pre-launch book checklist" [ref=f3e80] [cursor=pointer]':
+            - /url: /preview/post/pre-launch-checklist
+          - generic [ref=f3e81]: Publishing · 26 November 2026 · 7 min read
+          - button "Copy to a draft" [ref=f3e83] [cursor=pointer]
+        - listitem [ref=f3e84]:
+          - link "What beta readers really look for, and how to ask them" [ref=f3e85] [cursor=pointer]:
+            - /url: /preview/post/what-beta-readers-look-for
+          - generic [ref=f3e86]: Writing · 25 November 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e88] [cursor=pointer]
+        - listitem [ref=f3e89]:
+          - link "Is it too late to start self-publishing after 45?" [ref=f3e90] [cursor=pointer]:
+            - /url: /preview/post/too-late-after-45
+          - generic [ref=f3e91]: Getting started · 24 November 2026 · 6 min read
+          - button "Copy to a draft" [ref=f3e93] [cursor=pointer]
+        - listitem [ref=f3e94]:
+          - link "Traditional or indie? Royalties, control, time and cost compared" [ref=f3e95] [cursor=pointer]:
+            - /url: /preview/post/traditional-vs-indie
+          - generic [ref=f3e96]: Publishing · 23 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e98] [cursor=pointer]
+        - listitem [ref=f3e99]:
+          - link "What self-publishing a book really costs, line by line" [ref=f3e100] [cursor=pointer]:
+            - /url: /preview/post/cost-to-self-publish
+          - generic [ref=f3e101]: Money · 22 November 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e103] [cursor=pointer]
+        - listitem [ref=f3e104]:
+          - link "Open-source publishing tools worth trusting with your book" [ref=f3e105] [cursor=pointer]:
+            - /url: /preview/post/open-source-publishing-tools
+          - generic [ref=f3e106]: Tools · 21 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e108] [cursor=pointer]
+        - listitem [ref=f3e109]:
+          - link "20 beautifully designed digital books to study" [ref=f3e110] [cursor=pointer]:
+            - /url: /preview/post/20-beautifully-designed-digital-books
+          - generic [ref=f3e111]: Design · 20 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e113] [cursor=pointer]
+        - listitem [ref=f3e114]:
+          - link "How manga, comics and graphic novels are laid out on screen" [ref=f3e115] [cursor=pointer]:
+            - /url: /preview/post/manga-comics-digital-layout
+          - generic [ref=f3e116]: Design · 19 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e118] [cursor=pointer]
+        - listitem [ref=f3e119]:
+          - 'link "Selling direct or through Amazon: what each sale is worth" [ref=f3e120] [cursor=pointer]':
+            - /url: /preview/post/selling-direct-vs-amazon
+          - generic [ref=f3e121]: Selling · 18 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e123] [cursor=pointer]
+        - listitem [ref=f3e124]:
+          - link "25 free fonts for professional eBooks" [ref=f3e125] [cursor=pointer]:
+            - /url: /preview/post/free-fonts-ebooks
+          - generic [ref=f3e126]: Typography · 17 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e128] [cursor=pointer]
+        - listitem [ref=f3e129]:
+          - link "Creating Reader-Friendly Margins and Line Lengths" [ref=f3e130] [cursor=pointer]:
+            - /url: /preview/post/reader-friendly-margins-line-lengths
+          - generic [ref=f3e131]: Formatting · 16 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e133] [cursor=pointer]
+        - listitem [ref=f3e134]:
+          - link "Publishing Short-Form Digital Books" [ref=f3e135] [cursor=pointer]:
+            - /url: /preview/post/publishing-short-form-digital-books
+          - generic [ref=f3e136]: Publishing · 15 November 2026 · 8 min read
+          - button "Copy to a draft" [ref=f3e138] [cursor=pointer]
+        - listitem [ref=f3e139]:
+          - link "Building Passive Income Through Digital Publishing" [ref=f3e140] [cursor=pointer]:
+            - /url: /preview/post/passive-income-digital-publishing
+          - generic [ref=f3e141]: Publishing · 14 November 2026 · 5 min read
+          - button "Copy to a draft" [ref=f3e143] [cursor=pointer]
+        - listitem [ref=f3e144]:
+          - 'link "Microtypography: Small Details That Transform Reading" [ref=f3e145] [cursor=pointer]':
+            - /url: /preview/post/microtypography-small-details-transform-reading
+          - generic [ref=f3e146]: Typography · 13 November 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e148] [cursor=pointer]
+        - listitem [ref=f3e149]:
+          - link "15 Mistakes That Make Your eBook Look Amateur" [ref=f3e150] [cursor=pointer]:
+            - /url: /preview/post/ebook-mistakes-writers-make
+          - generic [ref=f3e151]: Formatting · 12 November 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e153] [cursor=pointer]
+        - listitem [ref=f3e154]:
+          - link "Inside a Beautiful Poetry EPUB" [ref=f3e155] [cursor=pointer]:
+            - /url: /preview/post/inside-a-beautiful-poetry-epub
+          - generic [ref=f3e156]: Formatting · 11 November 2026 · 9 min read
+          - button "Copy to a draft" [ref=f3e158] [cursor=pointer]

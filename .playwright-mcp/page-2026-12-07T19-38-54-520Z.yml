@@ -1,0 +1,19 @@
+- main [ref=e2]:
+  - paragraph [ref=e3]:
+    - link "All articles" [ref=e4] [cursor=pointer]:
+      - /url: /
+  - heading "New article" [level=1] [ref=e5]
+  - paragraph [ref=e6]: "The desk makes a draft in the blog's shape: an opening paragraph, a pull quote, three sections, a closing section with a list, and the sources. Every block starts empty."
+  - generic [ref=e7]:
+    - generic [ref=e8]:
+      - text: Address
+      - generic [ref=e9]: beuk.studio/blog/…, in lower-case words joined by hyphens
+      - textbox "Address beuk.studio/blog/…, in lower-case words joined by hyphens" [ref=e10]
+    - generic [ref=e11]:
+      - text: Planned for
+      - generic [ref=e12]: "the day it goes out: one article a day"
+      - 'textbox "Planned for the day it goes out: one article a day" [ref=e13]': 2026-12-08
+    - generic [ref=e14]:
+      - button "Make the draft" [ref=e15] [cursor=pointer]
+      - link "Cancel" [ref=e16] [cursor=pointer]:
+        - /url: /

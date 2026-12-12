@@ -19,12 +19,21 @@
       "invite.page.addEmail": "Add their email.",
       "invite.page.sending": "Sending…",
       "invite.page.notSent": "Could not send.",
-      "invite.page.offline": "Could not reach the server."
+      "invite.page.offline": "Could not reach the server.",
+      "invite.page.kind": "Which invite",
+      "invite.page.kindFounding": "Founding reader",
+      "invite.page.kindBeta": "Beta reader",
+      "invite.page.link": "Reading link",
+      "invite.page.linkPlaceholder": "https://beuk.studio/read/…",
+      "invite.page.linkHint": "Paste a reading link from the studio. The book's cover, title and author come along. Any other link goes out without them.",
+      "invite.page.addLink": "Add the reading link."
     }
   },
   "notes": {
     "invite.page.title": "The owner-only page that sends the founding-reader invitation (src/routes/invite.ts).",
     "invite.page.noteHtml": "Send invite is the button's label (invite.page.send).",
-    "invite.page.namePlaceholder": "An example first name; invite.page.emailPlaceholder is the same person's example address."
+    "invite.page.namePlaceholder": "An example first name; invite.page.emailPlaceholder is the same person's example address.",
+    "invite.page.kind": "The page sends two invitations: the founding-reader one (to try Beuk) and the beta-reader one (to read a book). kindFounding and kindBeta are the two choices.",
+    "invite.page.link": "Beta reader only: the link the email's button opens."
   }
 }

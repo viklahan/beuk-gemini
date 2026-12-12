@@ -1,0 +1,29 @@
+- generic [active] [ref=e1]:
+  - figure [ref=e2]
+  - heading "Page Progression Direction" [level=1] [ref=e3]
+  - paragraph [ref=e4]:
+    - text: By default, Apple Books paginates from left to right. However, for some languages like Japanese and Chinese, you might want right to left pagination. Apple Books 3.0 (or later) supports both pagination directions. You can define the pagination direction by including the
+    - code [ref=e5]: page-progression-direction
+    - text: on the
+    - code [ref=e6]: <spine>
+    - text: element in the OPF. The
+    - code [ref=e7]: page-progression-direction
+    - text: attribute is a global attribute and therefore defines the pagination flow of the book as a whole. The allowed values are
+    - code [ref=e8]: "\"ltr\""
+    - text: (left-to-right),
+    - code [ref=e9]: "\"rtl\""
+    - text: (right-to-left), and
+    - code [ref=e10]: "\"default\""
+    - text: . If you specify
+    - code [ref=e11]: "\"default\""
+    - text: or if you do not specify the attribute, Apple Books can choose the rendering direction.
+  - generic [ref=e12]:
+    - code [ref=e13]: <spine page-progression-direction="ltr">
+    - code [ref=e14]: <itemref idref="cov"/>
+    - code [ref=e15]: <itemref idref="tit"/>
+    - code [ref=e16]: <itemref idref="ch1"/>
+    - code [ref=e17]: <itemref idref="ch2"/>
+    - code [ref=e18]: <itemref idref="end" linear="no"/>
+    - code [ref=e19]: <itemref idref="bib"/>
+    - code [ref=e20]: <itemref idref="cht" linear="no"/>
+    - code [ref=e21]: </spine>

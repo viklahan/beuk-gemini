@@ -22,7 +22,26 @@
       "email.invite.q3": "What felt missing?",
       "email.invite.inbox": "It lands straight in my inbox.",
       "email.invite.footHtml": "{site} &middot; you&rsquo;re here because I trust your taste, not a mailing list",
-      "email.invite.foot": "{site} · you're here because I trust your taste, not a mailing list"
+      "email.invite.foot": "{site} · you're here because I trust your taste, not a mailing list",
+      "email.invite.beta.subject": "An early read, if you'll have it",
+      "email.invite.beta.subjectTitled": "An early read of {title}, if you'll have it",
+      "email.invite.beta.kickerHtml": "Beta Reader &middot; By Invitation",
+      "email.invite.beta.headlineHtml": "Read it before anyone else.",
+      "email.invite.beta.by": "by {author}",
+      "email.invite.beta.coverAlt": "The cover of {title}",
+      "email.invite.beta.p1Html": "This one isn&rsquo;t out yet, and you&rsquo;re one of a few people I&rsquo;m asking to read it first &mdash; because I trust your eye.",
+      "email.invite.beta.p1": "This one isn't out yet, and you're one of a few people I'm asking to read it first — because I trust your eye.",
+      "email.invite.beta.p2Html": "It opens in your browser: no account, nothing to install.",
+      "email.invite.beta.p2": "It opens in your browser: no account, nothing to install.",
+      "email.invite.beta.p2CommentsHtml": "You can leave a comment on any paragraph as you go.",
+      "email.invite.beta.p2Comments": "You can leave a comment on any paragraph as you go.",
+      "email.invite.beta.p3Html": "What I want from you isn&rsquo;t a compliment. It&rsquo;s <strong style=\"color:#22333a;\">an honest read</strong>: where it held you, and where it lost you.",
+      "email.invite.beta.p3": "What I want from you isn't a compliment. It's an honest read: where it held you, and where it lost you.",
+      "email.invite.beta.ctaHtml": "Open the book &rarr;",
+      "email.invite.beta.cta": "Open the book: {url}",
+      "email.invite.beta.q1": "What stayed with you?",
+      "email.invite.beta.q2": "Where did you skim, or put it down?",
+      "email.invite.beta.q3": "What didn't you believe?"
     }
   },
   "notes": {
@@ -31,6 +50,10 @@
     "email.invite.p1Html": "Each ...Html line is the HTML version of the plain-text line without Html (p1, p2, ...): they say the same words and change together.",
     "email.invite.p2Html": "{beuk} is the word Beuk in the email's serif face: keep it.",
     "email.invite.p3Html": "Keep the <strong style=...> tag as it is.",
-    "email.invite.footHtml": "{site} is the site's address, e.g. beuk.studio."
+    "email.invite.footHtml": "{site} is the site's address, e.g. beuk.studio.",
+    "email.invite.beta.subject": "The beta-reader invitation (src/email/beta-invite.ts), the invite page's second mode: V asks someone to read a book before it is out. First person, V's own voice. This subject is for a link that is not a Beuk reading link; subjectTitled is for one that is, and {title} is the book's title.",
+    "email.invite.beta.by": "Under the book's title: by A. Writer.",
+    "email.invite.beta.p2Html": "Only sent when the link is a Beuk reading copy. p2CommentsHtml follows it in the same paragraph, only when that copy takes comments.",
+    "email.invite.beta.p3Html": "Keep the <strong style=...> tag as it is."
   }
 }

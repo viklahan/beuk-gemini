@@ -1,0 +1,267 @@
+<!-- index.html lines 114-379 -->
+              <button class="tool-btn" data-md="quote" type="button" title="Blockquote">“ ”</button>
+              <button class="tool-btn" data-md="break" type="button" title="Insert scene break">* * *</button>
+              <div class="kern-wrap" id="kernWrap">
+                <button
+                  class="tool-btn kern-trigger"
+                  id="kernToggleBtn"
+                  type="button"
+                  title="Kerning &amp; tracking (Ctrl+Shift+K)"
+                  aria-haspopup="dialog"
+                  aria-expanded="false"
+                  aria-controls="kernPopover"
+                >
+                  <span class="kern-glyph" aria-hidden="true">AV</span>
+                  <span class="kern-label">Kern</span>
+                </button>
+                <div
+                  class="kern-popover"
+                  id="kernPopover"
+                  role="dialog"
+                  aria-label="Kerning and tracking"
+                  hidden
+                >
+                  <div class="kern-pop-head">
+                    <span class="kern-pop-title">Kerning &amp; tracking</span>
+                    <button
+                      class="kern-close-btn"
+                      id="kernCloseBtn"
+                      type="button"
+                      aria-label="Close kerning controls"
+                    >
+                      ✕
+                    </button>
+                  </div>
+
+                  <div class="kern-specimen-box">
+                    <div class="kern-specimen-meta">
+                      <span id="kernSpecimenSource">Heading specimen</span>
+                      <span class="kern-specimen-val" id="kernSpecimenReadout">Kern On · 0em</span>
+                    </div>
+                    <div class="kern-specimen-text" id="kernSpecimenText">AV · To · Wa</div>
+                  </div>
+
+                  <div class="kern-section">
+                    <div class="kern-row-between">
+                      <div>
+                        <span class="kern-sec-label">Optical kerning</span>
+                        <span class="kern-sec-hint">OpenType pair spacing for AV, To, Wa</span>
+                      </div>
+                      <label class="kern-switch">
+                        <input type="checkbox" id="kernOpticalToggle" checked />
+                        <span class="kern-switch-track" aria-hidden="true"></span>
+                        <span class="kern-switch-state" id="kernOpticalState">On</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="kern-section">
+                    <div class="kern-row-between">
+                      <span class="kern-sec-label">Chapter headings</span>
+                      <button
+                        class="kern-link-btn"
+                        id="kernApplyBookBtn"
+                        type="button"
+                        hidden
+                      >
+                        Apply to whole book
+                      </button>
+                    </div>
+                    <div class="kern-seg-row" role="group" aria-label="Chapter heading tracking">
+                      <button class="kern-seg-btn" data-head-track="tight" type="button">
+                        <span>Tight</span>
+                        <span class="kern-val">-0.02em</span>
+                      </button>
+                      <button class="kern-seg-btn" data-head-track="standard" type="button">
+                        <span>Standard</span>
+                        <span class="kern-val">0em</span>
+                      </button>
+                      <button class="kern-seg-btn" data-head-track="open" type="button">
+                        <span>Open</span>
+                        <span class="kern-val">+0.06em</span>
+                      </button>
+                      <button class="kern-seg-btn" data-head-track="wide" type="button">
+                        <span>Wide</span>
+                        <span class="kern-val">+0.12em</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="kern-section">
+                    <div class="kern-row-between">
+                      <span class="kern-sec-label">Selected text</span>
+                      <span class="kern-sel-note" id="kernSelNote">No text highlighted</span>
+                    </div>
+                    <div class="kern-preset-grid" role="group" aria-label="Inline text tracking">
+                      <button class="kern-preset-btn" data-inline-track="tight" type="button">
+                        <span>Tight</span>
+                        <span class="kern-val">-0.02em</span>
+                      </button>
+                      <button class="kern-preset-btn" data-inline-track="snug" type="button">
+                        <span>Snug</span>
+                        <span class="kern-val">-0.01em</span>
+                      </button>
+                      <button class="kern-preset-btn" data-inline-track="open" type="button">
+                        <span>Open</span>
+                        <span class="kern-val">+0.05em</span>
+                      </button>
+                      <button class="kern-preset-btn" data-inline-track="wide" type="button">
+                        <span>Wide</span>
+                        <span class="kern-val">+0.12em</span>
+                      </button>
+                      <button class="kern-preset-btn" data-inline-track="display" type="button">
+                        <span>Display</span>
+                        <span class="kern-val">+0.20em</span>
+                      </button>
+                      <button class="kern-preset-btn is-clear" data-inline-track="clear" type="button">
+                        <span>Clear</span>
+                        <span class="kern-val">Reset</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="tool-group">
+              <label class="toggle-chip">
+                <input type="checkbox" id="secDropCap" />
+                <span>Drop cap</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="secSmallCaps" />
+                <span>Lead-in</span>
+              </label>
+              <label class="toggle-chip">
+                <input type="checkbox" id="secInclude" checked />
+                <span>In export</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="editor-scroll">
+            <div class="writing-sheet">
+              <div class="sheet-meta-row">
+                <input
+                  type="text"
+                  id="secLabel"
+                  class="sec-label-input"
+                  placeholder="Chapter One"
+                  aria-label="Chapter label or number"
+                />
+                <span class="sec-words" id="secWordCount">0 words</span>
+              </div>
+              <input
+                type="text"
+                id="secTitle"
+                class="sec-title-input"
+                placeholder="Chapter title"
+                aria-label="Section title"
+              />
+              <input
+                type="text"
+                id="secSubtitle"
+                class="sec-sub-input"
+                placeholder="Optional subtitle or epigraph…"
+                aria-label="Section subtitle or epigraph"
+              />
+              <textarea
+                id="secBody"
+                class="sec-body-input"
+                placeholder="Begin writing here. Blank lines start a new paragraph. Use *italics*, **bold**, > for quotes, and *** for a scene break."
+                spellcheck="true"
+                aria-label="Chapter prose"
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Inspector -->
+        <aside class="inspector" id="inspectorPane" aria-label="Typesetting and export">
+          <nav class="inspector-tabs" role="tablist">
+            <button class="tab-btn is-active" data-tab="preview" role="tab" aria-selected="true" type="button">Preview</button>
+            <button class="tab-btn" data-tab="design" role="tab" aria-selected="false" type="button">Design</button>
+            <button class="tab-btn" data-tab="cover" role="tab" aria-selected="false" type="button">Cover</button>
+            <button class="tab-btn" data-tab="book" role="tab" aria-selected="false" type="button">Book</button>
+            <button class="tab-btn" data-tab="export" role="tab" aria-selected="false" type="button">Export</button>
+          </nav>
+
+          <!-- Tab 1: Live Typeset Preview -->
+          <div class="tab-panel is-active" data-panel="preview">
+            <div class="panel-bar">
+              <label class="inline-field">
+                <span>Format</span>
+                <select id="previewTrim">
+                  <option value="ebook">Ebook (Reflowable)</option>
+                  <option value="6x9">Print · 6 × 9 in</option>
+                  <option value="5.5x8.5">Print · 5.5 × 8.5 in</option>
+                  <option value="5x8">Print · 5 × 8 in</option>
+                  <option value="8.5x11">Workbook · 8.5 × 11 in</option>
+                </select>
+              </label>
+              <span class="trim-note" id="estPages">~1 page</span>
+            </div>
+            <div class="preview-stage">
+              <article class="book-page" id="livePreviewPage" data-trim="ebook"></article>
+            </div>
+          </div>
+
+          <!-- Tab 2: Typography & Design -->
+          <div class="tab-panel" data-panel="design">
+            <div class="inspector-scroll">
+              <div class="field-group">
+                <h3 class="group-title">Theme presets</h3>
+                <div class="preset-grid" id="presetGrid"></div>
+              </div>
+
+              <div class="field-group">
+                <h3 class="group-title">Typography</h3>
+                <label class="field">
+                  <span>Body typeface</span>
+                  <select id="designBodyFont">
+                    <option value="Literata">Literata</option>
+                    <option value="EB Garamond">EB Garamond</option>
+                    <option value="Libre Baskerville">Libre Baskerville</option>
+                    <option value="Crimson Pro">Crimson Pro</option>
+                    <option value="Alegreya">Alegreya</option>
+                    <option value="Gentium Book Plus">Gentium Book Plus</option>
+                    <option value="Libre Caslon Text">Libre Caslon Text</option>
+                    <option value="Inter">Inter (Sans)</option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Heading typeface</span>
+                  <select id="designHeadingFont">
+                    <option value="Literata">Literata</option>
+                    <option value="Cormorant Garamond">Cormorant Garamond</option>
+                    <option value="Cinzel">Cinzel</option>
+                    <option value="EB Garamond">EB Garamond</option>
+                    <option value="Libre Baskerville">Libre Baskerville</option>
+                    <option value="Karla">Karla (Sans)</option>
+                    <option value="Abril Fatface">Abril Fatface</option>
+                  </select>
+                </label>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Size (<output id="fontSizeOut">11.5</output> pt)</span>
+                    <input type="range" id="designFontSize" min="9.5" max="15" step="0.5" value="11.5" />
+                  </label>
+                  <label class="field">
+                    <span>Leading (<output id="lineHeightOut">1.58</output>)</span>
+                    <input type="range" id="designLineHeight" min="1.25" max="2.0" step="0.05" value="1.58" />
+                  </label>
+                </div>
+                <div class="field-row">
+                  <label class="field">
+                    <span>Heading tracking</span>
+                    <select id="designHeadingTracking">
+                      <option value="tight">Tight (-0.02em)</option>
+                      <option value="standard">Standard (0em)</option>
+                      <option value="open">Open (+0.06em)</option>
+                      <option value="wide">Wide (+0.12em)</option>
+                    </select>
+                  </label>
+                  <label class="field">
+                    <span>Optical kerning</span>
+                    <select id="designKerning">
+                      <option value="on">On (OpenType)</option>
+                      <option value="off">Off (None)</option>

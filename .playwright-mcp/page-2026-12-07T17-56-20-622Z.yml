@@ -1,0 +1,39 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - generic [ref=f1e3]:
+      - heading "Blog desk" [level=1] [ref=f1e4]
+      - paragraph [ref=f1e5]: Write, preview and publish the articles of beuk.studio/blog. It runs on this machine only.
+    - generic [ref=f1e6]:
+      - button "New article" [disabled] [ref=f1e7]
+      - link "Import existing" [ref=f1e8] [cursor=pointer]:
+        - /url: /import
+    - paragraph [ref=f1e9]: New article comes with the editor, the desk's next part. Until then, copy a published article into a draft to preview it.
+  - main [ref=f1e10]:
+    - generic [ref=f1e11]:
+      - heading "Drafts" [level=2] [ref=f1e12]
+      - list [ref=f1e13]:
+        - listitem [ref=f1e14]:
+          - link "10 Typography Rules Worth Breaking Typography · 5 December 2026 · 9 min read A copy of the published article Saved 7 December at 09:56" [ref=f1e15] [cursor=pointer]:
+            - /url: /preview/draft/10-typography-rules-worth-breaking
+            - generic [ref=f1e16]: 10 Typography Rules Worth Breaking
+            - generic [ref=f1e17]: Typography · 5 December 2026 · 9 min read
+            - generic [ref=f1e18]: A copy of the published article
+            - generic [ref=f1e19]: Saved 7 December at 09:56
+    - generic [ref=f1e20]:
+      - heading "Published 3" [level=2] [ref=f1e21]
+      - list [ref=f1e22]:
+        - listitem [ref=f1e23]:
+          - link "The Most Overused Book Fonts" [ref=f1e24] [cursor=pointer]:
+            - /url: /preview/post/the-most-overused-book-fonts
+          - generic [ref=f1e25]: Typography · 6 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f1e27] [cursor=pointer]
+        - listitem [ref=f1e28]:
+          - link "10 Typography Rules Worth Breaking" [ref=f1e29] [cursor=pointer]:
+            - /url: /preview/post/10-typography-rules-worth-breaking
+          - generic [ref=f1e30]: Typography · 5 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f1e32] [cursor=pointer]
+        - listitem [ref=f1e33]:
+          - link "What AI Means for Independent Authors" [ref=f1e34] [cursor=pointer]:
+            - /url: /preview/post/what-ai-means-for-independent-authors
+          - generic [ref=f1e35]: Publishing · 4 December 2026 · 9 min read
+          - button "Copy to a draft" [ref=f1e37] [cursor=pointer]

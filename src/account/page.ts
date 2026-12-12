@@ -16,6 +16,15 @@ import type { AccountPlan } from './plan.js';
  * the forms (change email/password, sign out everywhere, resend the
  * confirmation link, delete) to the JSON API and says what happened.
  *
+ * The page is kept short: a list of its sections sits beside the cards
+ * (a row of links on a narrow screen), and the shelf and the archive
+ * show their newest LIST_HEAD rows with the rest folded into a
+ * <details> — all of it still in the HTML, so nothing needs JavaScript.
+ * The writer's work comes first (shelf, archive, readers, streak), the
+ * account after it. Short cards sit two to a row (beta readers and
+ * streak, email and plan, your data and help); two-step sign-in while it is off, and deleting
+ * the account, are one line each until opened (.portal-fold).
+ *
  * Its words are src/i18n/site/account.json (and the site chrome's,
  * site.json); `lang` picks the language (src/i18n/server.ts, pickLang).
  */
@@ -44,6 +53,51 @@ function bytes(lang: string, n: number): string {
 const num = (n: number) => n.toLocaleString('en-US');
 /** A count line: the plural form chosen by the number, the number written as the page always wrote it. */
 const counted = (lang: string, key: string, n: number, more: Record<string, string> = {}) => tText(lang, key, { count: n, n: num(n), ...more }, esc);
+
+/** How many rows of a long list (shelf, archive) show before the rest folds away. */
+export const LIST_HEAD = 3;
+
+/** A long list, short: the first LIST_HEAD rows, the rest inside a
+ *  <details> whose summary says how many more (moreKey). */
+function foldedList(lang: string, rows: string[], moreKey: string): string {
+  const rest = rows.slice(LIST_HEAD);
+  const more = rest.length
+    ? `
+        <details class="portal-more portal-rest" data-rest>
+          <summary>${counted(lang, moreKey, rest.length)}</summary>
+          <ul class="portal-list">
+${rest.join('\n')}
+          </ul>
+        </details>`
+    : '';
+  return `<ul class="portal-list">
+${rows.slice(0, LIST_HEAD).join('\n')}
+        </ul>${more}`;
+}
+
+/** The page's sections in order: the card's id and the heading it wears. */
+const SECTIONS: readonly (readonly [string, string])[] = [
+  ['shelf', 'account.shelf.heading'],
+  ['archive', 'account.archive.heading'],
+  ['readers', 'account.readers.heading'],
+  ['streak', 'account.streak.heading'],
+  ['email', 'account.email.heading'],
+  ['plan', 'account.plan.heading'],
+  ['security', 'account.security.heading'],
+  ['data', 'account.data.heading'],
+  ['help', 'account.help.heading'],
+  ['delete', 'account.delete.heading'],
+];
+
+/** "On this page": a link to every card. Plain anchors; account.js only marks the one in view. */
+const sectionRail = (lang: string) => `<nav class="portal-rail" aria-label="${escAttr(t(lang, 'account.rail.aria'))}">
+          <ul>
+${SECTIONS.map(([id, key]) => `            <li><a href="#${id}">${escText(t(lang, key))}</a></li>`).join('\n')}
+          </ul>
+        </nav>`;
+
+/** A count beside a card's heading (books on the shelf, files in the archive); nothing for none. */
+const headCount = (n: number) => (n ? ` <span class="portal-count">${num(n)}</span>` : '');
 
 export function portalChrome(config: Config, title: string, body: string, opts: { signedIn: boolean; script?: boolean; lang?: string }): string {
   const lang = opts.lang ?? 'en';
@@ -261,7 +315,8 @@ function twoStepSection(lang: string, config: Config, plan: AccountPlan, ts: Two
   }
   const cancel = escText(t(lang, 'account.twoStep.cancel'));
   return `<div class="portal-sub twostep" id="two-step" role="group" aria-labelledby="twostep-h" data-twostep="off">
-          ${head}
+          <details class="portal-fold">
+          <summary>${head} <span class="portal-count">${escText(t(lang, 'account.twoStep.offTag'))}</span></summary>
           ${intro}
           <p data-twostep-begin><button class="portal-button" type="button" data-action="twostep-begin">${escText(t(lang, 'account.twoStep.turnOn'))}</button></p>
           <form class="portal-form twostep-step" data-form="twostep-start" novalidate hidden>
@@ -278,6 +333,7 @@ function twoStepSection(lang: string, config: Config, plan: AccountPlan, ts: Two
             </form>
           </div>
           ${recoveryCodesStep(lang)}
+          </details>
         </div>`;
 }
 
@@ -287,6 +343,8 @@ const sessionsSection = (lang: string) => `<div class="portal-sub" id="devices" 
           <h3 id="devices-h">${escText(t(lang, 'account.devices.heading'))}</h3>
           <ul class="portal-list sessions" data-sessions aria-live="polite"></ul>
           <noscript><p class="muted">${escText(t(lang, 'account.devices.noScript'))}</p></noscript>
+          <p class="muted small">${escText(t(lang, 'account.everywhere.why'))}</p>
+          <p><button class="portal-button quiet" type="button" data-action="everywhere">${escText(t(lang, 'account.everywhere.button'))}</button></p>
         </div>`;
 
 export function accountPage(config: Config, o: AccountOverview, plan: AccountPlan, opts: PortalPageOpts): string {
@@ -325,27 +383,27 @@ export function accountPage(config: Config, o: AccountOverview, plan: AccountPla
     : `<p class="muted small" data-mail-off>${escText(t(lang, 'account.email.changeMailOff'))}</p>`;
 
   const books = o.books.length
-    ? `<ul class="portal-list">
-${o.books
-  .map(
+    ? foldedList(
+        lang,
+        o.books.map(
     (b) => `          <li><div><span class="item-title">${esc(b.title || t(lang, 'account.shelf.untitled'))}</span>
             <span class="item-meta">${counted(lang, 'account.shelf.meta', b.words, { when: humanDateTimeUtc(b.updatedAt) })}</span></div>
             <a class="item-link" href="/studio?book=${encodeURIComponent(b.id)}">${escText(t(lang, 'account.shelf.open'))}</a></li>`,
-  )
-  .join('\n')}
-        </ul>`
+        ),
+        'account.shelf.more',
+      )
     : `<p class="muted">${escText(t(lang, 'account.shelf.empty'))}</p>`;
 
   const archive = o.archive.length
-    ? `<ul class="portal-list">
-${o.archive
-  .map(
+    ? foldedList(
+        lang,
+        o.archive.map(
     (x) => `          <li><div><span class="item-title">${esc(x.filename)}</span>
             <span class="item-meta">${esc(FORMAT_KEYS[x.format] ? t(lang, FORMAT_KEYS[x.format]!) : x.format)}${x.preset ? ` · ${esc(x.preset)}` : ''} · ${escText(bytes(lang, x.byteSize))} · ${esc(humanDate(x.createdAt))}</span></div>
             <a class="item-link" href="/api/exports/${encodeURIComponent(x.id)}/download">${escText(t(lang, 'account.archive.download'))}</a></li>`,
-  )
-  .join('\n')}
-        </ul>`
+        ),
+        'account.archive.more',
+      )
     : `<p class="muted">${escText(t(lang, 'account.archive.empty'))}</p>`;
 
   const sh = o.shares;
@@ -363,24 +421,21 @@ ${o.archive
       <p class="lede">${t(lang, 'account.signedInAsHtml', { email: esc(u.email), date: esc(humanDate(u.createdAt)) })}</p>
       <p class="portal-msg" role="status" aria-live="polite" data-msg hidden></p>
 
-      <section class="portal-card" id="email" aria-labelledby="email-h">
-        <h2 id="email-h">${escText(t(lang, 'account.email.heading'))}</h2>
-        <p>${esc(u.email)}</p>
-        ${emailState}
-        ${pending}
-        ${changeEmail}
-      </section>
+      <div class="portal-layout">
+        ${sectionRail(lang)}
+        <div class="portal-main">
 
       <section class="portal-card" id="shelf" aria-labelledby="shelf-h">
-        <h2 id="shelf-h">${escText(t(lang, 'account.shelf.heading'))}</h2>
+        <h2 id="shelf-h">${escText(t(lang, 'account.shelf.heading'))}${headCount(o.books.length)}</h2>
         ${books}
       </section>
 
       <section class="portal-card" id="archive" aria-labelledby="archive-h">
-        <h2 id="archive-h">${escText(t(lang, 'account.archive.heading'))}</h2>
+        <h2 id="archive-h">${escText(t(lang, 'account.archive.heading'))}${headCount(o.archive.length)}</h2>
         ${archive}
       </section>
 
+      <div class="portal-pair">
       <section class="portal-card" id="readers" aria-labelledby="readers-h">
         <h2 id="readers-h">${escText(t(lang, 'account.readers.heading'))}</h2>
         ${shares}
@@ -390,8 +445,18 @@ ${o.archive
         <h2 id="streak-h">${escText(t(lang, 'account.streak.heading'))}</h2>
         ${streak}
       </section>
+      </div>
 
+      <div class="portal-pair">
+      <section class="portal-card" id="email" aria-labelledby="email-h">
+        <h2 id="email-h">${escText(t(lang, 'account.email.heading'))}</h2>
+        <p>${esc(u.email)}</p>
+        ${emailState}
+        ${pending}
+        ${changeEmail}
+      </section>
       ${planSection(lang, plan, opts.billingReturn ?? null)}
+      </div>
 
       <section class="portal-card" id="security" aria-labelledby="security-h">
         <h2 id="security-h">${escText(t(lang, 'account.security.heading'))}</h2>
@@ -404,12 +469,11 @@ ${o.archive
             <p class="muted small">${escText(t(lang, 'account.password.note'))}</p>
           </form>
         </details>
-        <p>${escText(t(lang, 'account.everywhere.why'))}</p>
-        <p><button class="portal-button quiet" type="button" data-action="everywhere">${escText(t(lang, 'account.everywhere.button'))}</button></p>
         ${sessionsSection(lang)}
         ${twoStepSection(lang, config, plan, opts.twoStep ?? { on: false, since: null, recoveryLeft: 0 })}
       </section>
 
+      <div class="portal-pair">
       <section class="portal-card" id="data" aria-labelledby="data-h">
         <h2 id="data-h">${escText(t(lang, 'account.data.heading'))}</h2>
         <p>${escText(t(lang, 'account.data.body'))}</p>
@@ -417,13 +481,13 @@ ${o.archive
       </section>
 
       ${helpSection(config, lang)}
+      </div>
 
       <section class="portal-card danger" id="delete" aria-labelledby="delete-h">
-        <h2 id="delete-h">${escText(t(lang, 'account.delete.heading'))}</h2>
-        <p>${escText(t(lang, 'account.delete.body'))}</p>
-        <p><a href="/api/account/export" download data-export>${escText(t(lang, 'account.delete.downloadFirst'))}</a></p>${subscriptionNote(lang, plan, config)}
-        <details class="portal-more">
-          <summary>${escText(t(lang, 'account.delete.heading'))}</summary>
+        <details class="portal-fold">
+          <summary><h2 id="delete-h">${escText(t(lang, 'account.delete.heading'))}</h2></summary>
+          <p>${escText(t(lang, 'account.delete.body'))}</p>
+          <p><a href="/api/account/export" download data-export>${escText(t(lang, 'account.delete.downloadFirst'))}</a></p>${subscriptionNote(lang, plan, config)}
           <form class="portal-form" data-form="delete" novalidate>
             ${currentPasswordLabel(lang)}
             <label>${t(lang, 'account.delete.typeHtml', { phrase: DELETE_PHRASE })} <input name="confirmPhrase" type="text" autocomplete="off" spellcheck="false" required /></label>
@@ -431,7 +495,10 @@ ${o.archive
             <p class="muted small">${escText(t(lang, 'account.delete.backups'))}</p>
           </form>
         </details>
-      </section>`;
+      </section>
+
+        </div>
+      </div>`;
   return portalChrome(config, t(lang, 'account.heading'), body, { signedIn: true, script: true, lang });
 }
 

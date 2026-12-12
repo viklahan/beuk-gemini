@@ -1,0 +1,34 @@
+{
+  "heading mid-typing": {
+    "ok": false,
+    "same": true,
+    "text": "Opening line above.⏎⏎The broabcdefgwn fox jumps over the dog.⏎⏎hijklmnopqrstuvwx"
+  },
+  "split then join mid-typing": {
+    "ok": false,
+    "same": true,
+    "text": "Opening line above.The hijklmn⏎⏎opqrstuvwxbroabcdefgwn fox jumps over the dog."
+  },
+  "real deletion around bob": {
+    "text": "Opening line above.⏎⏎The #jumps over the dog.",
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0,
+      "calls": 0,
+      "totalMs": 0,
+      "chars": 0
+    }
+  },
+  "cost": {
+    "chapterChars": 0,
+    "remoteTransactions": 0,
+    "avgMs": 0,
+    "maxMs": 0,
+    "wallS": 10.867,
+    "caretKept": true,
+    "allZ": 200
+  }
+}

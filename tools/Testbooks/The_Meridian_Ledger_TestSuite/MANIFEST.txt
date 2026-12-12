@@ -1,0 +1,30 @@
+FOLIOFORGE — MULTI-FORMAT CONVERSION TORTURE-TEST ARCHIVE
+=========================================================
+Title:              The Meridian Ledger
+Author:             Clara Halvorsen
+Total Word Count:   55,592 words
+Sections:           15 (Front Matter + 12 Chapters + 2 Appendices)
+Footnotes:          121
+Tables:             14 (including 10 nested sub-tables)
+Custom Bullet Depth:4 levels (◆, ◇, ❧, ▸)
+Embedded PNG Plates:5 lightweight geometric calibration plates
+Unicode Specimens:  7 multi-script blocks (Cyrillic, Greek, Arabic/Hebrew RTL, CJK, SMP surrogates)
+
+INCLUDED FILES IN THIS FOLDER:
+  - The_Meridian_Ledger.rtf              RTF    889.4 KB
+  - The_Meridian_Ledger.docx             DOCX   240.0 KB
+  - The_Meridian_Ledger.odt              ODT    222.1 KB
+  - The_Meridian_Ledger.html             HTML   705.3 KB
+  - The_Meridian_Ledger.md               MD     398.7 KB
+  - The_Meridian_Ledger.txt              TXT    431.5 KB
+  - The_Meridian_Ledger_Reference.epub   EPUB   254.1 KB
+  - images/*.png (5 geometric PNG plates for Markdown relative links)
+
+RECOMMENDED CONVERSION VERIFICATION CHECKLIST:
+  [ ] Verify word count preservation (>= 50,000 words) after conversion to EPUB
+  [ ] Verify drop caps, small caps, bold-italic, strikethrough, super/subscript & mono runs
+  [ ] Verify 4-level custom Unicode bullets (◆, ◇, ❧, ▸) did not collapse to flat paragraphs
+  [ ] Verify horizontal/vertical merged cells and nested sub-tables remain legible
+  [ ] Verify bidirectional footnote jump-links, including footnotes inside table cells
+  [ ] Verify Plate I-V PNG aspect ratios and luminance ramp against reference EPUB
+  [ ] Verify RTL Arabic/Hebrew runs and SMP surrogate pairs (> U+FFFF) rendered without mojibake

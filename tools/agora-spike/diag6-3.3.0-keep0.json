@@ -1,0 +1,233 @@
+[
+  {
+    "group": "the eight",
+    "name": "type a word earlier in the same paragraph",
+    "ok": true,
+    "where": "⏎The quick bro#wn fox ju",
+    "shownToAlice": " quick bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "Enter BEFORE bob (split the paragraph)",
+    "ok": false,
+    "where": "e above.⏎⏎The #⏎⏎brown f",
+    "shownToAlice": "ove.⏎The |⏎brown ",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "Enter AFTER bob (split the paragraph)",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ⏎⏎",
+    "shownToAlice": ".⏎The bro|wn fox ",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "bold a word earlier in the paragraph",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "bold the word bob is inside",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "make the paragraph a heading",
+    "ok": false,
+    "where": "ver the dog.⏎⏎#",
+    "shownToAlice": "the dog.⏎|",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "join with the paragraph above (Backspace at start)",
+    "ok": false,
+    "where": " over the dog.#",
+    "shownToAlice": "r the dog.|",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "delete the paragraph above",
+    "ok": true,
+    "where": "The bro#wn fox ju",
+    "shownToAlice": "The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "heading, then Alice undoes it",
+    "ok": false,
+    "where": " line above.⏎⏎#The brown",
+    "shownToAlice": "e above.⏎|The brow",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "Enter before bob, then Backspace joins it back",
+    "ok": false,
+    "where": "e above.⏎⏎The #brown fox",
+    "shownToAlice": "ove.⏎The |brown fo",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "server-side writer turns it into a heading",
+    "ok": false,
+    "where": " over the dog.#⏎⏎⏎⏎",
+    "shownToAlice": "r the dog.|⏎⏎",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "server-side writer re-sends the whole chapter (one word added above)",
+    "ok": true,
+    "where": "deed.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "Bob offline while Alice makes it a heading, then back",
+    "ok": false,
+    "where": "ver the dog.⏎⏎#",
+    "shownToAlice": "the dog.⏎|",
+    "aliceSeesRight": false,
+    "keeper": {
+      "fixes": 0,
+      "kept": 0,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0
+    }
+  },
+  {
+    "growth": {
+      "sizes": {
+        "0": {
+          "alice": 159,
+          "bob": 159
+        },
+        "25": {
+          "alice": 3559,
+          "bob": 813
+        },
+        "50": {
+          "alice": 6959,
+          "bob": 1464
+        },
+        "75": {
+          "alice": 10359,
+          "bob": 2114
+        },
+        "100": {
+          "alice": 13759,
+          "bob": 2764
+        }
+      },
+      "records": 0,
+      "caretAfter100": false,
+      "text": "Opening line above.⏎⏎#The brown fox jumps over the dog.",
+      "keeper": {
+        "fixes": 0,
+        "kept": 0,
+        "unmapped": 0,
+        "lastMs": 0,
+        "maxMs": 0
+      }
+    }
+  }
+]

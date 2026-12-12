@@ -1,0 +1,338 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - banner [ref=e4]:
+        - generic [ref=e6]:
+          - paragraph
+          - paragraph
+          - generic [ref=e9]:
+            - link "Facebook" [ref=e10] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=e11]: 
+            - link "Twitter" [ref=e12] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=e13]: 
+            - link "LinkedIn" [ref=e14] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=e15]: 
+            - link "YouTube" [ref=e16] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=e17]: 
+            - link "RSS" [ref=e18] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=e19]: 
+        - generic [ref=e23]:
+          - heading "Publishing Perspectives" [level=1] [ref=e24]
+          - link [ref=e25] [cursor=pointer]:
+            - /url: https://publishingperspectives.com/
+            - img "Publishing Perspectives" [ref=e26]
+          - text: 
+          - navigation:
+            - list [ref=e27]:
+              - listitem [ref=e28]:
+                - link "Features" [ref=e29] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/features/
+              - listitem [ref=e31]:
+                - link "News" [ref=e32] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/news-blog/
+              - listitem [ref=e34]:
+                - link "Rights" [ref=e35] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/rights-and-licensing/
+              - listitem [ref=e37]:
+                - link "Magazines" [ref=e38] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/magazines/
+              - listitem [ref=e40]:
+                - link "About Us" [ref=e41] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/about/
+              - listitem [ref=e43]:
+                - link "Subscribe" [ref=e44] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/subscribe/
+              - listitem [ref=e46]:
+                - link "Publishing Perspectives Forum" [ref=e47] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/pp-forum-2/
+              - listitem [ref=e49]:
+                - link [ref=e50] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [aria-hidden] [ref=e52]: 
+          - text:   
+      - generic [ref=e54]:
+        - main [ref=e55]:
+          - article [ref=e56]:
+            - generic [ref=e57]:
+              - generic [ref=e58]:
+                - generic [ref=e59]:
+                  - link "" [ref=e60] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/bookwire-report-shows-growth-and-opportunity-in-the-spanish-language-digital-publishing-sector/
+                  - link "" [ref=e62] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/rise-bookselling-conference-notes-from-verona/
+                - heading "Publishers and Authors Sue Meta, Alleging ‘Massive’ Copyright Infringement Behind Its Llama AI Service" [level=1] [ref=e64]
+                - paragraph [ref=e65]:
+                  - generic [ref=e66]:
+                    - text: In
+                    - link "Feature Articles" [ref=e67] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/category/features/
+                    - text: by
+                    - link "Andrew Albanese" [ref=e68] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/author/andrew-albanese/
+                    - text: /
+                  - time [ref=e70]: May 6, 2026
+              - generic [ref=e71]:
+                - paragraph [ref=e72]: The class action lawsuit, filed in New York, accuses Meta—and its founder and CEO Mark Zuckerberg personally—of building its Llama AI service with unauthorized copies knowingly sourced from illegal pirate sites.
+                - paragraph [ref=e73]
+                - paragraph [ref=e74]: By Andrew Richard Albanese, Editor-in-Chief
+                - generic [ref=e75]: I
+                - text: n a long-anticipated move, a group of major publishers and authors in the U.S.
+                - link "has filed a massive copyright infringement lawsuit" [ref=e76] [cursor=pointer]:
+                  - /url: https://publishers.org/news/publishers-and-authors-file-class-action-lawsuit-against-meta-and-zuckerberg-for-willful-copyright-infringement-to-develop-llama-ai-models/?ref=wordsandmoney.com
+                - text: over the unauthorized use of copyrighted works used to develop a popular AI service—the first AI-related lawsuit brought directly by book publishers in the U.S.
+                - paragraph
+                - paragraph [ref=e77]:
+                  - text: Organized with the help of the Association of American Publishers, five major academic, professional, and trade publishers (Elsevier, Cengage, Hachette, Macmillan, and McGraw Hill), along with bestselling author Scott Turow, filed the putative class action lawsuit against Meta and its founder and CEO, Mark Zuckerberg on May 5 in New York, alleging the “willful infringement of millions of textual works” used in the training of Llama,
+                  - link "Meta’s large language model" [ref=e78] [cursor=pointer]:
+                    - /url: https://www.llama.com/?ref=wordsandmoney.com
+                  - text: .
+                - paragraph [ref=e79]:
+                  - text: Turow is also a named plaintiff in
+                  - link "a 2023 Authors Guild class action lawsuit against Open AI" [ref=e80] [cursor=pointer]:
+                    - /url: https://authorsguild.org/news/ag-and-authors-file-class-action-suit-against-openai/?ref=wordsandmoney.com
+                  - text: .
+                - paragraph [ref=e81]: The complaint accuses Meta—allegedly at Zuckerberg’s direction—of scraping, torrenting, and downloading unauthorized copies of millions of copyrighted works from known illegal pirate sites to develop its Llama (short for Large Language Model Meta AI) generative AI system.
+                - paragraph [ref=e82]: “Defendants’ infringement displaces legitimate sales of publications by downloading and torrenting copies from unauthorized sources. It usurps the existing and growing AI licensing market by copying Plaintiffs’ and the Class’s works into Llama’s training set without permission or compensation. Further, Llama’s wide-ranging and varied outputs dilute the overall market and substitute for the copyrighted works on which Llama trained,” the complaint states.
+                - paragraph [ref=e83]: “If left unaddressed, Meta’s actions will cause broad and lasting damage to the publishing industry and authors and weaken the incentive to create that is at the core of the Copyright Act,” the complaint continues. “These facts are not a referendum on AI technologies, but rather their greedy and irresponsible deployment.”
+                - paragraph [ref=e84]:
+                  - text: The suit,
+                  - link [ref=e85] [cursor=pointer]:
+                    - /url: https://publishers.org/wp-content/uploads/2026/05/2026-05-05-Complaint.pdf?ref=wordsandmoney.com
+                    - emphasis [ref=e86]: Elsevier Inc. et al. v. Meta Platforms, Inc. and Mark Zuckerberg
+                  - text: ", seeks to establish a class made up of those whose works have been infringed by Meta, and asks the court for an order declaring that Meta’s practices violate the Copyright Act; an injunction barring future infringement; monetary damages up to the maximum amount allowed by law; an “accounting of the training materials, training methods, and known capabilities” of Meta’s Llama models; and the destruction of all infringing copies in Meta’s possession."
+                - heading "An AI ‘Arms Race’" [level=5] [ref=e87]
+                - paragraph [ref=e88]:
+                  - text: The publishers’ complaint adds to
+                  - link "the long list of actions filed in the U.S. Courts" [ref=e89] [cursor=pointer]:
+                    - /url: https://chatgptiseatingtheworld.com/2026/05/05/mark-zuckerberg-is-sued-for-copyright-infringement-by-elsevier-and-book-publishers-total-hits-105/?ref=wordsandmoney.com
+                  - text: ", which now reportedly sits at over 100."
+                - paragraph [ref=e90]:
+                  - text: It comes as two of the publisher plaintiffs—Cengage and Hachette—await a ruling on their bid to intervene as class representatives for publishers in another case, brought by authors,
+                  - link [ref=e91] [cursor=pointer]:
+                    - /url: https://www.courtlistener.com/docket/67599029/in-re-google-generative-ai-copyright-litigation/?ref=wordsandmoney.com
+                    - emphasis [ref=e92]: In Re Google Generative AI Copyright Litigation
+                  - text: ", a 2023 copyright infringement lawsuit that accuses Google of using unauthorized copies to train its Gemini AI service."
+                - paragraph [ref=e93]:
+                  - text: The suit also comes just days before a May 14 final fairness hearing for
+                  - link [ref=e94] [cursor=pointer]:
+                    - /url: https://www.anthropiccopyrightsettlement.com/?ref=wordsandmoney.com
+                    - text: the $1.5 billion settlement in
+                    - emphasis [ref=e95]: Bartz v. Anthropic
+                  - text: .
+                - paragraph [ref=e96]:
+                  - text: Thus far, such copyright lawsuits over AI development
+                  - link "have delivered mixed results" [ref=e97] [cursor=pointer]:
+                    - /url: https://publicknowledge.org/courts-agree-ai-training-ruled-as-fair-use-in-bartz-v-anthropic-and-kadrey-v-meta/?ref=wordsandmoney.com
+                  - text: . In
+                  - link "the Anthropic case" [ref=e98] [cursor=pointer]:
+                    - /url: https://www.wordsandmoney.com/anthropic-authors-unveil-1-5-billion-deal-to-settle-piracy-claims/
+                  - text: ", for example, judge William Alsup in June 2025 found that Anthropic’s unauthorized use of copyrighted books to train its Claude AI system was fair use. But the judge also found that the company’s decision to keep millions of unauthorized downloads for a permanent research library was not, a finding that ultimately led to the massive settlement."
+                - paragraph [ref=e99]:
+                  - text: Also in June 2025, in
+                  - emphasis [ref=e100]: Kadrey v. Meta
+                  - text: ", a lawsuit also brought by authors, judge Vincent Chhabria similarly"
+                  - link "found AI training on copyrighted works to be fair use" [ref=e101] [cursor=pointer]:
+                    - /url: https://www.authorsalliance.org/2025/06/26/meta-wins-on-fair-use-for-now-but-court-leaves-door-open-for-market-dilution/?ref=wordsandmoney.com
+                  - text: . Chhabria, however, chided the plaintiffs’ lawyers for their presentation of the case and suggested that there was likely an issue with “market dilution”—that is, the possibility that AI-generated works could disrupt the marketplace for works created by human authors.
+                - paragraph [ref=e102]: Notably, the Kadrey case contains several nearly identical facts and claims against Meta, including over the use of works from pirate libraries, with Chhabria largely rejecting the plaintiffs’ claims that the use of unauthorized copies from notorious pirate sites was “automatically” infringing.
+                - paragraph [ref=e103]: At the very least, the publishers’ suit benefits from having both Alsup and Chabbria’s previous rulings in hand. In their complaint, lawyers for the publishers lean into Chhabria’s “market dilution” theory, suggesting that Llama’s outputs are already disrupting the marketplace for human-authored works, and that Meta employees “attempted to conceal” their use of shadow libraries, which, emails suggest, they understood to be legally questionable, the complaint asserts.
+                - paragraph [ref=e104]: “Meta’s copying of these literary works was neither incidental nor accidental,” the publishers’ suit claims. “It was a calculated decision driven by the need to appropriate the expressive value of copyrighted written works to produce an AI system capable of generating outputs that directly compete with literary works written by human authors.”
+                - paragraph [ref=e105]: The complaint goes on to describe Llama as “an infinite substitution machine” that threatens to displace the Class’s copyrighted works in multiple ways, including by outputting “verbatim and near-verbatim” copies; by paraphrasing and summarizing; by generating low-quality knockoffs and imitations; by “flooding the market with AI-generated works that dilute the overall market” for literary works; and by producing “unauthorized derivatives.”
+                - paragraph [ref=e106]:
+                  - text: The publisher suit is significantly broader than other suits in the publishing space, proposing a class that would include copyright owners of everything from novels and poems to nonfiction works and scientific journal articles. Meta’s LLM, the complaint points out, is capable of generating travel guides on demand, for example, as well as summaries of books, academic research, and study guides. It is also capable of creating “knockoffs” of the popular novels it trained on, including, the complaint alleges, an “passable” imitation of the opening chapter of Sylvia Day’s
+                  - emphasis [ref=e107]: One With You
+                  - text: .
+                - paragraph [ref=e108]: “The risk of Llama competing with texts written by human authors for sales and attention is not theoretical—it is happening,” the complaint states. “These AI-generated books are already flooding the world’s largest book marketplace, Amazon, in volumes that materially displace human-authored works. AI-produced titles have saturated Amazon’s Kindle ecosystem, and commentators have described the flood of AI-generated books on Amazon as a persistent, years-long crisis. They also devalue the original works on which the AI model was trained.”
+                - heading "Walking the AI Line" [level=5] [ref=e109]
+                - paragraph [ref=e112]: "The plaintiffs (from left, top row): Philip Moyer, YS Chi, Jon Yaged; (from left, bottom row): Maria Pallante, Michael Hansen; David Shelley."
+                - paragraph [ref=e113]: In a statement, Meta officials noted that courts have found that “training AI on copyrighted material can qualify as fair use,” and vowed to “fight this lawsuit aggressively.”
+                - paragraph [ref=e114]:
+                  - link "In a release of their own" [ref=e115] [cursor=pointer]:
+                    - /url: https://www.hachettebookgroup.com/articles/publishers-and-authors-file-class-action-lawsuit-against-meta-and-zuckerberg-for-willful-copyright-infringement-to-develop-llama-ai-models/?ref=wordsandmoney.com
+                  - text: ", the plaintiffs slammed Meta’s conduct while also endorsing the promise of AI technology more broadly. “The Association of American Publishers enthusiastically supports this important class action which abundantly illustrates that Meta made calculated decisions to enrich itself with literary properties that it did not create and does not own, when instead it could have partnered with publishers and authors,” said AAP president and CEO Maria A. Pallante. “Meta’s mass-scale infringement isn’t public progress, and AI will never be properly realized if tech companies prioritize pirate sites over scholarship and imagination.”"
+                - paragraph [ref=e116]: “We believe artificial intelligence has had and will increasingly have an important role in education and learning. But we also believe in protecting the foundational intellectual property rights of human authors around the globe who create original content,” said McGraw Hill CEO Philip Moyer.
+                - paragraph [ref=e117]: “Meta, and Mark Zuckerberg, chose not to compensate rights holders for the use of their works and, instead, downloaded pirated works to train their models,” said Hachette CEO David Shelley. “Sanctioning such a wholesale theft would be devastating to all authors and to the entire publishing industry.” Macmillan CEO Jon Yaged said it was “unconscionable that one of the world’s most valuable companies chose to steal millions of works from creators for its own self-enrichment.”
+                - paragraph [ref=e118]: Chairman YS Chi said that Elsevier officials “believe deeply in the promise of AI,” but stressed that the technology must be built “on a foundation that respects authors, upholds trust, and sustains the global research and healthcare ecosystem.” Cengage CEO Michael Hansen agreed, calling AI “an immense opportunity,” but adding that “strong intellectual property protections” are fundamental.
+                - paragraph [ref=e119]: “The path forward is about building and scaling AI technologies responsibly” Hansen said, “ensuring that the value created is shared fairly, and that the integrity of published content remains strong for audiences everywhere.”
+                - generic [ref=e120]:
+                  - heading "About the Author" [level=6] [ref=e121]
+                  - generic [ref=e122]:
+                    - heading "Andrew Albanese" [level=4] [ref=e123]
+                    - paragraph [ref=e124]: "Andrew Richard Albanese is the editor-in-chief of 'Publishing Perspectives' and founder and editor of 'Words & Money,' a media site that centers the role of libraries in the 21st Century publishing business. A veteran library and publishing industry reporter, he has previously worked for 'Publishers Weekly' and 'Library Journal,' where he was widely known for his in-depth coverage of the Google Books and Apple E-book price-fixing cases, developments in the digital library market, book bans and freedom to read issues, the open access movement, and copyright issues. He is a former associate editor at Oxford University Press, and the author of 'The Battle of $9.99: How Apple, Amazon, and the Big Six Publishers Changed the E-Book Business Overnight.'"
+              - paragraph [ref=e126]:
+                - text: "Tags:"
+                - link "AI" [ref=e127] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/ai/
+                - text: ","
+                - link "Cengage Group" [ref=e128] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/cengage/
+                - text: ","
+                - link "Copyright" [ref=e129] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/copyright/
+                - text: ","
+                - link "Elsevier" [ref=e130] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/elsevier/
+                - text: ","
+                - link "Hachette" [ref=e131] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/hachette/
+                - text: ","
+                - link "lawsuits" [ref=e132] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/lawsuits/
+                - text: ","
+                - link "Macmillan" [ref=e133] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/macmillan/
+                - text: ","
+                - link "Mark Zuckerberg" [ref=e134] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/mark-zuckerberg/
+                - text: ","
+                - link "McGraw Hill" [ref=e135] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/mcgraw-hill/
+                - text: ","
+                - link "Meta" [ref=e136] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/meta/
+        - complementary [ref=e137]:
+          - generic [ref=e143]:
+            - heading "SUBSCRIBE" [level=2] [ref=e144]
+            - paragraph [ref=e145]: Sign up to get our FREE email edition, Monday to Friday!
+            - link "SUBSCRIBE »" [ref=e146] [cursor=pointer]:
+              - /url: http://bit.ly/PP-Subscribe-215
+          - generic [ref=e150]:
+            - heading "Browse Popular Topics" [level=4] [ref=e151]
+            - generic [ref=e153]:
+              - link "Audiobooks" [ref=e154] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/audiobooks/
+              - link "Authors" [ref=e155] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/authors/
+              - link "Bestsellers" [ref=e156] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bestsellers
+              - link "Book Prizes" [ref=e157] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-prize/
+              - link "Book Sales" [ref=e158] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-sales/
+              - link "Bookselling" [ref=e159] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bookselling/
+              - link "Children’s Books" [ref=e160] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/childrens-books/
+              - link "Digital Publishing" [ref=e161] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/digital-publishing/
+              - link "Distribution" [ref=e162] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/distribution/
+              - link "Education" [ref=e163] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/education/
+              - link "Frankfurt Book Fair" [ref=e164] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/frankfurt-book-fair/
+              - link "Literature" [ref=e165] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/literature/
+              - link "London Book Fair" [ref=e166] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/london-book-fair/
+              - link "Marketing" [ref=e167] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-marketing/
+              - link "Reading" [ref=e168] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/reading/
+              - link "Rights" [ref=e169] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/rights/
+              - link "Statistics" [ref=e170] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/statistics/
+              - link "Translation" [ref=e171] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/translation/
+              - link "Writing" [ref=e172] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/writing/
+          - generic [ref=e173]:
+            - heading "Browse Countries / Regions" [level=4] [ref=e174]
+            - generic [ref=e176]:
+              - link "Africa" [ref=e177] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/africa/
+              - link "Asia" [ref=e178] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/asia/
+              - link "Australia" [ref=e179] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/australia/
+              - link "Brazil" [ref=e180] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/brazil/
+              - link "Canada" [ref=e181] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/canada/
+              - link "China" [ref=e182] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/china/
+              - link "Europe" [ref=e183] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/europe/
+              - link "France" [ref=e184] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/france/
+              - link "Germany" [ref=e185] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/germany/
+              - link "India" [ref=e186] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/india/
+              - link "Italy" [ref=e187] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/italy/
+              - link "Latin America" [ref=e188] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/latin-america/
+              - link "Mexico" [ref=e189] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/mexico/
+              - link "Middle East" [ref=e190] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/middle-east/
+              - link "Russia" [ref=e191] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/russia/
+              - link "Southeast Asia" [ref=e192] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/southeast-asia/
+              - link "Spain" [ref=e193] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/spain/
+              - link "Turkey" [ref=e194] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/turkey/
+              - link "USA" [ref=e195] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/usa/
+              - link "UK" [ref=e196] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/uk/
+      - contentinfo [ref=e197]
+      - contentinfo [ref=e198]:
+        - generic [ref=e199]:
+          - generic [ref=e200]:
+            - text: Publishing Perspectives, operated through MVB US, Inc. |
+            - link "newsletter@publishingperspectives.com" [ref=e201] [cursor=pointer]:
+              - /url: mailto:newsletter@publishingperspectives.com
+          - list [ref=e202]:
+            - listitem [ref=e203]:
+              - link "Subscribe" [ref=e204] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/subscribe/
+              - text: /
+            - listitem [ref=e205]:
+              - link "About Us" [ref=e206] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/about/
+              - text: /
+            - listitem [ref=e207]:
+              - link "Contact" [ref=e208] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/contact/
+              - text: /
+            - listitem [ref=e209]:
+              - link "Terms" [ref=e210] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/terms-of-service/
+              - text: /
+            - listitem [ref=e211]:
+              - link "Privacy Policy" [ref=e212] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/privacy-policy/
+              - text: /
+            - listitem [ref=e213]:
+              - link "Advertise" [ref=e214] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/advertise/
+          - generic [ref=e215]:
+            - link "Facebook" [ref=e216] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=e217]: 
+            - link "Twitter" [ref=e218] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=e219]: 
+            - link "LinkedIn" [ref=e220] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=e221]: 
+            - link "YouTube" [ref=e222] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=e223]: 
+            - link "RSS" [ref=e224] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=e225]: 
+    - generic "Back to Top" [ref=e226]: 
+    - generic "Back to Top" [ref=e228]:
+      - generic [aria-hidden] [ref=e229]: 
+  - text: /* ]]> */

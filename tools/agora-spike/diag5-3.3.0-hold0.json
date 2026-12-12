@@ -1,0 +1,42 @@
+[
+  {
+    "name": "type a word earlier in the same paragraph",
+    "ok": true,
+    "where": "⏎The quick bro#wn fox ju"
+  },
+  {
+    "name": "Enter BEFORE bob (split the paragraph)",
+    "ok": false,
+    "where": "e above.⏎⏎The #⏎⏎brown f"
+  },
+  {
+    "name": "Enter AFTER bob (split the paragraph)",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ⏎⏎"
+  },
+  {
+    "name": "bold a word earlier in the paragraph",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju"
+  },
+  {
+    "name": "bold the word bob is inside",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju"
+  },
+  {
+    "name": "make the paragraph a heading",
+    "ok": false,
+    "where": "ver the dog.⏎⏎#"
+  },
+  {
+    "name": "join with the paragraph above (Backspace at start)",
+    "ok": false,
+    "where": " over the dog.#"
+  },
+  {
+    "name": "delete the paragraph above",
+    "ok": true,
+    "where": "The bro#wn fox ju"
+  }
+]

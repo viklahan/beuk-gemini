@@ -1,0 +1,870 @@
+- generic [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - link "All articles" [ref=f5e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f5e4]: The Most Overused Book Fonts
+    - status [ref=f5e5]: A copy of the published article. Changes save to the draft only.
+    - generic [ref=f5e6]:
+      - button "Undo" [disabled] [ref=f5e7]
+      - button "Redo" [disabled] [ref=f5e8]
+      - link "Preview" [ref=f5e9] [cursor=pointer]:
+        - /url: /preview/draft/the-most-overused-book-fonts
+  - generic [ref=f5e10]:
+    - navigation "Sections" [ref=f5e11]:
+      - heading "Sections" [level=2] [ref=f5e14]
+      - list [ref=f5e15]:
+        - listitem [ref=f5e16]:
+          - button "Opening" [ref=f5e17] [cursor=pointer]
+        - listitem [ref=f5e18]:
+          - button "1. How a font becomes overused" [ref=f5e19] [cursor=pointer]
+          - generic [ref=f5e20]:
+            - button "Move “1. How a font becomes overused” up" [disabled] [ref=f5e21]: ↑
+            - button "Move “1. How a font becomes overused” down" [ref=f5e22] [cursor=pointer]: ↓
+            - button "Make it the closing section" [ref=f5e23] [cursor=pointer]
+        - listitem [ref=f5e24]:
+          - 'button "2. Times New Roman: the newspaper serif" [ref=f5e25] [cursor=pointer]'
+        - listitem [ref=f5e26]:
+          - 'button "3. Helvetica and Arial: the lookalike twins" [ref=f5e27] [cursor=pointer]'
+        - listitem [ref=f5e28]:
+          - 'button "4. Calibri and Georgia: the screen defaults" [ref=f5e29] [cursor=pointer]'
+        - listitem [ref=f5e30]:
+          - 'button "5. Comic Sans and Papyrus: the costume faces" [ref=f5e31] [cursor=pointer]'
+        - listitem [ref=f5e32]:
+          - 'button "6. The new defaults: Roboto, Montserrat and EB Garamond" [ref=f5e33] [cursor=pointer]'
+        - listitem [ref=f5e34]:
+          - 'button "Before you publish: a short checklist" [ref=f5e35] [cursor=pointer]'
+          - generic [ref=f5e36]: Closing card
+      - button "Add a section" [ref=f5e37] [cursor=pointer]
+      - paragraph [ref=f5e38]: The last section is the closing card. A new section goes in before it.
+    - generic [ref=f5e12]:
+      - article [ref=f5e39]:
+        - generic [ref=f5e40]:
+          - paragraph [ref=f5e41]: Typography
+          - heading "The Most Overused Book Fonts" [level=1] [ref=f5e42]
+          - paragraph [ref=f5e43]: Your book’s typeface is the first thing a reader meets, and the most familiar faces are the ones they have already stopped seeing.
+          - paragraph [ref=f5e44]: The Beuk Blog · Typography · 6 December 2026 · 9 min read
+        - figure "Overused is not the same as bad. Every font in this article does its original job well." [ref=f5e45]:
+          - img "An oil still life of a wooden compositor's type case filled with metal type sorts, a brass composing stick, an ink brayer and a pot of ink on worn oak." [ref=f5e46]
+        - generic "The article" [active] [ref=f5e48]:
+          - paragraph [ref=f5e49]: You open your manuscript, look at the font menu, and pick the name you know. That is how a lot of books get their typeface, and it is why so many books look alike before a word is read. This article names the usual suspects, shows the evidence for calling them overused, and explains what each was made for.
+          - complementary [ref=f5e50]:
+            - paragraph [ref=f5e51]: “I think people who don’t like Comic Sans don’t know anything about design. They don’t understand that in design you have a brief.”
+            - generic [ref=f5e52]: Vincent Connare, 2014
+          - heading "1. How a font becomes overused" [level=2] [ref=f5e53]
+          - paragraph [ref=f5e54]:
+            - text: "A typeface rarely becomes overused because readers love it. It becomes overused because it was there: software ships a standard set of fonts with every computer, and many writers never change the default. The Web Almanac’s 2024 crawl found web fonts on around 87 percent of all websites, with Google Fonts serving around 57 percent of desktop sites and 48 percent of mobile sites."
+            - superscript [ref=f5e55]: "1"
+            - text: "One family, Roboto, led the Almanac’s desktop table at 15.2 percent, against 2.7 percent on mobile: a single typeface doing the talking for roughly one site in seven on desktop."
+            - superscript [ref=f5e56]: "1"
+          - paragraph [ref=f5e57]:
+            - text: "Books tend to work the same way, only slower: a font that ships with Word ends up in manuscripts, and manuscripts end up in print. Digital Silk’s list of the most disliked fonts returns the same names: Comic Sans, Papyrus, Arial, Times New Roman and Helvetica."
+            - superscript [ref=f5e58]: "2"
+            - text: That list records feelings, not measurements. Overused is not the same as bad. Every font in this article does its original job well. The problem starts when a face made for one job is asked to do every job, for decades.
+          - figure "A typeface rarely becomes overused because readers love it. It becomes overused because it was there." [ref=f5e59]:
+            - img "Film photograph of seven identical plain grey notebooks standing evenly spaced on a wooden shelf, one leaning slightly out of line, with a small potted plant at the left end." [ref=f5e60]
+          - 'heading "2. Times New Roman: the newspaper serif" [level=2] [ref=f5e68]'
+          - paragraph [ref=f5e69]:
+            - text: Times New Roman was commissioned for a newspaper, and it still behaves like one. Stanley Morison, artistic adviser to the British branch of Monotype, conceived the design in collaboration with Victor Lardent, who drew it, and it first appeared in
+            - emphasis [ref=f5e70]: The Times
+            - text: on 3 October 1932, on general sale a year later.
+            - superscript [ref=f5e71]: "3"
+            - emphasis [ref=f5e72]: The Times
+            - text: kept it for 40 years.
+            - superscript [ref=f5e73]: "3"
+            - text: It was built for newspaper printing at small sizes, with a high x-height, short descenders and tight linespacing.
+          - paragraph [ref=f5e74]:
+            - text: "Its second life came from bundling: Microsoft shipped it with Windows 3.1, and Word made it the default until Office 2007."
+            - superscript [ref=f5e75]: "3"
+            - superscript [ref=f5e76]: "7"
+            - text: By that route, a face drawn for a London broadsheet became, for many readers, the look of school essays and government forms. First used in 1932, it has been in use for 94 years.
+          - paragraph [ref=f5e77]: "That history can work against a novel: many readers have met Times New Roman in homework and official letters, so a novel set in it can feel like an assignment before the first chapter ends. If you love it, use it in print at a generous size, and let the cover and headings carry the personality."
+          - figure "Times New Roman was commissioned for a newspaper, and it still behaves like one." [ref=f5e78]:
+            - img "Linocut print of a tall stack of folded newspapers tied with string, one newspaper opened flat beside it showing abstract grey blocks, an ink pot and a pencil on a wooden table." [ref=f5e79]
+          - 'heading "3. Helvetica and Arial: the lookalike twins" [level=2] [ref=f5e87]'
+          - paragraph [ref=f5e88]:
+            - text: Helvetica is one of the most widely used sans-serifs in the world, and Arial is its shadow. Helvetica was designed in 1956–1957 by Max Miedinger under Eduard Hoffmann at the Haas foundry in Switzerland, first released as Neue Haas Grotesk and renamed Helvetica, Latin for Swiss, in 1959.
+            - superscript [ref=f5e89]: "4"
+            - text: It became a hallmark of the International Typographic Style, a core PostScript font in the 1980s, and a fixture of American public life, right down to federal tax forms.
+            - superscript [ref=f5e90]: "4"
+            - superscript [ref=f5e91]: "24"
+          - paragraph [ref=f5e92]:
+            - text: Arial arrived in 1982, designed by Robin Nicholas and Patricia Saunders at Monotype, and drawn to match Helvetica’s character widths exactly, so a document set in one keeps its line breaks in the other.
+            - superscript [ref=f5e93]: "5"
+            - superscript [ref=f5e94]: "6"
+            - text: Microsoft shipped it with Windows 3.1, and offices without Helvetica got the same layout. Nicholas himself later called it “almost a bland sans serif”, designed as a generic face.
+            - superscript [ref=f5e95]: "6"
+          - paragraph [ref=f5e96]: "Most readers probably cannot tell them apart, which is the point and the problem: a face that means almost nothing can suit almost anything, and after nearly seventy years of suiting everything, it means nothing at all. Keep Helvetica and Arial for headings, covers and short matter, and give body text to a serif or a humanist sans with more warmth. A 300-page novel in Arial reads like a report."
+          - figure "Helvetica is one of the most widely used sans-serifs in the world, and Arial is its shadow." [ref=f5e97]:
+            - img "Watercolour painting of two nearly identical blank cream street signs on slim grey posts, a small red bicycle leaning against the left post, pale yellow sunlight on the pavement." [ref=f5e98]
+          - 'heading "4. Calibri and Georgia: the screen defaults" [level=2] [ref=f5e106]'
+          - paragraph [ref=f5e107]:
+            - text: Calibri is the clearest case of a default becoming a habit. Lucas de Groot designed it in 2002 to 2004, it shipped with Windows Vista in 2007, and it replaced Times New Roman as the default in Word and Arial as the default in PowerPoint, Excel and Outlook.
+            - superscript [ref=f5e108]: "7"
+            - text: It held that post for 17 years, until Microsoft replaced it in January 2024 with Aptos, designed by Steve Matteson and announced in July 2023.
+            - superscript [ref=f5e109]: "7"
+            - superscript [ref=f5e110]: "8"
+          - paragraph [ref=f5e111]:
+            - text: The United States State Department used 12-point Courier New until January 2004,
+            - superscript [ref=f5e112]: "13"
+            - text: then 14-point Times New Roman, then switched to Calibri in January 2023, because serifs can trouble people using screen readers and optical character recognition.
+            - superscript [ref=f5e113]: "7"
+            - superscript [ref=f5e114]: "9"
+            - text: The department has since announced a switch back to Times New Roman.
+            - superscript [ref=f5e115]: "10"
+            - text: Three official faces in twenty years, each chosen by policy.
+          - paragraph [ref=f5e116]:
+            - text: Georgia is the quieter screen default. Matthew Carter designed it in 1993 for Microsoft, and it was released in 1996 as part of the core fonts for the web, built for legibility on low-resolution screens, with a large x-height and thickened thin strokes.
+            - superscript [ref=f5e117]: "11"
+            - text: "It takes its name from a tabloid headline: “Alien heads found in Georgia”."
+            - superscript [ref=f5e118]: "11"
+            - text: Georgia is bigger than Times New Roman at the same point size, and generous in width, so a book set in Georgia runs long.
+            - superscript [ref=f5e119]: "22"
+            - text: Measure before you commit, since a face that adds a tenth to your page count adds to your print bill.
+          - paragraph [ref=f5e120]:
+            - text: Courier New is the typewriter default that never quite left. Howard “Bud” Kettler designed Courier for IBM in 1955 or 1956,
+            - superscript [ref=f5e121]: "12"
+            - text: and Courier New, Monotype’s digital version, shipped with Windows 3.1.
+            - superscript [ref=f5e122]: "13"
+            - text: Screenplays are still written in 12-point Courier, on the rule that one page equals about one minute of screen time, so a 120-page script runs two hours.
+            - superscript [ref=f5e123]: "13"
+            - superscript [ref=f5e124]: "23"
+            - text: "Here is the detail most writers miss: Courier New was digitised directly from the golf ball of an IBM Selectric typewriter, without adding back the weight the ink ribbon gave on paper, so it prints thin."
+            - superscript [ref=f5e125]: "13"
+            - text: If you want the typewriter look, use Courier Prime, a free face matching Courier Final Draft’s metrics.
+          - figure "Calibri is the clearest case of a default becoming a habit." [ref=f5e126]:
+            - img "Gouache painting of a small empty theatre stage with a crimson velvet curtain half drawn, a single wooden chair with a folded programme on its seat, and a small brass footlight." [ref=f5e127]
+          - 'heading "5. Comic Sans and Papyrus: the costume faces" [level=2] [ref=f5e135]'
+          - paragraph [ref=f5e136]:
+            - text: Some fonts are not defaults. They are costumes, and the costume is the whole point. Comic Sans was drawn by Vincent Connare at Microsoft in 1994 for Microsoft Bob, a program in which a cartoon dog spoke in speech balloons.
+            - superscript [ref=f5e137]: "14"
+            - text: Connare had seen the dog speaking in Times New Roman and thought it looked wrong, so he drew on comic-book lettering.
+            - superscript [ref=f5e138]: "14"
+            - text: He finished too late for Bob, and the face shipped instead with Windows 95, and turned up in home-made signage and children’s school projects. By 2000 Holly and David Combs had founded the Ban Comic Sans campaign against its overuse.
+            - superscript [ref=f5e139]: "14"
+          - paragraph [ref=f5e140]:
+            - text: Papyrus followed the same arc. Chris Costello created it in 1982, aged 23, hand-drawing it over six months with a calligraphy pen, aiming at what English text might have looked like on papyrus two thousand years ago.
+            - superscript [ref=f5e141]: "15"
+            - text: Letraset released it in 1983, Costello sold the rights for 750 dollars, worth about 2,500 dollars in 2025, and once Microsoft and Apple bundled it, it turned up on restaurant menus, billboards and cheap advertisements.
+            - superscript [ref=f5e142]: "15"
+            - superscript [ref=f5e143]: "16"
+            - text: It then became the logo and subtitle face of
+            - emphasis [ref=f5e144]: Avatar
+            - text: ", the 2009 film, and a 2017"
+            - emphasis [ref=f5e145]: Saturday Night Live
+            - text: sketch starring Ryan Gosling, about a man haunted by that choice, has passed 18 million views.
+            - superscript [ref=f5e146]: "16"
+            - text: The sequel replaced it with a proprietary face called Toruk, though Papyrus is still used for the subtitles.
+            - superscript [ref=f5e147]: "16"
+            - superscript [ref=f5e148]: "15"
+          - paragraph [ref=f5e149]: "The lesson is that a face with a strong costume only works where the costume fits: Comic Sans suits a speech balloon, and Papyrus suits a single line of display type that wants to look ancient. Put either on a whole book and the costume becomes the message. If your book needs a handwritten or ancient feel, use the costume face once, on the cover or a chapter opening, and set the body in something quiet."
+          - figure "Some fonts are not defaults. They are costumes, and the costume is the whole point." [ref=f5e150]:
+            - img "Papercut diorama of five identical tall tower blocks in terracotta, olive and mustard paper with cut-out square windows, under a strip of navy paper sky." [ref=f5e151]
+          - 'heading "6. The new defaults: Roboto, Montserrat and EB Garamond" [level=2] [ref=f5e159]'
+          - paragraph [ref=f5e160]:
+            - text: Defaults do not die. They are replaced. Roboto, designed by Christian Robertson at Google and released in 2011 as the system font for Android Ice Cream Sandwich, is one of the most used typeface families on the web, and led the Web Almanac’s 2024 desktop ranking, ahead of Open Sans, Poppins and Montserrat.
+            - superscript [ref=f5e161]: "17"
+            - superscript [ref=f5e162]: "1"
+            - text: In the 2024 crawl Montserrat overtook Lato in the top ten.
+            - superscript [ref=f5e163]: "1"
+            - text: Montserrat was designed by Julieta Ulanovsky, begun in 2010 and released through Google Fonts in 2011, after the painted signs of the Montserrat neighbourhood of Buenos Aires.
+            - superscript [ref=f5e164]: "18"
+            - text: It now ships in nine weights.
+            - superscript [ref=f5e165]: "18"
+            - text: One family can do a whole book.
+          - paragraph [ref=f5e166]:
+            - text: According to me, EB Garamond is the free serif that has become the indie default. Garamond is not one font but a group of typefaces named for the sixteenth-century Parisian punchcutter Claude Garamond, whose types date to about 1549.
+            - superscript [ref=f5e167]: "19"
+            - text: EB Garamond, Georg Mayr-Duffner’s open-source revival released in 2011 and based on a specimen printed in 1592, is free under the Open Font License.
+            - superscript [ref=f5e168]: "20"
+            - text: It may be the face most likely to make two unrelated novels look like one series.
+          - paragraph [ref=f5e169]:
+            - text: In a reflowable Kindle book your body font is a suggestion, not an order. Amazon supports embedded OpenType and TrueType fonts, but recommends the device fonts unless embedding is necessary to convey intent, puts the licence on the publisher and warns that where font coding causes an override conflict the font files inside the book will be intentionally removed.
+            - superscript [ref=f5e170]: "21"
+            - text: Readers can also turn publisher fonts off. Choose the body face for print and a display face for the cover and chapter openings, and let the ebook fall back to the device. Test the pair at the smallest size a reader will use, print a page, and read it standing up.
+          - generic [ref=f5e177]:
+            - 'heading "Before you publish: a short checklist" [level=2] [ref=f5e178]'
+            - list [ref=f5e179]:
+              - listitem [ref=f5e180]: Name the job first, body text, headings or cover, and pick a face for it.
+              - listitem [ref=f5e181]: Check the licence. A desktop licence rarely covers embedding in a file for sale.
+              - listitem [ref=f5e182]: Print a page at your real size and read it standing up.
+              - listitem [ref=f5e183]: Compare your pick against two others before you commit.
+              - listitem [ref=f5e184]: In a reflowable ebook, embed a face only where it carries meaning.
+              - listitem [ref=f5e185]: If a reader could name your font from memory, ask whether that is what you want.
+          - group [ref=f5e187]:
+            - generic [ref=f5e188] [cursor=pointer]:
+              - text: ▸
+              - heading "Sources (24)" [level=2] [ref=f5e189]
+      - toolbar "The block" [ref=f5e190]:
+        - combobox "Block type" [ref=f5e191]:
+          - option "Paragraph" [selected]
+          - option "Heading"
+          - option "Sub-heading"
+          - option "Label"
+        - button "Bold" [ref=f5e193] [cursor=pointer]: B
+        - button "Italic" [ref=f5e194] [cursor=pointer]: I
+        - button "Link" [ref=f5e195] [cursor=pointer]
+        - button "Inline code" [ref=f5e196] [cursor=pointer]: </>
+        - button "Superscript" [ref=f5e197] [cursor=pointer]: x²
+        - button "Cite a source" [ref=f5e198] [cursor=pointer]: Cite
+        - button "Move the block up" [ref=f5e200] [cursor=pointer]: ↑
+        - button "Move the block down" [ref=f5e201] [cursor=pointer]: ↓
+        - button "Delete the block" [ref=f5e202] [cursor=pointer]: Delete
+      - generic:
+        - button "Add a block before block 1" [ref=f5e203]: +
+        - button "Add a block before block 2" [ref=f5e204]: +
+        - button "Add a block before block 3" [ref=f5e205]: +
+        - button "Add a block before block 4" [ref=f5e206]: +
+        - button "Add a block before block 5" [ref=f5e207]: +
+        - button "Add a block before block 6" [ref=f5e208]: +
+        - button "Add a block before block 7" [ref=f5e209]: +
+        - button "Add a block before block 8" [ref=f5e210]: +
+        - button "Add a block before block 9" [ref=f5e211]: +
+        - button "Add a block before block 10" [ref=f5e212]: +
+        - button "Add a block before block 11" [ref=f5e213]: +
+        - button "Add a block before block 12" [ref=f5e214]: +
+        - button "Add a block before block 13" [ref=f5e215]: +
+        - button "Add a block before block 14" [ref=f5e216]: +
+        - button "Add a block before block 15" [ref=f5e217]: +
+        - button "Add a block before block 16" [ref=f5e218]: +
+        - button "Add a block before block 17" [ref=f5e219]: +
+        - button "Add a block before block 18" [ref=f5e220]: +
+        - button "Add a block before block 19" [ref=f5e221]: +
+        - button "Add a block before block 20" [ref=f5e222]: +
+        - button "Add a block before block 21" [ref=f5e223]: +
+        - button "Add a block before block 22" [ref=f5e224]: +
+        - button "Add a block before block 23" [ref=f5e225]: +
+        - button "Add a block before block 24" [ref=f5e226]: +
+        - button "Add a block before block 25" [ref=f5e227]: +
+        - button "Add a block before block 26" [ref=f5e228]: +
+        - button "Add a block before block 27" [ref=f5e229]: +
+        - button "Add a block before block 28" [ref=f5e230]: +
+        - button "Add a block before block 29" [ref=f5e231]: +
+        - button "Add a block before block 30" [ref=f5e232]: +
+        - button "Add a block before block 31" [ref=f5e233]: +
+        - button "Add a block before block 32" [ref=f5e234]: +
+        - button "Add a block before block 33" [ref=f5e235]: +
+        - button "Add a block before block 34" [ref=f5e236]: +
+        - button "Add a block before block 35" [ref=f5e237]: +
+        - button "Add a block before block 36" [ref=f5e238]: +
+        - button "Add a block before block 37" [ref=f5e239]: +
+        - button "Add a block before block 38" [ref=f5e240]: +
+        - button "Add a block before block 39" [ref=f5e241]: +
+        - button "Add a block at the end" [ref=f5e242]: +
+    - complementary "Inspector" [ref=f5e13]:
+      - group [ref=f5e243]:
+        - generic [ref=f5e244] [cursor=pointer]:
+          - text: ▾
+          - heading "Block" [level=2] [ref=f5e245]
+        - generic [ref=f5e246]:
+          - paragraph [ref=f5e247]: Paragraph
+          - group "Kind" [ref=f5e248]:
+            - generic [ref=f5e250]:
+              - radio "Paragraph" [checked] [ref=f5e251]
+              - text: Paragraph
+            - generic [ref=f5e252]:
+              - radio "Heading" [ref=f5e253]
+              - text: Heading
+            - generic [ref=f5e254]:
+              - radio "Sub-heading" [ref=f5e255]
+              - text: Sub-heading
+            - generic [ref=f5e256]:
+              - radio "Label" [ref=f5e257]
+              - text: Label
+          - paragraph [ref=f5e258]: "A lede opens the article: only its first paragraph can be one."
+          - button "Add a block after this one" [ref=f5e259] [cursor=pointer]
+      - group [ref=f5e260]:
+        - generic [ref=f5e261] [cursor=pointer]:
+          - text: ▾
+          - heading "Article" [level=2] [ref=f5e262]
+        - generic [ref=f5e263]:
+          - generic [ref=f5e264]:
+            - generic [ref=f5e265]: Title
+            - textbox "Title" [ref=f5e266]: The Most Overused Book Fonts
+          - generic [ref=f5e267]:
+            - generic [ref=f5e268]: Category
+            - combobox "Category One of the blog’s categories, or a new one." [ref=f5e269]: Typography
+            - generic [ref=f5e270]: One of the blog’s categories, or a new one.
+          - generic [ref=f5e271]:
+            - generic [ref=f5e272]: Date
+            - textbox "Date One article a day." [ref=f5e273]: 2026-12-06
+            - generic [ref=f5e274]: One article a day.
+          - generic [ref=f5e275]:
+            - generic [ref=f5e276]: Address
+            - textbox "Address A published article keeps its address." [ref=f5e277]: the-most-overused-book-fonts
+            - generic [ref=f5e278]: A published article keeps its address.
+          - generic [ref=f5e279]:
+            - generic [ref=f5e280]: Standfirst
+            - textbox "Standfirst The sentence or two under the title." [ref=f5e281]: Your book’s typeface is the first thing a reader meets, and the most familiar faces are the ones they have already stopped seeing.
+            - generic [ref=f5e282]: The sentence or two under the title.
+          - generic [ref=f5e283]:
+            - generic [ref=f5e284]: Read minutes
+            - spinbutton "Read minutes The article has 1,729 words." [ref=f5e285]: "9"
+            - generic [ref=f5e286]: The article has 1,729 words.
+          - generic [ref=f5e287]:
+            - generic [ref=f5e288]: How this was made
+            - textbox "How this was made" [ref=f5e289]: "How this was made: this article was drafted by Beuk correspondent with the help of Claude, an AI model made by Anthropic, and every fact in it was checked against the sources below."
+          - heading "Lead picture" [level=3] [ref=f5e290]
+          - button "Replace the picture…" [ref=f5e291] [cursor=pointer]
+          - generic [ref=f5e292]:
+            - generic [ref=f5e293]: Alt text
+            - textbox "Alt text What the picture shows, for a reader who cannot see it." [ref=f5e294]: An oil still life of a wooden compositor's type case filled with metal type sorts, a brass composing stick, an ink brayer and a pot of ink on worn oak.
+            - generic [ref=f5e295]: What the picture shows, for a reader who cannot see it.
+          - generic [ref=f5e296]:
+            - generic [ref=f5e297]: Caption
+            - textbox "Caption" [ref=f5e298]: Overused is not the same as bad. Every font in this article does its original job well.
+      - group [ref=f5e299]:
+        - generic [ref=f5e300] [cursor=pointer]:
+          - text: ▾
+          - heading "Sources" [level=2] [ref=f5e301]
+        - generic [ref=f5e302]:
+          - paragraph [ref=f5e303]: 24 sources. Readers see them behind one line, “Sources (24)”.
+          - list [ref=f5e304]:
+            - listitem [ref=f5e305]:
+              - generic [ref=f5e306]:
+                - generic [ref=f5e307]: "1"
+                - generic [ref=f5e308]: Cited 4 times
+                - button "Move source 1 up" [disabled] [ref=f5e309]: ↑
+                - button "Move source 1 down" [ref=f5e310] [cursor=pointer]: ↓
+              - generic [ref=f5e311]:
+                - generic [ref=f5e312]: Title
+                - textbox "Title" [ref=f5e313]: Fonts
+              - generic [ref=f5e314]:
+                - generic [ref=f5e315]: Link
+                - textbox "Link" [ref=f5e316]:
+                  - /placeholder: https://
+                  - text: https://almanac.httparchive.org/en/2024/fonts
+              - generic [ref=f5e317]:
+                - generic [ref=f5e318]: Publisher
+                - textbox "Publisher" [ref=f5e319]: The Web Almanac by HTTP Archive · almanac.httparchive.org
+              - generic [ref=f5e320]:
+                - generic [ref=f5e321]: Note
+                - textbox "Note" [ref=f5e322]: "Supports: web fonts on around 87% of sites, Google Fonts on 57% of desktop and 48% of mobile sites, Roboto at 15.2% on desktop and 2.7% on mobile, and Montserrat overtaking Lato in the top ten."
+            - listitem [ref=f5e323]:
+              - generic [ref=f5e324]:
+                - generic [ref=f5e325]: "2"
+                - generic [ref=f5e326]: Cited once
+                - button "Move source 2 up" [ref=f5e327] [cursor=pointer]: ↑
+                - button "Move source 2 down" [ref=f5e328] [cursor=pointer]: ↓
+              - generic [ref=f5e329]:
+                - generic [ref=f5e330]: Title
+                - textbox "Title" [ref=f5e331]: The 15 Most Hated Fonts Of All Time
+              - generic [ref=f5e332]:
+                - generic [ref=f5e333]: Link
+                - textbox "Link" [ref=f5e334]:
+                  - /placeholder: https://
+                  - text: https://www.digitalsilk.com/digital-trends/most-hated-fonts-of-all-time/
+              - generic [ref=f5e335]:
+                - generic [ref=f5e336]: Publisher
+                - textbox "Publisher" [ref=f5e337]: Digital Silk · digitalsilk.com
+              - generic [ref=f5e338]:
+                - generic [ref=f5e339]: Note
+                - textbox "Note" [ref=f5e340]: "Supports: the most-disliked ranking with Comic Sans 1st, Papyrus 2nd, Arial 3rd, Times New Roman 4th and Helvetica 6th."
+            - listitem [ref=f5e341]:
+              - generic [ref=f5e342]:
+                - generic [ref=f5e343]: "3"
+                - generic [ref=f5e344]: Cited 3 times
+                - button "Move source 3 up" [ref=f5e345] [cursor=pointer]: ↑
+                - button "Move source 3 down" [ref=f5e346] [cursor=pointer]: ↓
+              - generic [ref=f5e347]:
+                - generic [ref=f5e348]: Title
+                - textbox "Title" [ref=f5e349]: Times New Roman
+              - generic [ref=f5e350]:
+                - generic [ref=f5e351]: Link
+                - textbox "Link" [ref=f5e352]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Times_New_Roman
+              - generic [ref=f5e353]:
+                - generic [ref=f5e354]: Publisher
+                - textbox "Publisher" [ref=f5e355]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e356]:
+                - generic [ref=f5e357]: Note
+                - textbox "Note" [ref=f5e358]: "Supports: Morison and Lardent, Monotype, debut in The Times on 3 October 1932, commercial sale after a year, 40 years at The Times, and inclusion in Windows since version 3.1."
+            - listitem [ref=f5e359]:
+              - generic [ref=f5e360]:
+                - generic [ref=f5e361]: "4"
+                - generic [ref=f5e362]: Cited 2 times
+                - button "Move source 4 up" [ref=f5e363] [cursor=pointer]: ↑
+                - button "Move source 4 down" [ref=f5e364] [cursor=pointer]: ↓
+              - generic [ref=f5e365]:
+                - generic [ref=f5e366]: Title
+                - textbox "Title" [ref=f5e367]: Helvetica
+              - generic [ref=f5e368]:
+                - generic [ref=f5e369]: Link
+                - textbox "Link" [ref=f5e370]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Helvetica
+              - generic [ref=f5e371]:
+                - generic [ref=f5e372]: Publisher
+                - textbox "Publisher" [ref=f5e373]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e374]:
+                - generic [ref=f5e375]: Note
+                - textbox "Note" [ref=f5e376]: "Supports: Miedinger and Hoffmann, Haas foundry, 1957 release as Neue Haas Grotesk, renamed Helvetica in 1959, and core PostScript font."
+            - listitem [ref=f5e377]:
+              - generic [ref=f5e378]:
+                - generic [ref=f5e379]: "5"
+                - generic [ref=f5e380]: Cited once
+                - button "Move source 5 up" [ref=f5e381] [cursor=pointer]: ↑
+                - button "Move source 5 down" [ref=f5e382] [cursor=pointer]: ↓
+              - generic [ref=f5e383]:
+                - generic [ref=f5e384]: Title
+                - textbox "Title" [ref=f5e385]: Arial
+              - generic [ref=f5e386]:
+                - generic [ref=f5e387]: Link
+                - textbox "Link" [ref=f5e388]:
+                  - /placeholder: https://
+                  - text: https://fonts.adobe.com/fonts/arial
+              - generic [ref=f5e389]:
+                - generic [ref=f5e390]: Publisher
+                - textbox "Publisher" [ref=f5e391]: Adobe Fonts · fonts.adobe.com
+              - generic [ref=f5e392]:
+                - generic [ref=f5e393]: Note
+                - textbox "Note" [ref=f5e394]: "Supports: designed in 1982 by Robin Nicholas of Monotype, developed with Patricia Saunders, and licensed as a core Windows 3.1 font in 1992."
+            - listitem [ref=f5e395]:
+              - generic [ref=f5e396]:
+                - generic [ref=f5e397]: "6"
+                - generic [ref=f5e398]: Cited 2 times
+                - button "Move source 6 up" [ref=f5e399] [cursor=pointer]: ↑
+                - button "Move source 6 down" [ref=f5e400] [cursor=pointer]: ↓
+              - generic [ref=f5e401]:
+                - generic [ref=f5e402]: Title
+                - textbox "Title" [ref=f5e403]: Arial
+              - generic [ref=f5e404]:
+                - generic [ref=f5e405]: Link
+                - textbox "Link" [ref=f5e406]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Arial
+              - generic [ref=f5e407]:
+                - generic [ref=f5e408]: Publisher
+                - textbox "Publisher" [ref=f5e409]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e410]:
+                - generic [ref=f5e411]: Note
+                - textbox "Note" [ref=f5e412]: "Supports: metrically compatible with Helvetica, and Nicholas’s 2005 remark that Arial was designed as “almost a bland sans serif”."
+            - listitem [ref=f5e413]:
+              - generic [ref=f5e414]:
+                - generic [ref=f5e415]: "7"
+                - generic [ref=f5e416]: Cited 4 times
+                - button "Move source 7 up" [ref=f5e417] [cursor=pointer]: ↑
+                - button "Move source 7 down" [ref=f5e418] [cursor=pointer]: ↓
+              - generic [ref=f5e419]:
+                - generic [ref=f5e420]: Title
+                - textbox "Title" [ref=f5e421]: Calibri
+              - generic [ref=f5e422]:
+                - generic [ref=f5e423]: Link
+                - textbox "Link" [ref=f5e424]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Calibri
+              - generic [ref=f5e425]:
+                - generic [ref=f5e426]: Publisher
+                - textbox "Publisher" [ref=f5e427]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e428]:
+                - generic [ref=f5e429]: Note
+                - textbox "Note" [ref=f5e430]: "Supports: designed by Lucas de Groot in 2002 to 2004, released in 2007 with Windows Vista, default in Office 2007, replaced by Aptos in January 2024 after 17 years, and the State Department’s January 2023 switch to Calibri."
+            - listitem [ref=f5e431]:
+              - generic [ref=f5e432]:
+                - generic [ref=f5e433]: "8"
+                - generic [ref=f5e434]: Cited once
+                - button "Move source 8 up" [ref=f5e435] [cursor=pointer]: ↑
+                - button "Move source 8 down" [ref=f5e436] [cursor=pointer]: ↓
+              - generic [ref=f5e437]:
+                - generic [ref=f5e438]: Title
+                - textbox "Title" [ref=f5e439]: Microsoft’s new font Aptos replaces Calibri for Outlook and Word
+              - generic [ref=f5e440]:
+                - generic [ref=f5e441]: Link
+                - textbox "Link" [ref=f5e442]:
+                  - /placeholder: https://
+                  - text: https://www.fastcompany.com/90923407/microsoft-aptos-is-the-new-font-for-outlook-and-word-heres-what-you-need-to-know
+              - generic [ref=f5e443]:
+                - generic [ref=f5e444]: Publisher
+                - textbox "Publisher" [ref=f5e445]: Fast Company · fastcompany.com
+              - generic [ref=f5e446]:
+                - generic [ref=f5e447]: Note
+                - textbox "Note" [ref=f5e448]: "Supports: Aptos designed by Steve Matteson, announced 13 July 2023, formerly called Bierstadt."
+            - listitem [ref=f5e449]:
+              - generic [ref=f5e450]:
+                - generic [ref=f5e451]: "9"
+                - generic [ref=f5e452]: Cited once
+                - button "Move source 9 up" [ref=f5e453] [cursor=pointer]: ↑
+                - button "Move source 9 down" [ref=f5e454] [cursor=pointer]: ↓
+              - generic [ref=f5e455]:
+                - generic [ref=f5e456]: Title
+                - textbox "Title" [ref=f5e457]: The State Department is ditching Times New Roman for Calibri
+              - generic [ref=f5e458]:
+                - generic [ref=f5e459]: Link
+                - textbox "Link" [ref=f5e460]:
+                  - /placeholder: https://
+                  - text: https://www.fastcompany.com/90836830/the-state-department-ditching-times-new-roman-for-calibri
+              - generic [ref=f5e461]:
+                - generic [ref=f5e462]: Publisher
+                - textbox "Publisher" [ref=f5e463]: Fast Company · fastcompany.com
+              - generic [ref=f5e464]:
+                - generic [ref=f5e465]: Note
+                - textbox "Note" [ref=f5e466]: "Supports: the planned switch to Calibri and the accessibility grounds given for it."
+            - listitem [ref=f5e467]:
+              - generic [ref=f5e468]:
+                - generic [ref=f5e469]: "10"
+                - generic [ref=f5e470]: Cited once
+                - button "Move source 10 up" [ref=f5e471] [cursor=pointer]: ↑
+                - button "Move source 10 down" [ref=f5e472] [cursor=pointer]: ↓
+              - generic [ref=f5e473]:
+                - generic [ref=f5e474]: Title
+                - textbox "Title" [ref=f5e475]: A brief history of Calibri, the ‘woke’ font the Trump administration is replacing
+              - generic [ref=f5e476]:
+                - generic [ref=f5e477]: Link
+                - textbox "Link" [ref=f5e478]:
+                  - /placeholder: https://
+                  - text: https://www.fastcompany.com/91458062/brief-history-of-calibri-the-woke-font-trump-is-replacing
+              - generic [ref=f5e479]:
+                - generic [ref=f5e480]: Publisher
+                - textbox "Publisher" [ref=f5e481]: Fast Company · fastcompany.com
+              - generic [ref=f5e482]:
+                - generic [ref=f5e483]: Note
+                - textbox "Note" [ref=f5e484]: "Supports: the announced return to Times New Roman."
+            - listitem [ref=f5e485]:
+              - generic [ref=f5e486]:
+                - generic [ref=f5e487]: "11"
+                - generic [ref=f5e488]: Cited 2 times
+                - button "Move source 11 up" [ref=f5e489] [cursor=pointer]: ↑
+                - button "Move source 11 down" [ref=f5e490] [cursor=pointer]: ↓
+              - generic [ref=f5e491]:
+                - generic [ref=f5e492]: Title
+                - textbox "Title" [ref=f5e493]: Georgia (typeface)
+              - generic [ref=f5e494]:
+                - generic [ref=f5e495]: Link
+                - textbox "Link" [ref=f5e496]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Georgia_(typeface)
+              - generic [ref=f5e497]:
+                - generic [ref=f5e498]: Publisher
+                - textbox "Publisher" [ref=f5e499]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e500]:
+                - generic [ref=f5e501]: Note
+                - textbox "Note" [ref=f5e502]: "Supports: designed by Matthew Carter in 1993 for Microsoft, released 1 November 1996, built for low-resolution screens, and named after the “Alien heads found in Georgia” headline."
+            - listitem [ref=f5e503]:
+              - generic [ref=f5e504]:
+                - generic [ref=f5e505]: "12"
+                - generic [ref=f5e506]: Cited once
+                - button "Move source 12 up" [ref=f5e507] [cursor=pointer]: ↑
+                - button "Move source 12 down" [ref=f5e508] [cursor=pointer]: ↓
+              - generic [ref=f5e509]:
+                - generic [ref=f5e510]: Title
+                - textbox "Title" [ref=f5e511]: Courier New
+              - generic [ref=f5e512]:
+                - generic [ref=f5e513]: Link
+                - textbox "Link" [ref=f5e514]:
+                  - /placeholder: https://
+                  - text: https://fonts.adobe.com/fonts/courier-new
+              - generic [ref=f5e515]:
+                - generic [ref=f5e516]: Publisher
+                - textbox "Publisher" [ref=f5e517]: Adobe Fonts · fonts.adobe.com
+              - generic [ref=f5e518]:
+                - generic [ref=f5e519]: Note
+                - textbox "Note" [ref=f5e520]: "Supports: Courier designed by Howard “Bud” Kettler in 1955 or 1956 for IBM, revised for the Selectric, and adapted as a core Windows typeface."
+            - listitem [ref=f5e521]:
+              - generic [ref=f5e522]:
+                - generic [ref=f5e523]: "13"
+                - generic [ref=f5e524]: Cited 4 times
+                - button "Move source 13 up" [ref=f5e525] [cursor=pointer]: ↑
+                - button "Move source 13 down" [ref=f5e526] [cursor=pointer]: ↓
+              - generic [ref=f5e527]:
+                - generic [ref=f5e528]: Title
+                - textbox "Title" [ref=f5e529]: Courier (typeface)
+              - generic [ref=f5e530]:
+                - generic [ref=f5e531]: Link
+                - textbox "Link" [ref=f5e532]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Courier_(typeface)
+              - generic [ref=f5e533]:
+                - generic [ref=f5e534]: Publisher
+                - textbox "Publisher" [ref=f5e535]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e536]:
+                - generic [ref=f5e537]: Note
+                - textbox "Note" [ref=f5e538]: "Supports: 12-point Courier New as the State Department standard until January 2004, and 12-point Courier as the screenplay standard; Courier New produced by Monotype, introduced with Windows 3.1, and digitised from the Selectric golf ball so it prints thin; and Courier Prime matching Courier Final Draft’s metrics under the SIL Open Font License."
+            - listitem [ref=f5e539]:
+              - generic [ref=f5e540]:
+                - generic [ref=f5e541]: "14"
+                - generic [ref=f5e542]: Cited 3 times
+                - button "Move source 14 up" [ref=f5e543] [cursor=pointer]: ↑
+                - button "Move source 14 down" [ref=f5e544] [cursor=pointer]: ↓
+              - generic [ref=f5e545]:
+                - generic [ref=f5e546]: Title
+                - textbox "Title" [ref=f5e547]: “People who don’t like Comic Sans don’t know anything about design”
+              - generic [ref=f5e548]:
+                - generic [ref=f5e549]: Link
+                - textbox "Link" [ref=f5e550]:
+                  - /placeholder: https://
+                  - text: https://www.dezeen.com/2014/11/27/vincent-connare-typography-interview-comic-sans-ms/
+              - generic [ref=f5e551]:
+                - generic [ref=f5e552]: Publisher
+                - textbox "Publisher" [ref=f5e553]: Dezeen · dezeen.com
+              - generic [ref=f5e554]:
+                - generic [ref=f5e555]: Note
+                - textbox "Note" [ref=f5e556]: "Supports: Connare designing Comic Sans in 1994 for Microsoft Bob, its comic-book lettering, its inclusion in Windows in 1995, and the Ban Comic Sans campaign founded by Holly and David Combs."
+            - listitem [ref=f5e557]:
+              - generic [ref=f5e558]:
+                - generic [ref=f5e559]: "15"
+                - generic [ref=f5e560]: Cited 3 times
+                - button "Move source 15 up" [ref=f5e561] [cursor=pointer]: ↑
+                - button "Move source 15 down" [ref=f5e562] [cursor=pointer]: ↓
+              - generic [ref=f5e563]:
+                - generic [ref=f5e564]: Title
+                - textbox "Title" [ref=f5e565]: Papyrus (typeface)
+              - generic [ref=f5e566]:
+                - generic [ref=f5e567]: Link
+                - textbox "Link" [ref=f5e568]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Papyrus_(typeface)
+              - generic [ref=f5e569]:
+                - generic [ref=f5e570]: Publisher
+                - textbox "Publisher" [ref=f5e571]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e572]:
+                - generic [ref=f5e573]: Note
+                - textbox "Note" [ref=f5e574]: "Supports: created by Chris Costello in 1982 at 23, hand-drawn over six months, released by Letraset in 1983, rights sold for $750, bundling by Microsoft and Apple, and the sequel’s switch to Toruk with Papyrus kept for the subtitles."
+            - listitem [ref=f5e575]:
+              - generic [ref=f5e576]:
+                - generic [ref=f5e577]: "16"
+                - generic [ref=f5e578]: Cited 3 times
+                - button "Move source 16 up" [ref=f5e579] [cursor=pointer]: ↑
+                - button "Move source 16 down" [ref=f5e580] [cursor=pointer]: ↓
+              - generic [ref=f5e581]:
+                - generic [ref=f5e582]: Title
+                - textbox "Title" [ref=f5e583]: The Intertwining History of the ‘Avatar’ Papyrus Font and the ‘SNL’ Sketch That Spoofed It
+              - generic [ref=f5e584]:
+                - generic [ref=f5e585]: Link
+                - textbox "Link" [ref=f5e586]:
+                  - /placeholder: https://
+                  - text: https://www.theringer.com/2022/12/14/movies/saturday-night-live-papyrus-sketch-avatar-james-cameron
+              - generic [ref=f5e587]:
+                - generic [ref=f5e588]: Publisher
+                - textbox "Publisher" [ref=f5e589]: The Ringer · theringer.com
+              - generic [ref=f5e590]:
+                - generic [ref=f5e591]: Note
+                - textbox "Note" [ref=f5e592]: "Supports: Papyrus on cheap advertisements, billboards and restaurant menus once Microsoft and Apple had it, Papyrus as the Avatar logo and subtitle face, the 2017 Saturday Night Live sketch with Ryan Gosling, more than 18 million YouTube views, and the sequel’s replacement face Toruk."
+            - listitem [ref=f5e593]:
+              - generic [ref=f5e594]:
+                - generic [ref=f5e595]: "17"
+                - generic [ref=f5e596]: Cited once
+                - button "Move source 17 up" [ref=f5e597] [cursor=pointer]: ↑
+                - button "Move source 17 down" [ref=f5e598] [cursor=pointer]: ↓
+              - generic [ref=f5e599]:
+                - generic [ref=f5e600]: Title
+                - textbox "Title" [ref=f5e601]: Roboto
+              - generic [ref=f5e602]:
+                - generic [ref=f5e603]: Link
+                - textbox "Link" [ref=f5e604]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Roboto
+              - generic [ref=f5e605]:
+                - generic [ref=f5e606]: Publisher
+                - textbox "Publisher" [ref=f5e607]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e608]:
+                - generic [ref=f5e609]: Note
+                - textbox "Note" [ref=f5e610]: "Supports: designed by Christian Robertson, released in 2011 as the Android system font, and one of the most popular typeface families on the internet."
+            - listitem [ref=f5e611]:
+              - generic [ref=f5e612]:
+                - generic [ref=f5e613]: "18"
+                - generic [ref=f5e614]: Cited 2 times
+                - button "Move source 18 up" [ref=f5e615] [cursor=pointer]: ↑
+                - button "Move source 18 down" [ref=f5e616] [cursor=pointer]: ↓
+              - generic [ref=f5e617]:
+                - generic [ref=f5e618]: Title
+                - textbox "Title" [ref=f5e619]: Montserrat (typeface)
+              - generic [ref=f5e620]:
+                - generic [ref=f5e621]: Link
+                - textbox "Link" [ref=f5e622]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Montserrat_(typeface)
+              - generic [ref=f5e623]:
+                - generic [ref=f5e624]: Publisher
+                - textbox "Publisher" [ref=f5e625]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e626]:
+                - generic [ref=f5e627]: Note
+                - textbox "Note" [ref=f5e628]: "Supports: designed by Julieta Ulanovsky, begun in 2010, released through Google Fonts in 2011, inspired by the signs of the Montserrat neighbourhood of Buenos Aires, and nine weights."
+            - listitem [ref=f5e629]:
+              - generic [ref=f5e630]:
+                - generic [ref=f5e631]: "19"
+                - generic [ref=f5e632]: Cited once
+                - button "Move source 19 up" [ref=f5e633] [cursor=pointer]: ↑
+                - button "Move source 19 down" [ref=f5e634] [cursor=pointer]: ↓
+              - generic [ref=f5e635]:
+                - generic [ref=f5e636]: Title
+                - textbox "Title" [ref=f5e637]: Garamond
+              - generic [ref=f5e638]:
+                - generic [ref=f5e639]: Link
+                - textbox "Link" [ref=f5e640]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/Garamond
+              - generic [ref=f5e641]:
+                - generic [ref=f5e642]: Publisher
+                - textbox "Publisher" [ref=f5e643]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e644]:
+                - generic [ref=f5e645]: Note
+                - textbox "Note" [ref=f5e646]: "Supports: a group of typefaces named for Claude Garamond, with types dating to about 1549."
+            - listitem [ref=f5e647]:
+              - generic [ref=f5e648]:
+                - generic [ref=f5e649]: "20"
+                - generic [ref=f5e650]: Cited once
+                - button "Move source 20 up" [ref=f5e651] [cursor=pointer]: ↑
+                - button "Move source 20 down" [ref=f5e652] [cursor=pointer]: ↓
+              - generic [ref=f5e653]:
+                - generic [ref=f5e654]: Title
+                - textbox "Title" [ref=f5e655]: EB Garamond
+              - generic [ref=f5e656]:
+                - generic [ref=f5e657]: Link
+                - textbox "Link" [ref=f5e658]:
+                  - /placeholder: https://
+                  - text: https://en.wikipedia.org/wiki/EB_Garamond
+              - generic [ref=f5e659]:
+                - generic [ref=f5e660]: Publisher
+                - textbox "Publisher" [ref=f5e661]: Wikipedia · en.wikipedia.org
+              - generic [ref=f5e662]:
+                - generic [ref=f5e663]: Note
+                - textbox "Note" [ref=f5e664]: "Supports: Georg Mayr-Duffner’s open-source revival released in 2011, based on the Berner specimen printed in 1592, under the Open Font License."
+            - listitem [ref=f5e665]:
+              - generic [ref=f5e666]:
+                - generic [ref=f5e667]: "21"
+                - generic [ref=f5e668]: Cited once
+                - button "Move source 21 up" [ref=f5e669] [cursor=pointer]: ↑
+                - button "Move source 21 down" [ref=f5e670] [cursor=pointer]: ↓
+              - generic [ref=f5e671]:
+                - generic [ref=f5e672]: Title
+                - textbox "Title" [ref=f5e673]: Text Guidelines - Reflowable
+              - generic [ref=f5e674]:
+                - generic [ref=f5e675]: Link
+                - textbox "Link" [ref=f5e676]:
+                  - /placeholder: https://
+                  - text: https://kdp.amazon.com/en_US/help/topic/GH4DRT75GWWAGBTU
+              - generic [ref=f5e677]:
+                - generic [ref=f5e678]: Publisher
+                - textbox "Publisher" [ref=f5e679]: Amazon Kindle Direct Publishing · kdp.amazon.com
+              - generic [ref=f5e680]:
+                - generic [ref=f5e681]: Note
+                - textbox "Note" [ref=f5e682]: "Supports: embedded OpenType and TrueType fonts allowed, device fonts recommended unless embedding is necessary to convey intent, licence on the publisher, font files intentionally removed where font coding causes an override conflict, and the reader’s option to turn publisher fonts on or off."
+            - listitem [ref=f5e683]:
+              - generic [ref=f5e684]:
+                - generic [ref=f5e685]: "22"
+                - generic [ref=f5e686]: Cited once
+                - button "Move source 22 up" [ref=f5e687] [cursor=pointer]: ↑
+                - button "Move source 22 down" [ref=f5e688] [cursor=pointer]: ↓
+              - generic [ref=f5e689]:
+                - generic [ref=f5e690]: Title
+                - textbox "Title" [ref=f5e691]: 16 Fonts Similar to Georgia
+              - generic [ref=f5e692]:
+                - generic [ref=f5e693]: Link
+                - textbox "Link" [ref=f5e694]:
+                  - /placeholder: https://
+                  - text: https://design.tutsplus.com/articles/16-fonts-similar-to-georgia--cms-36868
+              - generic [ref=f5e695]:
+                - generic [ref=f5e696]: Publisher
+                - textbox "Publisher" [ref=f5e697]: Envato Tuts+ · design.tutsplus.com
+              - generic [ref=f5e698]:
+                - generic [ref=f5e699]: Note
+                - textbox "Note" [ref=f5e700]: "Supports: Georgia bigger than Times at the same point size, with a much larger x-height, and generous in width."
+            - listitem [ref=f5e701]:
+              - generic [ref=f5e702]:
+                - generic [ref=f5e703]: "23"
+                - generic [ref=f5e704]: Cited once
+                - button "Move source 23 up" [ref=f5e705] [cursor=pointer]: ↑
+                - button "Move source 23 down" [ref=f5e706] [cursor=pointer]: ↓
+              - generic [ref=f5e707]:
+                - generic [ref=f5e708]: Title
+                - textbox "Title" [ref=f5e709]: Ratio of pages to screen time
+              - generic [ref=f5e710]:
+                - generic [ref=f5e711]: Link
+                - textbox "Link" [ref=f5e712]:
+                  - /placeholder: https://
+                  - text: https://johnaugust.com/2003/ratio-of-pages-to-screen-time
+              - generic [ref=f5e713]:
+                - generic [ref=f5e714]: Publisher
+                - textbox "Publisher" [ref=f5e715]: John August · johnaugust.com
+              - generic [ref=f5e716]:
+                - generic [ref=f5e717]: Note
+                - textbox "Note" [ref=f5e718]: "Supports: the rule that a page in the script should equal a minute of screen time, standardised around 12-point Courier, and a 120-page screenplay working out to 120 minutes, or two hours."
+            - listitem [ref=f5e719]:
+              - generic [ref=f5e720]:
+                - generic [ref=f5e721]: "24"
+                - generic [ref=f5e722]: Cited once
+                - button "Move source 24 up" [ref=f5e723] [cursor=pointer]: ↑
+                - button "Move source 24 down" [disabled] [ref=f5e724]: ↓
+              - generic [ref=f5e725]:
+                - generic [ref=f5e726]: Title
+                - textbox "Title" [ref=f5e727]: "Publication 1167 (Rev. 10-2026): General Rules and Specifications for Substitute Forms and Schedules"
+              - generic [ref=f5e728]:
+                - generic [ref=f5e729]: Link
+                - textbox "Link" [ref=f5e730]:
+                  - /placeholder: https://
+                  - text: https://www.irs.gov/pub/irs-pdf/p1167.pdf
+              - generic [ref=f5e731]:
+                - generic [ref=f5e732]: Publisher
+                - textbox "Publisher" [ref=f5e733]: Internal Revenue Service · irs.gov
+              - generic [ref=f5e734]:
+                - generic [ref=f5e735]: Note
+                - textbox "Note" [ref=f5e736]: "Supports: Revenue Procedure 2026-31, which supersedes Revenue Procedure 2025-27: “Many federal tax forms are printed using Helvetica as the basic type font.”"
+          - button "Add a source" [ref=f5e737] [cursor=pointer]
+      - group [ref=f5e738]:
+        - generic [ref=f5e739] [cursor=pointer]:
+          - text: ▾
+          - heading "Checks" [level=2] [ref=f5e740]
+        - generic [ref=f5e741]:
+          - paragraph [ref=f5e742]: All 15 rules kept.
+          - list [ref=f5e743]:
+            - listitem [ref=f5e744]:
+              - generic "kept" [ref=f5e745]: ✓
+              - generic [ref=f5e746]: a
+              - generic [ref=f5e747]: One pull quote.
+            - listitem [ref=f5e748]:
+              - generic "kept" [ref=f5e749]: ✓
+              - generic [ref=f5e750]: b
+              - generic [ref=f5e751]: 24 sources.
+            - listitem [ref=f5e752]:
+              - generic "kept" [ref=f5e753]: ✓
+              - generic [ref=f5e754]: c
+              - generic [ref=f5e755]: "The closing card, “Before you publish: a short checklist”, holds a list."
+            - listitem [ref=f5e756]:
+              - generic "kept" [ref=f5e757]: ✓
+              - generic [ref=f5e758]: d
+              - generic [ref=f5e759]: No picture in the closing section.
+            - listitem [ref=f5e760]:
+              - generic "kept" [ref=f5e761]: ✓
+              - generic [ref=f5e762]: e
+              - generic [ref=f5e763]: Every block stands on its own lines, as the tests read them.
+            - listitem [ref=f5e764]:
+              - generic "kept" [ref=f5e765]: ✓
+              - generic [ref=f5e766]: f
+              - generic [ref=f5e767]: The Sources section is whole, and every mark points at one of its 24 sources.
+            - listitem [ref=f5e768]:
+              - generic "kept" [ref=f5e769]: ✓
+              - generic [ref=f5e770]: g
+              - generic [ref=f5e771]: Each source is a title, then its publisher line, then its note.
+            - listitem [ref=f5e772]:
+              - generic "kept" [ref=f5e773]: ✓
+              - generic [ref=f5e774]: h
+              - generic [ref=f5e775]: Only the tags, classes and links the blog serves.
+            - listitem [ref=f5e776]:
+              - generic "kept" [ref=f5e777]: ✓
+              - generic [ref=f5e778]: i
+              - generic [ref=f5e779]: 5 pictures in the article, each with its file and its 640 copy; the lead picture's files are here.
+            - listitem [ref=f5e780]:
+              - generic "kept" [ref=f5e781]: ✓
+              - generic [ref=f5e782]: j
+              - generic [ref=f5e783]: The lead picture is 1600 × 900.
+            - listitem [ref=f5e784]:
+              - generic "kept" [ref=f5e785]: ✓
+              - generic [ref=f5e786]: k
+              - generic [ref=f5e787]: Every picture has its alt text; publishing adds the article to the test's captions table.
+            - listitem [ref=f5e788]:
+              - generic "kept" [ref=f5e789]: ✓
+              - generic [ref=f5e790]: l
+              - generic [ref=f5e791]: Each picture stands where its page placed it, or after a paragraph or a list of its section.
+            - listitem [ref=f5e792]:
+              - generic "kept" [ref=f5e793]: ✓
+              - generic [ref=f5e794]: m
+              - generic [ref=f5e795]: Every link to the blog leads to a post.
+            - listitem [ref=f5e796]:
+              - generic "kept" [ref=f5e797]: ✓
+              - generic [ref=f5e798]: "n"
+              - generic [ref=f5e799]: The front matter is whole, in the importer's order.
+            - listitem [ref=f5e800]:
+              - generic "kept" [ref=f5e801]: ✓
+              - generic [ref=f5e802]: o
+              - generic [ref=f5e803]: No other article on 6 December 2026.
+          - paragraph [ref=f5e804]: The checks run on every save.

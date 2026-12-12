@@ -1,0 +1,92 @@
+[
+  {
+    "label": "fresh, remote same para, cmd focus",
+    "letter": "B",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote same para, cmd focus",
+    "letter": "C",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote same para, cmd focus",
+    "letter": "D",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote other para, cmd",
+    "letter": "E",
+    "own": 9,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote other para, cmd",
+    "letter": "F",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote other para, cmd",
+    "letter": "G",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, no remote, cmd",
+    "letter": "H",
+    "own": 9,
+    "conv": true
+  },
+  {
+    "label": "fresh, no remote, cmd",
+    "letter": "I",
+    "own": 9,
+    "conv": true
+  },
+  {
+    "label": "fresh, no remote, cmd",
+    "letter": "J",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote same para, click",
+    "letter": "K",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote same para, click",
+    "letter": "L",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "fresh, remote same para, click",
+    "letter": "M",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "warm, remote same para, cmd",
+    "letter": "N",
+    "own": 9,
+    "conv": true
+  },
+  {
+    "label": "warm, remote same para, cmd",
+    "letter": "O",
+    "own": 10,
+    "conv": true
+  },
+  {
+    "label": "warm, remote same para, cmd",
+    "letter": "P",
+    "own": 10,
+    "conv": true
+  }
+]

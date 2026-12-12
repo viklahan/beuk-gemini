@@ -1,0 +1,410 @@
+- generic [ref=f20e3]:
+  - link "Skip to main content":
+    - /url: "#main"
+  - link "Skip to article":
+    - /url: "#article"
+  - banner [ref=f20e6]:
+    - generic [ref=f20e7]:
+      - link "ScienceDirect home page" [ref=f20e8] [cursor=pointer]:
+        - /url: /
+        - img "Elsevier logo" [ref=f20e9]
+      - generic [ref=f20e18]:
+        - navigation "links" [ref=f20e19]:
+          - list [ref=f20e20]:
+            - listitem [ref=f20e21]:
+              - link "Journals & Books" [ref=f20e22] [cursor=pointer]:
+                - /url: /browse/journals-and-books
+        - navigation "utilities" [ref=f20e24]:
+          - list [ref=f20e25]:
+            - listitem [ref=f20e26]:
+              - button "Help" [ref=f20e30] [cursor=pointer]
+            - listitem [ref=f20e34]:
+              - button "Search" [ref=f20e36] [cursor=pointer]
+      - link "My account" [ref=f20e41] [cursor=pointer]:
+        - /url: /user/login?targetURL=%2Fscience%2Farticle%2Fpii%2FS1071581901904586&from=globalheader
+      - link "Sign in" [ref=f20e45] [cursor=pointer]:
+        - /url: /user/institution/login?targetURL=%2Fscience%2Farticle%2Fpii%2FS1071581901904586
+  - main [ref=f20e50]:
+    - generic [ref=f20e51]:
+      - generic [ref=f20e53]:
+        - link "Homepage for International Journal of Human-Computer Studies" [ref=f20e55] [cursor=pointer]:
+          - /url: /journal/international-journal-of-human-computer-studies/vol/54/issue/4
+          - img "International Journal of Human-Computer Studies" [ref=f20e58]
+        - generic [ref=f20e59]:
+          - generic [ref=f20e60]:
+            - heading [level=2] [ref=f20e62]:
+              - link "International Journal of Human-Computer Studies" [ref=f20e63] [cursor=pointer]:
+                - /url: /journal/international-journal-of-human-computer-studies
+            - generic [ref=f20e65]:
+              - generic [ref=f20e66]:
+                - generic [ref=f20e67]: "Date:"
+                - text: April 2001
+              - generic [ref=f20e68]:
+                - generic [ref=f20e69]:
+                  - generic [ref=f20e70]: "Pages:"
+                  - text: 585-612
+                - generic [ref=f20e71]:
+                  - generic [ref=f20e72]: "Volume:"
+                  - link "Volume 54, Issue 4" [ref=f20e73] [cursor=pointer]:
+                    - /url: /journal/international-journal-of-human-computer-studies/vol/54/issue/4
+            - button "View accessibility information" [ref=f20e75] [cursor=pointer]
+          - generic [ref=f20e78]:
+            - heading "Published by" [level=3] [ref=f20e79]
+            - link [ref=f20e81] [cursor=pointer]:
+              - /url: /journal/international-journal-of-human-computer-studies
+              - img "Elsevier" [ref=f20e84]
+      - generic [ref=f20e86]:
+        - generic [ref=f20e87]:
+          - generic [ref=f20e88]:
+            - generic [ref=f20e89]: Research article
+            - link [ref=f20e92] [cursor=pointer]:
+              - /url: https://s100.copyright.com/AppDispatchServlet?publisherName=ELS&contentID=S1071581901904586&orderBeanReset=true
+              - generic [ref=f20e93]:
+                - text: Get rights and content
+                - img "Opens in new window" [ref=f20e94]
+          - heading "Regular Article The influence of reading speed and line length on the effectiveness of reading from screen" [level=1] [ref=f20e96]:
+            - generic [ref=f20e97]: Regular Article
+            - text: The influence of reading speed and line length on the effectiveness of reading from screen
+          - generic [ref=f20e98]:
+            - generic [ref=f20e100]:
+              - button "MARY C. DYSON" [ref=f20e101] [cursor=pointer]
+              - text: ","
+              - button "MARK HASELGROVE" [ref=f20e105] [cursor=pointer]
+            - button "Show more" [ref=f20e109] [cursor=pointer]
+        - generic [ref=f20e114]:
+          - generic [ref=f20e115]:
+            - button "Cite" [ref=f20e118] [cursor=pointer]
+            - button "Add to Mendeley" [ref=f20e122] [cursor=pointer]
+            - button "Share" [ref=f20e128] [cursor=pointer]
+            - link [ref=f20e135] [cursor=pointer]:
+              - /url: https://doi.org/10.1006/ijhc.2001.0458
+              - generic [ref=f20e136]:
+                - text: 10.1006/ijhc.2001.0458
+                - img "Opens in new window" [ref=f20e137]
+          - generic [ref=f20e139]:
+            - link "Access through your organization" [ref=f20e140] [cursor=pointer]:
+              - /url: /user/institution/login?targetUrl=%2Fscience%2Farticle%2Fpii%2FS1071581901904586
+              - img "Seamless access" [ref=f20e141]
+              - generic [ref=f20e145]:
+                - text: Access through
+                - strong [ref=f20e146]: your organization
+            - link "Purchase PDF" [ref=f20e147] [cursor=pointer]:
+              - /url: /getaccess/pii/S1071581901904586/purchase
+      - navigation "In-page navigation" [ref=f20e150]:
+        - list [ref=f20e151]:
+          - listitem [ref=f20e152]:
+            - link "Article preview" [ref=f20e153] [cursor=pointer]:
+              - /url: "#article"
+          - listitem [ref=f20e154]:
+            - link "Recommended articles" [ref=f20e155] [cursor=pointer]:
+              - /url: "#recommended-articles"
+          - listitem [ref=f20e156]:
+            - link "Cited by (162)" [ref=f20e157] [cursor=pointer]:
+              - /url: "#cited-by"
+      - navigation "Table of contents" [ref=f20e160]:
+        - generic [ref=f20e161]:
+          - heading "Article preview" [level=2] [ref=f20e162]
+          - list [ref=f20e164]:
+            - listitem [ref=f20e165]:
+              - link "Abstract" [ref=f20e166] [cursor=pointer]:
+                - /url: "#abstracts"
+            - listitem [ref=f20e168]:
+              - link "References (40)" [ref=f20e169] [cursor=pointer]:
+                - /url: "#references"
+      - generic [ref=f20e172]:
+        - generic [ref=f20e174]:
+          - heading "Abstract" [level=2] [ref=f20e175]
+          - generic [ref=f20e176]: With such a large volume of material accessible from the World Wide Web, there is an urgent need to increase our knowledge of factors influencing reading from screen. We investigate the effects of two reading speeds (normal and fast) and different line lengths on comprehension, reading rate and scrolling patterns. Scrolling patterns are defined as the way in which readers proceed through the text, pausing and scrolling. Comprehension and reading rate are also examined in relation to scrolling patterns to attempt to identify some characteristics of effective readers. We found a reduction in overall comprehension when reading fast, but the type of information recalled was not dependent on speed. A medium line length (55 characters per line) appears to support effective reading at normal and fast speeds. This produced the highest level of comprehension and was also read faster than short lines. Scrolling patterns associated with better comprehension (more time in pauses and more individual scrolling movements) contrast with scrolling patterns used by faster readers (less time in pauses between scrolling). Consequently, effective readers can only be defined in relation to the aims of the reading task, which may favour either speed or accuracy.
+        - generic [ref=f20e180]:
+          - heading "Keywords" [level=2] [ref=f20e181]
+          - generic [ref=f20e182]: comprehension
+          - text: ;
+          - generic [ref=f20e183]: legibility
+          - text: ;
+          - generic [ref=f20e184]: typography
+          - text: ;
+          - generic [ref=f20e185]: reading rate
+          - text: ;
+          - generic [ref=f20e186]: scrolling
+          - text: ;
+          - generic [ref=f20e187]: skimming.
+        - generic [ref=f20e188]:
+          - generic [ref=f20e189]:
+            - heading "Organizational access" [level=2] [ref=f20e190]
+            - text: Get full-text access by signing in with your organisation
+            - link "Access through your organization" [ref=f20e191] [cursor=pointer]:
+              - /url: /user/institution/login?targetUrl=%2Fscience%2Farticle%2Fpii%2FS1071581901904586
+              - img "Seamless access" [ref=f20e192]
+              - generic [ref=f20e196]:
+                - text: Access through
+                - strong [ref=f20e197]: your organization
+          - generic [ref=f20e198]:
+            - heading "Other access options" [level=3] [ref=f20e199]
+            - link "Purchase PDF" [ref=f20e200] [cursor=pointer]:
+              - /url: /getaccess/pii/S1071581901904586/purchase
+          - link [ref=f20e204] [cursor=pointer]:
+            - /url: https://service.elsevier.com/app/answers/list/c/10543/supporthub/sciencedirect/
+            - generic [ref=f20e205]:
+              - text: Need help with access?
+              - img "Opens in new window" [ref=f20e206]
+        - generic [ref=f20e208]:
+          - heading "References (41)" [level=2] [ref=f20e209]
+          - list [ref=f20e210]:
+            - listitem [ref=f20e211]:
+              - generic [ref=f20e212]:
+                - generic [ref=f20e213]: A.L. BROWN
+                - emphasis [ref=f20e214]: et al.
+              - heading [level=3] [ref=f20e215]:
+                - 'link "Rating the importance of structural units of prose passages: a problem of metacognitive development" [ref=f20e216] [cursor=pointer]':
+                  - /url: /science/article/pii/B9780121373504500068
+              - generic [ref=f20e218]:
+                - heading "Child Development" [level=3] [ref=f20e220]
+                - generic [ref=f20e221]: (1977)
+            - listitem [ref=f20e222]:
+              - generic [ref=f20e223]:
+                - generic [ref=f20e224]: M.C. DYSON
+                - emphasis [ref=f20e225]: et al.
+              - heading [level=3] [ref=f20e226]:
+                - 'link "The legibility of screen formats: are three columns better then one?" [ref=f20e227] [cursor=pointer]':
+                  - /url: /science/article/pii/S0097849397000484
+              - generic [ref=f20e229]:
+                - heading "Computers & Graphics" [level=3] [ref=f20e231]
+                - generic [ref=f20e232]: (1997)
+            - listitem [ref=f20e233]:
+              - generic [ref=f20e234]: R.E. JOHNSON
+              - heading [level=3] [ref=f20e236]:
+                - link "Recall of prose as a function of the structural importance of the linguistic units" [ref=f20e237] [cursor=pointer]:
+                  - /url: /science/article/pii/S0022537170800032
+              - generic [ref=f20e239]:
+                - heading "Journal of Verbal Learning and Verbal Behaviour" [level=3] [ref=f20e241]
+                - generic [ref=f20e242]: (1970)
+            - listitem [ref=f20e243]:
+              - generic [ref=f20e244]:
+                - generic [ref=f20e245]: A. PIOLAT
+                - emphasis [ref=f20e246]: et al.
+              - heading [level=3] [ref=f20e247]:
+                - link "Effects of screen presentation on text reading and revising" [ref=f20e248] [cursor=pointer]:
+                  - /url: /science/article/pii/S1071581997901452
+              - generic [ref=f20e250]:
+                - heading "International Journal of Human–Computer Studies" [level=3] [ref=f20e252]
+                - generic [ref=f20e253]: (1997)
+            - listitem [ref=f20e254]:
+              - generic [ref=f20e255]:
+                - generic [ref=f20e256]: J.J. WALCZYK
+                - emphasis [ref=f20e257]: et al.
+              - heading [level=3] [ref=f20e258]:
+                - link "Time limitations enhance reading comprehension" [ref=f20e259] [cursor=pointer]:
+                  - /url: /science/article/pii/S0361476X98909924
+              - generic [ref=f20e261]:
+                - heading "Contemporary Educational Psychology" [level=3] [ref=f20e263]
+                - generic [ref=f20e264]: (1999)
+            - listitem [ref=f20e265]:
+              - generic [ref=f20e266]: S.M. BELMORE
+              - heading "Reading computer-presented text" [level=3] [ref=f20e268]
+              - generic [ref=f20e269]:
+                - heading "Bulletin of the Psychonomic Society" [level=3] [ref=f20e271]
+                - generic [ref=f20e272]: (1985)
+            - listitem [ref=f20e273]:
+              - generic [ref=f20e274]: Z. BREZNITZ
+              - heading "Effects of accelerated reading rate on memory for text among dyslexic readers" [level=3] [ref=f20e276]
+              - generic [ref=f20e277]:
+                - heading "Journal of Educational Psychology" [level=3] [ref=f20e279]
+                - generic [ref=f20e280]: (1997)
+            - listitem [ref=f20e281]:
+              - generic [ref=f20e282]: R.P. CARVER
+              - generic [ref=f20e284]:
+                - 'heading "Reading Rate: a Review of Research and Theory" [level=3] [ref=f20e285]'
+                - generic [ref=f20e286]: (1990)
+            - listitem [ref=f20e287]:
+              - generic [ref=f20e288]:
+                - generic [ref=f20e289]: D. DE BRUIJN
+                - emphasis [ref=f20e290]: et al.
+              - heading "The influence of screen size and text layout on the study of text" [level=3] [ref=f20e291]
+              - generic [ref=f20e292]:
+                - heading "Behaviour & Information Technology" [level=3] [ref=f20e294]
+                - generic [ref=f20e295]: (1992)
+            - listitem [ref=f20e296]:
+              - generic [ref=f20e297]: A. DILLON
+              - 'heading "Reading from paper versus screens: a critical review of the empirical literature" [level=3] [ref=f20e299]'
+              - generic [ref=f20e300]:
+                - heading "Ergonomics" [level=3] [ref=f20e302]
+                - generic [ref=f20e303]: (1992)
+          - button "View more references" [ref=f20e304] [cursor=pointer]
+        - generic [ref=f20e309]:
+          - term [ref=f20e310]:
+            - link [ref=f20e311] [cursor=pointer]:
+              - /url: "#bF1"
+              - superscript [ref=f20e314]: f1
+          - definition [ref=f20e315]:
+            - generic [ref=f20e316]: M.C.Dyson@reading.ac.uk
+        - link "View full text" [disabled] [ref=f20e317]:
+          - /url: /science/article/pii/S1071581901904586
+      - generic [ref=f20e319]:
+        - generic [ref=f20e320]:
+          - heading "Recommended articles" [level=2] [ref=f20e321]
+          - heading "Based on reading popularity" [level=3] [ref=f20e322]
+          - list [ref=f20e323]:
+            - listitem [ref=f20e324]:
+              - generic [ref=f20e325]:
+                - generic [ref=f20e326]: Research article
+                - link "Cognitive map or medium materiality? Reading on paper and screen" [ref=f20e328] [cursor=pointer]:
+                  - /url: /science/article/pii/S0747563216307154
+                - generic [ref=f20e331]: Jinghui Hou, …, Kwan Min Lee
+                - generic [ref=f20e332]:
+                  - generic [ref=f20e333]: Computers in Human Behavior
+                  - text: • Volume 67 • 2017 • Pages 84-94
+            - listitem [ref=f20e334]:
+              - generic [ref=f20e335]:
+                - generic [ref=f20e336]: Research article
+                - link "The influence of access to eReaders, computers and mobile phones on children's book reading frequency" [ref=f20e338] [cursor=pointer]:
+                  - /url: /science/article/pii/S0360131517300489
+                - generic [ref=f20e341]: Margaret K. Merga, Saiyidi Mat Roni
+                - generic [ref=f20e342]:
+                  - generic [ref=f20e343]: Computers & Education
+                  - text: • Volume 109 • 2017 • Pages 187-196
+            - listitem [ref=f20e344]:
+              - generic [ref=f20e345]:
+                - generic [ref=f20e346]: Research article
+                - link "Long-lasting improvement following tDCS treatment combined with a training for reading in children and adolescents with dyslexia" [ref=f20e348] [cursor=pointer]:
+                  - /url: /science/article/pii/S002839321830109X
+                - generic [ref=f20e351]: Floriana Costanzo, …, Deny Menghini
+                - generic [ref=f20e352]:
+                  - generic [ref=f20e353]: Neuropsychologia
+                  - text: • Volume 130 • 2019 • Pages 38-43
+            - listitem [ref=f20e354]:
+              - generic [ref=f20e355]:
+                - generic [ref=f20e356]: Review article
+                - link "What are the known effects of yoga on the brain in relation to motor performances, body awareness and pain? A narrative review" [ref=f20e358] [cursor=pointer]:
+                  - /url: /science/article/pii/S0965229918308288
+                - generic [ref=f20e361]: Emmanuelle Rivest-Gadbois, Marie-Hélène Boudrias
+                - generic [ref=f20e362]:
+                  - generic [ref=f20e363]: Complementary Therapies in Medicine
+                  - text: • Volume 44 • 2019 • Pages 129-142
+            - listitem [ref=f20e364]:
+              - generic [ref=f20e365]:
+                - generic [ref=f20e366]: Review article
+                - 'link "Reading intervention and neuroplasticity: A systematic review and meta-analysis of brain changes associated with reading intervention" [ref=f20e368] [cursor=pointer]':
+                  - /url: /science/article/pii/S0149763421005042
+                - generic [ref=f20e371]: Meaghan V. Perdue, …, Nicole Landi
+                - generic [ref=f20e372]:
+                  - generic [ref=f20e373]: Neuroscience & Biobehavioral Reviews
+                  - text: • Volume 132 • 2022 • Pages 465-494
+            - listitem [ref=f20e374]:
+              - generic [ref=f20e375]:
+                - generic [ref=f20e376]: Research article
+                - link "Know what? How digital technologies undermine learning and remembering" [ref=f20e378] [cursor=pointer]:
+                  - /url: /science/article/pii/S0378216621000187
+                - generic [ref=f20e381]: Naomi S. Baron
+                - generic [ref=f20e382]:
+                  - generic [ref=f20e383]: Journal of Pragmatics
+                  - text: • Volume 175 • 2021 • Pages 27-37
+        - generic [ref=f20e384]:
+          - heading "Cited by (162)" [level=2] [ref=f20e385]
+          - list [ref=f20e386]:
+            - listitem [ref=f20e387]:
+              - generic [ref=f20e388]:
+                - generic [ref=f20e389]: Research article
+                - link "How many words do we read per minute? A review and meta-analysis of reading rate" [ref=f20e391] [cursor=pointer]:
+                  - /url: /science/article/pii/S0749596X19300786
+                - generic [ref=f20e394]: Brysbaert M.
+                - generic [ref=f20e395]:
+                  - generic [ref=f20e396]: Journal of Memory and Language
+                  - text: • Volume 109 • 2019 • Article 104047
+              - button "Show abstract" [ref=f20e397] [cursor=pointer]
+            - listitem [ref=f20e402]:
+              - generic [ref=f20e403]:
+                - generic [ref=f20e404]: Research article
+                - link "Speed reading on virtual reality and augmented reality" [ref=f20e406] [cursor=pointer]:
+                  - /url: /science/article/pii/S0360131518301593
+                - generic [ref=f20e409]: Rau P.-L.P., …, Li J.
+                - generic [ref=f20e410]:
+                  - generic [ref=f20e411]: Computers and Education
+                  - text: • Volume 125 • 2018
+              - button "Show abstract" [ref=f20e412] [cursor=pointer]
+            - listitem [ref=f20e417]:
+              - generic [ref=f20e418]:
+                - generic [ref=f20e419]: Research article
+                - link "Taking reading comprehension exams on screen or on paper? A metacognitive analysis of learning texts under time pressure" [ref=f20e421] [cursor=pointer]:
+                  - /url: /science/article/pii/S0747563212001276
+                - generic [ref=f20e424]: Ackerman R., Lauterman T.
+                - generic [ref=f20e425]:
+                  - generic [ref=f20e426]: Computers in Human Behavior
+                  - text: • Volume 28 • 2012
+              - button "Show abstract" [ref=f20e427] [cursor=pointer]
+            - listitem [ref=f20e432]:
+              - generic [ref=f20e433]:
+                - link "Make it big! The effect of font size and line spacing on online readabilityOpens in new window" [ref=f20e435] [cursor=pointer]:
+                  - /url: http://www.scopus.com/scopus/inward/record.url?partnerID=10&rel=3.0.0&view=basic&eid=2-s2.0-84997363738&md5=b760369aa8df9c3ba0603d8cc64ccb7
+                  - generic [ref=f20e436]:
+                    - generic [ref=f20e437]: Make it big! The effect of font size and line spacing on online readability
+                    - img "Opens in new window" [ref=f20e438]
+                - generic [ref=f20e440]: Rello L., …, Marcos M.-C.
+                - generic [ref=f20e441]:
+                  - generic [ref=f20e442]: Conference on Human Factors in Computing Systems - Proceedings
+                  - text: • 2016
+            - listitem [ref=f20e443]:
+              - generic [ref=f20e444]:
+                - 'link "Persuasive advertising: Evidence-based principlesOpens in new window" [ref=f20e446] [cursor=pointer]':
+                  - /url: http://www.scopus.com/scopus/inward/record.url?partnerID=10&rel=3.0.0&view=basic&eid=2-s2.0-85023601826&md5=e8f2f68a899c71d524147158a2fdd193
+                  - generic [ref=f20e447]:
+                    - generic [ref=f20e448]: "Persuasive advertising: Evidence-based principles"
+                    - img "Opens in new window" [ref=f20e449]
+                - generic [ref=f20e451]: Armstrong J.S.
+                - generic [ref=f20e452]:
+                  - generic [ref=f20e453]: "Persuasive Advertising: Evidence-based Principles"
+                  - text: • 2010
+            - listitem [ref=f20e454]:
+              - generic [ref=f20e455]:
+                - link "How physical text layout affects reading from screenOpens in new window" [ref=f20e457] [cursor=pointer]:
+                  - /url: http://www.scopus.com/scopus/inward/record.url?partnerID=10&rel=3.0.0&view=basic&eid=2-s2.0-8344285692&md5=2b399e26226cc9aa468bb5f39610a3
+                  - generic [ref=f20e458]:
+                    - generic [ref=f20e459]: How physical text layout affects reading from screen
+                    - img "Opens in new window" [ref=f20e460]
+                - generic [ref=f20e462]: Dyson M.C.
+                - generic [ref=f20e463]:
+                  - generic [ref=f20e464]: Behaviour and Information Technology
+                  - text: • Volume 23 • 2004
+          - link "View all citing articles on Scopus Opens in new window" [ref=f20e465] [cursor=pointer]:
+            - /url: http://www.scopus.com/scopus/inward/citedby.url?partnerID=10&rel=3.0.0&eid=2-s2.0-0035323961&md5=c1576c17282b914e6854b8a5bc8d8c
+            - generic [ref=f20e468]: View all citing articles on Scopus
+            - img "Opens in new window" [ref=f20e469]
+        - generic [ref=f20e471]: Copyright © 2001 Academic Press. All rights reserved.
+  - contentinfo [ref=f20e472]:
+    - link "Elsevier home page (opens in a new tab)" [ref=f20e474] [cursor=pointer]:
+      - /url: https://www.elsevier.com/
+      - img "Elsevier logo with wordmark" [ref=f20e475]
+    - generic [ref=f20e476]:
+      - list [ref=f20e478]:
+        - listitem [ref=f20e479]:
+          - link [ref=f20e480] [cursor=pointer]:
+            - /url: https://www.elsevier.com/solutions/sciencedirect
+            - generic [ref=f20e481]:
+              - text: About ScienceDirect
+              - img "Opens in new window" [ref=f20e482]
+        - listitem [ref=f20e484]:
+          - link "Remote access" [ref=f20e485] [cursor=pointer]:
+            - /url: /user/institution/login?targetURL=%2Fscience%2Farticle%2Fpii%2FS1071581901904586
+        - listitem [ref=f20e487]:
+          - link [ref=f20e488] [cursor=pointer]:
+            - /url: https://service.elsevier.com/app/contact/supporthub/sciencedirect/
+            - generic [ref=f20e489]:
+              - text: Contact and support
+              - img "Opens in new window" [ref=f20e490]
+        - listitem [ref=f20e492]:
+          - link [ref=f20e493] [cursor=pointer]:
+            - /url: https://www.elsevier.com/legal/elsevier-website-terms-and-conditions
+            - generic [ref=f20e494]:
+              - text: Terms and conditions
+              - img "Opens in new window" [ref=f20e495]
+        - listitem [ref=f20e497]:
+          - link [ref=f20e498] [cursor=pointer]:
+            - /url: https://www.elsevier.com/legal/privacy-policy
+            - generic [ref=f20e499]:
+              - text: Privacy policy
+              - img "Opens in new window" [ref=f20e500]
+        - listitem [ref=f20e502]:
+          - button "Cookie settings" [ref=f20e503] [cursor=pointer]
+      - paragraph [ref=f20e504]: "All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply."
+    - link "RELX home page (opens in a new tab)" [ref=f20e506] [cursor=pointer]:
+      - /url: https://www.relx.com/
+      - img "RELX group home page" [ref=f20e507]

@@ -1,0 +1,275 @@
+[
+  {
+    "group": "the eight",
+    "name": "type a word earlier in the same paragraph",
+    "ok": true,
+    "where": "⏎The quick bro#wn fox ju",
+    "shownToAlice": " quick bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 2,
+      "unmapped": 0,
+      "lastMs": 0.19999998807907104,
+      "maxMs": 0.30000001192092896,
+      "calls": 2,
+      "totalMs": 0.5,
+      "searched": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "Enter BEFORE bob (split the paragraph)",
+    "ok": true,
+    "where": "ve.⏎⏎The ⏎⏎bro#wn fox ju",
+    "shownToAlice": "The ⏎bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 1,
+      "kept": 1,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 1.199999988079071,
+      "calls": 2,
+      "totalMs": 1.199999988079071,
+      "searched": 33
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "Enter AFTER bob (split the paragraph)",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ⏎⏎",
+    "shownToAlice": ".⏎The bro|wn fox ",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 2,
+      "unmapped": 0,
+      "lastMs": 0.19999998807907104,
+      "maxMs": 0.19999998807907104,
+      "calls": 2,
+      "totalMs": 0.3999999761581421,
+      "searched": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "bold a word earlier in the paragraph",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 3,
+      "unmapped": 0,
+      "lastMs": 0.10000002384185791,
+      "maxMs": 0.3999999761581421,
+      "calls": 3,
+      "totalMs": 0.5,
+      "searched": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "bold the word bob is inside",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 3,
+      "unmapped": 0,
+      "lastMs": 0.09999996423721313,
+      "maxMs": 0.10000002384185791,
+      "calls": 3,
+      "totalMs": 0.2999999523162842,
+      "searched": 0
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "make the paragraph a heading",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 1,
+      "kept": 1,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.5999999642372131,
+      "calls": 2,
+      "totalMs": 0.5999999642372131,
+      "searched": 33
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "join with the paragraph above (Backspace at start)",
+    "ok": true,
+    "where": " above.The bro#wn fox ju",
+    "shownToAlice": "ve.The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 1,
+      "kept": 1,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.5,
+      "calls": 2,
+      "totalMs": 0.5,
+      "searched": 52
+    }
+  },
+  {
+    "group": "the eight",
+    "name": "delete the paragraph above",
+    "ok": true,
+    "where": "The bro#wn fox ju",
+    "shownToAlice": "The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 2,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.10000002384185791,
+      "calls": 2,
+      "totalMs": 0.10000002384185791,
+      "searched": 0
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "heading, then Alice undoes it",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 2,
+      "kept": 1,
+      "unmapped": 0,
+      "lastMs": 0.10000002384185791,
+      "maxMs": 0.800000011920929,
+      "calls": 3,
+      "totalMs": 1.0000000596046448,
+      "searched": 66
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "Enter before bob, then Backspace joins it back",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 2,
+      "kept": 1,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.5,
+      "calls": 3,
+      "totalMs": 0.5,
+      "searched": 66
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "server-side writer turns it into a heading",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 1,
+      "kept": 3,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.4999999403953552,
+      "calls": 4,
+      "totalMs": 0.5999999046325684,
+      "searched": 33
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "server-side writer re-sends the whole chapter (one word added above)",
+    "ok": true,
+    "where": "deed.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 0,
+      "kept": 2,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.5,
+      "calls": 2,
+      "totalMs": 0.5,
+      "searched": 60
+    }
+  },
+  {
+    "group": "beyond",
+    "name": "Bob offline while Alice makes it a heading, then back",
+    "ok": true,
+    "where": "bove.⏎⏎The bro#wn fox ju",
+    "shownToAlice": ".⏎The bro|wn fox j",
+    "aliceSeesRight": true,
+    "keeper": {
+      "fixes": 1,
+      "kept": 1,
+      "unmapped": 0,
+      "lastMs": 0,
+      "maxMs": 0.3999999165534973,
+      "calls": 2,
+      "totalMs": 0.3999999165534973,
+      "searched": 33
+    }
+  },
+  {
+    "growth": {
+      "sizes": {
+        "0": {
+          "alice": 159,
+          "bob": 159
+        },
+        "25": {
+          "alice": 3559,
+          "bob": 813
+        },
+        "50": {
+          "alice": 6959,
+          "bob": 1464
+        },
+        "75": {
+          "alice": 10359,
+          "bob": 2114
+        },
+        "100": {
+          "alice": 13759,
+          "bob": 2764
+        }
+      },
+      "records": 0,
+      "caretAfter100": true,
+      "text": "Opening line above.⏎⏎The bro#wn fox jumps over the dog.",
+      "keeper": {
+        "fixes": 200,
+        "kept": 1,
+        "unmapped": 0,
+        "lastMs": 0,
+        "maxMs": 0.5999999642372131,
+        "calls": 201,
+        "totalMs": 9.700000286102295,
+        "searched": 6600
+      }
+    }
+  }
+]

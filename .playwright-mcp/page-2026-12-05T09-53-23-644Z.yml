@@ -1,0 +1,298 @@
+- generic [active] [ref=f851e1]:
+  - generic [ref=f851e2]:
+    - generic [ref=f851e3]:
+      - banner [ref=f851e4]:
+        - generic [ref=f851e6]:
+          - paragraph
+          - paragraph
+          - generic [ref=f851e9]:
+            - link "Facebook" [ref=f851e10] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=f851e11]: 
+            - link "Twitter" [ref=f851e12] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=f851e13]: 
+            - link "LinkedIn" [ref=f851e14] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=f851e15]: 
+            - link "YouTube" [ref=f851e16] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=f851e17]: 
+            - link "RSS" [ref=f851e18] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=f851e19]: 
+        - generic [ref=f851e23]:
+          - heading "Publishing Perspectives" [level=1] [ref=f851e24]
+          - link [ref=f851e25] [cursor=pointer]:
+            - /url: https://publishingperspectives.com/
+            - img "Publishing Perspectives" [ref=f851e26]
+          - text: 
+          - navigation:
+            - list [ref=f851e27]:
+              - listitem [ref=f851e28]:
+                - link "Features" [ref=f851e29] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/features/
+              - listitem [ref=f851e31]:
+                - link "News" [ref=f851e32] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/news-blog/
+              - listitem [ref=f851e34]:
+                - link "Rights" [ref=f851e35] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/rights-and-licensing/
+              - listitem [ref=f851e37]:
+                - link "Magazines" [ref=f851e38] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/magazines/
+              - listitem [ref=f851e40]:
+                - link "About Us" [ref=f851e41] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/about/
+              - listitem [ref=f851e43]:
+                - link "Subscribe" [ref=f851e44] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/subscribe/
+              - listitem [ref=f851e46]:
+                - link "Publishing Perspectives Forum" [ref=f851e47] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/pp-forum-2/
+              - listitem [ref=f851e49]:
+                - link [ref=f851e50] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [aria-hidden] [ref=f851e52]: 
+          - text:   
+      - generic [ref=f851e54]:
+        - main [ref=f851e55]:
+          - article [ref=f851e56]:
+            - generic [ref=f851e57]:
+              - generic [ref=f851e58]:
+                - generic [ref=f851e59]:
+                  - link "" [ref=f851e60] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/in-italy-a-vibrant-38th-salone-internazionale-del-libro-torino-offers-something-for-everyone/
+                  - link "" [ref=f851e62] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/publisher-excellence-awards-celebrate-innovation-impact-and-forging-a-path-for-the-future/
+                - heading "Anthropic Settlement Appears to Cruise Through Its Final Fairness Hearing" [level=1] [ref=f851e64]
+                - paragraph [ref=f851e65]:
+                  - generic [ref=f851e66]:
+                    - text: In
+                    - link "Feature Articles" [ref=f851e67] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/category/features/
+                    - text: by
+                    - link "Andrew Albanese" [ref=f851e68] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/author/andrew-albanese/
+                    - text: /
+                  - time [ref=f851e70]: May 15, 2026
+              - generic [ref=f851e71]:
+                - paragraph [ref=f851e72]: Attorneys told the court that the settlement claims rate had grown to nearly 93%, while the opt-out and objection rates were “minuscule,” a strong sign that the deal meets the standard of being “fair, reasonable, and adequate.”
+                - paragraph [ref=f851e73]
+                - paragraph [ref=f851e74]: By Andrew Richard Albanese, Editor-in-Chief
+                - generic [ref=f851e75]: T
+                - text: he landmark
+                - link [ref=f851e76] [cursor=pointer]:
+                  - /url: https://www.wordsandmoney.com/anthropic-authors-unveil-1-5-billion-deal-to-settle-piracy-claims/
+                  - text: $1.5 billion settlement in
+                  - emphasis [ref=f851e77]: Bartz v. Anthropic
+                - text: took a big step closer to final approval yesterday with the long awaited fairness hearing held on May 14 before Judge Araceli Martínez-Olguín in the Northern District of California.
+                - paragraph
+                - paragraph [ref=f851e78]: While the judge did not rule from the bench, the hearing went fairly smoothly, with Martínez-Olguín barely questioning attorneys about the contours of the deal or the objections, instead focusing most of her questions and concerns on the attorneys’ fees and the settlement’s cost structure.
+                - paragraph [ref=f851e79]: In his opening remarks, lead attorney Justin Nelson from Susman Godfrey told the court that the claims rate, which was last reported at 91.3% at the end of April, has continued to rise, and now stands at 92.77% as “timely claims” continue to be processed, for a total of 447,576 claimed works. Nelson noted that the Judge who preliminarily approved the settlement, William Alsup, now retired, had concluded that the major question around the settlement was whether the class would embrace it. The high claims rate suggested the answer to that question is “a resounding yes,” Nelson told the court.
+                - paragraph [ref=f851e82]: Judge Araceli Martínez-Olguín.
+                - paragraph [ref=f851e83]: “The participation spans all types of copyright owners, from self-published authors to large publishers,” Nelson said. “This class is highly sophisticated and engaged. Each of them made a considered decision to participate, and for good reason. This is the largest copyright class action settlement in history. It also provides substantial injunctive relief in the form of destruction of the pirated data sets, and a certification that Anthropic did not use the materials from the pirated websites in commercially released models. And the release is a limited one, for past conduct only, not including output claims.”
+                - paragraph [ref=f851e84]: Nelson told the court that the settlement opt-out rate was “miniscule” and that that there were only 53 objections, roughly half of which (26) were from people requesting that their works be added to the settlement itself, which Nelson called another sign of the settlement’s strength.
+                - paragraph [ref=f851e85]: Calling the deal the “first major AI copyright settlement,” Nelson said the deal was a major win for copyright holders, and should be approved.
+                - paragraph [ref=f851e86]: “Currently, there’s widespread apprehension among all those who rely on copyrights to make a living, not just book authors and publishers,” Nelson told the court. “One of the reasons why a large percentage of the class is participating is because the settlement provides not just substantial monetary relief, but substantial injunctive relief as well, such as the destruction of these pirated databases and a certification that the pirated copies were not used in a commercial model, along with the limited past release. In short, the proposed settlement here is more than the fair, reasonable and adequate standard…and we request that the court grant final approval of this historic settlement.”
+                - heading [level=5] [ref=f851e87]:
+                  - strong [ref=f851e88]: The Objectors
+                - paragraph [ref=f851e89]: Notably, the roughly 75-minute hearing took place in a fairly sparse courtroom, with only a handful of people in the gallery, and the objectors mostly joining via Zoom. Furthermore, none of the objectors raised issues that would appear to threaten the settlement, with judge Martínez-Olguín asking no questions of any of the objectors.
+                - paragraph [ref=f851e90]: Among the objectors, attorney James Bartolomei, counsel appearing on behalf of some objectors, argued that settlement notice was insufficient for lacking key information. Bartolomei, however, did not suggest that the settlement should be rejected, instead asking the court to delay the process by 35 days to cure what he framed as “a fatal defect” with the notice.
+                - paragraph [ref=f851e91]: “I’m not here to ask this court to stop this settlement from ever being approved. My clients want what every class member deserves, which is sufficient information to make an informed, knowing, and intelligent choice as to whether $3,000 is worth releasing a claim for books pirated by Anthropic that are worth up to $150,000 per work,” Bartolomei told the court. “The fact of that matter is that the new claims rate of 92%, or whatever it is, probably consists, the lion’s share, of large publishing houses. What I’m concerned about, for every class member, is the independent author who maybe didn’t know about this, or maybe didn’t have the ability to understand or retain counsel.”
+                - paragraph [ref=f851e92]: Each of the seven remaining objectors who spoke via Zoom had just two minutes to plead their cases, with several of them offering objections that could be cured (or not) without disrupting the fate of the settlement.
+                - paragraph [ref=f851e93]: Among them, author and attorney Stacy Werner, who barely got a chance to state her objections before she was timed out, pointed out that a fix was needed for authors whose publishers breached their contractual agreements by failing to register their copyrights, leaving some works ineligible for the settlement.
+                - paragraph [ref=f851e94]: Two objectors raised the issue of group copyright registrations. Victoria Pinder told the court that she has four works on the class list under four separate copyrights. But she explained that one of her copyright registrations covered “more than 40 individual novels” that were downloaded by Anthropic from pirate sites, but were being counted by the settlement administrators as “one claimable work.” Pinder asked the court to modify the plan “so distinct works with group registration count as the separate works which they are.”
+                - paragraph [ref=f851e95]: Another objector, Matthew Chase, told the court that the settlement did not properly account for authors who publish under pseudonyms.
+                - paragraph [ref=f851e96]: "Two objectors raised broader questions about the settlement’s terms: Robert Jackson argued that approximately $3,000 per work was only about “2% of the $150,000 statutory ceiling available” and asked the court to weigh whether that figure was “fair, reasonable, and adequate,” which is the standard for approval."
+                - paragraph [ref=f851e97]: Another objector, Randy Hoopman, said a one-time payment was insufficient because Anthropic would continue to profit from the pirated works. “I don’t really understand how it can be just if Anthropic is continuing to profit from essentially stealing our work even after the settlement is complete,” Hoopman said. “A one-time payment doesn’t really seem like justice.”
+                - paragraph [ref=f851e98]: Author George Tombs objected to the exclusion of many works, including foreign works, that were denied participation in the settlement because they lacked a U.S. copyright registration.
+                - paragraph [ref=f851e99]: “I believe that this settlement, as proposed, is sending a cruise missile, or maybe I should say, a fleet of drones, into the very principle of copyright protected by the Berne Convention,” Tombs said. Tombs noted that he and his family have 56 works that he believes Anthropic pirated, but none were accepted into the class. “The idea that people have to register with a U.S. copyright is simply untrue,” he told the court.
+                - heading [level=5] [ref=f851e100]:
+                  - strong [ref=f851e101]: Next steps
+                - paragraph [ref=f851e102]: With the fairness hearing appearing to go smoothly, final approval could come soon, which would pave the way for payouts to begin shortly thereafter.
+                - paragraph [ref=f851e103]:
+                  - link "The closely watched settlement comes after" [ref=f851e104] [cursor=pointer]:
+                    - /url: https://www.wordsandmoney.com/anthropic-authors-strike-tentative-settlement-deal-in-ai-copyright-suit-will-it-be-approved/
+                  - text: judge William Alsup, in a mixed summary judgment decision last June, found that Anthropic’s unauthorized use of copyrighted books to train its Claude AI system was fair use. But the judge also found that the company’s decision to keep millions of unauthorized downloads for a permanent “central” research library was not, and ordered the company to stand trial on that claim, prompting the settlement.
+                - generic [ref=f851e105]:
+                  - heading "About the Author" [level=6] [ref=f851e106]
+                  - generic [ref=f851e107]:
+                    - heading "Andrew Albanese" [level=4] [ref=f851e108]
+                    - paragraph [ref=f851e109]: "Andrew Richard Albanese is the editor-in-chief of 'Publishing Perspectives' and founder and editor of 'Words & Money,' a media site that centers the role of libraries in the 21st Century publishing business. A veteran library and publishing industry reporter, he has previously worked for 'Publishers Weekly' and 'Library Journal,' where he was widely known for his in-depth coverage of the Google Books and Apple E-book price-fixing cases, developments in the digital library market, book bans and freedom to read issues, the open access movement, and copyright issues. He is a former associate editor at Oxford University Press, and the author of 'The Battle of $9.99: How Apple, Amazon, and the Big Six Publishers Changed the E-Book Business Overnight.'"
+              - paragraph [ref=f851e111]:
+                - text: "Tags:"
+                - link "AI" [ref=f851e112] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/ai/
+                - text: ","
+                - link "Anthropic" [ref=f851e113] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/anthropic/
+                - text: ","
+                - link "Copyright" [ref=f851e114] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/copyright/
+                - text: ","
+                - link "Fair Use" [ref=f851e115] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/fair-use/
+                - text: ","
+                - link "lawsuits" [ref=f851e116] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/lawsuits/
+        - complementary [ref=f851e117]:
+          - generic [ref=f851e123]:
+            - heading "SUBSCRIBE" [level=2] [ref=f851e124]
+            - paragraph [ref=f851e125]: Sign up to get our FREE email edition, Monday to Friday!
+            - link "SUBSCRIBE »" [ref=f851e126] [cursor=pointer]:
+              - /url: http://bit.ly/PP-Subscribe-215
+          - generic [ref=f851e130]:
+            - heading "Browse Popular Topics" [level=4] [ref=f851e131]
+            - generic [ref=f851e133]:
+              - link "Audiobooks" [ref=f851e134] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/audiobooks/
+              - link "Authors" [ref=f851e135] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/authors/
+              - link "Bestsellers" [ref=f851e136] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bestsellers
+              - link "Book Prizes" [ref=f851e137] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-prize/
+              - link "Book Sales" [ref=f851e138] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-sales/
+              - link "Bookselling" [ref=f851e139] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bookselling/
+              - link "Children’s Books" [ref=f851e140] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/childrens-books/
+              - link "Digital Publishing" [ref=f851e141] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/digital-publishing/
+              - link "Distribution" [ref=f851e142] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/distribution/
+              - link "Education" [ref=f851e143] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/education/
+              - link "Frankfurt Book Fair" [ref=f851e144] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/frankfurt-book-fair/
+              - link "Literature" [ref=f851e145] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/literature/
+              - link "London Book Fair" [ref=f851e146] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/london-book-fair/
+              - link "Marketing" [ref=f851e147] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-marketing/
+              - link "Reading" [ref=f851e148] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/reading/
+              - link "Rights" [ref=f851e149] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/rights/
+              - link "Statistics" [ref=f851e150] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/statistics/
+              - link "Translation" [ref=f851e151] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/translation/
+              - link "Writing" [ref=f851e152] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/writing/
+          - generic [ref=f851e153]:
+            - heading "Browse Countries / Regions" [level=4] [ref=f851e154]
+            - generic [ref=f851e156]:
+              - link "Africa" [ref=f851e157] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/africa/
+              - link "Asia" [ref=f851e158] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/asia/
+              - link "Australia" [ref=f851e159] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/australia/
+              - link "Brazil" [ref=f851e160] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/brazil/
+              - link "Canada" [ref=f851e161] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/canada/
+              - link "China" [ref=f851e162] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/china/
+              - link "Europe" [ref=f851e163] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/europe/
+              - link "France" [ref=f851e164] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/france/
+              - link "Germany" [ref=f851e165] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/germany/
+              - link "India" [ref=f851e166] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/india/
+              - link "Italy" [ref=f851e167] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/italy/
+              - link "Latin America" [ref=f851e168] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/latin-america/
+              - link "Mexico" [ref=f851e169] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/mexico/
+              - link "Middle East" [ref=f851e170] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/middle-east/
+              - link "Russia" [ref=f851e171] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/russia/
+              - link "Southeast Asia" [ref=f851e172] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/southeast-asia/
+              - link "Spain" [ref=f851e173] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/spain/
+              - link "Turkey" [ref=f851e174] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/turkey/
+              - link "USA" [ref=f851e175] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/usa/
+              - link "UK" [ref=f851e176] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/uk/
+      - contentinfo [ref=f851e177]
+      - contentinfo [ref=f851e178]:
+        - generic [ref=f851e179]:
+          - generic [ref=f851e180]:
+            - text: Publishing Perspectives, operated through MVB US, Inc. |
+            - link "newsletter@publishingperspectives.com" [ref=f851e181] [cursor=pointer]:
+              - /url: mailto:newsletter@publishingperspectives.com
+          - list [ref=f851e182]:
+            - listitem [ref=f851e183]:
+              - link "Subscribe" [ref=f851e184] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/subscribe/
+              - text: /
+            - listitem [ref=f851e185]:
+              - link "About Us" [ref=f851e186] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/about/
+              - text: /
+            - listitem [ref=f851e187]:
+              - link "Contact" [ref=f851e188] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/contact/
+              - text: /
+            - listitem [ref=f851e189]:
+              - link "Terms" [ref=f851e190] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/terms-of-service/
+              - text: /
+            - listitem [ref=f851e191]:
+              - link "Privacy Policy" [ref=f851e192] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/privacy-policy/
+              - text: /
+            - listitem [ref=f851e193]:
+              - link "Advertise" [ref=f851e194] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/advertise/
+          - generic [ref=f851e195]:
+            - link "Facebook" [ref=f851e196] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=f851e197]: 
+            - link "Twitter" [ref=f851e198] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=f851e199]: 
+            - link "LinkedIn" [ref=f851e200] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=f851e201]: 
+            - link "YouTube" [ref=f851e202] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=f851e203]: 
+            - link "RSS" [ref=f851e204] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=f851e205]: 
+    - generic "Back to Top" [ref=f851e206]: 
+    - generic "Back to Top" [ref=f851e208]:
+      - generic [aria-hidden] [ref=f851e209]: 
+  - text: /* ]]> */
+  - generic:
+    - generic:
+      - button "Toggle privacy and legal settings display" [ref=f851e213] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f851e215]: verified_user
+      - generic [ref=f851e217]:
+        - generic [ref=f851e220]:
+          - heading "gpp_maybe How your data is used" [level=1] [ref=f851e221]:
+            - generic [ref=f851e222]: gpp_maybe
+            - text: How your data is used
+          - generic [ref=f851e223]:
+            - paragraph [ref=f851e224]: Your privacy preferences are important. That's why, based on legitimate interest, we and our partners process and share only limited data such as your device type and content interactions for advertising, research and service development purposes.
+            - paragraph [ref=f851e225]:
+              - text: View
+              - button "partner list" [ref=f851e226] [cursor=pointer]
+              - text: and manage
+              - button "privacy settings" [ref=f851e227] [cursor=pointer]
+              - text: .
+        - button "Dismiss privacy and legal settings display" [ref=f851e229] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f851e230]: close

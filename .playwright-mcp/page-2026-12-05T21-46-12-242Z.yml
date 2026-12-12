@@ -1,0 +1,257 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=e3]:
+    - generic [ref=e5]:
+      - link "Rakuten Kobo Blog" [ref=e7] [cursor=pointer]:
+        - /url: https://www.kobo.com/kobo-writing-life/blog
+        - generic [ref=e8]: Rakuten Kobo
+        - generic [ref=e9]: Blog
+      - button "Explore" [ref=e11] [cursor=pointer]
+      - generic [ref=e13]:
+        - button "Search" [ref=e14] [cursor=pointer]
+        - button "En" [ref=e18] [cursor=pointer]
+  - main [ref=e19]:
+    - article [ref=e22]:
+      - generic [ref=e23]:
+        - 'heading "Self-Publishing Tech 101: Reflowable ePubs VS Fixed Layout ePubs" [level=1] [ref=e24]'
+        - paragraph [ref=e25]:
+          - text: By Kobo Writing Life • May 01, 2026
+          - link "Self Publishing Advice" [ref=e26] [cursor=pointer]:
+            - /url: /kobo-writing-life/blog/self-publishing-advice
+      - img "\"\"" [ref=e27]
+      - generic [ref=e29]:
+        - paragraph [ref=e30]: This article was originally published on February 16th 2017, and was updated on May 1st 2026 with more information regarding ePubs and how to prepare book manuscripts for publication via Kobo Writing Life.
+        - heading "What is an ePub?" [level=2] [ref=e31]
+        - paragraph [ref=e32]: "We at Kobo Writing Life have seen this question come up a lot: what’s the difference between an ePub and an ePub with a fixed layout? Here’s a short guide to help determine whether your book is one or the other."
+        - paragraph [ref=e33]:
+          - text: "An ePub, as you may already know, is just an eBook. There are is one file format for eBooks: EPUB."
+          - strong [ref=e34]: ePub is the global standard used by most eReader devices
+          - text: (Amazon, Barnes & Noble Nook, Apple Books, Google, and Kobo all use this format).
+        - paragraph [ref=e35]: It’s important to note that in most cases where we say “ePub”, we’re likely referring to a reflowable ePub.
+        - heading "What is a Reflowable ePub?" [level=2] [ref=e36]
+        - paragraph [ref=e37]: A reflowable ePub is the format most commonly used for eBooks.
+        - paragraph [ref=e38]: This is a file where the text flows between pages, adjustable for font size, and is thus not restricted to a specific page count. For example, increasing font size on your eReader means the book’s page count will increase as it takes up more pages, and the ePub will adjust page count to reflect this.
+        - paragraph [ref=e39]: Reflowable ePubs can therefore not have any header or footer elements other than those automatically inserted by the eReader. There is no such thing as a “page” in a reflowable book. You are simply seeing one chunk of the never-ending flow of text.
+        - paragraph [ref=e40]: "eBooks that are usually reflowable include: the average novel or non-fiction title, as well as books with minimal design elements and more text."
+        - heading "What is a Fixed-Layout ePub?" [level=2] [ref=e41]
+        - paragraph [ref=e42]: "A fixed-layout (FXL) ePub is a book where the text does not flow. Rather, it behaves like the text in a physical book: everything on the page remains fixed in place. Each element of the page is coded firmly into place with HTML and CSS."
+        - paragraph [ref=e43]: "As a result, the book is static, like a PDF file. Everything is set into a specific position: text, images, audio, etc. Nothing moves, and text cannot be resized, so these ePub files can have page numbering in the header or footer."
+        - paragraph [ref=e44]:
+          - text: "eBooks that are usually fixed-layout include:"
+          - strong [ref=e45]
+          - text: a children's picture book, a cookbook, a textbook with many sidebars and other graphical elements, heavily interactive books
+        - heading "What is an Image-Based Fixed-Layout ePub?" [level=2] [ref=e46]
+        - paragraph [ref=e47]: An image-based fixed-layout ePub is a subcategory of fixed-layout ePub specially reserved for those books that are almost all image/graphical elements and little to no body text.
+        - paragraph [ref=e48]: The key difference between this and non-image-based FXL eBooks is that the elements of each page here are not coded in HTML; rather, each page in the book is recreated as one image (hence “image-based”). The images are then displayed to the user like regular pages, and the user can usually tap and zoom into them.
+        - paragraph [ref=e49]:
+          - text: "Books that are usually image-based fixed-layout include:"
+          - strong [ref=e50]
+          - text: comic books, heavily illustrated children’s books (e.g. with stylized text that would be tricky to code properly into position)
+        - heading "Why is a reflowable ePub usually the standard?" [level=2] [ref=e51]
+        - paragraph [ref=e52]: A reflowable ePub file can respond to user commands, like bigger font sizing, larger margins on the sides, etc. It is reactive to user input, and will adjust its pages to suit. You can’t do this with a PDF. On many eInk readers, you can’t tap and zoom in on text, so a PDF with small font may be completely illegible.
+        - paragraph [ref=e53]: Likewise, Doc and Docx are formats read only on word-processing software. They cannot be read by eReading devices and apps.
+        - heading "What happens when you upload a book to Kobo Writing Life that's not in an ePub format already?" [level=2] [ref=e54]
+        - paragraph [ref=e55]: When you upload a book (in a Word doc format, as required) for publication on Kobo Writing Life through the publication tab on the KWL Dashboard, your file is automatically converted into an ePub. It will be converted to an ePub so that any eReading device can display it. However, the Word doc is not a good indicator of what the ePub file will look like. Margins and spacing can appear very different in the ePub file.
+        - paragraph [ref=e56]:
+          - text: There are key differences between the two that can cause errors in conversion. You can avoid these errors by following our
+          - link "Word Doc Conversion Guidelines" [ref=e57] [cursor=pointer]:
+            - /url: https://kobowritinglife.zendesk.com/hc/en-us/articles/360058975512
+          - text: .
+        - paragraph [ref=e58]: If you encounter any issues, please reach out to the Kobo Writing Life team. We will always assess the source file, and will recommend the right type of ePub if we believe there may be an issue that occurred during the ePub conversion process.
+        - paragraph [ref=e59]:
+          - link "Check out our helpful article on ePub best practices" [ref=e60] [cursor=pointer]:
+            - /url: https://kobowritinglife.zendesk.com/hc/en-us/articles/360059385611-EPUB-Best-Practices
+          - text: to learn more.
+      - generic [ref=e61]:
+        - paragraph [ref=e62]: Share this article
+        - generic [ref=e63]:
+          - link "Share on Facebook" [ref=e64] [cursor=pointer]:
+            - /url: https://www.facebook.com/sharer.php?u=https%3A%2F%2Fwww.kobo.com%2Fkobo-writing-life%2Fblog%2Ftech-101-reflowable-epubs-vs-fixed-layout-epubs
+          - link "Share via Email" [ref=e67] [cursor=pointer]:
+            - /url: mailto:?subject=Check this out!&body=I thought you might be interested in this link:https%3A%2F%2Fwww.kobo.com%2Fkobo-writing-life%2Fblog%2Ftech-101-reflowable-epubs-vs-fixed-layout-epubs
+        - paragraph [ref=e70]: Related articles
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - link [ref=e73] [cursor=pointer]:
+              - /url: /kobo-writing-life/blog/how-to-create-an-author-pen-name
+            - generic [ref=e77]:
+              - heading "How to create a new author pen name" [level=2] [ref=e78]
+              - paragraph [ref=e80]: Curious about creating a new author pen name but unsure where to start? Start right here!
+              - link "Read More" [ref=e81] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/how-to-create-an-author-pen-name
+          - generic [ref=e82]:
+            - link [ref=e83] [cursor=pointer]:
+              - /url: /kobo-writing-life/blog/3-ways-to-approach-best-seller-lists-as-an-indie-author
+            - generic [ref=e87]:
+              - heading "3 ways to approach best-seller lists as an indie author" [level=2] [ref=e88]
+              - paragraph [ref=e90]: How should you approach best-seller lists as an indie author? Read on for some great advice and perspectives from best-selling self-published authors.
+              - link "Read More" [ref=e91] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/3-ways-to-approach-best-seller-lists-as-an-indie-author
+          - generic [ref=e92]:
+            - link [ref=e93] [cursor=pointer]:
+              - /url: /kobo-writing-life/blog/global-self-publishing-with-kobo-writing-life
+            - generic [ref=e97]:
+              - heading "Global Self-Publishing with Kobo Writing Life" [level=2] [ref=e98]
+              - paragraph [ref=e100]: Learn all about how Kobo's self-publishing service, Kobo Writing Life, can help you gain a global audience for your eBooks and audiobooks.
+              - link "Read More" [ref=e101] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/global-self-publishing-with-kobo-writing-life
+    - generic [ref=e102]:
+      - navigation:
+        - generic [ref=e103]:
+          - paragraph [ref=e104]: Follow Us
+          - link "Follow us on Instagram" [ref=e105] [cursor=pointer]:
+            - /url: https://www.instagram.com/kobowritinglife/
+          - link "Like us on Facebook" [ref=e109] [cursor=pointer]:
+            - /url: https://www.facebook.com/KoboWritingLife/
+          - link "Subscribe" [ref=e113] [cursor=pointer]:
+            - /url: https://www.kobo.com/kobo-writing-life/blog/rss.xml
+  - generic [ref=e120]:
+    - heading "Have questions about KWL?" [level=2] [ref=e121]
+    - generic [ref=e122]:
+      - link "Contact Us" [ref=e123] [cursor=pointer]:
+        - /url: https://kobowritinglife.zendesk.com/hc/requests/new
+      - link "Visit Kobo Writing Life" [ref=e124] [cursor=pointer]:
+        - /url: https://www.kobo.com/writinglife?utm_source=kwlblog&utm_medium=referral&utm_campaign=kwlhomepage
+  - contentinfo [ref=e125]:
+    - generic [ref=e126]:
+      - generic [ref=e127]:
+        - heading "All about Rakuten Kobo" [level=3] [ref=e128]
+        - text: +
+        - list [ref=e130]:
+          - listitem [ref=e131]:
+            - link "About Rakuten Kobo" [ref=e132] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/aboutkobo?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e133]:
+            - link "Management Team" [ref=e134] [cursor=pointer]:
+              - /url: https://www.kobo.com/execteam?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e135]:
+            - link "eRecycling Program" [ref=e136] [cursor=pointer]:
+              - /url: https://www.kobo.com/erecycling?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e137]:
+            - link "Shop eBooks & audiobooks" [ref=e138] [cursor=pointer]:
+              - /url: https://www.kobo.com/?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e139]:
+            - link "eReaders and Apps" [ref=e140] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/ereaders-apps?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e141]:
+            - link "Buy eGift Cards" [ref=e142] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/giftcards?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e143]:
+            - link "Get Help" [ref=e144] [cursor=pointer]:
+              - /url: https://www.kobo.com/help?utm_source=enblog&utm_medium=footer
+          - listitem [ref=e145]:
+            - link "News Releases" [ref=e146] [cursor=pointer]:
+              - /url: /news/
+          - listitem [ref=e147]:
+            - link "Media Library" [ref=e148] [cursor=pointer]:
+              - /url: /news/media-library/
+      - generic [ref=e149]:
+        - heading "Opportunities" [level=3] [ref=e150]
+        - text: +
+        - list [ref=e152]:
+          - listitem [ref=e153]:
+            - link "Self Publish" [ref=e154] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/writinglife?utm_source=enblog&utm_medium=header
+          - listitem [ref=e155]:
+            - link "Affiliates" [ref=e156] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/affiliate?utm_source=enblog&utm_medium=header
+          - listitem [ref=e157]:
+            - link "Student Discount Program" [ref=e158] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/student?utm_source=enblog&utm_medium=header
+          - listitem [ref=e159]:
+            - link "Job Openings" [ref=e160] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/careers?utm_source=enblog&utm_medium=header
+          - listitem [ref=e161]:
+            - link "Corporate Purchasing" [ref=e162] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/corporatepurchasing?utm_source=enblog&utm_medium=header
+          - listitem [ref=e163]:
+            - link "Early Careers" [ref=e164] [cursor=pointer]:
+              - /url: https://www.kobo.com/en/p/early-careers?utm_source=enblog&utm_medium=header
+      - generic [ref=e165]:
+        - heading "Latest Blog Posts" [level=3] [ref=e166]
+        - text: +
+        - generic [ref=e167]:
+          - list [ref=e168]:
+            - listitem [ref=e169]:
+              - link "Kobo Writing Life Holiday Processing Schedule" [ref=e170] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/kobo-writing-life-holiday-processing-schedule-2
+            - listitem [ref=e171]:
+              - link "Kobo ReWriting Life - 49 - The Mistletoe Motive with Chloe Liese" [ref=e172] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/kobo-rewriting-life-49-the-mistletoe-motive-with-chloe-liese
+            - listitem [ref=e173]:
+              - link "Vote now for the winners of the Kobo Writing Life 2026 Indie Cover Contest" [ref=e174] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/vote-now-for-the-winners-of-the-kobo-writing-life-2026-indie-cover-contest
+            - listitem [ref=e175]:
+              - link "How to write second-chance romance" [ref=e176] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/how-to-write-second-chance-romance
+            - listitem [ref=e177]:
+              - link "Kobo Writing Life Podcast – 409 – Building a Romantasy Career with Elayna R. Gallea" [ref=e178] [cursor=pointer]:
+                - /url: /kobo-writing-life/blog/kobo-writing-life-podcast-409-building-a-romantasy-career-with-elayna-r-gallea
+          - link "View all posts" [ref=e179] [cursor=pointer]:
+            - /url: /kobo-writing-life/blog
+      - generic [ref=e180]:
+        - heading "Stay Connected" [level=3] [ref=e181]
+        - text: +
+        - list [ref=e183]:
+          - listitem [ref=e184]:
+            - link [ref=e185] [cursor=pointer]:
+              - /url: https://www.facebook.com/KoboWritingLife/
+              - img "Facebook" [ref=e186]
+          - listitem [ref=e187]:
+            - link [ref=e188] [cursor=pointer]:
+              - /url: https://x.com/kobowritinglife
+              - img "Twitter" [ref=e189]
+          - listitem [ref=e190]:
+            - link [ref=e191] [cursor=pointer]:
+              - /url: https://www.youtube.com/channel/UCp2oHNLJ-zY-47Iq9gUYReg
+              - img "YouTube" [ref=e192]
+          - listitem [ref=e193]:
+            - link [ref=e194] [cursor=pointer]:
+              - /url: https://www.instagram.com/kobowritinglife/
+              - img "Instagram" [ref=e195]
+      - generic [ref=e196]:
+        - heading "Get the Free App" [level=3] [ref=e197]
+        - text: +
+        - list [ref=e199]:
+          - listitem [ref=e200]:
+            - link [ref=e201] [cursor=pointer]:
+              - /url: https://play.google.com/store/apps/details?id=com.kobobooks.android&referrer=utm_source%3Dfooter%26utm_medium%3Dkobo.com
+              - img "Kobo App - Get it on Google Play" [ref=e202]
+          - listitem [ref=e203]:
+            - link [ref=e204] [cursor=pointer]:
+              - /url: https://itunes.apple.com/app/kobo-books/id301259483
+              - img "Kobo App - Download on the App Store" [ref=e205]
+    - generic [ref=e207]:
+      - paragraph [ref=e208]: © 2026 Rakuten Kobo Inc.
+      - text: +
+      - list [ref=e210]:
+        - listitem [ref=e211]:
+          - link "Terms of Use" [ref=e212] [cursor=pointer]:
+            - /url: https://www.kobo.com/termsofuse?style=onestore&store=CA&language=en-CA&culture=en-CA
+        - listitem [ref=e213]:
+          - link "Privacy Policy" [ref=e214] [cursor=pointer]:
+            - /url: https://authorize.kobo.com/terms/privacypolicy
+  - generic [ref=e216]:
+    - link [ref=e218] [cursor=pointer]:
+      - /url: https://www.rakuten.com/
+      - img "Rakuten" [ref=e219]
+    - list [ref=e221]:
+      - listitem [ref=e222]:
+        - link "Rakuten Viki" [ref=e223] [cursor=pointer]:
+          - /url: https://www.viki.com/
+      - listitem [ref=e224]:
+        - link "Rakuten Viber" [ref=e225] [cursor=pointer]:
+          - /url: https://www.viber.com
+      - listitem [ref=e226]:
+        - link "Rakuten Global Market" [ref=e227] [cursor=pointer]:
+          - /url: https://global.rakuten.com/
+      - listitem [ref=e228]:
+        - link "Rakuten Travel" [ref=e229] [cursor=pointer]:
+          - /url: https://travel.rakuten.com/
+      - listitem [ref=e230]:
+        - link "More Services" [ref=e231] [cursor=pointer]:
+          - /url: https://global.rakuten.com/corp/about/company/
+      - listitem [ref=e232]:
+        - link "About Rakuten" [ref=e233] [cursor=pointer]:
+          - /url: https://global.rakuten.com/corp/about/

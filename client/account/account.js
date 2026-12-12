@@ -397,6 +397,7 @@
   }
 
   var sessionList = document.querySelector("[data-sessions]");
+  var SESSION_HEAD = 1;
 
   function sessionNote(text) {
     var li = document.createElement("li");
@@ -463,7 +464,48 @@
         return;
       }
       sessionList.textContent = "";
-      r.data.sessions.forEach(function (s) { if (s && typeof s === "object") sessionList.appendChild(sessionRow(s)); });
+      // The first SESSION_HEAD devices show; the rest fold under them, as
+      // the shelf and the archive fold theirs (src/account/page.ts).
+      var rows = r.data.sessions.filter(function (s) { return s && typeof s === "object"; }).map(sessionRow);
+      rows.slice(0, SESSION_HEAD).forEach(function (li) { sessionList.appendChild(li); });
+      var old = sessionList.parentNode.querySelector("[data-rest]");
+      if (old) old.remove();
+      if (rows.length > SESSION_HEAD) {
+        var more = rows.length - SESSION_HEAD;
+        var rest = document.createElement("details");
+        rest.className = "portal-more portal-rest";
+        rest.setAttribute("data-rest", "");
+        var sum = document.createElement("summary");
+        sum.textContent = more + (more === 1 ? " more device" : " more devices");
+        var ul = document.createElement("ul");
+        ul.className = "portal-list sessions";
+        rows.slice(SESSION_HEAD).forEach(function (li) { ul.appendChild(li); });
+        rest.appendChild(sum);
+        rest.appendChild(ul);
+        sessionList.parentNode.insertBefore(rest, sessionList.nextSibling);
+      }
+    });
+  }
+
+  // "On this page": mark the link of the card in view. The links work
+  // without this; a folded list opens when a link lands inside it.
+  var railLinks = document.querySelectorAll('.portal-rail a[href^="#"]');
+  if (railLinks.length && "IntersectionObserver" in window) {
+    var inView = {};
+    var mark = function () {
+      var current = null;
+      railLinks.forEach(function (a) { if (!current && inView[a.getAttribute("href").slice(1)]) current = a; });
+      railLinks.forEach(function (a) {
+        if (a === current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+      });
+    };
+    var watcher = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { inView[e.target.id] = e.isIntersecting; });
+      mark();
+    }, { rootMargin: "-10% 0px -55% 0px" });
+    railLinks.forEach(function (a) {
+      var card = document.getElementById(a.getAttribute("href").slice(1));
+      if (card) watcher.observe(card);
     });
   }
 

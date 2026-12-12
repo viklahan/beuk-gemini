@@ -1,0 +1,14 @@
+- generic [active] [ref=f6e1]:
+  - banner [ref=f6e2]:
+    - link "All articles" [ref=f6e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f6e4]: A Trial of the Desk
+    - status [ref=f6e5]: Opening the draft…
+    - generic [ref=f6e6]:
+      - button "Undo" [disabled] [ref=f6e7]
+      - button "Redo" [disabled] [ref=f6e8]
+      - link "Preview" [ref=f6e9] [cursor=pointer]:
+        - /url: /preview/draft/a-desk-trial
+  - generic [ref=f6e10]:
+    - navigation "Sections" [ref=f6e11]
+    - complementary "Inspector" [ref=f6e13]

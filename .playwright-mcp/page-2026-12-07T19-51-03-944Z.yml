@@ -1,0 +1,268 @@
+- generic [ref=f7e1]:
+  - banner [ref=f7e2]:
+    - link "All articles" [ref=f7e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f7e4]: A Trial of the Desk
+    - status [ref=f7e5]: Changes save as you write.
+    - generic [ref=f7e6]:
+      - button "Undo" [disabled] [ref=f7e7]
+      - button "Redo" [disabled] [ref=f7e8]
+      - link "Preview" [ref=f7e9] [cursor=pointer]:
+        - /url: /preview/draft/a-desk-trial
+  - generic [ref=f7e10]:
+    - navigation "Sections" [ref=f7e11]:
+      - heading "Sections" [level=2] [ref=f7e14]
+      - list [ref=f7e15]:
+        - listitem [ref=f7e16]:
+          - button "Opening" [ref=f7e17] [cursor=pointer]
+        - listitem [ref=f7e18]:
+          - button "A section with no heading yet" [ref=f7e19] [cursor=pointer]
+        - listitem [ref=f7e20]:
+          - button "A section with no heading yet" [ref=f7e21] [cursor=pointer]
+        - listitem [ref=f7e22]:
+          - button "A section with no heading yet" [ref=f7e23] [cursor=pointer]
+        - listitem [ref=f7e24]:
+          - button "A section with no heading yet" [ref=f7e25] [cursor=pointer]
+          - generic [ref=f7e26]: Closing card
+      - button "Add a section" [ref=f7e27] [cursor=pointer]
+      - paragraph [ref=f7e28]: The last section is the closing card. A new section goes in before it.
+    - generic [ref=f7e12]:
+      - article [ref=f7e29]:
+        - generic [ref=f7e30]:
+          - paragraph [ref=f7e31]: Category
+          - heading "A Trial of the Desk" [level=1] [ref=f7e32]
+          - paragraph [ref=f7e33]: "Standfirst: the sentence or two under the title"
+          - paragraph [ref=f7e34]: The Beuk Blog · … · 8 December 2026 · … min read
+        - figure [ref=f7e35]:
+          - generic [ref=f7e36]: "No lead picture yet: choose one under Article, on the right."
+        - generic "The article" [active] [ref=f7e37]:
+          - paragraph [ref=f7e38]:
+            - text: X marks the spot, and these
+            - link "words" [ref=f7e39]:
+              - /url: https://example.org/words
+            - text: were typed in the editor.
+            - superscript [ref=f7e40]: "1"
+          - complementary [ref=f7e41]:
+            - paragraph [ref=f7e42]: The quote
+          - heading "A heading" [level=2] [ref=f7e43]
+          - paragraph [ref=f7e44]:
+            - text: Plain words from a doc, bold ones, and
+            - link "a link" [ref=f7e45]:
+              - /url: https://example.org/doc
+            - text: and a bad one.
+          - list [ref=f7e46]:
+            - listitem [ref=f7e47]: An item
+          - paragraph [ref=f7e48]: first item
+          - list [ref=f7e49]:
+            - listitem [ref=f7e50]: An item
+          - paragraph [ref=f7e51]: second item
+          - figure "A caption written in the dialog." [ref=f7e52]:
+            - img "Gold and slate stripes, a test picture for the desk." [ref=f7e53]
+          - heading "A heading" [level=2] [ref=f7e55]
+          - paragraph [ref=f7e56]: Write here
+          - heading "A heading" [level=2] [ref=f7e57]
+          - paragraph [ref=f7e58]: Write here
+          - generic [ref=f7e59]:
+            - heading "A heading" [level=2] [ref=f7e60]
+            - list [ref=f7e61]:
+              - listitem [ref=f7e62]: An item
+          - group [ref=f7e64]:
+            - generic [ref=f7e65] [cursor=pointer]:
+              - text: ▸
+              - heading "Sources (1)" [level=2] [ref=f7e66]
+      - toolbar "The block" [ref=f7e67]:
+        - combobox "Block type" [ref=f7e68]:
+          - option "Paragraph"
+          - option "Lede" [selected]
+          - option "Heading"
+          - option "Sub-heading"
+          - option "Label"
+        - button "Bold" [ref=f7e70] [cursor=pointer]: B
+        - button "Italic" [ref=f7e71] [cursor=pointer]: I
+        - button "Link" [pressed] [ref=f7e72] [cursor=pointer]
+        - button "Inline code" [ref=f7e73] [cursor=pointer]: </>
+        - button "Superscript" [ref=f7e74] [cursor=pointer]: x²
+        - button "Cite a source" [ref=f7e75] [cursor=pointer]: Cite
+        - button "Move the block up" [ref=f7e77] [cursor=pointer]: ↑
+        - button "Move the block down" [ref=f7e78] [cursor=pointer]: ↓
+        - button "Delete the block" [ref=f7e79] [cursor=pointer]: Delete
+      - generic:
+        - button "Add a block before block 1" [ref=f7e80]: +
+        - button "Add a block before block 2" [ref=f7e81]: +
+        - button "Add a block before block 3" [ref=f7e82]: +
+        - button "Add a block before block 4" [ref=f7e83]: +
+        - button "Add a block before block 5" [ref=f7e84]: +
+        - button "Add a block before block 6" [ref=f7e85]: +
+        - button "Add a block before block 7" [ref=f7e86]: +
+        - button "Add a block before block 8" [ref=f7e87]: +
+        - button "Add a block before block 9" [ref=f7e88]: +
+        - button "Add a block before block 10" [ref=f7e89]: +
+        - button "Add a block before block 11" [ref=f7e90]: +
+        - button "Add a block before block 12" [ref=f7e91]: +
+        - button "Add a block before block 13" [ref=f7e92]: +
+        - button "Add a block before block 14" [ref=f7e93]: +
+        - button "Add a block before block 15" [ref=f7e94]: +
+        - button "Add a block at the end" [ref=f7e95]: +
+    - complementary "Inspector" [ref=f7e13]:
+      - group [ref=f7e96]:
+        - generic [ref=f7e97] [cursor=pointer]:
+          - text: ▾
+          - heading "Block" [level=2] [ref=f7e98]
+        - generic [ref=f7e99]:
+          - paragraph [ref=f7e100]: Lede
+          - group "Kind" [ref=f7e101]:
+            - generic [ref=f7e103]:
+              - radio "Paragraph" [ref=f7e104]
+              - text: Paragraph
+            - generic [ref=f7e105]:
+              - radio "Lede" [checked] [ref=f7e106]
+              - text: Lede
+            - generic [ref=f7e107]:
+              - radio "Heading" [ref=f7e108]
+              - text: Heading
+            - generic [ref=f7e109]:
+              - radio "Sub-heading" [ref=f7e110]
+              - text: Sub-heading
+            - generic [ref=f7e111]:
+              - radio "Label" [ref=f7e112]
+              - text: Label
+          - button "Add a block after this one" [ref=f7e113] [cursor=pointer]
+      - group [ref=f7e114]:
+        - generic [ref=f7e115] [cursor=pointer]:
+          - text: ▾
+          - heading "Article" [level=2] [ref=f7e116]
+        - generic [ref=f7e117]:
+          - generic [ref=f7e118]:
+            - generic [ref=f7e119]: Title
+            - textbox "Title" [ref=f7e120]: A Trial of the Desk
+          - generic [ref=f7e121]:
+            - generic [ref=f7e122]: Category
+            - combobox "Category One of the blog’s categories, or a new one." [ref=f7e123]
+            - generic [ref=f7e124]: One of the blog’s categories, or a new one.
+          - generic [ref=f7e125]:
+            - generic [ref=f7e126]: Planned for
+            - textbox "Planned for One article a day." [ref=f7e127]: 2026-12-08
+            - generic [ref=f7e128]: One article a day.
+          - generic [ref=f7e129]:
+            - generic [ref=f7e130]:
+              - generic [ref=f7e131]: Address
+              - textbox "Address beuk.studio/blog/…, in lower-case words joined by hyphens." [ref=f7e132]: a-desk-trial
+              - generic [ref=f7e133]: beuk.studio/blog/…, in lower-case words joined by hyphens.
+            - button "Change the address" [ref=f7e134] [cursor=pointer]
+          - generic [ref=f7e135]:
+            - generic [ref=f7e136]: Standfirst
+            - textbox "Standfirst The sentence or two under the title." [ref=f7e137]
+            - generic [ref=f7e138]: The sentence or two under the title.
+          - generic [ref=f7e139]:
+            - generic [ref=f7e140]: Read minutes
+            - spinbutton "Read minutes The article has 30 words." [ref=f7e141]
+            - generic [ref=f7e142]: The article has 30 words.
+          - generic [ref=f7e143]:
+            - generic [ref=f7e144]: How this was made
+            - textbox "How this was made" [ref=f7e145]
+          - heading "Lead picture" [level=3] [ref=f7e146]
+          - paragraph [ref=f7e147]: No lead picture yet.
+          - button "Choose a picture…" [ref=f7e148] [cursor=pointer]
+          - generic [ref=f7e149]:
+            - generic [ref=f7e150]: Alt text
+            - textbox "Alt text What the picture shows, for a reader who cannot see it." [ref=f7e151]
+            - generic [ref=f7e152]: What the picture shows, for a reader who cannot see it.
+          - generic [ref=f7e153]:
+            - generic [ref=f7e154]: Caption
+            - textbox "Caption" [ref=f7e155]
+      - group [ref=f7e156]:
+        - generic [ref=f7e157] [cursor=pointer]:
+          - text: ▾
+          - heading "Sources" [level=2] [ref=f7e158]
+        - generic [ref=f7e159]:
+          - paragraph [ref=f7e160]: 1 source. Readers see them behind one line, “Sources (1)”.
+          - list [ref=f7e161]:
+            - listitem [ref=f7e162]:
+              - generic [ref=f7e163]:
+                - generic [ref=f7e164]: "1"
+                - generic [ref=f7e165]: Cited once
+                - button "Move source 1 up" [disabled] [ref=f7e166]: ↑
+                - button "Move source 1 down" [disabled] [ref=f7e167]: ↓
+              - generic [ref=f7e168]:
+                - generic [ref=f7e169]: Title
+                - textbox "Title" [ref=f7e170]: A Source Title for the Trial
+              - generic [ref=f7e171]:
+                - generic [ref=f7e172]: Link
+                - textbox "Link" [ref=f7e173]:
+                  - /placeholder: https://
+                  - text: https://example.org/trial
+              - generic [ref=f7e174]:
+                - generic [ref=f7e175]: Publisher
+                - textbox "Publisher" [ref=f7e176]: Example Publisher
+              - generic [ref=f7e177]:
+                - generic [ref=f7e178]: Note
+                - textbox "Note" [ref=f7e179]: What the trial took from it.
+          - button "Add a source" [ref=f7e180] [cursor=pointer]
+      - group [ref=f7e181]:
+        - generic [ref=f7e182] [cursor=pointer]:
+          - text: ▾
+          - heading "Checks" [level=2] [ref=f7e183]
+        - generic [ref=f7e184]:
+          - paragraph [ref=f7e185]: 9 of 15 rules kept. 6 need work before publishing.
+          - list [ref=f7e186]:
+            - listitem [ref=f7e187]:
+              - generic "kept" [ref=f7e188]: ✓
+              - generic [ref=f7e189]: a
+              - generic [ref=f7e190]: One pull quote.
+            - listitem [ref=f7e191]:
+              - generic "not kept" [ref=f7e192]: ✗
+              - generic [ref=f7e193]: b
+              - generic [ref=f7e194]: "1 source: an article cites at least 10."
+            - listitem [ref=f7e195]:
+              - generic "kept" [ref=f7e196]: ✓
+              - generic [ref=f7e197]: c
+              - generic [ref=f7e198]: The closing card, “untitled”, holds a list.
+            - listitem [ref=f7e199]:
+              - generic "kept" [ref=f7e200]: ✓
+              - generic [ref=f7e201]: d
+              - generic [ref=f7e202]: No picture in the closing section.
+            - listitem [ref=f7e203]:
+              - generic "kept" [ref=f7e204]: ✓
+              - generic [ref=f7e205]: e
+              - generic [ref=f7e206]: Every block stands on its own lines, as the tests read them.
+            - listitem [ref=f7e207]:
+              - generic "kept" [ref=f7e208]: ✓
+              - generic [ref=f7e209]: f
+              - generic [ref=f7e210]: The Sources section is whole, and every mark points at one of its 1 source.
+            - listitem [ref=f7e211]:
+              - generic "not kept" [ref=f7e212]: ✗
+              - generic [ref=f7e213]: g
+              - generic [ref=f7e214]: s1's publisher line does not end in the link's site (“· example.com”).
+            - listitem [ref=f7e215]:
+              - generic "kept" [ref=f7e216]: ✓
+              - generic [ref=f7e217]: h
+              - generic [ref=f7e218]: Only the tags, classes and links the blog serves.
+            - listitem [ref=f7e219]:
+              - generic "not kept" [ref=f7e220]: ✗
+              - generic [ref=f7e221]: i
+              - generic [ref=f7e222]: its picture thumb.jpg is missing. its picture thumb-640.jpg is missing.
+            - listitem [ref=f7e223]:
+              - generic "not kept" [ref=f7e224]: ✗
+              - generic [ref=f7e225]: j
+              - generic [ref=f7e226]: No lead picture yet (its width and height are not set).
+            - listitem [ref=f7e227]:
+              - generic "not kept" [ref=f7e228]: ✗
+              - generic [ref=f7e229]: k
+              - generic [ref=f7e230]: "Alt text goes by article: either every picture is an illustration (alt left empty, no caption) or every one has alt text of more than 20 letters; here 1 has it and 1 not."
+            - listitem [ref=f7e231]:
+              - generic "kept" [ref=f7e232]: ✓
+              - generic [ref=f7e233]: l
+              - generic [ref=f7e234]: Each picture follows a paragraph or a list of its section.
+            - listitem [ref=f7e235]:
+              - generic "kept" [ref=f7e236]: ✓
+              - generic [ref=f7e237]: m
+              - generic [ref=f7e238]: Every link to the blog leads to a post.
+            - listitem [ref=f7e239]:
+              - generic "not kept" [ref=f7e240]: ✗
+              - generic [ref=f7e241]: "n"
+              - generic [ref=f7e242]: category is missing.
+            - listitem [ref=f7e243]:
+              - generic "kept" [ref=f7e244]: ✓
+              - generic [ref=f7e245]: o
+              - generic [ref=f7e246]: No other article on 8 December 2026.
+          - paragraph [ref=f7e247]: The checks run on every save.

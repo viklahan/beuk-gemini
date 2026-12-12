@@ -34,14 +34,14 @@ export function firstNameOf(name: string, lang = 'en'): string {
 /** The logo PNG (client/assets/icon-192.png), read once and cached. Null
  *  when it cannot be read, in which case the email goes out without it. */
 let logoPromise: Promise<Buffer | null> | undefined;
-function logoBytes(): Promise<Buffer | null> {
+export function logoBytes(): Promise<Buffer | null> {
   if (!logoPromise) {
     logoPromise = readFile(path.join(clientDir(), 'assets', 'icon-192.png')).catch(() => null);
   }
   return logoPromise;
 }
 
-function siteLabel(config: Config): string {
+export function siteLabel(config: Config): string {
   return config.appBaseUrl.replace(/^https?:\/\//, '').replace(/\/$/, '');
 }
 

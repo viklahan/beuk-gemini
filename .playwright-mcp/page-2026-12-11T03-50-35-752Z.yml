@@ -1,0 +1,69 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e9]:
+        - generic [ref=e10]: beuk
+        - generic [ref=e11]: beuk.studio
+      - generic [ref=e12]: your EPUB & print studio
+    - generic [ref=e14]: Untitled Book
+    - status "Checking this device… — Your book is saved in this browser on this device each time you pause. The browser has not granted lasting storage, so it may clear its copy if the device runs short of space — export a backup now and then." [ref=e17]:
+      - button "Checking this device… — Saving on this device — details" [ref=e18] [cursor=pointer]:
+        - generic [aria-hidden] [ref=e20]: Checking…
+        - generic [ref=e21]: Checking this device…
+    - button "Interface language" [ref=e23] [cursor=pointer]:
+      - generic [ref=e24]: English
+    - button "Toggle Paper / Candlelight theme" [ref=e27] [cursor=pointer]:
+      - generic [ref=e31]: Candlelight
+    - button "Homeport — Beuk’s home page (new tab)" [ref=e32] [cursor=pointer]:
+      - generic [ref=e36]: Homeport
+    - button "Open the help reading room (new tab)" [ref=e37] [cursor=pointer]:
+      - generic [ref=e45]: Help
+    - button "Export book" [disabled] [ref=e46]:
+      - generic [ref=e50]: Export
+  - main [ref=e51]:
+    - button "Hide the left column" [expanded] [ref=e52] [cursor=pointer]
+    - button "Hide the reader" [expanded] [ref=e55] [cursor=pointer]
+    - complementary [ref=e58]:
+      - generic [ref=e59]:
+        - button "Import Document" [disabled] [ref=e60]
+        - button "Project Settings" [disabled] [ref=e65]
+      - generic [ref=e67]:
+        - generic "Structure"
+      - group "Book tools" [ref=e69]:
+        - button "Story Insights" [disabled] [ref=e70]:
+          - generic [ref=e73]: Insights
+        - button "Goals" [disabled] [ref=e74]
+        - button "History" [disabled] [ref=e80]
+        - button "Covenant" [disabled] [ref=e86]
+        - button "Notebook" [disabled] [ref=e91]:
+          - generic [ref=e95]: Notes
+    - generic [ref=e96]:
+      - tablist [ref=e97]:
+        - tab "Chapter Content" [selected] [ref=e98] [cursor=pointer]
+        - tab "Typography Studio" [disabled] [ref=e101] [cursor=pointer]
+        - tab "Outline" [disabled] [ref=e104] [cursor=pointer]
+        - tab "Workshop" [disabled] [ref=e110] [cursor=pointer]
+      - tabpanel [ref=e113]:
+        - paragraph [ref=e116]: Start writing…
+    - region "Preview" [ref=e117]:
+      - combobox "Preview device" [ref=e119] [cursor=pointer]:
+        - option "Kindle Paperwhite"
+        - option "Apple Books · iPad"
+        - option "Kobo Clara BW"
+        - option "Phone · OLED"
+        - option "Kindle Oasis"
+        - option "Kindle"
+        - option "Kindle Colorsoft"
+        - option "iPhone"
+        - option "Kobo Forma"
+        - option "Android Tablet" [selected]
+        - option "Hardcover"
+      - generic [ref=e120]:
+        - generic [ref=e121]: Android Tablet · 10.1 in
+        - generic [ref=e129]:
+          - button "Prev" [ref=e130] [cursor=pointer]
+          - button "Next" [ref=e133] [cursor=pointer]
+          - button "Full screen" [ref=e136] [cursor=pointer]
+        - button "Chapters and page counts" [expanded] [ref=e142] [cursor=pointer]
+        - generic [ref=e146]:
+          - list

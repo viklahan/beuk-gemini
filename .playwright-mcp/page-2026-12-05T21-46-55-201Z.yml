@@ -1,0 +1,69 @@
+- generic [ref=f8e3]:
+  - banner [ref=f8e4]:
+    - link "ScienceDirect home page" [ref=f8e6] [cursor=pointer]:
+      - /url: /
+      - img "Elsevier logo" [ref=f8e7]
+  - main [ref=f8e15]:
+    - generic [ref=f8e18]:
+      - generic [ref=f8e19]:
+        - heading "Are you a robot?" [level=1] [ref=f8e20]
+        - generic [ref=f8e21]:
+          - generic [ref=f8e22]: Please confirm you are a human by completing the captcha challenge below.
+          - generic:
+            - main:
+              - generic:
+                - heading [level=2]
+                - paragraph
+          - list [ref=f8e23]:
+            - listitem [ref=f8e24]:
+              - strong [ref=f8e25]: "Reference number:"
+              - text: a6563f024a8d2ee7
+            - listitem [ref=f8e26]:
+              - strong [ref=f8e27]: "IP Address:"
+              - text: 76.137.147.103
+            - listitem [ref=f8e28]:
+              - strong [ref=f8e29]: "User Agent:"
+              - text: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36
+            - listitem [ref=f8e30]:
+              - strong [ref=f8e31]: "Timestamp:"
+              - text: 2026-12-05 21:46:54 UTC
+      - img "problem providing content" [ref=f8e33]
+  - contentinfo [ref=f8e64]:
+    - link "Elsevier home page (opens in a new tab)" [ref=f8e66] [cursor=pointer]:
+      - /url: https://www.elsevier.com/
+      - img "Elsevier logo with wordmark" [ref=f8e67]
+    - generic [ref=f8e68]:
+      - list [ref=f8e70]:
+        - listitem [ref=f8e71]:
+          - link [ref=f8e72] [cursor=pointer]:
+            - /url: https://www.elsevier.com/solutions/sciencedirect
+            - generic [ref=f8e73]:
+              - text: About ScienceDirect
+              - img "Opens in new window" [ref=f8e74]
+        - listitem [ref=f8e76]:
+          - link "Remote access" [ref=f8e77] [cursor=pointer]:
+            - /url: https://www.sciencedirect.com/user/institution/login?targetURL=%2F
+        - listitem [ref=f8e79]:
+          - link [ref=f8e80] [cursor=pointer]:
+            - /url: https://service.elsevier.com/app/contact/supporthub/sciencedirect/
+            - generic [ref=f8e81]:
+              - text: Contact and support
+              - img "Opens in new window" [ref=f8e82]
+        - listitem [ref=f8e84]:
+          - link [ref=f8e85] [cursor=pointer]:
+            - /url: https://www.elsevier.com/legal/elsevier-website-terms-and-conditions
+            - generic [ref=f8e86]:
+              - text: Terms and conditions
+              - img "Opens in new window" [ref=f8e87]
+        - listitem [ref=f8e89]:
+          - link [ref=f8e90] [cursor=pointer]:
+            - /url: https://www.elsevier.com/legal/privacy-policy
+            - generic [ref=f8e91]:
+              - text: Privacy policy
+              - img "Opens in new window" [ref=f8e92]
+        - listitem [ref=f8e94]:
+          - button "Cookie settings" [ref=f8e95] [cursor=pointer]
+      - paragraph [ref=f8e96]: "All content on this site: Copyright © 2026 Elsevier B.V., its licensors, and contributors. All rights are reserved, including those for text and data mining, AI training, and similar technologies. For all open access content, the relevant licensing terms apply."
+    - link "RELX home page (opens in a new tab)" [ref=f8e98] [cursor=pointer]:
+      - /url: https://www.relx.com/
+      - img "RELX group home page" [ref=f8e99]

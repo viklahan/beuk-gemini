@@ -1,0 +1,197 @@
+- generic [active] [ref=f7e1]:
+  - region "Promotion" [ref=f7e3]:
+    - generic [ref=f7e5]:
+      - timer [ref=f7e7]:
+        - text: 00:02:17:55
+        - generic [ref=f7e8]: Ends in 2 hours
+      - paragraph [ref=f7e9]:
+        - strong [ref=f7e12]: It’s Cyber Monday.
+        - strong [ref=f7e13]: Save
+        - strong [ref=f7e16]:
+          - generic [ref=f7e17]: 55%
+        - strong [ref=f7e18]: or more on Creative Cloud Pro for individuals, students, and teams.
+        - strong [ref=f7e21]: Ends Dec 6.
+      - link "See offers" [ref=f7e23] [cursor=pointer]:
+        - /url: /products/special-offers.html?promoid=MH16SFKV&mv=other
+  - banner [ref=f7e25]:
+    - navigation [ref=f7e26]:
+      - link "Skip to main content" [ref=f7e27] [cursor=pointer]:
+        - /url: "#main-content"
+      - link "Adobe" [ref=f7e31] [cursor=pointer]:
+        - /url: /
+        - img "Adobe, Inc." [ref=f7e33]
+      - list [ref=f7e34]:
+        - listitem [ref=f7e35]:
+          - button "Creativity & Design" [ref=f7e36] [cursor=pointer]
+        - listitem [ref=f7e39]
+        - listitem [ref=f7e40]:
+          - link "InDesign" [ref=f7e41] [cursor=pointer]:
+            - /url: /products/indesign.html
+        - listitem [ref=f7e43]:
+          - link "Features" [ref=f7e44] [cursor=pointer]:
+            - /url: /products/indesign/features.html
+        - listitem [ref=f7e45]:
+          - link "Compare Plans" [ref=f7e46] [cursor=pointer]:
+            - /url: /products/indesign/plans.html
+        - listitem [ref=f7e47]:
+          - link "Free Trial" [ref=f7e48] [cursor=pointer]:
+            - /url: /products/indesign/free-trial-download.html
+        - listitem [ref=f7e49]:
+          - link "Buy Now" [ref=f7e50] [cursor=pointer]:
+            - /url: /creativecloud/plans.html
+      - list [ref=f7e52]:
+        - listitem [ref=f7e53]:
+          - link "Home" [ref=f7e54] [cursor=pointer]:
+            - /url: /
+        - listitem [ref=f7e55]:
+          - link "Adobe Creative Cloud" [ref=f7e56] [cursor=pointer]:
+            - /url: /creativecloud.html
+        - listitem [ref=f7e57]:
+          - link "InDesign" [ref=f7e58] [cursor=pointer]:
+            - /url: /products/indesign.html
+        - listitem [ref=f7e59]:
+          - generic [ref=f7e60]: Compare Plans
+  - main [ref=f7e61]:
+    - generic [ref=f7e65]:
+      - paragraph [ref=f7e66]: InDesign
+      - heading "Compare InDesign plans." [level=1] [ref=f7e68]
+      - paragraph [ref=f7e69]: Get InDesign by itself or as part of a multi-app plan. The choice is yours.
+    - generic [ref=f7e71]:
+      - button [disabled] [aria-hidden] [ref=f7e72]
+      - tablist [ref=f7e75]:
+        - generic [ref=f7e76]:
+          - tab "Individuals" [selected] [ref=f7e77] [cursor=pointer]
+          - tab "Students and teachers" [ref=f7e78] [cursor=pointer]
+          - tab "Business" [ref=f7e79] [cursor=pointer]
+      - button [disabled] [aria-hidden] [ref=f7e80]
+      - tabpanel "Individuals" [ref=f7e85]:
+        - table [ref=f7e90]:
+          - row [ref=f7e91]:
+            - cell [ref=f7e92]
+            - columnheader "InDesign The full version of InDesign plus the Adobe Express Premium plan. US$22.99/mo Annual, billed monthly Free trial Buy now" [ref=f7e93]:
+              - generic [ref=f7e94]:
+                - paragraph
+                - paragraph [ref=f7e95]:
+                  - generic [ref=f7e96]: InDesign
+                - paragraph [ref=f7e97]:
+                  - generic [ref=f7e98]: The full version of InDesign plus the Adobe Express Premium plan.
+              - generic [ref=f7e99]:
+                - paragraph [ref=f7e100]:
+                  - generic [ref=f7e101]: US$22.99/mo
+                - emphasis [ref=f7e106]: Annual, billed monthly
+                - paragraph [ref=f7e108]:
+                  - link "Free trial" [ref=f7e110] [cursor=pointer]:
+                    - /url: https://commerce.adobe.com/store/commitment?items%5B0%5D%5Bid%5D=D4AFD9DD571B8D353ECFE57B94B68E75&cli=adobe_com&ctx=fp&co=US&lang=en
+                  - link "Buy now" [ref=f7e112] [cursor=pointer]:
+                    - /url: https://commerce.adobe.com/store/commitment?items%5B0%5D%5Bid%5D=4C0BE17691903B5FFB8DA282DEAC55FE&cli=adobe_com&ctx=fp&co=US&lang=en
+            - columnheader "Creative Cloud Pro Save 57% for the first year. Get InDesign and 20+ apps. Ends Dec 6. See terms . Regularly at US$69.99/mo Alternatively at US$29.99/mo Annual, billed monthly Free trial Save now" [ref=f7e113]:
+              - generic [ref=f7e114]:
+                - paragraph
+                - paragraph [ref=f7e115]:
+                  - generic [ref=f7e116]: Creative Cloud Pro
+                - paragraph [ref=f7e117]:
+                  - generic [ref=f7e119]:
+                    - text: Save
+                    - generic [ref=f7e120]: 57%
+                    - text: for the first year. Get InDesign and 20+ apps. Ends Dec 6.
+                    - link "See terms" [ref=f7e121] [cursor=pointer]:
+                      - /url: /offer-terms/cci-special-offer.html
+                    - text: .
+              - generic [ref=f7e122]:
+                - paragraph [ref=f7e123]:
+                  - generic [ref=f7e126]:
+                    - generic [ref=f7e127]:
+                      - generic [ref=f7e128]: Regularly at
+                      - text: US$69.99/mo
+                    - generic [ref=f7e129]:
+                      - generic [ref=f7e130]: Alternatively at
+                      - text: US$29.99/mo
+                - emphasis [ref=f7e132]: Annual, billed monthly
+                - paragraph [ref=f7e134]:
+                  - link "Free trial" [ref=f7e136] [cursor=pointer]:
+                    - /url: https://commerce.adobe.com/store/segmentation?cli=mini_plans&ctx=if&co=US&lang=en&ms=COM&ot=TRIAL&cs=INDIVIDUAL&pa=ccsn_direct_individual&rtc=t&lo=sl&af=uc_new_user_iframe%2Cuc_new_system_close
+                  - link "Save now" [ref=f7e138] [cursor=pointer]:
+                    - /url: https://commerce.adobe.com/store/segmentation?cli=creative&ctx=if&co=US&lang=en&ms=COM&ot=BASE&cs=INDIVIDUAL&pa=ccsn_direct_individual&rtc=t&lo=sl&af=uc_new_user_iframe%2Cuc_new_system_close
+          - row [ref=f7e139]:
+            - rowheader "InDesign" [ref=f7e140]:
+              - strong [ref=f7e142]: InDesign
+            - cell [ref=f7e143]:
+              - img "Checkmark" [ref=f7e145]
+            - cell [ref=f7e147]:
+              - img "Checkmark" [ref=f7e149]
+          - row [ref=f7e151]:
+            - rowheader "Best for" [ref=f7e152]
+            - cell "Individuals" [ref=f7e154]
+            - cell "Individuals" [ref=f7e155]
+          - row [ref=f7e156]:
+            - rowheader "7-day free trial Try the full version of InDesign" [ref=f7e157]:
+              - generic [ref=f7e158]:
+                - paragraph [ref=f7e159]:
+                  - strong [ref=f7e160]: 7-day free trial
+                - paragraph [ref=f7e161]: Try the full version of InDesign
+            - cell [ref=f7e162]:
+              - img "Checkmark" [ref=f7e164]
+            - cell [ref=f7e166]:
+              - img "Checkmark" [ref=f7e168]
+          - row [ref=f7e170]:
+            - rowheader "Price" [ref=f7e171]
+            - cell "US$22.99/mo" [ref=f7e173]
+            - cell "Regularly at US$69.99/mo Alternatively at US$29.99/mo" [ref=f7e178]:
+              - generic [ref=f7e181]:
+                - generic [ref=f7e182]:
+                  - generic [ref=f7e183]: Regularly at
+                  - text: US$69.99/mo
+                - generic [ref=f7e184]:
+                  - generic [ref=f7e185]: Alternatively at
+                  - text: US$29.99/mo
+          - row [ref=f7e186]:
+            - rowheader "Cloud storage" [ref=f7e187]
+            - cell "100GB" [ref=f7e189]
+            - cell "100GB" [ref=f7e190]
+          - row [ref=f7e191]:
+            - rowheader "Generative credits" [ref=f7e192]:
+              - link "Generative credits" [ref=f7e195] [cursor=pointer]:
+                - /url: /go/acomfirefly_generativecredits
+            - cell "25 monthly" [ref=f7e196]
+            - cell "4,000 monthly" [ref=f7e197]
+          - row [ref=f7e198]:
+            - rowheader "Adobe Express Premium plan Thousands of free templates on web and mobile" [ref=f7e199]:
+              - generic [ref=f7e200]:
+                - paragraph [ref=f7e201]:
+                  - strong [ref=f7e202]: Adobe Express Premium plan
+                - paragraph [ref=f7e203]: Thousands of free templates on web and mobile
+            - cell [ref=f7e204]:
+              - img "Checkmark" [ref=f7e206]
+            - cell [ref=f7e208]:
+              - img "Checkmark" [ref=f7e210]
+          - row [ref=f7e212]:
+            - rowheader "20+ desktop and mobile apps Including InDesign, Illustrator, Photoshop, Acrobat Pro, Lightroom, and more. See what's included" [ref=f7e213]:
+              - generic [ref=f7e215]:
+                - paragraph [ref=f7e216]:
+                  - strong [ref=f7e217]: 20+ desktop and mobile apps
+                - paragraph [ref=f7e218]:
+                  - text: Including InDesign, Illustrator, Photoshop, Acrobat Pro, Lightroom, and more.
+                  - link "See what's included" [ref=f7e219] [cursor=pointer]:
+                    - /url: "#modal-cc-all-apps-see-whats-included"
+            - cell [ref=f7e220]
+            - cell [ref=f7e221]:
+              - img "Checkmark" [ref=f7e223]
+          - row [ref=f7e225]:
+            - rowheader "20,000+ fonts" [ref=f7e226]
+            - cell [ref=f7e228]:
+              - img "Checkmark" [ref=f7e230]
+            - cell [ref=f7e232]:
+              - img "Checkmark" [ref=f7e234]
+          - row [ref=f7e236]:
+            - rowheader "1 million+ free photos, drawings, video clips, audio clips, and templates" [ref=f7e237]
+            - cell [ref=f7e239]:
+              - img "Checkmark" [ref=f7e241]
+            - cell [ref=f7e243]:
+              - img "Checkmark" [ref=f7e245]
+          - row [ref=f7e247]:
+            - rowheader "Tutorials" [ref=f7e248]
+            - cell [ref=f7e250]:
+              - img "Checkmark" [ref=f7e252]
+            - cell [ref=f7e254]:
+              - img "Checkmark" [ref=f7e256]
+  - contentinfo

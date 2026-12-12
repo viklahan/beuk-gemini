@@ -1,0 +1,206 @@
+- generic [active] [ref=f1e1]:
+  - link "Skip to the page" [ref=f1e2] [cursor=pointer]:
+    - /url: "#main"
+  - banner [ref=f1e3]:
+    - generic [ref=f1e4]:
+      - link "Beuk Help — home" [ref=f1e5] [cursor=pointer]:
+        - /url: /help/
+        - generic [ref=f1e6]:
+          - generic [ref=f1e7]: beuk
+          - generic [ref=f1e8]: beuk.studio · Help
+      - navigation "Help" [ref=f1e10]:
+        - link "Guides" [ref=f1e11] [cursor=pointer]:
+          - /url: /help/
+        - link "Error codes" [ref=f1e12] [cursor=pointer]:
+          - /url: /help/errors
+        - link "Search" [ref=f1e13] [cursor=pointer]:
+          - /url: /help/search
+        - link "Showcase" [ref=f1e14] [cursor=pointer]:
+          - /url: /ramp
+        - link "Changelog" [ref=f1e15] [cursor=pointer]:
+          - /url: /changelog
+        - link "Roadmap" [ref=f1e16] [cursor=pointer]:
+          - /url: /roadmap
+      - generic [ref=f1e17]:
+        - link "Up — EPUBCheck not installed; no self-check run yet" [ref=f1e18] [cursor=pointer]:
+          - /url: /help/#status
+        - button "Switch to the Candlelight theme" [ref=f1e20] [cursor=pointer]: Candlelight
+        - link "Open the studio" [ref=f1e21] [cursor=pointer]:
+          - /url: /studio
+  - main [ref=f1e22]:
+    - article [ref=f1e23]:
+      - region "The Calling" [ref=f1e24]:
+        - complementary:
+          - paragraph: A reader, not a ghostwriter. Aris knows your book, your names, your places — and holds every claim it makes to a quote from your own pages. It will not write your book, invent a fact, or touch a word uninvited.
+        - complementary:
+          - paragraph:
+            - text: Turned on below, once — then the laurel on your desk lights, and
+            - code: /
+            - text: "calls it. What follows is always the same shape: Aris proposes — a draft, a reading, a fix — and waits. You decide. The ledger remembers."
+        - paragraph: Aris waits at your threshold.
+        - paragraph: click or scroll to call
+      - region "Journey with Aris" [ref=f1e26]:
+        - article [ref=f1e27]:
+          - button "Journey with Aris · 1 of 6 The noblest reader" [ref=f1e28] [cursor=pointer]:
+            - generic [ref=f1e29]: Journey with Aris · 1 of 6
+            - generic [ref=f1e30]: The noblest reader
+        - article [ref=f1e31]:
+          - button "Journey with Aris · 2 of 6 The five nevers" [ref=f1e32] [cursor=pointer]:
+            - generic [ref=f1e33]: Journey with Aris · 2 of 6
+            - generic [ref=f1e34]: The five nevers
+        - article [ref=f1e35]:
+          - button "Journey with Aris · 3 of 6 The calling" [ref=f1e36] [cursor=pointer]:
+            - generic [ref=f1e37]: Journey with Aris · 3 of 6
+            - generic [ref=f1e38]: The calling
+        - article [ref=f1e39]:
+          - button "Journey with Aris · 4 of 6 The key" [ref=f1e40] [cursor=pointer]:
+            - generic [ref=f1e41]: Journey with Aris · 4 of 6
+            - generic [ref=f1e42]: The key
+        - article [ref=f1e43]:
+          - button "Journey with Aris · 5 of 6 The journey" [ref=f1e44] [cursor=pointer]:
+            - generic [ref=f1e45]: Journey with Aris · 5 of 6
+            - generic [ref=f1e46]: The journey
+        - article [ref=f1e47]:
+          - button "Journey with Aris · 6 of 6 The ledger" [ref=f1e48] [cursor=pointer]:
+            - generic [ref=f1e49]: Journey with Aris · 6 of 6
+            - generic [ref=f1e50]: The ledger
+      - region "Asked and answered" [ref=f1e51]:
+        - heading "Asked and answered" [level=2] [ref=f1e52]
+        - group [ref=f1e53]:
+          - generic "Will Aris write for me, or help me write it?" [ref=f1e54] [cursor=pointer]
+        - group [ref=f1e55]:
+          - generic "Is my key safe? Can I take it back?" [ref=f1e56] [cursor=pointer]
+        - group [ref=f1e57]:
+          - generic "What does Aris cost?" [ref=f1e58] [cursor=pointer]
+        - group [ref=f1e59]:
+          - generic "Does Beuk train on my book?" [ref=f1e60] [cursor=pointer]
+        - group [ref=f1e61]:
+          - generic "What exactly leaves the page?" [ref=f1e62] [cursor=pointer]
+        - group [ref=f1e63]:
+          - generic "What do I tell Amazon when it asks about AI?" [ref=f1e64] [cursor=pointer]
+        - group [ref=f1e65]:
+          - generic "Why did Aris throw a finding away?" [ref=f1e66] [cursor=pointer]
+        - group [ref=f1e67]:
+          - generic "What happens when I send Aris away?" [ref=f1e68] [cursor=pointer]
+        - group [ref=f1e69]:
+          - generic "Which provider should I pick?" [ref=f1e70] [cursor=pointer]
+      - region "Turning it on" [ref=f1e71]:
+        - heading "Turning it on" [level=3] [ref=f1e72]
+        - paragraph [ref=f1e73]: "Aris is strictly opt-in, and the first invitation happens only here. You will never see an \"Enable AI\" banner or prompt inside the studio—a studio that never summoned Aris shows nothing at all. Flip the switch here, drop in your key, and the laurel appears in your studio toolbar. From then on the laurel is the same switch: click it to send Aris away or summon it back without leaving your desk. Send Aris away—here or there—and the menu and toolbar vanish while the laurel waits, dimmed."
+        - heading "Two voices, later" [level=3] [ref=f1e74]
+        - paragraph [ref=f1e75]: "Drafting has no voice; what Aris writes for your manuscript belongs to your book alone. Later, when Aris begins answering questions and sharing research findings, you will want a voice you like. Pick yours now, and it will wait until then:"
+        - list [ref=f1e76]:
+          - listitem [ref=f1e77]:
+            - strong [ref=f1e78]: Laconic
+            - text: "(default): Crisp and plain. The finding, the evidence, done."
+          - listitem [ref=f1e79]:
+            - strong [ref=f1e80]: Homeric
+            - text: ": Full-throated, speaking in the first person."
+        - paragraph [ref=f1e81]: Only the cadence changes. Both use the same models, tools, and strict truth-labeling—and neither voice will ever bleed into your manuscript.
+        - paragraph [ref=f1e82]: Aris waits at your threshold. Sign in to your account to set it up.
+        - heading "Your key, step by step" [level=3] [ref=f1e83]
+        - paragraph [ref=f1e84]:
+          - text: "Never handled an API key? It is simply a password for machines: a long string your AI provider gives you, so that Beuk can call them"
+          - emphasis [ref=f1e85]: as you
+          - text: ", on your account, at your rates. You can see every key in your provider's dashboard, and you can revoke one there at any moment—revoking kills it everywhere, instantly."
+        - paragraph [ref=f1e86]:
+          - strong [ref=f1e87]: OpenRouter — the easy road.
+          - text: One key, hundreds of models.
+        - list [ref=f1e88]:
+          - listitem [ref=f1e89]:
+            - text: Create an account at
+            - link "openrouter.ai" [ref=f1e90] [cursor=pointer]:
+              - /url: https://openrouter.ai
+            - text: and add a little credit (five dollars goes a long way).
+          - listitem [ref=f1e91]:
+            - text: Open
+            - link "Keys" [ref=f1e92] [cursor=pointer]:
+              - /url: https://openrouter.ai/settings/keys
+            - text: ", create a key, and give it a"
+            - strong [ref=f1e93]: credit limit
+            - text: —that cap is your seatbelt.
+          - listitem [ref=f1e94]:
+            - text: Copy it (you see it once) and paste it below with provider
+            - emphasis [ref=f1e95]: OpenRouter
+            - text: . Done; Aris picks a sensible default model.
+        - paragraph [ref=f1e96]:
+          - strong [ref=f1e97]: Anthropic — Claude, directly.
+        - list [ref=f1e98]:
+          - listitem [ref=f1e99]:
+            - text: Sign in at
+            - link "platform.claude.com" [ref=f1e100] [cursor=pointer]:
+              - /url: https://platform.claude.com
+            - text: ", add billing, and create a key under"
+            - emphasis [ref=f1e101]: API keys
+            - text: .
+          - listitem [ref=f1e102]:
+            - text: Paste it below with provider
+            - emphasis [ref=f1e103]: Anthropic
+            - text: . The model field is optional—Aris defaults to a current Claude.
+        - paragraph [ref=f1e104]:
+          - strong [ref=f1e105]: Google Gemini — a free tier exists.
+        - list [ref=f1e106]:
+          - listitem [ref=f1e107]:
+            - text: Get a key at
+            - link "AI Studio" [ref=f1e108] [cursor=pointer]:
+              - /url: https://aistudio.google.com/apikey
+            - text: .
+          - listitem [ref=f1e109]:
+            - text: Paste it below with provider
+            - emphasis [ref=f1e110]: OpenAI-compatible
+            - text: ", base URL"
+            - code [ref=f1e111]: https://generativelanguage.googleapis.com/v1beta/openai
+            - text: ", and a current Gemini model in the model field—for Gemini the model is required, not optional."
+        - paragraph [ref=f1e112]:
+          - strong [ref=f1e113]: When Aris refuses.
+          - text: "Every refusal is spoken plainly where you called it, never hidden:"
+        - list [ref=f1e114]:
+          - listitem [ref=f1e115]:
+            - emphasis [ref=f1e116]: Invalid key
+            - text: — keys are shown once and copied imperfectly; create a fresh one and paste again.
+          - listitem [ref=f1e117]:
+            - emphasis [ref=f1e118]: Out of credit
+            - text: — top up at your provider. Beuk cannot see your balance, so the first sign is the refusal itself.
+          - listitem [ref=f1e119]:
+            - emphasis [ref=f1e120]: Rate limited
+            - text: — your provider is asking for a breath; wait a moment and retry. Caps live on their side, not Beuk's.
+          - listitem [ref=f1e121]:
+            - emphasis [ref=f1e122]: Model not found
+            - text: — on an OpenAI-compatible key, set the model field to one your provider currently serves.
+        - paragraph [ref=f1e123]: Your key is encrypted on Beuk's servers, never logged, never backed up. Delete it below to stop Beuk; revoke it at your provider to stop everything.
+        - region "Summon Aris" [ref=f1e124]:
+          - paragraph [ref=f1e125]:
+            - text: Aris is summoned from your account.
+            - link "Sign in" [ref=f1e126] [cursor=pointer]:
+              - /url: /account
+            - text: to set it up.
+  - contentinfo [ref=f1e127]:
+    - generic [ref=f1e128]:
+      - paragraph [ref=f1e129]: Beuk — a typesetting studio for writers, at beuk.studio.
+      - generic [ref=f1e130]:
+        - link "shelf@example.com" [ref=f1e131] [cursor=pointer]:
+          - /url: mailto:shelf@example.com
+        - link "Founders' Shelf" [ref=f1e132] [cursor=pointer]:
+          - /url: /help/#founders
+        - link "Home" [ref=f1e133] [cursor=pointer]:
+          - /url: /?home
+        - link "Features" [ref=f1e134] [cursor=pointer]:
+          - /url: /features
+        - link "Ramp" [ref=f1e135] [cursor=pointer]:
+          - /url: /ramp
+        - link "Compare" [ref=f1e136] [cursor=pointer]:
+          - /url: /compare
+        - link "School" [ref=f1e137] [cursor=pointer]:
+          - /url: /school
+        - link "The studio" [ref=f1e138] [cursor=pointer]:
+          - /url: /studio
+        - link "Help" [ref=f1e139] [cursor=pointer]:
+          - /url: /help
+        - link "Changelog" [ref=f1e140] [cursor=pointer]:
+          - /url: /changelog
+        - link "Roadmap" [ref=f1e141] [cursor=pointer]:
+          - /url: /roadmap
+        - link "Privacy" [ref=f1e142] [cursor=pointer]:
+          - /url: /privacy
+        - link "Terms" [ref=f1e143] [cursor=pointer]:
+          - /url: /terms

@@ -1,0 +1,910 @@
+// ---- studio.js lines 8-13 (1 kerning/tracking lines)
+  const HEADING_TRACKING_MAP = {
+    tight: '-0.02em',
+    standard: '0em',
+    open: '0.06em',
+    wide: '0.12em',
+  };
+
+// ---- studio.js lines 15-21 (1 kerning/tracking lines)
+  const INLINE_TRACKING_MAP = {
+    tight: '-0.02em',
+    snug: '-0.01em',
+    open: '0.05em',
+    wide: '0.12em',
+    display: '0.2em',
+  };
+
+// ---- studio.js lines 25-82 (8 kerning/tracking lines)
+  const THEME_PRESETS = [
+    {
+      id: 'classic',
+      name: 'Classic Literary',
+      desc: 'Literata · Indented · Brass star',
+      bodyFont: 'Literata',
+      headingFont: 'Literata',
+      fontSize: 11.5,
+      lineHeight: 1.58,
+      paraStyle: 'indent',
+      ornament: '* * *',
+      accent: '#14607a',
+      kerning: true,
+      headingTracking: 'standard',
+    },
+    {
+      id: 'editorial',
+      name: 'Editorial Press',
+      desc: 'EB Garamond · Cormorant',
+      bodyFont: 'EB Garamond',
+      headingFont: 'Cormorant Garamond',
+      fontSize: 12,
+      lineHeight: 1.55,
+      paraStyle: 'indent',
+      ornament: '❦',
+      accent: '#22333a',
+      kerning: true,
+      headingTracking: 'open',
+    },
+    {
+      id: 'modern',
+      name: 'Modern Non-Fiction',
+      desc: 'Crimson Pro · Karla · Block',
+      bodyFont: 'Crimson Pro',
+      headingFont: 'Karla',
+      fontSize: 11.5,
+      lineHeight: 1.62,
+      paraStyle: 'block',
+      ornament: 'rule',
+      accent: '#14607a',
+      kerning: true,
+      headingTracking: 'tight',
+    },
+    {
+      id: 'folio',
+      name: 'Quiet Folio',
+      desc: 'Libre Baskerville · Cinzel',
+      bodyFont: 'Libre Baskerville',
+      headingFont: 'Cinzel',
+      fontSize: 10.5,
+      lineHeight: 1.65,
+      paraStyle: 'indent',
+      ornament: '— ✦ —',
+      accent: '#8c3b2b',
+      kerning: true,
+      headingTracking: 'wide',
+    },
+  ];
+
+// ---- studio.js lines 88-151 (2 kerning/tracking lines)
+  function makeStarterBook() {
+    return {
+      id: 'local-' + Date.now().toString(36),
+      shelfId: null,
+      revision: 0,
+      updatedAt: new Date().toISOString(),
+      meta: {
+        title: 'Untitled Manuscript',
+        subtitle: '',
+        author: '',
+        publisher: '',
+        isbn: '',
+        language: 'en',
+        rights: `Copyright © ${new Date().getFullYear()}`,
+      },
+      goals: { targetWords: 50000, dailyWords: 1000 },
+      design: {
+        preset: 'classic',
+        bodyFont: 'Literata',
+        headingFont: 'Literata',
+        fontSize: 11.5,
+        lineHeight: 1.58,
+        paraStyle: 'indent',
+        ornament: '* * *',
+        accent: '#14607a',
+        kerning: true,
+        headingTracking: 'standard',
+      },
+      cover: {
+        layout: 'classic',
+        tagline: 'A Novel',
+        bg: '#1e3138',
+        ink: '#f8f4e9',
+        rule: '#c99b3f',
+        imageData: null,
+        imageUrl: null,
+      },
+      sections: [
+        {
+          id: uid(),
+          kind: 'front',
+          label: 'Dedication',
+          title: 'Dedication',
+          subtitle: '',
+          include: true,
+          dropCap: false,
+          smallCaps: false,
+          content: 'For every reader who turns the lamp on after midnight.',
+        },
+        {
+          id: uid(),
+          kind: 'body',
+          label: 'Chapter One',
+          title: 'First Light',
+          subtitle: '',
+          include: true,
+          dropCap: true,
+          smallCaps: true,
+          content:
+            'The harbour was quiet before the first ferry horn crossed the water. On the upper landing, a brass lantern still burned against the grey morning, casting a narrow bar of gold over the wet cedar planks.\n\nEvery book begins in a room like this: a clean table, a quiet hour, and a sentence worth setting down carefully. Edit this chapter directly, add new sections in the binder on the left, or load *The Lantern Coast* from the top bar to see a complete illustrated sample book.\n\n***\n\nWhen you are ready, open the **Preview**, **Design**, **Cover**, and **Export** tabs on the right to typeset your book and download a store-ready EPUB 3 file.',
+        },
+      ],
+    };
+  }
+
+// ---- studio.js lines 153-262 (2 kerning/tracking lines)
+  function makeSampleLanternCoast() {
+    return {
+      id: 'sample-lantern-coast',
+      shelfId: null,
+      revision: 0,
+      updatedAt: new Date().toISOString(),
+      meta: {
+        title: 'The Lantern Coast',
+        subtitle: 'A Novel of Unlisted Channels',
+        author: 'April Carooke',
+        publisher: 'Beuk Sample Press',
+        isbn: '',
+        language: 'en',
+        rights: 'Copyright © 2026 April Carooke · Sample edition for Beuk Studio',
+      },
+      goals: { targetWords: 65000, dailyWords: 1200 },
+      design: {
+        preset: 'editorial',
+        bodyFont: 'Literata',
+        headingFont: 'Cormorant Garamond',
+        fontSize: 11.5,
+        lineHeight: 1.6,
+        paraStyle: 'indent',
+        ornament: '— ✦ —',
+        accent: '#14607a',
+        kerning: true,
+        headingTracking: 'open',
+      },
+      cover: {
+        layout: 'framed',
+        tagline: 'A Novel of Unlisted Channels',
+        bg: '#1c313b',
+        ink: '#f8f4e9',
+        rule: '#c99b3f',
+        imageData: null,
+        imageUrl: '/assets/sample/sample-cover.jpg',
+      },
+      sections: [
+        {
+          id: 'lc-dedication',
+          kind: 'front',
+          label: 'Dedication',
+          title: 'For the Keepers',
+          subtitle: 'Of unlisted channels and winter soundings',
+          plate: '/assets/sample/sample-img-dedication.jpg',
+          plateCaption: 'For the keepers of unlisted channels — dedication plate',
+          include: true,
+          dropCap: false,
+          smallCaps: false,
+          content: 'For those who read the water by what is left off the chart.',
+        },
+        {
+          id: 'lc-prologue',
+          kind: 'body',
+          label: 'Prologue',
+          title: 'The Beacon at First Light',
+          subtitle: 'Outer Sound, October',
+          plate: '/assets/sample/sample-img-prologue-left.jpg',
+          plateCaption: 'The beacon at first light',
+          include: true,
+          dropCap: true,
+          smallCaps: true,
+          content:
+            'Before the mail boat cleared the inner bar, someone lit the low lamp on the eastern spit. It had no business burning in October. The Pilots’ Almanac listed the stone tower as decommissioned since the gale of seventy-four, its copper lens crated and sent inland.\n\nYet there it stood: a steady warm pinprick beneath the squall cloud, turning the shoal water the colour of old tea.\n\n> “A light left off the chart is either a kindness or a trap. Wait for the turn of the tide before you decide which.”\n\nClara folded the damp chart back along its linen seams and watched the headland until the rain closed the channel.',
+        },
+        {
+          id: 'lc-ch1',
+          kind: 'body',
+          label: 'Chapter One',
+          title: 'The Ferry Spread',
+          subtitle: 'Six bells on the morning crossing',
+          plate: '/assets/sample/sample-img-ferry-left.jpg',
+          plateCaption: 'The ferry crossing at low fog',
+          include: true,
+          dropCap: true,
+          smallCaps: true,
+          content:
+            'The *Kestrel* carried three crates of salt mackerel, a crate of brass hinges for the boatyard, and two passengers who kept to opposite rails as though an invisible chalk line divided the foredeck.\n\nFrom the wheelhouse came the smell of paraffin and chicory coffee. Every half-mile the deckhand leaned out to read the channel buoys, calling the numbers back in a flat cadence Clara remembered from childhood summers at Gull Terrace.\n\n***\n\nWhen the bow struck the timber pilings at Low Quay, the harbourmaster was already waiting under the eaves with a canvas satchel strapped across his coat. He did not look at the cargo manifest. He looked straight at Clara’s brass sounding tube.',
+        },
+        {
+          id: 'lc-ch2',
+          kind: 'body',
+          label: 'Chapter Two',
+          title: 'The House at Gull Terrace',
+          subtitle: 'Where the ledger kept its second margin',
+          plate: '/assets/sample/sample-img-gull-terrace-left.jpg',
+          plateCaption: 'The house at Gull Terrace',
+          include: true,
+          dropCap: true,
+          smallCaps: false,
+          content:
+            'Salt had worked into the lime plaster along the north gable, giving the parlour a faint metallic chill even after the hearth took. On the long pine table lay her grandfather’s harbourmaster ledger, bound in calfskin darkened by forty winters of coal smoke.\n\nEvery ordinary entry sat neatly inside the ruled red columns: vessel name, draught in feet, cargo, dues paid. Along the far right margin, however, in a finer nib and pale iron-gall ink, ran a second set of figures—depths taken at dead low springs where the Admiralty chart swore only mudflat lay.',
+        },
+        {
+          id: 'lc-about',
+          kind: 'back',
+          label: 'About the Author',
+          title: 'April Carooke',
+          subtitle: '',
+          plate: '/assets/sample/sample-img-portrait.jpg',
+          plateCaption: 'April Carooke',
+          include: true,
+          dropCap: false,
+          smallCaps: false,
+          content:
+            'April Carooke writes maritime fiction and coastal essays from a draughty upstairs desk overlooking the tidal flats. *The Lantern Coast* is Beuk Studio’s complete sample edition, set in Literata and Cormorant Garamond.',
+        },
+      ],
+    };
+  }
+
+// ---- studio.js lines 322-324 (2 kerning/tracking lines)
+  function stripTrackingSyntax(text) {
+    return String(text || '').replace(INLINE_TRACK_RE, '$2');
+  }
+
+// ---- studio.js lines 326-328 (2 kerning/tracking lines)
+  function resolveKerning(design) {
+    return design?.kerning !== false;
+  }
+
+// ---- studio.js lines 330-332 (2 kerning/tracking lines)
+  function resolveBookHeadingTrackingKey(design) {
+    return design?.headingTracking && HEADING_TRACKING_MAP[design.headingTracking] ? design.headingTracking : 'standard';
+  }
+
+// ---- studio.js lines 334-339 (4 kerning/tracking lines)
+  function resolveHeadingTrackingKey(design, section) {
+    if (section?.headingTracking && HEADING_TRACKING_MAP[section.headingTracking]) {
+      return section.headingTracking;
+    }
+    return resolveBookHeadingTrackingKey(design);
+  }
+
+// ---- studio.js lines 341-343 (2 kerning/tracking lines)
+  function resolveHeadingTrackingCss(design, section) {
+    return HEADING_TRACKING_MAP[resolveHeadingTrackingKey(design, section)] || '0em';
+  }
+
+// ---- studio.js lines 345-352 (4 kerning/tracking lines)
+  function kernCssConfig(design) {
+    const on = resolveKerning(design);
+    return {
+      on,
+      kern: on ? 'normal' : 'none',
+      feat: on ? '"kern" 1, "liga" 1, "clig" 1' : '"kern" 0',
+    };
+  }
+
+// ---- studio.js lines 359-361 (1 kerning/tracking lines)
+  function countWords(text, lang) {
+    const clean = stripTrackingSyntax(text)
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+
+// ---- studio.js lines 399-407 (1 kerning/tracking lines)
+  function renderInline(raw) {
+    let s = escHtml(raw);
+    s = s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    s = s.replace(/_(.+?)_/g, '<em>$1</em>');
+    s = s.replace(INLINE_TRACK_RE, '<span class="trk-$1">$2</span>');
+    s = s.replace(/--/g, '—');
+    return s;
+  }
+
+// ---- studio.js lines 505-511 (4 kerning/tracking lines)
+  function applyTypographyVars(el, design, section) {
+    if (!el) return;
+    const kc = kernCssConfig(design);
+    el.style.setProperty('--book-kern', kc.kern);
+    el.style.setProperty('--book-kern-feat', kc.feat);
+    el.style.setProperty('--book-head-tracking', resolveHeadingTrackingCss(design, section));
+  }
+
+// ---- studio.js lines 513-535 (3 kerning/tracking lines)
+  function detectActiveInlineTrack(val, start, end) {
+    const text = String(val || '');
+    const re = new RegExp(INLINE_TRACK_RE.source, 'g');
+    let m;
+    while ((m = re.exec(text)) !== null) {
+      const wrapStart = m.index;
+      const wrapEnd = wrapStart + m[0].length;
+      const prefixLen = `[track:${m[1]}]{`.length;
+      const innerStart = wrapStart + prefixLen;
+      const innerEnd = wrapEnd - 1;
+      if (start >= wrapStart && end <= wrapEnd) {
+        return {
+          preset: m[1],
+          wrapStart,
+          wrapEnd,
+          innerStart,
+          innerEnd,
+          innerText: m[2],
+        };
+      }
+    }
+    return null;
+  }
+
+// ---- studio.js lines 546-630 (30 kerning/tracking lines)
+  function renderKerningUi(previewOverride) {
+    const book = getBook();
+    const sec = getSection();
+    if (!book || !sec) return;
+    const d = book.design;
+    const kc = kernCssConfig(d);
+    const bookHeadKey = resolveBookHeadingTrackingKey(d);
+    const activeHeadKey = resolveHeadingTrackingKey(d, sec);
+    const hasSectionOverride = Boolean(sec.headingTracking && sec.headingTracking !== bookHeadKey);
+
+    const ta = $('secBody');
+    const val = ta ? ta.value : sec.content || '';
+    const selStart = Math.max(0, Math.min(lastBodySelection.start, val.length));
+    const selEnd = Math.max(selStart, Math.min(lastBodySelection.end, val.length));
+    const rawSel = val.slice(selStart, selEnd);
+    const activeTrack = detectActiveInlineTrack(val, selStart, selEnd);
+    const selectedClean = activeTrack ? activeTrack.innerText : stripTrackingSyntax(rawSel).trim();
+
+    const trigger = $('kernToggleBtn');
+    if (trigger) {
+      const isCustom = !kc.on || activeHeadKey !== 'standard' || Boolean(activeTrack);
+      trigger.classList.toggle('has-custom', isCustom);
+      trigger.classList.toggle('is-open', kernPopoverOpen);
+      trigger.setAttribute('aria-expanded', String(kernPopoverOpen));
+    }
+
+    const optToggle = $('kernOpticalToggle');
+    if (optToggle) optToggle.checked = kc.on;
+    const optState = $('kernOpticalState');
+    if (optState) optState.textContent = kc.on ? 'On' : 'Off';
+
+    const applyBookBtn = $('kernApplyBookBtn');
+    if (applyBookBtn) {
+      applyBookBtn.hidden = !hasSectionOverride;
+    }
+
+    document.querySelectorAll('[data-head-track]').forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.headTrack === activeHeadKey);
+    });
+
+    document.querySelectorAll('[data-inline-track]').forEach((btn) => {
+      const key = btn.dataset.inlineTrack;
+      btn.classList.toggle('is-active', Boolean(activeTrack && activeTrack.preset === key));
+    });
+
+    const selNote = $('kernSelNote');
+    if (selNote) {
+      if (selectedClean) {
+        const previewStr = selectedClean.length > 22 ? selectedClean.slice(0, 22) + '…' : selectedClean;
+        selNote.textContent = `“${previewStr}”`;
+      } else {
+        selNote.textContent = 'Highlight text to track';
+      }
+    }
+
+    const specSource = $('kernSpecimenSource');
+    const specReadout = $('kernSpecimenReadout');
+    const specText = $('kernSpecimenText');
+    if (specText && specReadout && specSource) {
+      const mode = previewOverride?.mode || (selectedClean ? 'inline' : 'heading');
+      let emVal = '0em';
+      let fontFamily = `'${d.headingFont}', Georgia, serif`;
+      let sampleText = `AV · To · Wa — ${sec.title || 'Chapter Title'}`;
+      let sourceLabel = 'Heading specimen';
+
+      if (mode === 'inline') {
+        const inlineKey = previewOverride?.preset || activeTrack?.preset || null;
+        emVal = inlineKey && INLINE_TRACKING_MAP[inlineKey] ? INLINE_TRACKING_MAP[inlineKey] : '0em';
+        fontFamily = `'${d.bodyFont}', Georgia, serif`;
+        sampleText = selectedClean || 'AV · To · Wa — Sample prose';
+        sourceLabel = selectedClean ? 'Selection specimen' : 'Inline specimen';
+      } else {
+        const headKey = previewOverride?.preset || activeHeadKey;
+        emVal = HEADING_TRACKING_MAP[headKey] || '0em';
+      }
+
+      specSource.textContent = sourceLabel;
+      specReadout.textContent = `Kern ${kc.on ? 'On' : 'Off'} · ${formatEmLabel(emVal)}`;
+      specText.textContent = sampleText;
+      specText.style.fontFamily = fontFamily;
+      specText.style.letterSpacing = emVal;
+      specText.style.fontKerning = kc.kern;
+      specText.style.fontFeatureSettings = kc.feat;
+    }
+  }
+
+// ---- studio.js lines 632-644 (6 kerning/tracking lines)
+  function setKernPopoverOpen(open) {
+    kernPopoverOpen = Boolean(open);
+    const pop = $('kernPopover');
+    if (!pop) return;
+    if (kernPopoverOpen) {
+      captureBodySelection();
+      renderKerningUi();
+      pop.hidden = false;
+    } else {
+      pop.hidden = true;
+      renderKerningUi();
+    }
+  }
+
+// ---- studio.js lines 646-712 (12 kerning/tracking lines)
+  function applyInlineTracking(preset) {
+    const ta = $('secBody');
+    if (!ta) return;
+    const val = ta.value;
+    const start = Math.max(0, Math.min(lastBodySelection.start, val.length));
+    const end = Math.max(start, Math.min(lastBodySelection.end, val.length));
+    const existing = detectActiveInlineTrack(val, start, end);
+
+    if (preset === 'clear') {
+      if (existing) {
+        const nextVal = val.slice(0, existing.wrapStart) + existing.innerText + val.slice(existing.wrapEnd);
+        ta.value = nextVal;
+        const nextStart = existing.wrapStart;
+        const nextEnd = nextStart + existing.innerText.length;
+        lastBodySelection = { start: nextStart, end: nextEnd };
+        ta.focus();
+        ta.setSelectionRange(nextStart, nextEnd);
+        ta.dispatchEvent(new Event('input'));
+        renderKerningUi();
+        return;
+      }
+      if (start !== end) {
+        const sel = val.slice(start, end);
+        const stripped = stripTrackingSyntax(sel);
+        if (stripped !== sel) {
+          ta.value = val.slice(0, start) + stripped + val.slice(end);
+          lastBodySelection = { start, end: start + stripped.length };
+          ta.focus();
+          ta.setSelectionRange(start, start + stripped.length);
+          ta.dispatchEvent(new Event('input'));
+          renderKerningUi();
+          return;
+        }
+      }
+      showToast('Select tracked text to clear its spacing.');
+      return;
+    }
+
+    if (!INLINE_TRACKING_MAP[preset]) return;
+
+    if (existing) {
+      const prefix = `[track:${preset}]{`;
+      const replacement = `${prefix}${existing.innerText}}`;
+      ta.value = val.slice(0, existing.wrapStart) + replacement + val.slice(existing.wrapEnd);
+      const nextStart = existing.wrapStart + prefix.length;
+      const nextEnd = nextStart + existing.innerText.length;
+      lastBodySelection = { start: nextStart, end: nextEnd };
+      ta.focus();
+      ta.setSelectionRange(nextStart, nextEnd);
+      ta.dispatchEvent(new Event('input'));
+      renderKerningUi();
+      return;
+    }
+
+    const rawSel = val.slice(start, end);
+    const cleaned = stripTrackingSyntax(rawSel) || 'tracked text';
+    const prefix = `[track:${preset}]{`;
+    const replacement = `${prefix}${cleaned}}`;
+    ta.value = val.slice(0, start) + replacement + val.slice(end);
+    const nextStart = start + prefix.length;
+    const nextEnd = nextStart + cleaned.length;
+    lastBodySelection = { start: nextStart, end: nextEnd };
+    ta.focus();
+    ta.setSelectionRange(nextStart, nextEnd);
+    ta.dispatchEvent(new Event('input'));
+    renderKerningUi();
+  }
+
+// ---- studio.js lines 714-731 (1 kerning/tracking lines)
+  function renderEditor() {
+    const book = getBook();
+    const sec = getSection();
+    if (!sec) return;
+    $('secLabel').value = sec.label || '';
+    $('secTitle').value = sec.title || '';
+    $('secSubtitle').value = sec.subtitle || '';
+    $('secBody').value = sec.content || '';
+    $('secDropCap').checked = Boolean(sec.dropCap);
+    $('secSmallCaps').checked = Boolean(sec.smallCaps);
+    $('secInclude').checked = sec.include !== false;
+    lastBodySelection = { start: 0, end: 0 };
+    applyTypographyVars(document.querySelector('.writing-sheet'), book.design, sec);
+    const w = countWords(sec.content, book.meta.language);
+    $('secWordCount').textContent = `${w.toLocaleString()} words`;
+    updateWordMetrics();
+    renderKerningUi();
+  }
+
+// ---- studio.js lines 784-807 (2 kerning/tracking lines)
+  function renderDesignControls() {
+    const d = getBook().design;
+    $('presetGrid').innerHTML = THEME_PRESETS.map(
+      (p) => `
+      <button class="preset-card${d.preset === p.id ? ' is-active' : ''}" data-preset="${p.id}" type="button">
+        <strong>${escHtml(p.name)}</strong>
+        <span>${escHtml(p.desc)}</span>
+      </button>`,
+    ).join('');
+    $('designBodyFont').value = d.bodyFont;
+    $('designHeadingFont').value = d.headingFont;
+    $('designFontSize').value = String(d.fontSize);
+    $('fontSizeOut').textContent = String(d.fontSize);
+    $('designLineHeight').value = String(d.lineHeight);
+    $('lineHeightOut').textContent = String(d.lineHeight);
+    $('designHeadingTracking').value = resolveBookHeadingTrackingKey(d);
+    $('designKerning').value = resolveKerning(d) ? 'on' : 'off';
+    $('designParaStyle').value = d.paraStyle;
+    $('designOrnament').value = d.ornament;
+    $('accentSwatches').innerHTML = ACCENT_PALETTE.map(
+      (c) =>
+        `<button class="swatch${d.accent === c ? ' is-active' : ''}" data-accent="${c}" style="background:${c}" type="button" aria-label="Accent color ${c}"></button>`,
+    ).join('');
+  }
+
+// ---- studio.js lines 1080-1218 (18 kerning/tracking lines)
+  async function buildEpubBlob(book) {
+    if (typeof window.JSZip !== 'function') {
+      throw new Error('JSZip library did not load.');
+    }
+    const zip = new window.JSZip();
+    // EPUB 3 requires uncompressed mimetype as first entry
+    zip.file('mimetype', 'application/epub+zip', { compression: 'STORE' });
+    zip.file(
+      'META-INF/container.xml',
+      `<?xml version="1.0" encoding="UTF-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+  <rootfiles>
+    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
+  </rootfiles>
+</container>`,
+    );
+
+    const coverDataUrl = $('coverCanvas').toDataURL('image/jpeg', 0.9);
+    const coverBase64 = coverDataUrl.split(',')[1];
+    zip.file('OEBPS/cover.jpg', coverBase64, { base64: true });
+
+    const d = book.design;
+    const kc = kernCssConfig(d);
+    const bookHeadTracking = HEADING_TRACKING_MAP[resolveBookHeadingTrackingKey(d)] || '0em';
+    const css = `body { font-family: "${d.bodyFont}", Georgia, serif; font-size: ${d.fontSize}pt; line-height: ${d.lineHeight}; font-kerning: ${kc.kern}; font-feature-settings: ${kc.feat}; color: #1f2a2e; margin: 5% 6%; }
+h1, h2, h3 { font-family: "${d.headingFont}", Georgia, serif; font-weight: 600; font-kerning: ${kc.kern}; font-feature-settings: ${kc.feat}; letter-spacing: ${bookHeadTracking}; }
+h1, h2 { text-align: center; }
+h3 { font-size: 1.12em; margin: 1.3em 0 0.5em; text-align: left; }
+body.head-trk-tight h1, body.head-trk-tight h3 { letter-spacing: -0.02em; }
+body.head-trk-standard h1, body.head-trk-standard h3 { letter-spacing: 0em; }
+body.head-trk-open h1, body.head-trk-open h3 { letter-spacing: 0.06em; }
+body.head-trk-wide h1, body.head-trk-wide h3 { letter-spacing: 0.12em; }
+.kicker { text-align: center; font-size: 0.78em; letter-spacing: 0.14em; text-transform: uppercase; color: ${d.accent}; margin-bottom: 0.4em; }
+.sub { text-align: center; font-style: italic; color: #5d6d66; margin-top: 0; margin-bottom: 1.5em; }
+hr.rule { width: 3em; border: 0; border-top: 1.5px solid ${d.accent}; margin: 0 auto 1.8em; }
+p { margin: 0; text-align: justify; }
+${d.paraStyle === 'block' ? 'p + p { margin-top: 0.85em; }' : 'p + p { text-indent: 1.4em; }'}
+blockquote { margin: 1em 1.5em; font-style: italic; padding-left: 0.8em; border-left: 2px solid #c99b3f; }
+.pv-break { text-align: center; margin: 1.2em 0; letter-spacing: 0.28em; }
+.pv-break.is-rule { height: 1px; width: 4em; margin: 1.3em auto; background: #c5c9bb; }
+.lead-in { font-variant: small-caps; letter-spacing: 0.04em; }
+.trk-tight { letter-spacing: -0.02em; }
+.trk-snug { letter-spacing: -0.01em; }
+.trk-open { letter-spacing: 0.05em; }
+.trk-wide { letter-spacing: 0.12em; }
+.trk-display { letter-spacing: 0.2em; }
+img.cover { max-width: 100%; height: auto; display: block; margin: 0 auto; }`;
+    zip.file('OEBPS/styles.css', css);
+
+    const lang = book.meta.language || 'en';
+    const included = book.sections.filter((s) => s.include !== false);
+
+    zip.file(
+      'OEBPS/cover.xhtml',
+      `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="${escHtml(lang)}">
+<head><title>Cover</title><link rel="stylesheet" type="text/css" href="styles.css"/></head>
+<body><div style="text-align:center"><img class="cover" src="cover.jpg" alt="${escHtml(book.meta.title || 'Cover')}"/></div></body>
+</html>`,
+    );
+
+    const manifestItems = [
+      '<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+      '<item id="css" href="styles.css" media-type="text/css"/>',
+      '<item id="cover-img" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>',
+      '<item id="cover-page" href="cover.xhtml" media-type="application/xhtml+xml"/>',
+    ];
+    const spineItems = ['<itemref idref="cover-page"/>'];
+    const navLinks = [];
+
+    included.forEach((sec, idx) => {
+      const id = `sec-${idx + 1}`;
+      const href = `${id}.xhtml`;
+      const bodyHtml = renderProseHtml(sec, d)
+        .replace(/<hr([^>]*)>/g, '<hr$1/>')
+        .replace(/<br>/g, '<br/>');
+      const secHeadKey = sec.headingTracking && HEADING_TRACKING_MAP[sec.headingTracking] ? sec.headingTracking : '';
+      const bodyAttr = secHeadKey ? ` class="head-trk-${secHeadKey}"` : '';
+      const xhtml = `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="${escHtml(lang)}">
+<head>
+  <title>${escHtml(sec.title || sec.label || `Section ${idx + 1}`)}</title>
+  <link rel="stylesheet" type="text/css" href="styles.css"/>
+</head>
+<body${bodyAttr}>
+  ${sec.label ? `<p class="kicker">${escHtml(sec.label)}</p>` : ''}
+  <h1>${escHtml(sec.title || sec.label || `Section ${idx + 1}`)}</h1>
+  ${sec.subtitle ? `<p class="sub">${escHtml(sec.subtitle)}</p>` : ''}
+  <hr class="rule"/>
+  ${bodyHtml}
+</body>
+</html>`;
+      zip.file(`OEBPS/${href}`, xhtml);
+      manifestItems.push(`<item id="${id}" href="${href}" media-type="application/xhtml+xml"/>`);
+      spineItems.push(`<itemref idref="${id}"/>`);
+      navLinks.push(`<li><a href="${href}">${escHtml(sec.title || sec.label || `Section ${idx + 1}`)}</a></li>`);
+    });
+
+    zip.file(
+      'OEBPS/nav.xhtml',
+      `<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="${escHtml(lang)}">
+<head><title>Contents</title><link rel="stylesheet" type="text/css" href="styles.css"/></head>
+<body>
+  <nav epub:type="toc" id="toc">
+    <h1>Contents</h1>
+    <ol>${navLinks.join('\n')}</ol>
+  </nav>
+</body>
+</html>`,
+    );
+
+    const bookUuid = `urn:uuid:${book.shelfId || '00000000-0000-4000-8000-' + Date.now().toString(16).padStart(12, '0').slice(0, 12)}`;
+    const modified = new Date().toISOString().replace(/\.\d+Z$/, 'Z');
+    const opf = `<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="bookid">${escHtml(book.meta.isbn || bookUuid)}</dc:identifier>
+    <dc:title>${escHtml(book.meta.title || 'Untitled Manuscript')}</dc:title>
+    <dc:creator>${escHtml(book.meta.author || 'Unknown Author')}</dc:creator>
+    <dc:language>${escHtml(lang)}</dc:language>
+    ${book.meta.publisher ? `<dc:publisher>${escHtml(book.meta.publisher)}</dc:publisher>` : ''}
+    ${book.meta.rights ? `<dc:rights>${escHtml(book.meta.rights)}</dc:rights>` : ''}
+    <meta property="dcterms:modified">${modified}</meta>
+  </metadata>
+  <manifest>
+    ${manifestItems.join('\n    ')}
+  </manifest>
+  <spine>
+    ${spineItems.join('\n    ')}
+  </spine>
+</package>`;
+    zip.file('OEBPS/content.opf', opf);
+
+    return zip.generateAsync({ type: 'blob', mimeType: 'application/epub+zip' });
+  }
+
+// ---- studio.js lines 1220-1272 (19 kerning/tracking lines)
+  function buildPrintHtml(book) {
+    const d = book.design;
+    const kc = kernCssConfig(d);
+    const bookHeadTracking = HEADING_TRACKING_MAP[resolveBookHeadingTrackingKey(d)] || '0em';
+    const included = book.sections.filter((s) => s.include !== false);
+    const chapters = included
+      .map((s) => {
+        const secHeadKey = s.headingTracking && HEADING_TRACKING_MAP[s.headingTracking] ? ` head-trk-${s.headingTracking}` : '';
+        return `<section class="chapter${secHeadKey}">
+      ${s.label ? `<p class="kicker">${escHtml(s.label)}</p>` : ''}
+      <h2>${escHtml(s.title || s.label)}</h2>
+      ${s.subtitle ? `<p class="sub">${escHtml(s.subtitle)}</p>` : ''}
+      <hr class="rule" />
+      <div class="prose ${d.paraStyle === 'block' ? 'is-block' : 'is-indent'}">${renderProseHtml(s, d)}</div>
+    </section>`;
+      })
+      .join('\n');
+    return `<!doctype html><html lang="${escHtml(book.meta.language || 'en')}"><head><meta charset="utf-8" />
+<title>${escHtml(book.meta.title || 'Untitled')}</title>
+<style>
+@page { size: 6in 9in; margin: 0.85in 0.78in; }
+body { font-family: "${d.bodyFont}", Georgia, serif; font-size: ${d.fontSize}pt; line-height: ${d.lineHeight}; font-kerning: ${kc.kern}; font-feature-settings: ${kc.feat}; text-rendering: optimizeLegibility; color: #1b2427; max-width: 5.2in; margin: 0 auto; padding: 36px 20px; }
+.title-page { text-align: center; page-break-after: always; padding: 120px 0 80px; }
+.title-page h1 { font-family: "${d.headingFont}", Georgia, serif; font-size: 28pt; letter-spacing: ${bookHeadTracking}; margin: 0 0 10px; }
+.chapter { page-break-before: always; padding-top: 24px; }
+.kicker { text-align: center; font-size: 9pt; letter-spacing: 0.16em; text-transform: uppercase; color: ${d.accent}; }
+.chapter h2 { font-family: "${d.headingFont}", Georgia, serif; text-align: center; font-size: 20pt; letter-spacing: ${bookHeadTracking}; margin: 6px 0; }
+.prose h3 { font-family: "${d.headingFont}", Georgia, serif; font-size: 13pt; letter-spacing: ${bookHeadTracking}; margin: 1.3em 0 0.5em; text-align: left; }
+.chapter.head-trk-tight h2, .chapter.head-trk-tight .prose h3 { letter-spacing: -0.02em; }
+.chapter.head-trk-standard h2, .chapter.head-trk-standard .prose h3 { letter-spacing: 0em; }
+.chapter.head-trk-open h2, .chapter.head-trk-open .prose h3 { letter-spacing: 0.06em; }
+.chapter.head-trk-wide h2, .chapter.head-trk-wide .prose h3 { letter-spacing: 0.12em; }
+.sub { text-align: center; font-style: italic; color: #5d6d66; margin: 0 0 18px; }
+.rule { width: 42px; border: 0; border-top: 1.5px solid ${d.accent}; margin: 0 auto 24px; }
+.prose p { margin: 0; text-align: justify; }
+.prose.is-indent p + p { text-indent: 1.4em; }
+.prose.is-block p + p { margin-top: 0.85em; }
+.prose .lead-in { font-variant: small-caps; letter-spacing: 0.04em; }
+.trk-tight { letter-spacing: -0.02em; }
+.trk-snug { letter-spacing: -0.01em; }
+.trk-open { letter-spacing: 0.05em; }
+.trk-wide { letter-spacing: 0.12em; }
+.trk-display { letter-spacing: 0.2em; }
+.pv-break { text-align: center; margin: 1.2em 0; letter-spacing: 0.25em; }
+</style></head><body>
+<div class="title-page">
+  <h1>${escHtml(book.meta.title || 'Untitled')}</h1>
+  ${book.meta.subtitle ? `<p class="sub">${escHtml(book.meta.subtitle)}</p>` : ''}
+  ${book.meta.author ? `<p style="margin-top:42px;font-size:13pt">${escHtml(book.meta.author)}</p>` : ''}
+</div>
+${chapters}
+</body></html>`;
+  }
+
+// ---- studio.js lines 1426-2119: a 694-line function, kerning/tracking lines only
+      renderBinder();
+      renderPreview();
+      if (kernPopoverOpen) renderKerningUi();
+      markDirty();
+    });
+    // …
+      renderPreview();
+      renderPreflight();
+      if (kernPopoverOpen) renderKerningUi();
+      markDirty();
+    });
+    // …
+      $('secBody').addEventListener(evt, () => {
+        captureBodySelection();
+        if (kernPopoverOpen) renderKerningUi();
+      });
+    });
+    // …
+    });
+
+    // Kerning & tracking popover controls
+    $('kernToggleBtn').addEventListener('mousedown', (e) => {
+      e.preventDefault();
+      captureBodySelection();
+    });
+    $('kernToggleBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setKernPopoverOpen(!kernPopoverOpen);
+    });
+    $('kernCloseBtn').addEventListener('click', () => {
+      setKernPopoverOpen(false);
+      $('secBody').focus();
+    });
+    document.addEventListener('click', (e) => {
+      if (!kernPopoverOpen) return;
+      const wrap = $('kernWrap');
+      if (wrap && !wrap.contains(e.target)) {
+        setKernPopoverOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && kernPopoverOpen) {
+        setKernPopoverOpen(false);
+        $('secBody').focus();
+        return;
+    // …
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setKernPopoverOpen(!kernPopoverOpen);
+      }
+    });
+
+    $('kernOpticalToggle').addEventListener('change', (e) => {
+      const book = getBook();
+      book.design.kerning = e.target.checked;
+      renderDesignControls();
+      renderPreview();
+      renderKerningUi();
+      markDirty();
+    });
+
+    document.querySelectorAll('[data-head-track]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.headTrack;
+        if (!HEADING_TRACKING_MAP[key]) return;
+        const book = getBook();
+        const sec = getSection();
+        if (!sec) return;
+        const bookDefault = resolveBookHeadingTrackingKey(book.design);
+        sec.headingTracking = key === bookDefault ? undefined : key;
+        renderPreview();
+        renderKerningUi();
+        markDirty();
+      });
+      btn.addEventListener('mouseenter', () => {
+        renderKerningUi({ mode: 'heading', preset: btn.dataset.headTrack });
+      });
+      btn.addEventListener('mouseleave', () => {
+        renderKerningUi();
+      });
+    });
+
+    $('kernApplyBookBtn').addEventListener('click', () => {
+      const book = getBook();
+      const sec = getSection();
+      if (!sec) return;
+      const key = resolveHeadingTrackingKey(book.design, sec);
+      book.design.headingTracking = key;
+      book.sections.forEach((s) => {
+        delete s.headingTracking;
+      });
+      renderDesignControls();
+      renderPreview();
+      renderKerningUi();
+      markDirty();
+      showToast('Applied heading tracking to the whole book.');
+    });
+
+    document.querySelectorAll('[data-inline-track]').forEach((btn) => {
+      btn.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+      });
+      btn.addEventListener('click', () => {
+        applyInlineTracking(btn.dataset.inlineTrack);
+      });
+      btn.addEventListener('mouseenter', () => {
+        const key = btn.dataset.inlineTrack;
+        renderKerningUi({ mode: 'inline', preset: key === 'clear' ? null : key });
+      });
+      btn.addEventListener('mouseleave', () => {
+        renderKerningUi();
+      });
+    });
+    // …
+        ornament: preset.ornament,
+        accent: preset.accent,
+        kerning: preset.kerning !== false,
+        headingTracking: preset.headingTracking || 'standard',
+      });
+      book.sections.forEach((s) => {
+        delete s.headingTracking;
+      });
+      renderDesignControls();
+      renderPreview();
+      renderKerningUi();
+      drawCoverCanvas();
+      markDirty();
+    // …
+        const book = getBook();
+        book.design[key] = transform ? transform(e.target.value) : e.target.value;
+        if (key === 'headingTracking') {
+          const sec = getSection();
+          if (sec) delete sec.headingTracking;
+        }
+        if (id === 'designFontSize') $('fontSizeOut').textContent = String(book.design.fontSize);
+        if (id === 'designLineHeight') $('lineHeightOut').textContent = String(book.design.lineHeight);
+        renderPreview();
+        renderKerningUi();
+        if (key === 'headingFont') drawCoverCanvas();
+        markDirty();
+    // …
+    bindDesign('designFontSize', 'fontSize', Number);
+    bindDesign('designLineHeight', 'lineHeight', Number);
+    bindDesign('designHeadingTracking', 'headingTracking');
+    bindDesign('designKerning', 'kerning', (v) => v !== 'off');
+    bindDesign('designParaStyle', 'paraStyle');
+    bindDesign('designOrnament', 'ornament');
+    // …
+        ...book.sections
+          .filter((s) => s.include !== false)
+          .map((s) => `## ${s.title || s.label}\n\n${stripTrackingSyntax(s.content || '')}\n`),
+      ].join('\n');
+      downloadBlob(new Blob([md], { type: 'text/markdown;charset=utf-8' }), `${safeFileSlug(book.meta.title)}.md`);

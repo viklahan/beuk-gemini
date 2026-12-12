@@ -1,0 +1,109 @@
+- generic [ref=e2]:
+  - generic [ref=e4]:
+    - generic [ref=e6]:
+      - text: Edit your writing faster with Hemingway Editor Plus
+      - link [ref=e7] [cursor=pointer]:
+        - /url: /hemingway-editor-plus
+        - button "Try Free" [ref=e8]
+    - generic [ref=e9]:
+      - complementary [ref=e10]:
+        - generic [ref=e12]:
+          - complementary [ref=e14]:
+            - generic [ref=e15]:
+              - link [ref=e16] [cursor=pointer]:
+                - /url: /hemingway-editor-plus
+                - button "AI Tools - Try Free" [ref=e17]
+              - generic [ref=e18]:
+                - img "Fuchsia Arrow" [ref=e19]
+                - generic [ref=e20]:
+                  - heading "Hemingway Editor Plus" [level=3] [ref=e21]
+                  - paragraph [ref=e22]: Fix highlighted issues, check grammar, and adjust tone.
+                  - paragraph [ref=e23]: Free 2-week trial.
+          - generic [ref=e25]:
+            - text: Want to learn how to use Hemingway Editor?
+            - button "Open Tutorial" [ref=e26] [cursor=pointer]
+      - main
+  - contentinfo [ref=e28]:
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - heading [level=3] [ref=e31]: Make your writing correct and clear.
+        - paragraph [ref=e32]: Hemingway Editor Plus is the fastest way to improve your writing. Join millions of writers today.
+        - generic [ref=e33]:
+          - link [ref=e34] [cursor=pointer]:
+            - /url: /hemingway-editor-plus#start-trial
+            - button [ref=e35]: Try Hemingway Editor Plus
+          - paragraph [ref=e36]: 2-week trial, no credit card required.
+      - generic [ref=e40]:
+        - generic [ref=e41]:
+          - heading [level=4] [ref=e42]: Products
+          - list [ref=e43]:
+            - listitem [ref=e44]:
+              - link [ref=e45] [cursor=pointer]:
+                - /url: /hemingway-editor-plus
+                - text: Hemingway Editor Plus
+            - listitem [ref=e46]:
+              - link [ref=e47] [cursor=pointer]:
+                - /url: /desktop
+                - text: Hemingway Editor Classic
+            - listitem [ref=e48]:
+              - link [ref=e49] [cursor=pointer]:
+                - /url: /
+                - text: Hemingway Editor
+        - generic [ref=e50]:
+          - heading [level=4] [ref=e51]: Tools
+          - list [ref=e52]:
+            - listitem [ref=e53]:
+              - link [ref=e54] [cursor=pointer]:
+                - /url: /grammar-checker
+                - text: Free online grammar checker
+            - listitem [ref=e55]:
+              - link [ref=e56] [cursor=pointer]:
+                - /url: /paraphrasing-tool
+                - text: Free online paraphrasing tool
+            - listitem [ref=e57]:
+              - link [ref=e58] [cursor=pointer]:
+                - /url: /proofreader
+                - text: Free online AI proofreader
+            - listitem [ref=e59]:
+              - link [ref=e60] [cursor=pointer]:
+                - /url: /readability-checker
+                - text: Free online readability checker
+        - generic [ref=e61]:
+          - heading [level=4] [ref=e62]: Resources
+          - list [ref=e63]:
+            - listitem [ref=e64]:
+              - link [ref=e65] [cursor=pointer]:
+                - /url: /articles
+                - text: Articles
+            - listitem [ref=e66]:
+              - link [ref=e67] [cursor=pointer]:
+                - /url: /blog
+                - text: Blog
+            - listitem [ref=e68]:
+              - link [ref=e69] [cursor=pointer]:
+                - /url: /help
+                - text: Help
+            - listitem [ref=e70]:
+              - link [ref=e71] [cursor=pointer]:
+                - /url: /legal
+                - text: Legal documents
+            - listitem [ref=e72]:
+              - link [ref=e73] [cursor=pointer]:
+                - /url: /legal/privacy-policy
+                - text: Privacy policy
+        - generic [ref=e74]:
+          - heading [level=4] [ref=e75]: Users
+          - list [ref=e76]:
+            - listitem [ref=e77]:
+              - link [ref=e78] [cursor=pointer]:
+                - /url: /auth/login
+                - text: Log in
+      - generic [ref=e79]:
+        - link [ref=e81] [cursor=pointer]:
+          - /url: /
+        - generic [ref=e87]:
+          - text: © 2026
+          - link [ref=e88] [cursor=pointer]:
+            - /url: https://boondoggle.studio
+            - text: Boondoggle Studio, LLC
+          - text: . All rights reserved.

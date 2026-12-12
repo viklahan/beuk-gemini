@@ -1,0 +1,307 @@
+- generic [active] [ref=f23e1]:
+  - generic [ref=f23e2]:
+    - generic [ref=f23e3]:
+      - banner [ref=f23e4]:
+        - generic [ref=f23e6]:
+          - paragraph
+          - paragraph
+          - generic [ref=f23e9]:
+            - link "Facebook" [ref=f23e10] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=f23e11]: 
+            - link "Twitter" [ref=f23e12] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=f23e13]: 
+            - link "LinkedIn" [ref=f23e14] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=f23e15]: 
+            - link "YouTube" [ref=f23e16] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=f23e17]: 
+            - link "RSS" [ref=f23e18] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=f23e19]: 
+        - generic [ref=f23e23]:
+          - heading "Publishing Perspectives" [level=1] [ref=f23e24]
+          - link [ref=f23e25] [cursor=pointer]:
+            - /url: https://publishingperspectives.com/
+            - img "Publishing Perspectives" [ref=f23e26]
+          - text: 
+          - navigation:
+            - list [ref=f23e27]:
+              - listitem [ref=f23e28]:
+                - link "Features" [ref=f23e29] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/features/
+              - listitem [ref=f23e31]:
+                - link "News" [ref=f23e32] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/news-blog/
+              - listitem [ref=f23e34]:
+                - link "Rights" [ref=f23e35] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/rights-and-licensing/
+              - listitem [ref=f23e37]:
+                - link "Magazines" [ref=f23e38] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/magazines/
+              - listitem [ref=f23e40]:
+                - link "About Us" [ref=f23e41] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/about/
+              - listitem [ref=f23e43]:
+                - link "Subscribe" [ref=f23e44] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/subscribe/
+              - listitem [ref=f23e46]:
+                - link "Publishing Perspectives Forum" [ref=f23e47] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/pp-forum-2/
+              - listitem [ref=f23e49]:
+                - link [ref=f23e50] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [aria-hidden] [ref=f23e52]: 
+          - text:   
+      - generic [ref=f23e54]:
+        - main [ref=f23e55]:
+          - article [ref=f23e56]:
+            - generic [ref=f23e57]:
+              - generic [ref=f23e58]:
+                - generic [ref=f23e59]:
+                  - link "" [ref=f23e60] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/despite-a-thriving-market-u-k-report-finds-comics-creators-are-struggling/
+                  - link "" [ref=f23e62] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/publishers-and-authors-sue-meta-alleging-massive-copyright-infringement-behind-its-llama-ai-service/
+                - heading "Bookwire Report Shows Growth—and Opportunity—in the Spanish Language Digital Publishing Sector" [level=1] [ref=f23e64]
+                - paragraph [ref=f23e65]:
+                  - generic [ref=f23e66]:
+                    - text: In
+                    - link "Feature Articles" [ref=f23e67] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/category/features/
+                    - text: by
+                    - link "Andrew Albanese" [ref=f23e68] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/author/andrew-albanese/
+                    - text: /
+                  - time [ref=f23e70]: May 7, 2026
+              - generic [ref=f23e71]:
+                - paragraph [ref=f23e72]: The company’s overview of the Spanish-language digital publishing sector points to growth in both ebooks and audiobooks across the global marketplace and offers key insights into market trends.
+                - paragraph [ref=f23e73]
+                - paragraph [ref=f23e74]: By Andrew Richard Albanese, Editor-in-Chief
+                - generic [ref=f23e75]: D
+                - text: igital distributor Bookwire this week announced the release of its
+                - link "Annual Report 2025" [ref=f23e76] [cursor=pointer]:
+                  - /url: https://www.bookwire.net/spanish-market-report-2026/#c5232
+                - text: ", a comprehensive overview of the Spanish-language digital publishing sector that points to growth in both ebooks and audiobooks across the global marketplace, and offers key insights into market trends."
+                - paragraph
+                - paragraph [ref=f23e77]: "“In 2025, Bookwire distributed more than 1,600 publishing imprints from Spain, Mexico, and Latin America, totaling 222,000 titles: 200,000 ebooks and 22,000 audiobooks,” states the report, the company’s 10th, going on to estimate that in 2026 the Spanish-language ebook market will exceed 279,000 (not counting Amazon self-publishing) while the total number of audiobooks is expected to surpass 46,000."
+                - paragraph [ref=f23e78]: “In 2025, Spanish-speaking readers had access to 8.94% more ebook titles than in 2024,” the report adds, with Spain topping the list with a 16.32% increase in the number of titles offered, followed closely by Latin America (16.3%); and Mexico (15.78%). “Meanwhile, publishers in the United States have also expanded their digital catalog, with an increase of 11.79%.”
+                - paragraph [ref=f23e79]: In terms of revenue, the report found that the Spanish-language ebook market grew by a modest 1.5% in revenue in 2025, reflecting a “stabilization” of the marketplace after several years significant growth following the pandemic.
+                - paragraph [ref=f23e80]: Notably, Spanish language ebook sales in non-Spanish-speaking territories posted a 5% increase, “primarily driven by European countries.”
+                - paragraph [ref=f23e81]: "In contrast, the ebook market in Mexico experienced a 1% decline in 2025, and the U.S. market dropped by 5%, which the report pins on two factors: “a slight drop in sales in dollars, exacerbated by the unfavorable dollar-to-euro exchange rate during 2025,” and “a reduction in library acquisitions of titles in non-English languages, within a political context marked by the policies of the Trump administration.”"
+                - paragraph [ref=f23e82]: Meanwhile, the audiobook sector continues to be the fastest growing market, once again posting double-digit growth. “The audiobook market grew by 11.5% in revenue in 2025,” the report finds. But that growth also comes with a note of caution, as the report points out that the pace of growth in 2025 slowed considerably from the 37.5% spike reported in 2024.
+                - paragraph [ref=f23e83]: “In a market dominated by a single platform and a business model centered on unlimited subscription plans, growth depends largely on attracting new listeners. If that acquisition slows down, the market tends to stabilize even if current users consume more,” the report observes. Still, the audiobook market “remains the most dynamic format,” with growth “more than triple that of ebooks” and far exceeding print.
+                - heading [level=5] [ref=f23e84]:
+                  - strong [ref=f23e85]: Trends
+                - paragraph [ref=f23e86]: In addition to the overall numbers, the Bookwire Report 2025 offers insights on a host of trends, representing both opportunities and challenges.
+                - paragraph [ref=f23e87]: "In terms of challenges, the report points to currency fluctuations. “Throughout 2025, exchange rate volatility has put pressure on the profitability of the digital market from two fronts,” the report states: In Latin America and Mexico, “the depreciation of local currencies against the U.S dollar has made platform subscriptions and content purchases more expensive,” and, conversely, “the weakness of the U.S. dollar against the euro.”"
+                - paragraph [ref=f23e88]: Among the opportunities, the report finds that independent publishers especially are benefiting from subscription models. “Small and medium-sized publishers which participate more actively in subscription platforms have found their readership through these channels. We’re talking about platforms like Nextory or Kobo Plus, where genres such as romance and thriller are among the most popular,” the report finds. It goes on to dispute the “myth” that subscriptions cannibalize single-copy sales.
+                - paragraph [ref=f23e89]: “The profile of the subscription reader and that of the ebook buyer are not the same,” the report states. “In fact, in environments that combine both models, such as Kobo (Kobo Plus) or Amazon (Kindle Unlimited), single-copy sales can be boosted when a title achieves high readership levels in their subscription programs.”
+                - paragraph [ref=f23e90]: The report also points to the development of AI, pointing to two major trends to watch in the publishing space, which includes the developing marketplace for licensing content for large language models (LLMs), as well as models that “integrate AI natively” to “enrich and scale” publishers’ offerings.
+                - paragraph [ref=f23e91]:
+                  - text: “This is the case with companies like
+                  - link "ElevenLabs, which has placed AI-powered voice synthesis at the center of their business model" [ref=f23e92] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/02/elevenlabs-summit-an-audiobook-company-that-isnt-about-audiobooks/
+                  - text: ", enabling the generation of audiobooks and audio content with unprecedented levels of quality, speed, and voice diversity,” the report notes. “This approach not only expands the offerings available to the end user but also democratizes access to audio content production and redefines the creative and commercial possibilities of the entire publishing chain.”"
+                - paragraph [ref=f23e93]:
+                  - text: The full report is available for download in
+                  - strong [ref=f23e94]:
+                    - link "Spanish" [ref=f23e95] [cursor=pointer]:
+                      - /url: https://www.bookwire.es/spanish-market-report-2026/
+                  - text: and
+                  - strong [ref=f23e96]:
+                    - link "English" [ref=f23e97] [cursor=pointer]:
+                      - /url: https://www.bookwire.net/spanish-market-report-2026/#c5232
+                    - text: .
+                - generic [ref=f23e98]:
+                  - heading "About the Author" [level=6] [ref=f23e99]
+                  - generic [ref=f23e100]:
+                    - heading "Andrew Albanese" [level=4] [ref=f23e101]
+                    - paragraph [ref=f23e102]: "Andrew Richard Albanese is the editor-in-chief of 'Publishing Perspectives' and founder and editor of 'Words & Money,' a media site that centers the role of libraries in the 21st Century publishing business. A veteran library and publishing industry reporter, he has previously worked for 'Publishers Weekly' and 'Library Journal,' where he was widely known for his in-depth coverage of the Google Books and Apple E-book price-fixing cases, developments in the digital library market, book bans and freedom to read issues, the open access movement, and copyright issues. He is a former associate editor at Oxford University Press, and the author of 'The Battle of $9.99: How Apple, Amazon, and the Big Six Publishers Changed the E-Book Business Overnight.'"
+              - paragraph [ref=f23e104]:
+                - text: "Tags:"
+                - link "Audiobooks" [ref=f23e105] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/audiobooks/
+                - text: ","
+                - link "Book Distribution" [ref=f23e106] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/distribution/
+                - text: ","
+                - link "Bookwire" [ref=f23e107] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/bookwire/
+                - text: ","
+                - link "Digital Publishing" [ref=f23e108] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/digital-publishing/
+                - text: ","
+                - link "Ebooks" [ref=f23e109] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/ebooks/
+                - text: ","
+                - link "Industry Statistics" [ref=f23e110] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/statistics/
+                - text: ","
+                - link "International Publishing" [ref=f23e111] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/international-publishing/
+                - text: ","
+                - link "Spanish-languge" [ref=f23e112] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/spanish-languge/
+        - complementary [ref=f23e113]:
+          - generic [ref=f23e119]:
+            - heading "SUBSCRIBE" [level=2] [ref=f23e120]
+            - paragraph [ref=f23e121]: Sign up to get our FREE email edition, Monday to Friday!
+            - link "SUBSCRIBE »" [ref=f23e122] [cursor=pointer]:
+              - /url: http://bit.ly/PP-Subscribe-215
+          - generic [ref=f23e126]:
+            - heading "Browse Popular Topics" [level=4] [ref=f23e127]
+            - generic [ref=f23e129]:
+              - link "Audiobooks" [ref=f23e130] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/audiobooks/
+              - link "Authors" [ref=f23e131] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/authors/
+              - link "Bestsellers" [ref=f23e132] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bestsellers
+              - link "Book Prizes" [ref=f23e133] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-prize/
+              - link "Book Sales" [ref=f23e134] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-sales/
+              - link "Bookselling" [ref=f23e135] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bookselling/
+              - link "Children’s Books" [ref=f23e136] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/childrens-books/
+              - link "Digital Publishing" [ref=f23e137] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/digital-publishing/
+              - link "Distribution" [ref=f23e138] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/distribution/
+              - link "Education" [ref=f23e139] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/education/
+              - link "Frankfurt Book Fair" [ref=f23e140] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/frankfurt-book-fair/
+              - link "Literature" [ref=f23e141] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/literature/
+              - link "London Book Fair" [ref=f23e142] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/london-book-fair/
+              - link "Marketing" [ref=f23e143] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-marketing/
+              - link "Reading" [ref=f23e144] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/reading/
+              - link "Rights" [ref=f23e145] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/rights/
+              - link "Statistics" [ref=f23e146] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/statistics/
+              - link "Translation" [ref=f23e147] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/translation/
+              - link "Writing" [ref=f23e148] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/writing/
+          - generic [ref=f23e149]:
+            - heading "Browse Countries / Regions" [level=4] [ref=f23e150]
+            - generic [ref=f23e152]:
+              - link "Africa" [ref=f23e153] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/africa/
+              - link "Asia" [ref=f23e154] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/asia/
+              - link "Australia" [ref=f23e155] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/australia/
+              - link "Brazil" [ref=f23e156] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/brazil/
+              - link "Canada" [ref=f23e157] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/canada/
+              - link "China" [ref=f23e158] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/china/
+              - link "Europe" [ref=f23e159] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/europe/
+              - link "France" [ref=f23e160] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/france/
+              - link "Germany" [ref=f23e161] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/germany/
+              - link "India" [ref=f23e162] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/india/
+              - link "Italy" [ref=f23e163] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/italy/
+              - link "Latin America" [ref=f23e164] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/latin-america/
+              - link "Mexico" [ref=f23e165] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/mexico/
+              - link "Middle East" [ref=f23e166] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/middle-east/
+              - link "Russia" [ref=f23e167] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/russia/
+              - link "Southeast Asia" [ref=f23e168] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/southeast-asia/
+              - link "Spain" [ref=f23e169] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/spain/
+              - link "Turkey" [ref=f23e170] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/turkey/
+              - link "USA" [ref=f23e171] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/usa/
+              - link "UK" [ref=f23e172] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/uk/
+      - contentinfo [ref=f23e173]
+      - contentinfo [ref=f23e174]:
+        - generic [ref=f23e175]:
+          - generic [ref=f23e176]:
+            - text: Publishing Perspectives, operated through MVB US, Inc. |
+            - link "newsletter@publishingperspectives.com" [ref=f23e177] [cursor=pointer]:
+              - /url: mailto:newsletter@publishingperspectives.com
+          - list [ref=f23e178]:
+            - listitem [ref=f23e179]:
+              - link "Subscribe" [ref=f23e180] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/subscribe/
+              - text: /
+            - listitem [ref=f23e181]:
+              - link "About Us" [ref=f23e182] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/about/
+              - text: /
+            - listitem [ref=f23e183]:
+              - link "Contact" [ref=f23e184] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/contact/
+              - text: /
+            - listitem [ref=f23e185]:
+              - link "Terms" [ref=f23e186] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/terms-of-service/
+              - text: /
+            - listitem [ref=f23e187]:
+              - link "Privacy Policy" [ref=f23e188] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/privacy-policy/
+              - text: /
+            - listitem [ref=f23e189]:
+              - link "Advertise" [ref=f23e190] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/advertise/
+          - generic [ref=f23e191]:
+            - link "Facebook" [ref=f23e192] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=f23e193]: 
+            - link "Twitter" [ref=f23e194] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=f23e195]: 
+            - link "LinkedIn" [ref=f23e196] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=f23e197]: 
+            - link "YouTube" [ref=f23e198] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=f23e199]: 
+            - link "RSS" [ref=f23e200] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=f23e201]: 
+    - generic "Back to Top" [ref=f23e202]: 
+    - generic "Back to Top" [ref=f23e204]:
+      - generic [aria-hidden] [ref=f23e205]: 
+  - text: /* ]]> */
+  - generic:
+    - generic:
+      - button "Toggle privacy and legal settings display" [ref=f23e209] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f23e211]: verified_user
+      - generic [ref=f23e213]:
+        - generic [ref=f23e216]:
+          - heading "gpp_maybe How your data is used" [level=1] [ref=f23e217]:
+            - generic [ref=f23e218]: gpp_maybe
+            - text: How your data is used
+          - generic [ref=f23e219]:
+            - paragraph [ref=f23e220]: Your privacy preferences are important. That's why, based on legitimate interest, we and our partners process and share only limited data such as your device type and content interactions for advertising, research and service development purposes.
+            - paragraph [ref=f23e221]:
+              - text: View
+              - button "partner list" [ref=f23e222] [cursor=pointer]
+              - text: and manage
+              - button "privacy settings" [ref=f23e223] [cursor=pointer]
+              - text: .
+        - button "Dismiss privacy and legal settings display" [ref=f23e225] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f23e226]: close

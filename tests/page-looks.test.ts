@@ -11,6 +11,7 @@ import { getBowmarketContent } from '../src/bowmarket/content.js';
 import type { Config } from '../src/config.js';
 import type { Db } from '../src/db.js';
 import { inviteHtml } from '../src/email/invite.js';
+import { betaInviteHtml } from '../src/email/beta-invite.js';
 import { appConnectedEmail, newSignInEmail, recoveryNewEmail, recoveryUsedEmail, twoStepOffEmail, twoStepOnEmail } from '../src/email/security.js';
 import { welcomeEmail } from '../src/email/welcome.js';
 import { getHelpContent } from '../src/help/content.js';
@@ -375,7 +376,12 @@ function emailRenders(c: Config): Record<string, () => string | string[]> {
     'security-recovery-new': () => recoveryNewEmail(c, at).html,
     'security-app-connected': () => appConnectedEmail(c, { clientName: 'An app', redirectHost: 'app.example.com', scopes: ['books:read'] }, at).html,
     'trial-ending': () => trialEndingMessage(c, 'w@example.com', '2026-12-01T12:00:00Z').html,
-    invite: () => [inviteHtml(c, 'Myra', 'cid:beuk-logo'), inviteHtml(c, 'Myra', 'cid:beuk-logo', 'A note.')],
+    invite: () => [
+      inviteHtml(c, 'Myra', 'cid:beuk-logo'),
+      inviteHtml(c, 'Myra', 'cid:beuk-logo', 'A note.'),
+      betaInviteHtml(c, 'Myra', 'cid:beuk-logo', 'cid:beuk-cover', { link: 'https://beuk.example/read/x', book: { title: 'A Book', author: 'A. Writer', allowComments: true }, message: 'A note.' }),
+      betaInviteHtml(c, 'Myra', 'cid:beuk-logo', null, { link: 'https://example.com/a', book: null }),
+    ],
     'arc-code': () => [readers('en')[0], readers('ar')[0]],
     'arc-ready': () => [readers('en')[1], readers('ar')[1]],
     'arc-pending': () => [readers('en')[2], readers('ar')[2]],

@@ -1,0 +1,14 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - link "All articles" [ref=f5e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f5e4]: The Most Overused Book Fonts
+    - status [ref=f5e5]: Opening the draft…
+    - generic [ref=f5e6]:
+      - button "Undo" [disabled] [ref=f5e7]
+      - button "Redo" [disabled] [ref=f5e8]
+      - link "Preview" [ref=f5e9] [cursor=pointer]:
+        - /url: /preview/draft/the-most-overused-book-fonts
+  - generic [ref=f5e10]:
+    - navigation "Sections" [ref=f5e11]
+    - complementary "Inspector" [ref=f5e13]

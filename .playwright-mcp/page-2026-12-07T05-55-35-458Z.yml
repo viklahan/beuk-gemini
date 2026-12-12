@@ -1,0 +1,79 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e6] [cursor=pointer]:
+        - /url: https://www.smashwords.com/
+        - img "Smashwords" [ref=e7]
+      - generic [ref=e8]:
+        - generic [ref=e10]:
+          - generic [ref=e11]: Search
+          - generic [ref=e12]:
+            - textbox "Search" [ref=e13]:
+              - /placeholder: Search for books, authors, or series.
+            - button "" [ref=e15] [cursor=pointer]
+        - generic [ref=e17]:
+          - link "" [ref=e19] [cursor=pointer]:
+            - /url: "#showTop"
+          - generic [ref=e21]:
+            - generic [ref=e22]:
+              - generic [ref=e23]: Sign In
+              - generic "Sign in or Create an Account" [ref=e24] [cursor=pointer]: 
+            - generic "Manage Anonymous."
+            - text:         
+      - generic [ref=e26]:
+        - list [ref=e28]:
+          - listitem [ref=e29]:
+            - link "Home" [ref=e30] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e31]:
+            - link "About" [ref=e32] [cursor=pointer]:
+              - /url: /about
+          - listitem [ref=e33]:
+            - link "FAQ" [ref=e34] [cursor=pointer]:
+              - /url: /about/readerfaq
+          - listitem [ref=e35]:
+            - link "Sign Up" [ref=e36] [cursor=pointer]:
+              - /url: /signup
+          - listitem [ref=e37]:
+            - generic "Language controls" [ref=e39]: Language
+          - listitem [ref=e40]:
+            - generic "Erotica controls" [ref=e42]: Filtering
+        - text:    
+    - generic:
+      - generic:
+        - generic:
+          - main
+    - contentinfo [ref=e43]:
+      - navigation [ref=e44]:
+        - list [ref=e45]:
+          - listitem [ref=e46]:
+            - link "About" [ref=e47] [cursor=pointer]:
+              - /url: https://www.smashwords.com/about
+          - listitem [ref=e48]:
+            - link "Blog" [ref=e49] [cursor=pointer]:
+              - /url: http://blog.smashwords.com
+          - listitem [ref=e50]:
+            - link "FAQ" [ref=e51] [cursor=pointer]:
+              - /url: /about/readerfaq
+          - listitem [ref=e52]:
+            - link "Privacy Policy" [ref=e53] [cursor=pointer]:
+              - /url: https://www.smashwords.com/about/privacy
+          - listitem [ref=e54]:
+            - link "Terms of Service" [ref=e55] [cursor=pointer]:
+              - /url: https://www.smashwords.com/about/tos
+          - listitem [ref=e56]:
+            - link "Authors / Publishers" [ref=e57] [cursor=pointer]:
+              - /url: /publishing
+          - listitem [ref=e58]:
+            - link "Support" [ref=e59] [cursor=pointer]:
+              - /url: "#showTop"
+          - listitem [ref=e60]:
+            - link "Language" [ref=e61] [cursor=pointer]:
+              - /url: /about/filtering/#filteringLanguage
+          - listitem [ref=e62]:
+            - generic [ref=e63]: Filtering
+          - listitem [ref=e64]:
+            - link "Sign In / Sign Up" [ref=e65] [cursor=pointer]:
+              - /url: https://www.smashwords.com/signin
+      - generic [ref=e66]: Copyright © 2026 Smashwords, Inc. All rights reserved.
+  - status [ref=e67]

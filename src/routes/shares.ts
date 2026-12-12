@@ -166,7 +166,7 @@ function status(row: Pick<ShareRow, 'revoked_at' | 'expires_at'>, now: Date): 'a
 
 /** A named link's status: closed if the share or the link is closed,
  *  expired if either has expired. */
-function recipientStatus(
+export function recipientStatus(
   share: Pick<ShareRow, 'revoked_at' | 'expires_at'>,
   recipient: Pick<RecipientRow, 'revoked_at' | 'expires_at'>,
   now: Date,
@@ -179,7 +179,7 @@ function recipientStatus(
 }
 
 /** The open link's status: also closed once the writer closed it on its own. */
-function openLinkStatus(
+export function openLinkStatus(
   share: Pick<ShareRow, 'revoked_at' | 'expires_at' | 'open_link_closed_at'>,
   now: Date,
 ): 'active' | 'revoked' | 'expired' {

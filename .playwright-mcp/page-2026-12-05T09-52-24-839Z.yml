@@ -1,0 +1,305 @@
+- generic [active] [ref=f839e1]:
+  - generic [ref=f839e2]:
+    - generic [ref=f839e3]:
+      - banner [ref=f839e4]:
+        - generic [ref=f839e6]:
+          - paragraph
+          - paragraph
+          - generic [ref=f839e9]:
+            - link "Facebook" [ref=f839e10] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=f839e11]: 
+            - link "Twitter" [ref=f839e12] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=f839e13]: 
+            - link "LinkedIn" [ref=f839e14] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=f839e15]: 
+            - link "YouTube" [ref=f839e16] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=f839e17]: 
+            - link "RSS" [ref=f839e18] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=f839e19]: 
+        - generic [ref=f839e23]:
+          - heading "Publishing Perspectives" [level=1] [ref=f839e24]
+          - link [ref=f839e25] [cursor=pointer]:
+            - /url: https://publishingperspectives.com/
+            - img "Publishing Perspectives" [ref=f839e26]
+          - text: 
+          - navigation:
+            - list [ref=f839e27]:
+              - listitem [ref=f839e28]:
+                - link "Features" [ref=f839e29] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/features/
+              - listitem [ref=f839e31]:
+                - link "News" [ref=f839e32] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/category/news-blog/
+              - listitem [ref=f839e34]:
+                - link "Rights" [ref=f839e35] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/rights-and-licensing/
+              - listitem [ref=f839e37]:
+                - link "Magazines" [ref=f839e38] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/magazines/
+              - listitem [ref=f839e40]:
+                - link "About Us" [ref=f839e41] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/about/
+              - listitem [ref=f839e43]:
+                - link "Subscribe" [ref=f839e44] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/subscribe/
+              - listitem [ref=f839e46]:
+                - link "Publishing Perspectives Forum" [ref=f839e47] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/pp-forum-2/
+              - listitem [ref=f839e49]:
+                - link [ref=f839e50] [cursor=pointer]:
+                  - /url: "#"
+                  - generic [aria-hidden] [ref=f839e52]: 
+          - text:   
+      - generic [ref=f839e54]:
+        - main [ref=f839e55]:
+          - article [ref=f839e56]:
+            - generic [ref=f839e57]:
+              - generic [ref=f839e58]:
+                - generic [ref=f839e59]:
+                  - link "" [ref=f839e60] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/virginia-roberts-giuffre-sarah-wynn-williams-share-freedom-to-publish-award-at-the-2026-british-book-awards/
+                  - link "" [ref=f839e62] [cursor=pointer]:
+                    - /url: https://publishingperspectives.com/2026/05/beijing-international-book-fair-celebrates-40th-anniversary-in-june/
+                - heading "Duke’s Allison Belan to Succeed Brian O’Leary at the Book Industry Study Group" [level=1] [ref=f839e64]
+                - paragraph [ref=f839e65]:
+                  - generic [ref=f839e66]:
+                    - text: In
+                    - link "Feature Articles" [ref=f839e67] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/category/features/
+                    - text: by
+                    - link "Andrew Albanese" [ref=f839e68] [cursor=pointer]:
+                      - /url: https://publishingperspectives.com/author/andrew-albanese/
+                    - text: /
+                  - time [ref=f839e70]: May 13, 2026
+              - generic [ref=f839e71]:
+                - paragraph [ref=f839e72]: Belan succeeds Brian O’Leary, who will retire from the role on June 30th.
+                - paragraph [ref=f839e75]: "Allison Belan (credit: BISG)."
+                - paragraph [ref=f839e76]: By Andrew Richard Albanese, Editor-in-Chief
+                - generic [ref=f839e77]: T
+                - text: he Book Industry Study Group has announced that Allison Belan has been named the organization’s ninth executive director, succeeding Brian O’Leary, who will retire from the role on June 30th. While Belan will formally join the organization on June 22nd, BISG reps said a transition plan is already underway.
+                - paragraph
+                - paragraph [ref=f839e78]: “Allison joins BISG with hands-on knowledge of our core topics, including supply chain, metadata, rights management, accessibility, distribution, and standards development,” said BISG Board Chair Matt Kennell of Versa Press, in a release. “She also brings the experience and credibility necessary to engage with C-suite decision makers and other stakeholders across the supply chain.”
+                - paragraph [ref=f839e79]:
+                  - text: Belan comes to BISG after a 22-year career at Duke University Press, where she was most recently Director, Strategic Innovation and Services, where she was responsible for technology operations and publishing infrastructure at the press, as well as the day-to-day management of the
+                  - link "Scholarly Publishing Collective" [ref=f839e80] [cursor=pointer]:
+                    - /url: https://scholarlypublishingcollective.org/
+                  - text: ", a publishing services business within the press that provides content hosting, sales, and fulfillment to nonprofit scholarly publishers."
+                - paragraph [ref=f839e83]: Brian O’Leary
+                - paragraph [ref=f839e84]: The Book Industry Study Group (BISG) is the leading U.S.-based trade association dedicated to solving shared challenges throughout the publishing industry supply chain, including the advancement of standards, best practices, education, and communication across the publishing ecosystem. BISG’s five core practice areas are metadata, rights, subject codes (BISAC), supply chain, and workflow.
+                - paragraph [ref=f839e85]:
+                  - text: "“I’m honored and excited to be a part of the transformations that BISG will lead in the future,” Belan said in a statement. “For the past 50 years, BISG has led the industry in working to solve problems and build interoperability across book publishing. Its contributions are foundational to the modern supply chain: the creation of the BISAC subject codes standard, the launch and development of metadata standards, and the transition to the 13-digit ISBN are just three examples. BISG’s recent focus on ‘"
+                  - link "Book Publishing Next" [ref=f839e86] [cursor=pointer]:
+                    - /url: https://knowledgecenter.bisg.org/247afl6/
+                  - text: ",’ an ambitious plan to update how the supply chain functions, shows that its vibrant legacy continues.”"
+                - paragraph [ref=f839e87]:
+                  - text: Meanwhile, O’Leary will step down in June after a successful 10-year run at BISG, where he was widely credited with revitalizing the organization. In November 2025,
+                  - link "the Book Manufacturers’ Institute recognized O’Leary" [ref=f839e88] [cursor=pointer]:
+                    - /url: https://www.bisg.org/news/brian-oleary-honored-by-the-book-manufacturers-institute-for-industry-leadership
+                  - text: for his decades of service to the publishing by naming him to his its “Cased-In Club” an honor reserved for professionals who have served the book industry for more than 20-years with distinction.
+                - paragraph [ref=f839e89]:
+                  - text: A month later, in December 2025, O’Leary
+                  - link [ref=f839e90] [cursor=pointer]:
+                    - /url: https://www.publishersweekly.com/pw/by-topic/industry-news/awards-and-prizes/article/99298-brian-o-leary-receives-2025-melcher-award.html
+                    - text: was honored by
+                    - emphasis [ref=f839e91]: Publishers Weekly
+                  - text: with the magazine’s Frederic G. Melcher Lifetime Achievement Award. O’Leary told
+                  - emphasis [ref=f839e92]: PW
+                  - text: ‘s Jim Milliot that his stint at BISG was the “the capstone” of his career.
+                - paragraph [ref=f839e93]:
+                  - text: O’Leary told
+                  - emphasis [ref=f839e94]: Publishing Perspectives
+                  - text: that “the restoration of BISG’s committee and working group structure” was probably one of the highlights of his tenure. “It provides the right framework to surface, study, and solve problems that affect multiple parts of the industry. It is also the source of our ability to see around corners and offer programming that reaches the industry before a topic is fully baked,” he said.
+                - paragraph [ref=f839e95]: "Among the challenges lingering challenges for BISG: resources. “We remain lightly funded and very dependent on membership for operating funds,” O’ Leary said. “The industry wants and deserves more research and development, and we need to find resources to fund that work.” He added that Book Publishing Next will likely remain a priority in the coming years, calling it “central to establishing BISG’s value for the industry,” and an opportunity “to modernize the supply chain in ways the drive growth and profitability.”"
+                - paragraph [ref=f839e96]: As for his next act, O’Leary is looking forward to a quiet summer. “I’ll remain available to BISG and Allison where needed,” he said, “but I also look forward to what a fresh perspective will bring to the organization and the industry.”
+                - generic [ref=f839e97]:
+                  - heading "About the Author" [level=6] [ref=f839e98]
+                  - generic [ref=f839e99]:
+                    - heading "Andrew Albanese" [level=4] [ref=f839e100]
+                    - paragraph [ref=f839e101]: "Andrew Richard Albanese is the editor-in-chief of 'Publishing Perspectives' and founder and editor of 'Words & Money,' a media site that centers the role of libraries in the 21st Century publishing business. A veteran library and publishing industry reporter, he has previously worked for 'Publishers Weekly' and 'Library Journal,' where he was widely known for his in-depth coverage of the Google Books and Apple E-book price-fixing cases, developments in the digital library market, book bans and freedom to read issues, the open access movement, and copyright issues. He is a former associate editor at Oxford University Press, and the author of 'The Battle of $9.99: How Apple, Amazon, and the Big Six Publishers Changed the E-Book Business Overnight.'"
+              - paragraph [ref=f839e103]:
+                - text: "Tags:"
+                - link "BISG" [ref=f839e104] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/bisg/
+                - text: ","
+                - link "Brian O'Leary" [ref=f839e105] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/brian-oleary/
+                - text: ","
+                - link "Metadata" [ref=f839e106] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/metadata/
+                - text: ","
+                - link "Rights" [ref=f839e107] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/rights/
+                - text: ","
+                - link "Standards" [ref=f839e108] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/standards/
+                - text: ","
+                - link "Supply Chain" [ref=f839e109] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/supply-chain/
+                - text: ","
+                - link "workflow" [ref=f839e110] [cursor=pointer]:
+                  - /url: https://publishingperspectives.com/tag/workflow/
+        - complementary [ref=f839e111]:
+          - generic [ref=f839e117]:
+            - heading "SUBSCRIBE" [level=2] [ref=f839e118]
+            - paragraph [ref=f839e119]: Sign up to get our FREE email edition, Monday to Friday!
+            - link "SUBSCRIBE »" [ref=f839e120] [cursor=pointer]:
+              - /url: http://bit.ly/PP-Subscribe-215
+          - generic [ref=f839e124]:
+            - heading "Browse Popular Topics" [level=4] [ref=f839e125]
+            - generic [ref=f839e127]:
+              - link "Audiobooks" [ref=f839e128] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/audiobooks/
+              - link "Authors" [ref=f839e129] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/authors/
+              - link "Bestsellers" [ref=f839e130] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bestsellers
+              - link "Book Prizes" [ref=f839e131] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-prize/
+              - link "Book Sales" [ref=f839e132] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-sales/
+              - link "Bookselling" [ref=f839e133] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/bookselling/
+              - link "Children’s Books" [ref=f839e134] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/childrens-books/
+              - link "Digital Publishing" [ref=f839e135] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/digital-publishing/
+              - link "Distribution" [ref=f839e136] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/distribution/
+              - link "Education" [ref=f839e137] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/education/
+              - link "Frankfurt Book Fair" [ref=f839e138] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/frankfurt-book-fair/
+              - link "Literature" [ref=f839e139] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/literature/
+              - link "London Book Fair" [ref=f839e140] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/london-book-fair/
+              - link "Marketing" [ref=f839e141] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/book-marketing/
+              - link "Reading" [ref=f839e142] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/reading/
+              - link "Rights" [ref=f839e143] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/rights/
+              - link "Statistics" [ref=f839e144] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/statistics/
+              - link "Translation" [ref=f839e145] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/translation/
+              - link "Writing" [ref=f839e146] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/writing/
+          - generic [ref=f839e147]:
+            - heading "Browse Countries / Regions" [level=4] [ref=f839e148]
+            - generic [ref=f839e150]:
+              - link "Africa" [ref=f839e151] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/africa/
+              - link "Asia" [ref=f839e152] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/asia/
+              - link "Australia" [ref=f839e153] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/australia/
+              - link "Brazil" [ref=f839e154] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/brazil/
+              - link "Canada" [ref=f839e155] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/canada/
+              - link "China" [ref=f839e156] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/china/
+              - link "Europe" [ref=f839e157] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/europe/
+              - link "France" [ref=f839e158] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/france/
+              - link "Germany" [ref=f839e159] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/germany/
+              - link "India" [ref=f839e160] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/india/
+              - link "Italy" [ref=f839e161] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/italy/
+              - link "Latin America" [ref=f839e162] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/latin-america/
+              - link "Mexico" [ref=f839e163] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/mexico/
+              - link "Middle East" [ref=f839e164] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/middle-east/
+              - link "Russia" [ref=f839e165] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/russia/
+              - link "Southeast Asia" [ref=f839e166] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/southeast-asia/
+              - link "Spain" [ref=f839e167] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/spain/
+              - link "Turkey" [ref=f839e168] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/turkey/
+              - link "USA" [ref=f839e169] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/usa/
+              - link "UK" [ref=f839e170] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/tag/uk/
+      - contentinfo [ref=f839e171]
+      - contentinfo [ref=f839e172]:
+        - generic [ref=f839e173]:
+          - generic [ref=f839e174]:
+            - text: Publishing Perspectives, operated through MVB US, Inc. |
+            - link "newsletter@publishingperspectives.com" [ref=f839e175] [cursor=pointer]:
+              - /url: mailto:newsletter@publishingperspectives.com
+          - list [ref=f839e176]:
+            - listitem [ref=f839e177]:
+              - link "Subscribe" [ref=f839e178] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/subscribe/
+              - text: /
+            - listitem [ref=f839e179]:
+              - link "About Us" [ref=f839e180] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/about/
+              - text: /
+            - listitem [ref=f839e181]:
+              - link "Contact" [ref=f839e182] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/contact/
+              - text: /
+            - listitem [ref=f839e183]:
+              - link "Terms" [ref=f839e184] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/terms-of-service/
+              - text: /
+            - listitem [ref=f839e185]:
+              - link "Privacy Policy" [ref=f839e186] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/privacy-policy/
+              - text: /
+            - listitem [ref=f839e187]:
+              - link "Advertise" [ref=f839e188] [cursor=pointer]:
+                - /url: https://publishingperspectives.com/advertise/
+          - generic [ref=f839e189]:
+            - link "Facebook" [ref=f839e190] [cursor=pointer]:
+              - /url: https://www.facebook.com/pubperspectives
+              - generic [aria-hidden] [ref=f839e191]: 
+            - link "Twitter" [ref=f839e192] [cursor=pointer]:
+              - /url: https://twitter.com/pubperspectives
+              - generic [aria-hidden] [ref=f839e193]: 
+            - link "LinkedIn" [ref=f839e194] [cursor=pointer]:
+              - /url: https://www.linkedin.com/groups/2975675/
+              - generic [aria-hidden] [ref=f839e195]: 
+            - link "YouTube" [ref=f839e196] [cursor=pointer]:
+              - /url: https://www.youtube.com/user/pubperspectives
+              - generic [aria-hidden] [ref=f839e197]: 
+            - link "RSS" [ref=f839e198] [cursor=pointer]:
+              - /url: http://feeds.feedburner.com/PublishingPerspectives
+              - generic [aria-hidden] [ref=f839e199]: 
+    - generic "Back to Top" [ref=f839e200]: 
+    - generic "Back to Top" [ref=f839e202]:
+      - generic [aria-hidden] [ref=f839e203]: 
+  - text: /* ]]> */
+  - generic:
+    - generic:
+      - button "Toggle privacy and legal settings display" [ref=f839e207] [cursor=pointer]:
+        - generic [aria-hidden] [ref=f839e209]: verified_user
+      - generic [ref=f839e211]:
+        - generic [ref=f839e214]:
+          - heading "gpp_maybe How your data is used" [level=1] [ref=f839e215]:
+            - generic [ref=f839e216]: gpp_maybe
+            - text: How your data is used
+          - generic [ref=f839e217]:
+            - paragraph [ref=f839e218]: Your privacy preferences are important. That's why, based on legitimate interest, we and our partners process and share only limited data such as your device type and content interactions for advertising, research and service development purposes.
+            - paragraph [ref=f839e219]:
+              - text: View
+              - button "partner list" [ref=f839e220] [cursor=pointer]
+              - text: and manage
+              - button "privacy settings" [ref=f839e221] [cursor=pointer]
+              - text: .
+        - button "Dismiss privacy and legal settings display" [ref=f839e223] [cursor=pointer]:
+          - generic [aria-hidden] [ref=f839e224]: close

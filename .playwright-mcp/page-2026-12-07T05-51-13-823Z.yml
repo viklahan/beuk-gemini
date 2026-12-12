@@ -1,0 +1,81 @@
+- generic [active] [ref=e1]:
+  - iframe [aria-hidden] [ref=e2]
+  - generic [ref=e5]:
+    - banner [ref=e6]:
+      - link "Skip to page content" [ref=e7] [cursor=pointer]:
+        - /url: javascript:void(0)
+      - generic [ref=e12]:
+        - link "Knowledge Base Indiana University" [ref=e14] [cursor=pointer]:
+          - /url: /kb
+          - generic [ref=e18]:
+            - generic [ref=e19]: Knowledge Base
+            - generic [ref=e20]: Indiana University
+        - navigation "Main" [ref=e22]:
+          - list "Header" [ref=e23]:
+            - listitem [ref=e24]:
+              - link "System status" [ref=e25] [cursor=pointer]:
+                - /url: status
+            - listitem [ref=e26]:
+              - link "Service portal" [ref=e27] [cursor=pointer]:
+                - /url: sp
+          - link "Log in" [ref=e28] [cursor=pointer]:
+            - /url: ""
+    - main [ref=e29]:
+      - heading "IU Knowledge Home" [level=1] [ref=e30]
+      - generic [ref=e37]:
+        - heading "Find answers about IT at IU" [level=2] [ref=e38]
+        - search [ref=e39]:
+          - generic [ref=e40]: Search the Knowledge Base
+          - generic [ref=e41]:
+            - searchbox "Search the Knowledge Base" [ref=e42]
+            - button "Search" [ref=e44] [cursor=pointer]
+        - link "Log in to find more articles" [ref=e46] [cursor=pointer]:
+          - /url: ""
+      - generic [ref=e54]:
+        - heading "Featured articles" [level=3] [ref=e60]
+        - list [ref=e61]:
+          - listitem [ref=e62]:
+            - link "Use the ServiceNow IU Knowledge Base" [ref=e63] [cursor=pointer]:
+              - /url: "?id=kb_article_view&sys_kb_id=078ebcd52fb9479468bdce31bea4e344"
+          - listitem [ref=e64]:
+            - link "Log into the IU Knowledge Base (KB)" [ref=e65] [cursor=pointer]:
+              - /url: "?id=kb_article_view&sys_kb_id=a05d561347f722982fc6a55b416d439b"
+      - generic [ref=e73]:
+        - heading "Get help with IT" [level=3] [ref=e79]
+        - list [ref=e80]:
+          - listitem [ref=e81]:
+            - link "Contact your campus support center" [ref=e82] [cursor=pointer]:
+              - /url: https://servicenow.iu.edu/kb?id=kb_article_view&sysparm_article=KB0023963
+          - listitem [ref=e83]:
+            - link "ITHelpLive" [ref=e84] [cursor=pointer]:
+              - /url: https://ithelplive.iu.edu
+          - listitem [ref=e85]:
+            - link "AskIU" [ref=e86] [cursor=pointer]:
+              - /url: https://servicenow.iu.edu/kb?id=kb_article_view&sysparm_article=KB0023417
+          - listitem [ref=e87]:
+            - link "Status.IU" [ref=e88] [cursor=pointer]:
+              - /url: https://status.iu.edu
+          - listitem [ref=e89]:
+            - link "Assistive technology services" [ref=e90] [cursor=pointer]:
+              - /url: https://servicenow.iu.edu/kb?id=kb_article_view&sysparm_article=KB0023469
+          - listitem [ref=e91]:
+            - link "Research technology support" [ref=e92] [cursor=pointer]:
+              - /url: https://uits.iu.edu/services/technology-for-research/support
+          - listitem [ref=e93]:
+            - link "More help options with IT" [ref=e94] [cursor=pointer]:
+              - /url: https://servicenow.iu.edu/kb?id=kb_article_view&sysparm_article=KB0022784
+    - contentinfo [ref=e95]:
+      - list [ref=e103]:
+        - listitem [ref=e104]:
+          - link "Accessibility" [ref=e105] [cursor=pointer]:
+            - /url: https://accessibility.iu.edu/assistance/
+        - listitem [ref=e106]:
+          - link "Privacy Notice" [ref=e107] [cursor=pointer]:
+            - /url: https://www.servicenow.com/service-privacy.html
+        - listitem [ref=e108]:
+          - link "Copyright" [ref=e109] [cursor=pointer]:
+            - /url: https://www.iu.edu/copyright/index.html
+          - text: © 2026 The Trustees of
+          - link "Indiana University" [ref=e110] [cursor=pointer]:
+            - /url: https://www.iu.edu
+  - button "AskIT" [ref=e113] [cursor=pointer]
