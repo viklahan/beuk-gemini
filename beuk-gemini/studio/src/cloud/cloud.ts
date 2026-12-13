@@ -164,19 +164,37 @@ function stateOfBook(c: Closure, book: Rec): State {
 }
 /** Run `fn` on the main closure with 1.0's state of the desk; the main closure's state is put back after. `display`:
  *  a read for showing or comparing only (a chapter not arrived in this tab is pending, never refused). */
-function onDesk<T>(fn: (c: Closure, st: State) => T, fallback: T, display = false): T {
+function onDesk<T>(fn: (c: Closure, st: State, book: Rec) => T, fallback: T, display = false): T {
   const c = closureIfLoaded();
   const book = deskBook(display);
   if (!c || !book) return fallback;
   const prev = c.getState();
   try {
-    return fn(c, stateOfBook(c, book));
+    return fn(c, stateOfBook(c, book), book);
   } finally {
     c.setState(prev);
   }
 }
 
-/** 1.0's serializeBook of the desk (cached for an unchanged book). */
+/* The Revision Studio's notes on a chapter, `comments` and `revisions` (found 2026-12-11): 1.0's serializeBook writes
+   each section through its normalizeSection, a fixed list of 1.0's fields, so the shelf's copy carried none of them and
+   opening that copy (another device, or this one's newer copy) gave the book back without them. They are put back into
+   the body here, on the same sections, exactly as the desk's book holds them (its export, the book format), and only
+   where a chapter has some: a book without notes sends exactly 1.0's body. History's one-chapter restore does the same
+   for the same cause (history.ts restoreSection). 1.0's normalizeSection itself is left as it is: the export bodies and
+   the box set read it too, and a writer's notes have no place in those. */
+const NOTE_FIELDS = ['comments', 'revisions'] as const;
+function withNotes(out: Rec, book: Rec): Rec {
+  const put = (to: unknown, from: unknown) => {
+    if (!isRec(to) || !isRec(from)) return;
+    for (const f of NOTE_FIELDS) if (Array.isArray(from[f]) && (from[f] as unknown[]).length) to[f] = structuredClone(from[f]);
+  };
+  const secs = new Map((Array.isArray(book.sections) ? book.sections : []).filter(isRec).map((s) => [s.id, s] as const));
+  if (Array.isArray(out.sections)) for (const s of out.sections) if (isRec(s)) put(s, secs.get(s.id));
+  return out;
+}
+
+/** 1.0's serializeBook of the desk (cached for an unchanged book), with the chapters' notes (withNotes). */
 let serCache: { key: unknown; ver: number; out: Rec; partial: boolean } | null = null;
 const versions = new WeakMap<Y.Doc, number>();
 const verOf = (y: Y.Doc) => versions.get(y) ?? 0;
@@ -202,7 +220,7 @@ export function deskSerialize(): Rec {
      serialization (that chapter pending, no content): it is never the shelf's copy, so 1.0 takes its "not the same"
      path instead of an unhandled throw — and nothing of it is ever uploaded. R42: that path's conflict notice waits for
      the chapter, and 1.0's compare then runs again on the whole book (raiseWhenWhole). */
-  const out = onDesk((c) => (ser ? ser(c) : {}), {} as Rec, display);
+  const out = onDesk((c, _st, book) => (ser ? withNotes(ser(c), book) : {}), {} as Rec, display);
   serCache = { key, ver, out, partial: display };
   return handOut(out, display);
 }
@@ -398,6 +416,7 @@ function writeLink(): void {
   } catch {
     /* storage refused: the link is this session's only */
   }
+  notifyShelfLinkChanged();
 }
 /** A follower tab takes the link the leader wrote: no save, no conflict of its own. */
 function takeLink(l: Link | null): void {
@@ -423,6 +442,7 @@ function takeLink(l: Link | null): void {
   }
   cm.api.renderSyncLine();
   cm.api.renderAccountButton();
+  notifyShelfLinkChanged();
 }
 
 /* ---- one writer per book on this device (decision 3) ---- */
@@ -833,11 +853,13 @@ export function loadCloud(): Promise<CloudClosure> {
         localWriteLinkNow: () => {
           clearTimeout(linkTimer);
           writeLink();
+          notifyShelfLinkChanged();
         },
         // 1.0's localNoteLinkChanged: the link written after a 120 ms pause (localWriteLinkNow writes at once)
         localNoteLinkChanged: () => {
           clearTimeout(linkTimer);
           linkTimer = setTimeout(writeLink, 120);
+          notifyShelfLinkChanged();
         },
         localNoteSignedOut: () => {
           local.signedOut = true;
@@ -940,7 +962,6 @@ export function bootCloud(): Promise<void> {
         cm.api.lockAccessNote(me); // BEUK:lockcopy — 1.0's boot line: day 22 hides the lock from boot
         cloudFacts.user = me.user;
         knownUser = userId();
-        setAccountTourFromMe(me);
         cm.api.renderCloudChrome();
         if (leader.is) {
           // BEUK:shelfremove — a book this account keeps off the shelf on this device (removed from the shelf while it was
@@ -962,7 +983,6 @@ export function bootCloud(): Promise<void> {
           void cm.api.cloudLoadShelf();
         }
       } else {
-        setAccountTourFromMe(null);
         linkTaken = true;
         covRun((c) => {
           if (c.api.bibleAuthSignedOut(me)) c.api.bibleSeriesForget('*');
@@ -1009,118 +1029,35 @@ const userId = (): string | null => ((cloudFacts.user as { id?: string } | null)
 /* A module that must act when the account changes (it re-asks the server who it is talking to) subscribes here;
    Shell wires it. A Set, so the same listener subscribed twice hears once. */
 const authListeners = new Set<() => void>();
-export function onAuthChange(l: () => void): void {
+export function onAuthChange(l: () => void): () => void {
   authListeners.add(l);
+  return () => {
+    authListeners.delete(l);
+  };
 }
 const authChanged = (): void => {
   for (const l of [...authListeners]) l();
 };
-/* ---- Optional Studio Tour account profile bridge ---- */
-export type AccountTourStatus = 'pending' | 'done' | 'skipped';
-export type AccountTourTrack = 'login' | 'import';
-export type AccountTourInfo = {
-  userId: string;
-  emailConfirmed: boolean;
-  emailVerificationRequired: boolean;
-  tour: { login: AccountTourStatus; import: AccountTourStatus };
-};
-
-let accountTourInfo: AccountTourInfo | null = null;
-const accountTourListeners = new Set<(info: AccountTourInfo | null) => void>();
-
-function normTourStatus(v: unknown): AccountTourStatus {
-  return v === 'done' || v === 'skipped' ? v : 'pending';
-}
-
-function setAccountTourFromMe(me: Rec | null): AccountTourInfo | null {
-  const u = me && typeof me.user === 'object' && me.user ? (me.user as { id?: unknown }) : null;
-  const id = typeof u?.id === 'string' && u.id ? u.id : null;
-  if (!id) {
-    if (accountTourInfo !== null) {
-      accountTourInfo = null;
-      for (const fn of [...accountTourListeners]) fn(null);
-    }
-    return null;
-  }
-  const rawTour = me && typeof me.tour === 'object' && me.tour ? (me.tour as { login?: unknown; import?: unknown }) : null;
-  const next: AccountTourInfo = {
-    userId: id,
-    emailConfirmed: me?.emailConfirmed === true,
-    emailVerificationRequired: me?.emailVerificationRequired === true,
-    tour: {
-      login: normTourStatus(rawTour?.login),
-      import: normTourStatus(rawTour?.import),
-    },
-  };
-  accountTourInfo = next;
-  for (const fn of [...accountTourListeners]) fn(next);
-  return next;
-}
-
-export function getAccountTour(): AccountTourInfo | null {
-  return accountTourInfo;
-}
-
-export function onAccountTourChange(listener: (info: AccountTourInfo | null) => void): () => void {
-  accountTourListeners.add(listener);
+/* Modules that react when the desk's shelf link (`cloudFacts.linkedId`) changes subscribe here. */
+const shelfLinkListeners = new Set<() => void>();
+let lastKnownLinkedId: string | null = null;
+export function onShelfLinkChange(l: () => void): () => void {
+  shelfLinkListeners.add(l);
   return () => {
-    accountTourListeners.delete(listener);
+    shelfLinkListeners.delete(l);
   };
 }
-
-export async function refreshAccountTour(): Promise<AccountTourInfo | null> {
-  if (!cloudFacts.user) return setAccountTourFromMe(null);
-  try {
-    const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
-    if (!res.ok) return accountTourInfo;
-    const me = (await res.json()) as Rec | null;
-    return setAccountTourFromMe(me);
-  } catch {
-    return accountTourInfo;
-  }
+export function notifyShelfLinkChanged(): void {
+  const cur = typeof cloudFacts.linkedId === 'string' && cloudFacts.linkedId ? cloudFacts.linkedId : null;
+  if (cur === lastKnownLinkedId) return;
+  lastKnownLinkedId = cur;
+  for (const l of [...shelfLinkListeners]) l();
 }
-
-export async function saveAccountTour(track: AccountTourTrack, status: AccountTourStatus): Promise<void> {
-  if (!cloudFacts.user && !accountTourInfo) return;
-  if (accountTourInfo) {
-    accountTourInfo = {
-      ...accountTourInfo,
-      tour: { ...accountTourInfo.tour, [track]: status },
-    };
-    for (const fn of [...accountTourListeners]) fn(accountTourInfo);
-  }
-  try {
-    const res = await fetch('/api/auth/tour', {
-      method: 'PATCH',
-      credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ track, status }),
-    });
-    if (res.ok && accountTourInfo) {
-      const data = (await res.json()) as { tour?: { login?: unknown; import?: unknown } } | null;
-      if (data?.tour) {
-        accountTourInfo = {
-          ...accountTourInfo,
-          tour: {
-            login: normTourStatus(data.tour.login),
-            import: normTourStatus(data.tour.import),
-          },
-        };
-        for (const fn of [...accountTourListeners]) fn(accountTourInfo);
-      }
-    }
-  } catch {
-    /* offline or local-only: localStorage fallback still holds the state */
-  }
-}
-
 /** After 1.0's sign-in, sign-out or sign-out-everywhere in this tab: tell the other tabs when the account changed. */
 export function authAnnounce(): void {
   const now = userId();
   if (now === knownUser) return;
   knownUser = now;
-  if (now) void refreshAccountTour();
-  else setAccountTourFromMe(null);
   authChanged();
   if (hearing || !authChannel) return;
   authChannel.postMessage({ auth: now ? 'in' : 'out' });
@@ -1132,14 +1069,12 @@ async function authHeard(kind: unknown): Promise<void> {
   try {
     if (kind === 'out') {
       if (cloudFacts.user) await cm.api.cloudSignOut();
-      setAccountTourFromMe(null);
     } else if (kind === 'in') {
       const me = (await cm.api.apiFetch('/api/auth/me', { auth: false })) as Rec | null;
       if (!me || !me.user || userId() === (me.user as { id?: string }).id) return;
       cm.api.lockAccessNote(me); // BEUK:lockcopy — the other tab's account: its access, mirrored
       cloudFacts.user = me.user;
       cloudFacts.lastHeartbeatAt = 0;
-      setAccountTourFromMe(me);
       cm.api.renderCloudChrome();
       // the writer tab runs 1.0's after-sign-in work for its book; a follower takes the writer's link
       if (leader.is) await cm.api.cloudAfterSignIn();
@@ -1196,7 +1131,6 @@ export function cloudReset(): void {
   cloudBootHook.p = null;
   clearTimeout(linkTimer); // review M4
   knownUser = null;
-  accountTourInfo = null;
   linkTimer = undefined;
   if (loadedCloud) {
     clearTimeout(loadedCloud.vars.cloudSaveTimer);

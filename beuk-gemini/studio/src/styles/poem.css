@@ -88,29 +88,6 @@
 }
 .poem-dot { opacity: .55; }
 
-/* ---- curated poetry typeface specimen picker ---- */
-.poem-font-group { display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; }
-.poem-font-choices { display: inline-flex; align-items: center; gap: 5px; flex-wrap: wrap; }
-.poem-font-btn {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 26px; padding-block: 3px; padding-inline: 10px;
-  border-radius: 7px; border: 1px solid var(--line);
-  background: transparent; color: var(--ink-2);
-  font-size: 12.5px; line-height: 1.25;
-  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
-}
-.poem-font-btn:hover { border-color: var(--line-2); color: var(--ink); }
-.poem-font-btn.active {
-  background: var(--accent-soft); border-color: var(--accent); color: var(--accent);
-}
-.poem-fn-default { font-family: inherit; font-size: 12px; font-weight: 500; }
-.poem-fn-cormorant { font-family: "Cormorant Garamond", Georgia, serif; font-size: 14.5px; font-weight: 500; }
-.poem-fn-alegreya { font-family: "Alegreya", Georgia, serif; font-size: 13.5px; }
-.poem-fn-caslon { font-family: "Libre Caslon Text", Georgia, serif; font-size: 12.5px; }
-.poem-fn-hand { font-family: "Patrick Hand", cursive, serif; font-size: 13.5px; }
-.poem-fn-script { font-family: "Pinyon Script", cursive, serif; font-size: 17px; padding-inline: 11px; }
-.poem-fn-typewriter { font-family: "IBM Plex Mono", "Courier New", Courier, monospace; font-size: 11.5px; }
-
 /* ---- the page ----
    Type 21/19 of the prose size; a line gap 1.4 times the prose page's (1.6 x 1.4 = 2.24); between stanzas one more
    line of space by default (configurable to Tight or Airy). The poem is one column of at most 45 characters,
@@ -121,15 +98,25 @@
   display: grid; justify-content: center; align-content: start;
   grid-template-columns: minmax(0, calc(45ch + 2 * var(--poem-gutter)));
   font-size: calc(1em * 21 / 19); line-height: 2.24;
+  /* a space typed at a line's end hangs past it, so it never pulls a centred line off its centre */
   white-space: pre-wrap;
   hyphens: manual;
 }
+/* Centred: every line centred on the column. Left: the lines range left, and the column is only as wide as the
+   longest line (never wider than the measure), so the block as a whole stands centred on the page. Right: the same
+   column, its lines ranged to its end edge (in a right-to-left book, the left), and its thin rule down that edge. */
 .ms-page.ms-poem-center .ms-editor { text-align: center; }
 .ms-page.ms-poem-left .ms-editor { text-align: start; grid-template-columns: fit-content(calc(45ch + 2 * var(--poem-gutter))); }
 .ms-page.ms-poem-right .ms-editor { text-align: end; grid-template-columns: fit-content(calc(45ch + 2 * var(--poem-gutter))); }
+/* Left: a line too long for the column turns over, and its turn-over hangs in 1.5em, as the page sets it (the book's
+   stylesheet, .verse .vl). A paragraph's lines are text parted by new-line characters, so this is text-indent's
+   "hanging each-line"; a browser that does not know it keeps the turn-over flush (the whole declaration is dropped). */
 @supports (text-indent: 1.5em hanging each-line) {
   .ms-page.ms-poem-left .ms-editor > p { text-indent: 1.5em hanging each-line; }
 }
+/* each block of the chapter is a row of the column; the thin rule down the column's start edge is drawn row by
+   row (the space under a stanza is padding, so the rule runs on unbroken from the first line to the last). The
+   space under a stanza follows the poem's stanza spacing: Tight, Standard (one more line) or Airy. */
 .ms-page.ms-poem .ms-editor > :not(.bm-dotmark) {
   min-width: 0; margin: 0; padding-block: 0 2.24em; padding-inline: var(--poem-gutter);
   background-image: linear-gradient(var(--poem-rule), var(--poem-rule));
@@ -141,43 +128,11 @@
 .ms-page.ms-poem-gap-tight .ms-editor > :not(.bm-dotmark) { padding-block: 0 1.2em; }
 .ms-page.ms-poem-gap-airy .ms-editor > :not(.bm-dotmark) { padding-block: 0 3.35em; }
 .ms-page.ms-poem .ms-editor > :not(.bm-dotmark):last-child { padding-block-end: 0; }
+/* a list keeps room for its markers inside the column */
 .ms-page.ms-poem .ms-editor > .ms-list { padding-inline-start: calc(var(--poem-gutter) + 1.6em); }
 
-/* ---- curated self-hosted poetry typefaces on the writing desk (optical sizing matched to book export) ---- */
-.ms-page.ms-poem-font-cormorant .ms-editor {
-  font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: calc(1em * 23.5 / 19);
-  line-height: 2.2;
-}
-.ms-page.ms-poem-font-alegreya .ms-editor {
-  font-family: "Alegreya", Georgia, serif;
-  font-size: calc(1em * 22 / 19);
-  line-height: 2.18;
-}
-.ms-page.ms-poem-font-caslon .ms-editor {
-  font-family: "Libre Caslon Text", Georgia, serif;
-  font-size: calc(1em * 20.5 / 19);
-  line-height: 2.22;
-}
-.ms-page.ms-poem-font-hand .ms-editor {
-  font-family: "Patrick Hand", cursive, serif;
-  font-size: calc(1em * 22.5 / 19);
-  line-height: 2.14;
-  font-weight: 400;
-}
-.ms-page.ms-poem-font-script .ms-editor {
-  font-family: "Pinyon Script", cursive, serif;
-  font-size: calc(1em * 28.5 / 19);
-  line-height: 2.15;
-  font-weight: 400;
-}
-.ms-page.ms-poem-font-typewriter .ms-editor {
-  font-family: "IBM Plex Mono", "Courier New", Courier, monospace;
-  font-size: calc(1em * 18.5 / 19);
-  line-height: 2.2;
-}
-
-/* ---- atmospheric light page background themes (image-free, calibrated ink, live across all exports) ---- */
+/* ---- the poem's page (poemBg): a light paper colour and its dark ink, in Paper and in Candlelight alike, as a
+   book's page is paper in both; drawn by the stylesheet from the tokens, never a picture ---- */
 .ms-page.ms-poem-bg {
   padding-block: 42px 54px;
   padding-inline: 36px;
@@ -231,7 +186,10 @@
   box-shadow: inset 0 0 0 12px var(--poem-bg-linen-2), inset 0 0 0 13px var(--poem-bg-linen-rule);
 }
 
-/* ---- the starter lines of an empty poem ---- */
+/* ---- the starter lines of an empty poem ----
+   Drawn by the stylesheet from the paragraph's data-ghost (a decoration of the editor's view, poem.ts): they are
+   not in the document, so no count, preview or export can read them. They stand over the empty first line, where
+   the caret is, and go with the first character typed. */
 .ms-page.ms-poem .ms-editor > .ms-poem-ghost::after {
   content: attr(data-ghost); display: block; white-space: pre-line;
   margin-block-start: -2.24em; margin-block-start: -1lh;
@@ -247,6 +205,5 @@
   .tool-btn.poem-btn[aria-pressed="true"] { border-color: Highlight; }
   .ms-page.ms-poem .ms-editor { --poem-rule: CanvasText; }
   .poem-swatch.active { box-shadow: 0 0 0 2px Canvas, 0 0 0 4px Highlight; }
-  .poem-font-btn.active { border-color: Highlight; }
 }
 /* ==== /BEUK:poemmode ==== */

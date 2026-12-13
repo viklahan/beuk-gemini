@@ -57,7 +57,7 @@ export const BACKUP_TABLES = [
   'two_step_recovery_codes',
   'sign_in_challenges',
   'manuscripts',
-  // Agora Part 1 (migration 035): live co-writing circles, Yjs docs, memberships, invites, and server snapshots.
+  // Agora Part 1 (migration 033): live co-writing circles, Yjs docs, memberships, invites, and server snapshots.
   // Ordered after users and manuscripts; reverse-order delete removes children before parents cleanly.
   'agora_books',
   'agora_docs',
@@ -73,8 +73,6 @@ export const BACKUP_TABLES = [
   'streak_days',
   'streak_freezes',
   'school_progress',
-  // Guided tour progress (migration 033): per-account onboarding status, only FK parent is users.
-  'user_tour_state',
   'exports',
   'jobs',
   'sessions',

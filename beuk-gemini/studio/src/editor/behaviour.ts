@@ -5,9 +5,9 @@ import { Decoration, DecorationSet } from '@tiptap/pm/view';
 import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { LINE_BLOCKS, canApplyMark, normalizeBlock } from '@book/editor/index.js';
 import { markToBook, toBook, toEditor } from './bridge';
-import { inlineTrackingPlugin } from './inlineTracking';
 import { poemPlugin, poemState } from './poem';
-import { editorialRevisionPlugin } from '../revision/plugin';
+import { trackingGuardPlugin } from './tracking';
+import { editorialDecorationsPlugin, editorialRevisionPlugin } from '../revision/plugin';
 
 /* How the book's text behaves in the editor (Part B's contract):
 
@@ -20,15 +20,21 @@ import { editorialRevisionPlugin } from '../revision/plugin';
      writer MAKES: it inserts the book's mark of one, a backslash straight
      before the "\n" (Markdown's own spelling; still characters, never a
      node). Every surface sets that as a line break and shows no backslash
-     (client/index.html, BEUK:breaksshown). The editor shows the backslash,
-     dimmed (.ms-brmark), so the writer can see which of a paragraph's new
-     lines the page will keep, and take one back: Backspace straight after
-     a mark removes the mark and its new line together. In any other block
+     (client/index.html, BEUK:breaksshown). The editor draws the backslash
+     at no width (.ms-brmark, shell.css: in the text, never shown), and
+     treats the mark and its new line as one: Backspace straight after it
+     or between its two characters, and Delete straight before it, remove
+     both together; the arrow keys step over both in one press (the left
+     and right keys by the line's direction). In any other block
      (a heading, a list's item, a quotation's line, a note) Shift-Enter is
      the plain "\n" it was: the page reads no mark there, and would show
      the backslash. BEUK:poemmode — and so it is in a chapter that is a poem
      (poem.ts): every new line of a poem is a line on the page already, so
-     no mark is written there either.
+     no mark is written there either. Tab and Shift-Tab in a poem indent
+     the caret's line (or every line the selection touches) by four spaces,
+     or take up to four spaces (or one tab) away from its start: the
+     writer's own characters, as typed spaces are. In prose Tab is not
+     taken (it moves the focus, as it always did).
    - Normalising: Part B's normalizeBlock(parent, index) runs, in
      appendTransaction, on the blocks local edits touched, so the page always
      shows the form the text reads back as. It skips remote (ySync)
@@ -311,7 +317,8 @@ export const BookBehaviour = Extension.create<BehaviourOptions>({
       view.dispatch(state.tr.insertText(parent.type.name === 'paragraph' && !poemState(state).on ? LINE_BREAK : '\n').scrollIntoView());
       return true;
     };
-    /* straight after (or inside) a mark: the mark and its new line go together (one alone would leave a stray backslash) */
+    /* straight after a mark, or between its backslash and its new line: the mark and its new line go together (one
+       alone would leave a backslash on the page) */
     const unbreak = (): boolean => {
       const { state, view } = this.editor;
       const { empty, $from } = state.selection;
@@ -327,6 +334,7 @@ export const BookBehaviour = Extension.create<BehaviourOptions>({
       }
       return false;
     };
+    /* straight before a mark (or between its two characters): Delete removes the mark and its new line together */
     const deleteBreakForward = (): boolean => {
       const { state, view } = this.editor;
       const { empty, $from } = state.selection;
@@ -336,27 +344,41 @@ export const BookBehaviour = Extension.create<BehaviourOptions>({
         view.dispatch(state.tr.delete($from.pos, $from.pos + LINE_BREAK.length).scrollIntoView());
         return true;
       }
+      if (at >= 1 && at < $from.parent.content.size && $from.parent.textBetween(at - 1, at + 1) === LINE_BREAK) {
+        view.dispatch(state.tr.delete($from.pos - 1, $from.pos + 1).scrollIntoView());
+        return true;
+      }
       return false;
     };
-    const stepLeftOverBreak = (): boolean => {
+    /* the caret steps over a mark and its new line in one press: back to before the backslash, or on to after the
+       new line (an empty selection only; a Shift-extended selection moves as the browser moves it) */
+    const stepOverBreak = (forward: boolean): boolean => {
       const { state, view } = this.editor;
       const { empty, $from } = state.selection;
       const at = $from.parentOffset;
-      if (!empty || $from.parent.type.name !== 'paragraph' || at < LINE_BREAK.length) return false;
-      if ($from.parent.textBetween(at - LINE_BREAK.length, at) !== LINE_BREAK) return false;
-      view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, $from.pos - LINE_BREAK.length)).scrollIntoView());
+      if (!empty || $from.parent.type.name !== 'paragraph') return false;
+      const size = $from.parent.content.size;
+      let to: number | null = null;
+      if (forward) {
+        if (at + LINE_BREAK.length <= size && $from.parent.textBetween(at, at + LINE_BREAK.length) === LINE_BREAK) to = $from.pos + LINE_BREAK.length;
+      } else if (at >= LINE_BREAK.length && $from.parent.textBetween(at - LINE_BREAK.length, at) === LINE_BREAK) to = $from.pos - LINE_BREAK.length;
+      if (to === null) return false;
+      view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, to)).scrollIntoView());
       return true;
     };
-    const stepRightOverBreak = (): boolean => {
-      const { state, view } = this.editor;
-      const { empty, $from } = state.selection;
-      const at = $from.parentOffset;
-      if (!empty || $from.parent.type.name !== 'paragraph' || at + LINE_BREAK.length > $from.parent.content.size) return false;
-      if ($from.parent.textBetween(at, at + LINE_BREAK.length) !== LINE_BREAK) return false;
-      view.dispatch(state.tr.setSelection(TextSelection.create(state.doc, $from.pos + LINE_BREAK.length)).scrollIntoView());
-      return true;
+    /* the left and right keys by the line's direction: in a right-to-left paragraph the left key goes forward */
+    const rtlAtCaret = (): boolean => {
+      const { view, state } = this.editor;
+      try {
+        const dom = view.domAtPos(state.selection.from).node;
+        const el = (dom.nodeType === 1 ? dom : dom.parentNode) as Element | null;
+        return !!el && typeof getComputedStyle === 'function' && getComputedStyle(el).direction === 'rtl';
+      } catch {
+        return false;
+      }
     };
-    /* BEUK:poemmode — clean 4-space Tab / Shift-Tab indentation for stepped verse inside a poem chapter */
+    /* BEUK:poemmode — Tab and Shift-Tab in a poem: four spaces put at the start of each line the selection touches, or
+       up to four spaces (or one tab) taken away from it; in prose Tab is not taken */
     const POEM_INDENT = '    ';
     const poemIndent = (outdent: boolean): boolean => {
       const { state, view } = this.editor;
@@ -372,6 +394,7 @@ export const BookBehaviour = Extension.create<BehaviourOptions>({
         const relFrom = Math.max(0, from - blockStart);
         const relTo = Math.min(text.length, to - blockStart);
         let lineStart = text.lastIndexOf('\n', Math.max(0, relFrom - 1)) + 1;
+        if (relFrom === 0) lineStart = 0;
         while (lineStart <= relTo) {
           if (outdent) {
             let rm = 0;
@@ -403,13 +426,13 @@ export const BookBehaviour = Extension.create<BehaviourOptions>({
       'Shift-Enter': lineBreak,
       Backspace: unbreak,
       Delete: deleteBreakForward,
-      ArrowLeft: stepLeftOverBreak,
-      ArrowRight: stepRightOverBreak,
+      ArrowLeft: () => stepOverBreak(rtlAtCaret()),
+      ArrowRight: () => stepOverBreak(!rtlAtCaret()),
       Tab: () => poemIndent(false),
       'Shift-Tab': () => poemIndent(true),
       'Mod-b': () => toggleBookMark(this.editor, 'strong', this.options.onRefuse) || true,
       'Mod-i': () => toggleBookMark(this.editor, 'em', this.options.onRefuse) || true,
     };
   },
-  addProseMirrorPlugins: () => [normalizePlugin(), breakMarkPlugin(), poemPlugin(), inlineTrackingPlugin(), editorialRevisionPlugin()],
+  addProseMirrorPlugins: () => [normalizePlugin(), breakMarkPlugin(), poemPlugin(), trackingGuardPlugin(), editorialRevisionPlugin(), editorialDecorationsPlugin()],
 });

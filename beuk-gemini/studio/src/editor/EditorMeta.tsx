@@ -7,7 +7,6 @@ import { useLocale } from '../i18n/LocaleProvider';
 import { ArtRows } from '../pictures/ArtRows';
 import { sectionKey } from '../pictures/pictures';
 import { previewIfLoaded } from '../preview/preview';
-import { useKerningState } from './KerningControl';
 import { usePoem } from './PoemMode';
 
 /* 1.0's chapter heading block, #editorMeta (client/index.html, the markup above #insertToolbar): the chapter number,
@@ -109,7 +108,6 @@ export function EditorMeta({ ydoc, section }: { ydoc: Y.Doc; section: Y.Map<unkn
   const kind = get('kind') || 'body';
   const type = get('type') || 'chapter';
   const poem = usePoem(section);
-  const { kerning, titleTracking } = useKerningState(ydoc);
   const noText = useNoText(ydoc, section, poem.on);
   if (kind !== 'body') return <div id="editorMeta" style={{ display: 'none' }} />;
 
@@ -149,8 +147,6 @@ export function EditorMeta({ ydoc, section }: { ydoc: Y.Doc; section: Y.Map<unkn
             type="text"
             placeholder={titlePh}
             value={title}
-            data-kerning={kerning === 'off' ? 'off' : undefined}
-            data-title-tracking={titleTracking === 'standard' ? undefined : titleTracking}
             onChange={(e) => {
               write({ title: e.target.value });
               showTitle();

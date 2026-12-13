@@ -27,6 +27,7 @@ import { IndentRuler } from './IndentRuler';
 import { useDeskSpacing } from './deskSpacing';
 import { useKerningState } from './KerningControl';
 import { setEditorPoem } from './poem';
+import { setEditorNoteLabel } from './writerNote';
 import { ySyncPluginKey } from '@tiptap/y-tiptap';
 import { noteWriting } from '../goals/goals';
 import { afterLocalEdit, LangBar, leaveSection, WordBar } from '../environment/EditorEnv';
@@ -38,6 +39,9 @@ import { syncEditorialEditor } from '../revision/plugin';
 import { RevisionBar } from '../revision/RevisionBar';
 import { focusEditorialItem, useEditorialUi } from '../revision/state';
 import { SelectionToolbar } from './SelectionToolbar';
+import { setTracking, trackingInfo, type TrackingInfo } from './tracking';
+import { refusalKey } from './trackingUi';
+import type { TrackingStep } from '@book/editor/index.js';
 import type { ToolKind } from './tools';
 import { sectionKeys } from '@book/editor/index.js';
 import { getActiveAgoraController } from '../agora/AgoraHost';
@@ -70,11 +74,13 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
   const toast = useToast();
   const host = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  // the toolbar's own tool runner, shared with the floating selection toolbar (the same dialogs and edits)
   const toolbarActionRef = useRef<((kind: ToolKind) => void) | null>(null);
   // 1.0's toolbar layout: whole groups on even rows, labels folding to icons when they would need more than two
   useEffect(() => (bar.current ? tbLayoutInit(bar.current) : undefined), []);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [marks, setMarks] = useState({ strong: false, em: false });
+  const [trk, setTrk] = useState<TrackingInfo>({ selected: false, step: null, any: false }); // BEUK:tracking
   const refuse = useRef(() => undefined as void);
   refuse.current = () => toast(t('next.markRefused'), 'Info');
   // the keystroke rescue's report (one per remote change that touched this writer's own letters): letters that could
@@ -104,7 +110,9 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
   const poem = usePoem(sectionMap);
   const spacing = useDeskSpacing();
   const typewriter = useTypewriter();
-  const { kerning } = useKerningState(ydoc);
+  const { kerning, toolbarOn: spacingOn } = useKerningState(ydoc);
+  /* The Editorial Revision Studio (src/revision): the section's comments and suggestions (its own Y map's `comments`
+     and `revisions`, never the chapter's text), drawn on the page, and Suggest mode's typing captured as suggestions */
   const { comments, revisions } = useSectionEditorial(sectionMap);
   const revUi = useEditorialUi();
   const revActiveRef = useRef(revUi.activeId);
@@ -113,14 +121,21 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
   useEffect(() => {
     if (editor) setEditorPoem(editor, { on: poem.on, ghost });
   }, [editor, poem.on, ghost]);
+  // BEUK:writernote — a "::: note" block is drawn as a note, under a label in the writer's language (writerNote.ts)
+  const noteLabel = t('ws.note.label');
+  useEffect(() => {
+    if (editor) setEditorNoteLabel(editor, noteLabel);
+  }, [editor, noteLabel]);
   useEffect(() => {
     if (!editor || editor.isDestroyed) return;
+    // BEUK:poemmode — Suggest mode rests in a poem (its typing is plain writing there; the writer's choice is kept for prose)
     syncEditorialEditor(editor, {
       mode: poem.on ? 'write' : revUi.mode,
       comments,
       revisions,
       activeId: revUi.activeId,
       onFocusItem: (id) => focusEditorialItem(id),
+      onRefuse: () => toast(t('next.rev.suggestKeepsWords'), 'Info'),
       onSuggest: (ev) => {
         if (!ydoc || !sectionMap || editor.isDestroyed || poem.on) return;
         const text = editorText(editor).text;
@@ -131,7 +146,8 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
         focusEditorialItem(created.id);
       },
     });
-  }, [editor, revUi.mode, poem.on, comments, revisions, revUi.activeId, ydoc, sectionMap]);
+  }, [editor, revUi.mode, poem.on, comments, revisions, revUi.activeId, ydoc, sectionMap, t]);
+  // BEUK:poemmode — the toolbar's groups change with Poem Mode: its layout (tbLayoutInit) re-measures on a resize
   useEffect(() => {
     if (typeof window !== 'undefined') window.dispatchEvent(new Event('resize'));
   }, [poem.on]);
@@ -143,6 +159,9 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
     const sync = () => {
       const next = { strong: markActive(ed.state, 'strong'), em: markActive(ed.state, 'em') };
       setMarks((m) => (m.strong === next.strong && m.em === next.em ? m : next));
+      // BEUK:tracking — and the selection's letter spacing (the bar's Spacing menu), as rarely
+      const k = trackingInfo(ed.state);
+      setTrk((c) => (c.selected === k.selected && c.step === k.step && c.any === k.any ? c : k));
     };
     ed.on('selectionUpdate', sync);
     ed.on('transaction', ({ transaction }) => {
@@ -187,10 +206,12 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
         recordPlaceNow();
       }, 250);
     };
-    ed.on('selectionUpdate', schedulePlace);
-    ed.on('update', schedulePlace);
-    // Warm closure in background so scene-card remaps work on the very first break edit
-    void loadClosure();
+    const editor = ed; // the TipTap editor's own events (not a Y.Doc's: model-door G3)
+    editor.on('selectionUpdate', schedulePlace);
+    editor.on('update', schedulePlace);
+    // Warm closure in background so scene-card remaps work on the very first break edit. Only a warm-up: a refusal
+    // (offline, a failed fetch) is left to the uses that load it again and say so (CI on #229 saw it go unhandled).
+    loadClosure().catch(() => undefined);
     setEditor(ed);
     setActiveEditor(ed, section, sectionMap);
     ed.setEditable(showAreaRef.current);
@@ -208,8 +229,8 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
       // 1.0's selectSection: reading stops and the dictation session leaves NOW, into this section, before it goes
       if (placeTimer) clearTimeout(placeTimer);
       recordPlaceNow();
-      ed.off('selectionUpdate', schedulePlace);
-      ed.off('update', schedulePlace);
+      editor.off('selectionUpdate', schedulePlace);
+      editor.off('update', schedulePlace);
       detachTypewriter();
       detachSceneCardRemap();
       leaveSection();
@@ -237,6 +258,12 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
     updateEditorAgoraPresence(editor, activeChapterKey, ag.activeBook ? ag.peers : []);
   }, [editor, activeChapterKey, ag.activeBook, ag.peers]);
 
+  // BEUK:tracking — letter spacing on the selected words: a step, or null to clear; a refusal is a toast
+  const space = (step: TrackingStep | null) => {
+    if (!editor) return;
+    setTracking(editor, step, (why) => toast(t(refusalKey(why)), 'Info'));
+  };
+
   const press = (name: 'strong' | 'em') => {
     if (!editor) return;
     toggleBookMark(editor, name, () => refuse.current());
@@ -260,29 +287,8 @@ export function ChapterEditor({ fragment, dir, lang, label, section, sectionType
       {/* BEUK:indentruler — the book's first-line indent, over the page (and the page told what to draw) */}
       <IndentRuler page={host} editor={editor} dir={dir} section={sectionMap} shown={showArea && !poem.on} />
       {/* BEUK:deskspacing / BEUK:deskcomfort — line spacing & typewriter scroll (device-only) */}
-      <div
-        className={
-          'ms-page ms-editing' +
-          (poem.on
-            ? ' ms-poem ms-poem-' +
-              poem.align +
-              (poem.gap !== 'normal' ? ' ms-poem-gap-' + poem.gap : '') +
-              (poem.bg ? ' ms-poem-bg ms-poem-bg-' + poem.bg : '') +
-              (poem.font ? ' ms-poem-font-' + poem.font : '')
-            : '')
-        }
-        id="manuscript"
-        dir={dir}
-        lang={lang}
-        data-section={section}
-        data-desk-spacing={spacing === 'standard' ? undefined : spacing}
-        data-typewriter={typewriter ? 'on' : undefined}
-        data-kerning={kerning === 'off' ? 'off' : undefined}
-        data-suggest-mode={revUi.mode === 'suggest' && !poem.on ? 'on' : undefined}
-        ref={host}
-        style={showArea ? undefined : { display: 'none' }}
-      />
-      <SelectionToolbar editor={editor} host={host} marks={marks} onMark={press} onTool={(k) => toolbarActionRef.current?.(k)} shown={showArea} poemOn={poem.on} />
+      <div className={'ms-page ms-editing' + (poem.on ? ' ms-poem ms-poem-' + poem.align + (poem.gap !== 'normal' ? ' ms-poem-gap-' + poem.gap : '') + (poem.bg ? ' ms-poem-bg ms-poem-bg-' + poem.bg : '') : '')} id="manuscript" dir={dir} lang={lang} data-section={section} data-desk-spacing={spacing === 'standard' ? undefined : spacing} data-typewriter={typewriter ? 'on' : undefined} data-kerning={kerning === 'off' ? 'off' : undefined} data-suggest-mode={revUi.mode === 'suggest' && !poem.on ? 'on' : undefined} ref={host} style={showArea ? undefined : { display: 'none' }} />
+      <SelectionToolbar editor={editor} host={host} marks={marks} onMark={press} onTool={(k) => toolbarActionRef.current?.(k)} shown={showArea} tracking={trk} onTracking={spacingOn || trk.any ? space : undefined} poemOn={poem.on} />
       {ydoc && <SectionImages editor={editor} ydoc={ydoc} sectionType={sectionType} />}
     </>
   );

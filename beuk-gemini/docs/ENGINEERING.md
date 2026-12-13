@@ -2781,66 +2781,6 @@ Self-checks: `dictation.language-picker`, `dictation.language-suggest`,
 server registry). The 12 non-English translations of these strings were
 written by an agent and have not yet been reviewed by native speakers.
 
-## Studio: on-device dictation (Whisper Base fallback, client-only)
-
-Browsers without `SpeechRecognition`, writers who opt in via **Dictate on
-this device**, and books in Punjabi (`pa`) or Assamese (`as`) (missing
-from `DICT_LANGS` but listed in Whisper's 99-language vocabulary) can use
-an on-device Whisper engine in Beuk 2.0 Studio (`studio/src/dictation/`).
-Phones (`width <= 600`, matching `beukErrDevice()`) skip the on-device
-engine; desktop and tablet browsers are eligible.
-
-- **Hard privacy invariant:** the server never sees speech. Zero audio
-  and zero transcripts leave the device. `@huggingface/transformers`
-  (`4.3.2`, pinned in `studio/package.json`) runs inside a dedicated
-  same-origin Module Worker (`studio/src/dictation/worker.ts`) with
-  `env.allowRemoteModels = false`, `env.localModelPath = '/dictation-model/'`,
-  `env.useWasmCache = false`, `env.backends.onnx.wasm.numThreads = 1`,
-  `env.backends.onnx.wasm.proxy = false`, and a same-origin `env.fetch`
-  guard that throws on any external host.
-- **CSP (`'wasm-unsafe-eval'` only):** `Caddyfile` adds `'wasm-unsafe-eval'`
-  to `script-src` (pinned by `tests/studio.test.ts` and
-  `infra.deploy.security-headers` in `src/housekeeping/registry.ts`).
-  `'unsafe-eval'` is not added, `worker-src` stays `'self'`, and no
-  `blob:` script or `COOP`/`COEP` header is added. Disabling
-  `env.useWasmCache` is mandatory because Transformers.js 4.x otherwise
-  wraps the ORT `.mjs` loader in a `blob:` URL blocked by `script-src`.
-- **Self-hosted model & SHA-256 verification:**
-  `onnx-community/whisper-base` quantized (`q8` encoder + decoder,
-  revision `27a07b4b52b3a4c5886134bb4320e93e1a4bbc7c`) and the matching
-  `onnxruntime-web` `.wasm`/`.mjs` files are never committed to git
-  (`/dictation-model/` is gitignored). Operators populate `./dictation-model`
-  with `node studio/scripts/fetch-dictation-model.mjs`, which verifies
-  byte size and SHA-256 of every file against
-  `studio/scripts/dictation-model.manifest.json`. Caddy serves
-  `/dictation-model/*` from `./dictation-model:/srv/dictation-model:ro`
-  with `Cache-Control: public, max-age=31536000, immutable` (mirroring
-  `/school/media/*`); Express serves `DICTATION_MODEL_DIR` as a local
-  fallback when running without Caddy.
-- **Browser cache & consent:** zero bytes are fetched until the writer
-  explicitly taps **Download** in `DictationDownloadDialog.tsx` (~103 MB
-  on modern browsers, ~91 MB on Safari < 26 without WebGPU). Weights are
-  stored in a dedicated Cache API bucket (`beuk-dictation-v1`) so
-  **Remove speech model** in Project Settings deletes only the model and
-  leaves `beuk-next-*` precaches untouched.
-- **Audio & `SpeechRecognition` seam:** `studio/public/dictation-worklet.js`
-  downsamples microphone PCM to 16 kHz mono off the main thread;
-  `SpeechGate` (`vad.ts`) tracks an adaptive noise floor with 700 ms
-  hangover, 25 s max utterance cap, and 10 s idle timeout.
-  `LocalSpeechRecognition` implements `SpeechRecognition` and plugs into
-  `dictLocalBridge` / `envRecognition`, keeping the worker warm and
-  holding the mic stream for a 1.5 s grace window across `dictOnEnd`'s
-  300 ms restart so 7 silent windows naturally trigger `dict.errNoSpeech`.
-  `stop()` flushes buffered speech before `onend`; `abort()` increments a
-  session generation guard to drop in-flight replies on language or
-  chapter switch.
-- **Languages (`BEUK:dictlocal`):** Punjabi (`pa`) and Assamese (`as`)
-  route to the on-device engine on desktop/tablet; Odia (`or`) is absent
-  from Whisper and remains on honest `dict.hearFallback`.
-
-Self-check: `dictation.on-device` (client-only in the server registry;
-unit and Studio integration coverage in `studio/test/dictation-local.test.tsx`).
-
 ## Studio: Zen day cycle (client-only)
 
 Zen's harbour sketch (horizon, distant harbour, still-water lines and
@@ -3647,6 +3587,217 @@ copyright, contents) have no menu.
 - **Hooks (tests only, never in the UI):** `window.beukChapters`
   (`del`, `duplicate`, `split`, `merge`, `undo`, `last`, `mergeWhy`,
   `splitPlan`, `menu`, `closeMenu`).
+
+## Studio: comments and the split view (the Editorial Revision Studio, `studio/src/revision`)
+
+Gemini's Editorial Revision Studio, taken in by V on 2026-12-10 and split
+the same day ("Split it"). What ships: comments on the chapter's words
+(kind, replies, Resolve/Reopen, Delete with Undo), the split reference
+view (the chapter's comments, another chapter, the Covenant, the
+Outline), and the selection toolbar. Suggest mode is held back (below).
+The notes never reach anything that builds the book or shows it to
+someone else (`docs/book-format.md`, `section.comments`).
+
+- **Storage (`src/book/editor/notes.ts`, review C1).** In the shared doc
+  each note is its own key on its section's map (`~c:<id>`, `~r:<id>`),
+  holding the note in values.ts's stored form (one key per field; a
+  comment's `replies` a keyed list, `section.comments[].replies` in
+  `KEYED_PATHS`) and an order.ts position (`~pos`). Writes go through
+  `applyChange` against what the writer read, so two tabs on one device
+  adding, replying, resolving or deleting at once all keep their changes
+  (`studio/test/revision-concurrent.test.ts`). Only a note's creator makes
+  its key, so there is no container to race for. The book's JSON is
+  unchanged: `sections.ts` converts at the Y boundary, and an array
+  stored whole (by this branch before entries, or a list that is not
+  keyable) still reads and becomes entries on the next write.
+- **Across devices: no merge.** The Yjs sync is one device's (IndexedDB
+  and a BroadcastChannel, `studio/src/book/store.ts`); nothing applies a
+  Yjs update from another device (`studio/src/cloud` has no
+  `applyUpdate`). The shelf saves the whole book with If-Match; two
+  devices' concurrent saves meet as 1.0's three-way conflict
+  (`resolveConflict`, run by `studio/src/cloud/cloud.ts`): "Use the shelf
+  copy" opens the shelf's book and keeps this device's as a History
+  snapshot, "Keep both" saves this device's and keeps the shelf's as a
+  snapshot, "Keep mine" saves this device's over the shelf's. Either way
+  one copy's notes are the book's; the other's survive only in a snapshot
+  (or, with "Keep mine", not at all). Read from the code; not run
+  across two devices.
+- **Older builds (re-review I-1).** A tab still running the build before
+  this one (main) reads an entry `~c:<id>` as a field `c:<id>` holding
+  the raw stored form. Its backups, shelf saves, History snapshots and
+  Project Archives carry such fields and no `comments`; its chapter and
+  structure writes copy them into the live doc; a section it inserts
+  holds them only as fields. This build folds them back wherever it reads
+  a section (`foldStrayNotes`: `importBook`'s `stored()`, `chop.ts`
+  `writeFields`; `readNoteField` for a section map): a note it does not
+  hold is added after the others; a note it holds is replaced when the
+  field's copy is newer (`updatedAt`, else `createdAt`); a tie keeps its
+  own. The fields are never exported and are deleted from the map on the
+  next write of that note list. A value that only looks like one (not a
+  note whose id is the key's) stays a field, as does every such field
+  beside a note field that is not a list (`studio/test/revision-old-build.test.ts`,
+  main's read and write layer reproduced from its code).
+- **Cost (review I1).** A note write is not a change to the output:
+  `observeSections` does not call for it and the Style session does not
+  rebuild for it (`notesOnly`; `studio/test/revision-notes-cost.test.tsx`).
+- **Cost of the highlights (re-review I-2).** The comment highlights are
+  their own plugin's `DecorationSet` (`editorialDecorationsPlugin`), built
+  from scratch only when the notes change (the config
+  `syncEditorialEditor` sends) or the chapter's content comes from Yjs
+  (`ySyncPluginKey`: y-prosemirror replaces the changed blocks, and a
+  mapped highlight in a replaced block is dropped), and mapped through
+  every other edit. 30 keystrokes with 20 open comments build them 0
+  times (`studio/test/revision-deco-cost.test.tsx`). jsdom, 64k-character
+  chapter, 20 open comments: about 12–13 ms a keystroke before, 3–6 ms
+  after (3–4 ms with none).
+- **Keys.** Ctrl/Cmd+Alt+M (a comment) and Ctrl/Cmd+\ (the split, by the
+  character \ only) are the desk's: they do nothing from an input,
+  textarea, select or editable field outside the chapter's page, nor while
+  AltGr is held. The divider moves from the keyboard (arrows, Home, End,
+  Enter).
+
+### Held: Suggest mode
+
+Held back by V on 2026-12-10, hidden, not deleted, until a rework in its
+own PR. The switch is `SUGGEST_MODE_AVAILABLE` in
+`studio/src/revision/state.ts`. Off, nothing in the interface turns
+Suggest on, makes a suggestion or accepts one: no toolbar button, no
+shortcut, no selection-bar control, no Write/Suggest switch; the state
+stays in Write; `useSectionEditorial` hands the interface no
+suggestions. A book that already holds `revisions` (a backup could)
+opens with none of them shown and keeps them untouched
+(`studio/test/revision-held.test.tsx`). The code, its strings and its
+tests stay; the tests turn it on with `setSuggestModeForTests(true)`.
+
+What the rework must fix before the switch is turned on (from the review
+of 781c0e43, 2026-12-10):
+
+- **C2.** A suggestion's range is a pair of 1.0 markup-text offsets, so a
+  range that starts or ends inside formatted text takes in half a
+  markup pair, and Accept writes the stray `**` into the words and drops
+  the bold.
+- **C3.** A change the guard turns into a suggestion records `proposed` as
+  plain text against a markup `original`; Accept then strips formatting
+  and joins paragraphs (Replace all, Auto-format, a drag of formatted
+  words, any multi-block tool edit).
+- **I1, the Suggest part.** Every Suggest keystroke is a note write: one
+  Yjs update per keystroke for the note, a re-read of the notes, a
+  decoration pass over the chapter (`toBook` + `toText`). Measure on a
+  long book.
+- **I2, Accept and Reject.** Accept is a text step plus a separate spine
+  write, so undoing it brings the words back but not the suggestion;
+  Reject and Reject all are spine-only and out of Ctrl+Z's reach; Reject
+  all has no Undo toast.
+- **I3.** Enter and Backspace at a paragraph start are suggested and
+  accepted as a line break, not as the paragraph split or join the writer
+  made.
+- **I4.** The writers that bypass Suggest mode and change the open
+  chapter's words directly: Find & replace in all chapters and the
+  em-dash replacer (even scoped to this chapter) and their Undo
+  (`findreplace/book.ts` `writeChapterText`); Auto-format's Undo after a
+  remount; the Workshop's insert, take-back and its undo
+  (`generators/model.ts` `appendToSection`, `generators/placements.ts`);
+  Rename a character and its undo (`generators/rename.ts`); chapter
+  split/merge and the picture library's removal (`chapters/chop.ts`
+  `writeFields`); a whole-book replace (History restore, opening a backup
+  or cloud copy); an MCP `update_chapter` arriving by sync (V: the MCP
+  stays as is).
+- **M1.** Accept re-parses the whole paragraph from 1.0 markup, so
+  literal `*` or `_` the writer typed in that paragraph are reinterpreted.
+- **M2.** Chapter Replace all and Auto-format report success, with an
+  Undo that does nothing, when the guard refused the edit.
+- **M3.** An input method's interim text is written to the Y doc and
+  synced, then reverted; a composition that never ends cleanly leaves
+  the words.
+- **The pending-insert widget takes focus** (`plugin.ts`, `role=button`,
+  `tabindex=-1` inside a `contenteditable=false` widget), and the writer's
+  typing goes nowhere.
+
+### Known, not fixed: comments (re-review of 781c0e43..7736b301, 2026-12-10)
+
+- **Deploying this: reload every open studio tab.** A tab still running
+  the build before this one keeps writing what it reads (above, "Older
+  builds"). This build folds its fields back, but cannot tell a field
+  that tab re-wrote from a note it never saw: a note deleted here comes
+  back if a stale tab writes the chapter afterwards with its old copy
+  (its `c:<id>` field, folded back as a note this build does not hold).
+  Nor can it keep such a tab's saves off the server: the server stores
+  the book it is sent, so a stale tab's shelf save puts `c:` / `r:`
+  fields in the stored book, where the MCP connector's `get_chapter`
+  (it reads the stored book; outside this repo) may show them, until
+  this build saves the book again (its export folds them). The outputs
+  built from such a book are the same as without notes
+  (`tests/revision-privacy.test.ts`, the older-build case). The
+  mitigation is the reload: once no tab runs the old build, nothing
+  writes those fields.
+- **M-1. Delete-with-Undo and delete-vs-edit lose another tab's change
+  to that comment, silently** (`studio/src/revision/model.ts`,
+  `src/book/editor/notes.ts`). Three cases, all run by the reviewer:
+  Undo writes the comment back as a new entry map built from the copy
+  taken at Delete, so a reply or resolve that another tab made to the
+  comment between the Delete and the Undo is gone after the Undo;
+  Delete then an immediate Undo on A, while B replies before syncing:
+  B's reply lands in the replaced map and is lost; a reply racing a
+  delete loses the reply. Each needs two live tabs on the same comment
+  inside a sync window, so the reach is small. Delete winning is a
+  defensible rule; losing a reply after the deleting side has Undone is
+  not.
+- **M-2. A chapter whose notes are stored the old way (one array) can
+  resurrect a deleted note** (`notes.ts`). If one tab deletes a note
+  while another adds one, the result is `["c1","c2","cmt_…"]`, with c1
+  back. Both writers turn the whole value into entries, and the adder
+  writes an entry for every old note, the deleted one included. The
+  whole form arises only from builds of this branch before this pass, or
+  from a list that is not keyable. Prod never wrote it.
+- **M-5. M6 is partly done.** The divider's tip still names only the
+  mouse. The split tabs have no arrow keys and no `aria-controls`. The
+  kind row still reuses `composerTitle` as its group label.
+
+## Studio: letter spacing on chosen words (BEUK:tracking)
+
+Stored with the text as `{trk:STEP|WORDS}`, STEP one of tight, snug, open,
+wide, display (em −0.02, −0.01, 0.05, 0.12, 0.2). The 2.0 editor reads it
+as the mark `tracking` (`src/book/editor/convert.ts`, `schema.ts`); 1.0's
+page reads it in `inlineMd` (`inlineTrackRead`), every plain reading in
+`inlineTagsStrip`, Word in `docxInlineRuns`, Markdown in
+`contentToMarkdown`, the share in `src/shares/render.ts`. A book file's
+stylesheet carries the five rules only when a section holds a span
+(`holdsTrackSpan` in `src/book/css/bookCss.ts`: log blocks left out, the
+backslash rule below, a line break inside an older span allowed).
+
+**A span per line** (review fix pass, 2026-12-11). The editor never stores
+a line break inside a span: the guard in `studio/src/editor/tracking.ts`
+takes the mark off every line break and off a hard break's backslash, in
+every block, and `setTracking` sets one span per line. 1.0 joins a
+paragraph's lines before reading it, so an older span holding a line
+break is still drawn; every plain reading and the stylesheet's test read
+it too (a blank line ends any span).
+
+**Backslashes before a form** (review fix pass, 2026-12-11; the same rule
+for `{trk:` and the six tags `<s>`, `</s>`, `<sup>`, `</sup>`, `<sub>`,
+`</sub>`). A run of n backslashes right before a form is n >> 1 backslashes
+the writer typed; when n is odd the form is the writer's characters (the
+escape), when even it is the span or the mark. A backslash anywhere else is
+a character. The converter writes a backslash of the writer's that ends
+right before a form doubled (`inlinePlan` in `convert.ts`, shared with
+`positions.ts` and the find, so text and offsets agree), and every reader
+uses the rule: `ESCAPE_RE` in `convert.ts`; `inlineMd`, `inlineEscRead`
+(under `inlineTagsStrip`), `docxEscRuns` (Word) and the Markdown export
+in `client/index.html`; `inline` and `escRead` in `src/shares/render.ts`;
+`holdsTrackSpan`. Imports write a file's own backslash run doubled before
+the escape (n → 2n + 1); in Markdown an odd run is already the escape and
+an even run takes one more (`irTrackWords`, the tag-escape sites, the
+Markdown tag reader). What changed meaning: a stored `\\` (two) before a
+form used to be a backslash and the escape; it is now a backslash and the
+span or mark. A read-only count of prod (2026-12-11, counts only): 45
+books; none holds a backslash, single or double, immediately before `<`
+or `{trk:`; one holds sup/sub/s tags, with no backslash next to them. So
+the rule changes the meaning of nothing stored.
+
+**Known, not changed: Word spaces a heading's span at the body size.**
+`docxTrackTwips` measures the step on the Word file's 12 pt body (Normal's
+`w:sz 24`, `src/book/docx/docx.ts`), so a span in a heading (Heading 2 at
+14 pt, the title at 26 pt) gets less than its em there. For V to decide.
 
 ## Studio: Outline — cards, list, status, tags and saved filters (client-only)
 
@@ -7404,6 +7555,24 @@ matter untouched) and undoes it.
 
 **Not verified.** Firefox and Safari. What a screen reader speaks. The
 14 translations are drafts no native speaker has read.
+
+## Gemini drops: the first pass (tools/gemini-drop)
+
+Features V builds with Gemini in Google AI Studio arrive as a whole copy of
+the repository, on an older main, with AI Studio's preview scaffolding mixed
+in. Before any of a drop is ported, run
+
+    node --import tsx tools/gemini-drop/check.mjs <drop-folder> --out report.md
+
+It finds the drop's base and sorts every changed file: never taken (server,
+auth, deploy, manifests, AI Studio's own), older than main, already on main,
+or the drop's own work. It also lists empty test files, changed translations
+and new dependencies. It walks the drop's page from the server's EPUB and
+cover roots with the server's own walker, and names anything reached that no
+list names. Its leads (new `{token:` syntax in stored text, weakened cookie
+or browser safeguards) need a person. The report is where an integration
+starts, not a verdict: the suites, the page self-checks and a review decide.
+Details and the known answers from both 2026-12 drops: `tools/gemini-drop/README.md`.
 
 ## What is deliberately NOT here yet
 

@@ -218,7 +218,7 @@ export function accountRoutes(
       }
       // Whoever controls the inbox is never locked out of signing in.
       if (outcome.email) signInLimit?.clear(outcome.email);
-      clearSessionCookie(res, config.cookieSecure, req);
+      clearSessionCookie(res, config.cookieSecure);
       return res.json({ ok: true, sessionsRevoked: outcome.sessionsRevoked });
     } catch (err) {
       return next(err);
@@ -280,7 +280,7 @@ export function accountRoutes(
         await revokeUserOAuthTokens(tx, req.user!.id);
         return gone;
       });
-      clearSessionCookie(res, config.cookieSecure, req);
+      clearSessionCookie(res, config.cookieSecure);
       return res.json({ ok: true, revoked: revoked.rows.length });
     } catch (err) {
       return next(err);

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { beforeAll, describe, expect, it } from 'vitest';
-import { epub, freshApi, importFile, setupImport, standInCanvas, written, type Api, type Rec, type Sec } from './import-given';
+import { CLEAR, epub, figures, freshApi, importFile, setupImport, standInCanvas, written, type Api, type Rec, type Sec } from './import-given';
 
 /* BEUK:poemmode — a chapter marked as a poem in the files a writer takes
    away besides the EPUB: the Word export, the submission manuscript, the
@@ -53,7 +53,7 @@ const STANZA_1 = wt('The tide comes in on quiet feet.') + WBR + wt('It counts th
 const STANZA_2 = wt('The gulls wake up and start to call.') + WBR + wt(NB + NB) + wt('The morning light is on the wall.') + '</w:p>';
 
 beforeAll(async () => {
-  await setupImport('poem-mode-files', ['buildDocxFiles', 'msDocumentXml', 'msPlan', 'buildMarkdown', 'buildPrintHtml', 'acxBuildPlan', 'acxFileTxt', 'acxDocxXml', 'contentBlocksToHtml']);
+  await setupImport('poem-mode-files', ['buildDocxFiles', 'msDocumentXml', 'msPlan', 'buildMarkdown', 'buildPrintHtml', 'acxBuildPlan', 'acxFileTxt', 'acxDocxXml', 'contentBlocksToHtml', 'irUndoItem']);
   standInCanvas();
   api = freshApi();
 }, 180_000);
@@ -140,22 +140,28 @@ describe('poem enhancements across Print, DOCX, and Markdown: right-align, stanz
     expect(styled.markdown).toContain('::: verse right gap=airy keep=auto bg=parchment\n' + POEM + '\n:::');
     expect(styled.stored).toBe(POEM);
 
-    const linen = files(POEM, { mode: 'verse', stanzaGap: 'tight', poemBg: 'linen', poemFont: 'cormorant' });
+    const linen = files(POEM, { mode: 'verse', stanzaGap: 'tight', poemBg: 'linen' });
     expect(linen.print).toContain('poem-page poem-bg-linen');
     expect(linen.print).toContain('poem-gap-tight');
-    expect(linen.print).toContain('poem-font-cormorant');
-    expect(linen.print).toContain(".verse.poem-font-cormorant { font-family: 'Cormorant Garamond'");
     expect(linen.word).toContain('<w:spacing w:after="100"/>');
     expect(linen.word).toContain('<w:shd w:val="clear" w:color="auto" w:fill="FDFCF8"/>');
     expect(linen.word).toContain('<w:pBdr>');
-    expect(linen.word).toContain('<w:rFonts w:ascii="Cormorant Garamond" w:hAnsi="Cormorant Garamond" w:cs="Cormorant Garamond"/>');
-    expect(linen.markdown).toContain('::: verse gap=tight bg=linen font=cormorant\n' + POEM + '\n:::');
+    expect(linen.markdown).toContain('::: verse gap=tight bg=linen\n' + POEM + '\n:::');
+    expect(linen.stored).toBe(POEM);
+  });
+
+  it('the look is read only for a poem: the same fields on a prose chapter change no file', () => {
+    const plain = files(POEM);
+    const dressed = files(POEM, { verseAlign: 'right', stanzaGap: 'airy', stanzaKeep: false, poemBg: 'parchment' });
+    expect(dressed.word).toBe(plain.word);
+    expect(dressed.markdown).toBe(plain.markdown);
+    expect(dressed.print).toBe(plain.print);
   });
 });
 
 describe('poem auto-detection & lossless round-trip on import (EPUB, Markdown, plain text)', () => {
   it('EPUB poem import restores Poem Mode, alignment, spacing, keep-together, background theme, and clean unwrapped text', async () => {
-    const body = '<h1>Tide</h1><div class="poem-page poem-bg-sage"><div class="verse poem poem-left poem-gap-airy poem-break-ok poem-font-script"><p class="stanza"><span class="vl">The tide comes in on quiet feet.</span><br/><span class="vl">It counts the stones along the street.</span></p><p class="stanza"><span class="vl">The gulls wake up and start to call.</span></p></div></div>';
+    const body = '<h1>Tide</h1><div class="poem-page poem-bg-sage"><div class="verse poem poem-left poem-gap-airy poem-break-ok"><p class="stanza"><span class="vl">The tide comes in on quiet feet.</span><br/><span class="vl">It counts the stones along the street.</span></p><p class="stanza"><span class="vl">The gulls wake up and start to call.</span></p></div></div>';
     const got = await importFile('tide.epub', await epub([{ title: 'Tide', body }]), '');
     const secs = written(got) as (Sec & Rec)[];
     const ch = secs.find((s) => String(s.content).includes('quiet feet'))!;
@@ -165,12 +171,11 @@ describe('poem auto-detection & lossless round-trip on import (EPUB, Markdown, p
     expect(ch.stanzaGap).toBe('airy');
     expect(ch.stanzaKeep).toBe(false);
     expect(ch.poemBg).toBe('sage');
-    expect(ch.poemFont).toBe('script');
     expect(ch.content).toBe('The tide comes in on quiet feet.\nIt counts the stones along the street.\n\nThe gulls wake up and start to call.');
   });
 
-  it('Markdown export -> re-import round-trips Poem Mode metadata cleanly with zero unaccounted words', async () => {
-    const exported = files(POEM, { mode: 'verse', verseAlign: 'right', stanzaGap: 'tight', stanzaKeep: false, poemBg: 'moonlight', poemFont: 'typewriter' });
+  it('Markdown export -> re-import round-trips Poem Mode and its look, the lines unchanged, and its undo puts the fence back exactly', async () => {
+    const exported = files(POEM, { mode: 'verse', verseAlign: 'right', stanzaGap: 'tight', stanzaKeep: false, poemBg: 'moonlight' });
     const got = await importFile('lines.md', null, exported.markdown);
     const secs = written(got) as (Sec & Rec)[];
     const ch = secs.find((s) => String(s.content).includes('quiet feet'))!;
@@ -180,8 +185,20 @@ describe('poem auto-detection & lossless round-trip on import (EPUB, Markdown, p
     expect(ch.stanzaGap).toBe('tight');
     expect(ch.stanzaKeep).toBe(false);
     expect(ch.poemBg).toBe('moonlight');
-    expect(ch.poemFont).toBe('typewriter');
     expect(ch.content).toBe(POEM);
+    // the report records it, with the text as it arrived, and the tally finds nothing missing
+    const item = (got.rep.items as Rec[]).find((it) => it.kind === 'poemDetected')!;
+    expect(item).toBeTruthy();
+    expect((item.data as Rec).reason).toBe('markup');
+    expect((item.data as Rec).was).toBe('::: verse right gap=tight keep=auto bg=moonlight\n' + POEM + '\n:::');
+    expect(figures(got)).toEqual(CLEAR);
+    // its undo: the chapter is prose again, holding the fence exactly as the file gave it
+    const res = got.api.irUndoItem(item.id) as Rec;
+    expect(res.ok).toBe(true);
+    const back = (got.api.snapshotBookDoc() as { sections: (Sec & Rec)[] }).sections.find((s) => s.id === ch.id)!;
+    expect(back.mode).toBeUndefined();
+    expect('verseAlign' in back || 'stanzaGap' in back || 'stanzaKeep' in back || 'poemBg' in back).toBe(false);
+    expect(back.content).toBe('::: verse right gap=tight keep=auto bg=moonlight\n' + POEM + '\n:::');
   });
 
   it('plain text with clear stanzaic poetry auto-detects Poem Mode and logs it in Import Report, while ordinary prose stays prose', async () => {
@@ -202,6 +219,21 @@ describe('poem auto-detection & lossless round-trip on import (EPUB, Markdown, p
     const poemSec = (written(gotPoem) as (Sec & Rec)[]).find((s) => String(s.content).includes('lantern flickers'))!;
     expect(poemSec).toBeTruthy();
     expect(poemSec.mode).toBe('verse');
+    expect(poemSec.verseAlign).toBe('left');
+    // the detection marks the chapter and never touches its text: the lines as the import stores them, a line break it
+    // marked as kept (a backslash before the newline) left where it is (the poem's page sets it as the end of its line
+    // and shows no backslash), so setting it back as prose gives the chapter back exactly as it arrived
+    expect(String(poemSec.content).split(BS + '\n').join('\n')).toBe(txtPoem.split('\n').slice(2).join('\n'));
+    expect(String(poemSec.content)).toContain(BS + '\n');
+    expect(String(gotPoem.api.contentBlocksToHtml(poemSec.content, poemSec, true, true))).not.toContain(BS);
+    const item = (gotPoem.rep.items as Rec[]).find((it) => it.kind === 'poemDetected')!;
+    expect((item.data as Rec).reason).toBe('structure');
+    const before = poemSec.content;
+    expect((gotPoem.api.irUndoItem(item.id) as Rec).ok).toBe(true);
+    const back = (gotPoem.api.snapshotBookDoc() as { sections: (Sec & Rec)[] }).sections.find((s) => s.id === poemSec.id)!;
+    expect(back.mode).toBeUndefined();
+    expect(back.verseAlign).toBeUndefined();
+    expect(back.content).toBe(before);
     const poemItems = (gotPoem.rep.items as Rec[]).filter((it) => it.kind === 'poemDetected');
     expect(poemItems.length).toBeGreaterThanOrEqual(1);
 
@@ -220,6 +252,18 @@ describe('poem auto-detection & lossless round-trip on import (EPUB, Markdown, p
     expect(proseSec.mode).toBeUndefined();
     const prosePoemItems = (gotProse.rep.items as Rec[]).filter((it) => it.kind === 'poemDetected');
     expect(prosePoemItems.length).toBe(0);
+  });
+});
+
+describe('the import tally reads a fence as markup on both sides', () => {
+  it('a Markdown chapter holding a letter fence and a verse fence with an argument: nothing unaccounted', async () => {
+    // before this port the file's side counted the fence lines and the book's side did not (36 unaccounted, 2026-12-11)
+    const md = ['# One', '', 'Some prose here.', '', '::: letter', 'Dear you,', '', 'Yours.', ':::', '', '::: verse left gap=tight', 'a line', 'another', ':::', '', 'More prose.'].join('\n');
+    const g = await importFile('fences.md', null, md);
+    expect(figures(g)).toEqual(CLEAR);
+    const one = (written(g) as (Sec & Rec)[]).find((s) => String(s.content).includes('Some prose'))!;
+    expect(one.mode).toBeUndefined(); // a chapter that is not one fence is no poem
+    expect(String(one.content)).toContain('::: verse left gap=tight\na line\nanother\n:::');
   });
 });
 

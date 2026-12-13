@@ -14,11 +14,13 @@ import { useBook } from '../book/BookProvider';
 import { textArrived, watchBook } from '../book/store';
 import { activeEditor } from '../editor/active';
 import { editorText } from '../editor/insert';
+import { fmtNum } from '../history/HistoryDialog';
 import { useLocale } from '../i18n/LocaleProvider';
+import type { UiKey } from '../i18n/strings';
 import { Icon } from '../shell/Icon';
 import { useToast } from '../shell/Toasts';
 import { openCovenant } from '../covenant/CovenantDialog';
-import { CATEGORY_KEY, jumpToEditorialAnchor } from './RevisionBar';
+import { CATEGORY_KEY, deletedToast, jumpToEditorialAnchor } from './RevisionBar';
 import {
   acceptSuggestionInEditor,
   addCommentReply,
@@ -38,6 +40,9 @@ import {
   setSplitRatio,
   setSplitSectionId,
   setSplitTab,
+  SPLIT_MAX,
+  SPLIT_MIN,
+  suggestModeAvailable,
   useEditorialUi,
   type SplitTab,
 } from './state';
@@ -142,9 +147,9 @@ function shortTime(iso: string, t: ReturnType<typeof useLocale>['t'], lang: stri
   if (Number.isNaN(d.getTime())) return '';
   const diffMin = Math.round((Date.now() - d.getTime()) / 60000);
   if (diffMin < 1) return t('next.rev.timeJustNow');
-  if (diffMin < 60) return t('next.rev.timeMinAgo', { n: diffMin });
+  if (diffMin < 60) return t('next.rev.timeMinAgo', { n: fmtNum(diffMin, lang) });
   const diffHr = Math.round(diffMin / 60);
-  if (diffHr < 24) return t('next.rev.timeHrAgo', { n: diffHr });
+  if (diffHr < 24) return t('next.rev.timeHrAgo', { n: fmtNum(diffHr, lang) });
   try {
     return d.toLocaleDateString(lang, { month: 'short', day: 'numeric' });
   } catch {
@@ -154,7 +159,23 @@ function shortTime(iso: string, t: ReturnType<typeof useLocale>['t'], lang: stri
 
 export function SplitDivider({ containerRef }: { containerRef: React.RefObject<HTMLDivElement | null> }) {
   const { t } = useLocale();
+  const ratio = useEditorialUi().splitRatio;
   const dragging = useRef(false);
+
+  // the keyboard (review M6): an arrow toward the page grows the pane, as dragging there does (the pane sits at the
+  // desk's end: right in a left-to-right desk, left in a right-to-left one); Home/End the ends, Enter the default
+  const onKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const el = containerRef.current;
+    const rtl = !!el && getComputedStyle(el).direction === 'rtl';
+    let next: number | null = null;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') next = ratio + ((e.key === 'ArrowLeft') !== rtl ? 0.02 : -0.02);
+    else if (e.key === 'Home') next = SPLIT_MIN;
+    else if (e.key === 'End') next = SPLIT_MAX;
+    else if (e.key === 'Enter') next = 0.4;
+    if (next === null) return;
+    e.preventDefault();
+    setSplitRatio(Math.round(next * 100) / 100);
+  };
 
   const onDown = (e: ReactPointerEvent<HTMLDivElement>) => {
     const el = containerRef.current;
@@ -191,6 +212,10 @@ export function SplitDivider({ containerRef }: { containerRef: React.RefObject<H
       aria-label={t('next.rev.resizeSplit')}
       data-tip="next.rev.resizeSplit"
       tabIndex={0}
+      aria-valuemin={Math.round(SPLIT_MIN * 100)}
+      aria-valuemax={Math.round(SPLIT_MAX * 100)}
+      aria-valuenow={Math.round(ratio * 100)}
+      onKeyDown={onKey}
       onPointerDown={onDown}
       onPointerMove={onMove}
       onPointerUp={onUp}
@@ -208,16 +233,23 @@ export function SplitReferencePane({
   activeSectionMap: Y.Map<unknown> | null;
   activeIndex: number | null;
 }) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const ui = useEditorialUi();
   const { comments, revisions } = useSectionEditorial(activeSectionMap);
   const openCount = revisions.length + comments.filter((c) => !c.resolved).length;
 
-  const tabs: { id: SplitTab; label: string; count?: number }[] = [
-    { id: 'revisions', label: t('next.rev.tabRevisions'), count: openCount || undefined },
-    { id: 'chapter', label: t('next.rev.tabChapter') },
-    { id: 'bible', label: t('next.rev.tabBible') },
-    { id: 'notes', label: t('next.rev.tabNotes') },
+  const suggestOn = suggestModeAvailable();
+  const tabs: { id: SplitTab; label: string; tip: UiKey; count?: number }[] = [
+    // with Suggest mode held back (state.ts) the first tab holds the comments alone, and says so
+    {
+      id: 'revisions',
+      label: t(suggestOn ? 'next.rev.tabRevisions' : 'next.rev.filterComments'),
+      tip: suggestOn ? 'next.rev.tabRevisionsTip' : 'next.rev.tabCommentsTip',
+      count: openCount || undefined,
+    },
+    { id: 'chapter', label: t('next.rev.tabChapter'), tip: 'next.rev.tabChapterTip' },
+    { id: 'bible', label: t('next.rev.tabBible'), tip: 'next.rev.tabBibleTip' },
+    { id: 'notes', label: t('next.rev.tabNotes'), tip: 'next.rev.tabNotesTip' },
   ];
 
   return (
@@ -232,10 +264,11 @@ export function SplitReferencePane({
               className={'split-tab' + (ui.splitTab === tab.id ? ' is-active' : '')}
               aria-selected={ui.splitTab === tab.id}
               data-split-tab={tab.id}
+              data-tip={tab.tip}
               onClick={() => setSplitTab(tab.id)}
             >
               <span>{tab.label}</span>
-              {tab.count !== undefined && <span className="split-tab-cnt">{tab.count}</span>}
+              {tab.count !== undefined && <span className="split-tab-cnt">{fmtNum(tab.count, lang)}</span>}
             </button>
           ))}
         </div>
@@ -279,7 +312,8 @@ function RevisionsTab({
   const { t, lang } = useLocale();
   const toast = useToast();
   const ui = useEditorialUi();
-  const [filter, setFilter] = useState<RevFilter>('all');
+  const suggestOn = suggestModeAvailable();
+  const [filter, setFilter] = useState<RevFilter>(suggestOn ? 'all' : 'comments');
   const [replyText, setReplyText] = useState<Record<string, string>>({});
 
   const ed = activeEditor()?.editor ?? null;
@@ -321,25 +355,26 @@ function RevisionsTab({
   return (
     <div className="split-col" id="splitRevisions">
       <div className="split-subbar">
-        <div className="split-filters" role="group" aria-label={t('next.rev.tabRevisions')}>
+        <div className="split-filters" role="group" aria-label={t(suggestOn ? 'next.rev.tabRevisions' : 'next.rev.filterComments')}>
           {(
             [
-              ['all', t('next.rev.filterAll'), revisions.length + openCommentsCount],
-              ['suggestions', t('next.rev.filterSuggestions'), revisions.length],
-              ['comments', t('next.rev.filterComments'), openCommentsCount],
-              ['resolved', t('next.rev.filterResolved'), resolvedCount],
+              ['all', t('next.rev.filterAll'), revisions.length + openCommentsCount, 'next.rev.filterAllTip'],
+              ['suggestions', t('next.rev.filterSuggestions'), revisions.length, 'next.rev.filterSuggestionsTip'],
+              ['comments', t('next.rev.filterComments'), openCommentsCount, 'next.rev.filterOpenTip'],
+              ['resolved', t('next.rev.filterResolved'), resolvedCount, 'next.rev.filterResolvedTip'],
             ] as const
-          ).map(([id, label, count]) => (
+          ).filter(([id]) => suggestOn || (id !== 'all' && id !== 'suggestions')).map(([id, label, count, tip]) => (
             <button
               key={id}
               type="button"
               className={'split-flt' + (filter === id ? ' is-active' : '')}
               aria-pressed={filter === id}
               data-rev-filter={id}
+              data-tip={tip}
               onClick={() => setFilter(id)}
             >
               {label}
-              {count > 0 ? ` (${count})` : ''}
+              {count > 0 ? ` (${fmtNum(count, lang)})` : ''}
             </button>
           ))}
         </div>
@@ -361,7 +396,7 @@ function RevisionsTab({
       </div>
 
       {feed.length === 0 ? (
-        <p className="split-empty">{t('next.rev.emptyRevisions')}</p>
+        <p className="split-empty">{t(suggestOn ? 'next.rev.emptyRevisions' : 'next.rev.emptyComments')}</p>
       ) : (
         <div className="rev-feed">
           {feed.map((entry) => {
@@ -386,6 +421,7 @@ function RevisionsTab({
                     <button
                       type="button"
                       className="rev-link"
+                      data-tip="next.rev.jumpTip"
                       onClick={(e) => {
                         e.stopPropagation();
                         focusEditorialItem(s.id);
@@ -413,7 +449,7 @@ function RevisionsTab({
                           const live = activeEditor()?.editor ?? null;
                           if (live && acceptSuggestionInEditor(ydoc, sectionMap, live, s.id)) {
                             focusEditorialItem(null);
-                            toast(t('next.rev.acceptedToast', { n: 1 }), 'Check');
+                            toast(t('next.rev.acceptedToast', { count: 1, n: fmtNum(1, lang) }), 'Check');
                           }
                         }}
                       >
@@ -461,6 +497,7 @@ function RevisionsTab({
                   <button
                     type="button"
                     className="rev-link"
+                    data-tip="next.rev.jumpTip"
                     onClick={(e) => {
                       e.stopPropagation();
                       focusEditorialItem(c.id);
@@ -501,6 +538,7 @@ function RevisionsTab({
                     <button
                       type="button"
                       className="rev-btn"
+                      data-tip="next.rev.replyTip"
                       disabled={!rVal.trim()}
                       onClick={() => {
                         addCommentReply(ydoc, sectionMap, c.id, rVal);
@@ -517,6 +555,7 @@ function RevisionsTab({
                       type="button"
                       className="rev-btn"
                       data-cmt-resolve={c.id}
+                      data-tip={c.resolved ? 'next.rev.reopenTip' : 'next.rev.resolveTip'}
                       onClick={() => setCommentResolved(ydoc, sectionMap, c.id, !c.resolved)}
                     >
                       <Icon name={c.resolved ? 'RotateCcw' : 'CheckCircle2'} />
@@ -526,9 +565,11 @@ function RevisionsTab({
                       type="button"
                       className="rev-btn"
                       data-cmt-delete={c.id}
+                      data-tip="next.rev.deleteTip"
                       onClick={() => {
-                        deleteSectionComment(ydoc, sectionMap, c.id);
+                        const restore = deleteSectionComment(ydoc, sectionMap, c.id);
                         if (ui.activeId === c.id) focusEditorialItem(null);
+                        if (restore) deletedToast(toast, t, restore);
                       }}
                     >
                       <Icon name="Trash2" />
@@ -624,7 +665,7 @@ function ChapterRefTab({ ydoc, activeIndex }: { ydoc: Y.Doc; activeIndex: number
           ))}
         </select>
         {picked && picked.idx !== activeIndex && (
-          <button type="button" className="rev-btn" id="btnSplitOpenChap" onClick={() => bk.select(picked.idx)}>
+          <button type="button" className="rev-btn" id="btnSplitOpenChap" data-tip="next.rev.openForEditTip" onClick={() => bk.select(picked.idx)}>
             <Icon name="PenLine" />
             <span>{t('next.rev.openForEdit')}</span>
           </button>
@@ -655,6 +696,19 @@ function ChapterRefTab({ ydoc, activeIndex }: { ydoc: Y.Doc; activeIndex: number
 }
 
 /* ---- Tab 3: Live Searchable Story Bible ---- */
+
+/** The Covenant's five kinds, in the interface's words (its own labels); any other stored kind as stored. */
+const BIBLE_KIND_KEY: Readonly<Record<string, UiKey>> = {
+  character: 'bible.type.character',
+  place: 'bible.type.place',
+  thing: 'bible.type.thing',
+  group: 'bible.type.group',
+  lore: 'bible.type.lore',
+};
+function bibleKindLabel(kind: string, t: ReturnType<typeof useLocale>['t']): string {
+  const key = Object.hasOwn(BIBLE_KIND_KEY, kind) ? BIBLE_KIND_KEY[kind] : undefined;
+  return key ? t(key) : kind;
+}
 
 function BibleRefTab({ ydoc }: { ydoc: Y.Doc }) {
   const { t } = useLocale();
@@ -698,12 +752,12 @@ function BibleRefTab({ ydoc }: { ydoc: Y.Doc }) {
       </div>
       {kinds.length > 1 && (
         <div className="split-filters">
-          <button type="button" className={'split-flt' + (kind === 'all' ? ' is-active' : '')} onClick={() => setKind('all')}>
+          <button type="button" className={'split-flt' + (kind === 'all' ? ' is-active' : '')} aria-pressed={kind === 'all'} data-tip="next.rev.filterAllEntriesTip" onClick={() => setKind('all')}>
             {t('next.rev.filterAll')}
           </button>
           {kinds.map((k) => (
-            <button key={k} type="button" className={'split-flt' + (kind === k ? ' is-active' : '')} onClick={() => setKind(k)}>
-              {k}
+            <button key={k} type="button" className={'split-flt' + (kind === k ? ' is-active' : '')} aria-pressed={kind === k} data-tip="next.rev.filterKindTip" onClick={() => setKind(k)}>
+              {bibleKindLabel(k, t)}
             </button>
           ))}
         </div>
@@ -726,7 +780,7 @@ function BibleRefTab({ ydoc }: { ydoc: Y.Doc }) {
                 </button>
               </div>
               <div className="rev-meta-line">
-                {e.kind}
+                {bibleKindLabel(e.kind, t)}
                 {e.aliases.length > 0 ? ` · ${e.aliases.join(', ')}` : ''}
               </div>
               {e.notes && <p className="rev-card-body">{e.notes}</p>}

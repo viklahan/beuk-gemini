@@ -461,7 +461,7 @@ export function accountPortalRoutes(deps: PortalDeps): { pages: Router; api: Rou
           `account deleted with ${billingOutcome.leftForOperator.length} live Stripe subscription(s) left unattributed for the operator to cancel: ${billingOutcome.leftForOperator.join(', ')}`,
         );
       }
-      clearSessionCookie(res, config.cookieSecure, req);
+      clearSessionCookie(res, config.cookieSecure);
       return res.json({ ok: true, removed: result.removed, subscriptionsLeftForOperator: result.subscriptionsLeftForOperator, next: result.subscriptionsLeftForOperator ? '/account/deleted?subscription=left' : '/account/deleted' });
     } catch (err) {
       return next(err);

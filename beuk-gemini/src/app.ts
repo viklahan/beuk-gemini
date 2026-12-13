@@ -1,4 +1,3 @@
-import path from 'node:path';
 import express, { type Express, type NextFunction, type Request, type Response } from 'express';
 import { accessGate, ACCESS_RULES } from './access.js';
 import { StripeBillingProvider, type BillingProvider } from './billing.js';
@@ -12,7 +11,6 @@ import {
 import { createMailer, type Mailer } from './mailer.js';
 import { createArcMailer } from './arc/mail.js';
 import { accountRoutes, BackgroundTasks, type AccountLimits } from './routes/account.js';
-import { verifySameOriginCsrf } from './auth.js';
 import { authRoutes, signInLimitHandle } from './routes/auth.js';
 import { accountPortalRoutes, signupConfirmationHook, type PortalLimits } from './routes/account-portal.js';
 import { studioRoutes } from './routes/studio.js';
@@ -27,7 +25,6 @@ import { jobRoutes } from './routes/jobs.js';
 import { manuscriptRoutes } from './routes/manuscripts.js';
 import { seriesCovenantRoutes } from './routes/series-covenants.js';
 import { userThemeRoutes } from './routes/user-themes.js';
-import { userSignatureRoutes } from './routes/user-signatures.js';
 import { pictureRoutes } from './routes/pictures.js';
 import { publicConfigRoutes, statusRoutes } from './routes/public.js';
 import { resetPageRoutes } from './routes/reset-page.js';
@@ -44,7 +41,7 @@ import { stockRoutes } from './routes/stock.js';
 import { arisRoutes } from './aris/routes.js';
 import { streakRoutes } from './routes/streak.js';
 import { warmthRoutes } from './routes/warmth.js';
-import { clientDir, renderNotFoundPage, WARMTH_FEATURES } from './warmth/pages.js';
+import { renderNotFoundPage, WARMTH_FEATURES } from './warmth/pages.js';
 import { pickLang } from './i18n/server.js';
 import { arisPageRoutes } from './routes/aris-page.js';
 import { siteRoutes } from './routes/site.js';
@@ -63,6 +60,9 @@ import { EpubQueue } from './book/epub/queue.js';
 import { wrapRoutes } from './routes/wrap.js';
 import { BuildQueue } from './book/studio/queue.js';
 import { statusPageRoutes } from './routes/status-page.js';
+import { accountAccess, type AccountAccess } from './access.js';
+import { readCookie, SESSION_COOKIE, sessionUser } from './auth.js';
+import { createAgoraApiRouter, createAgoraHub, createAgoraPageRouter } from './agora/index.js';
 
 export interface AppDeps {
   db: Db;
@@ -96,9 +96,6 @@ export interface AppDeps {
    *  EPUB limits by default; tests inject a stand-in studio and retry timing, or turn
    *  the build off with false (no look is built; shares read plain). */
   shareLook?: Partial<Pick<ShareLookDeps, 'studio' | 'retryEveryMs' | 'retryWindowMs'>> | false;
-  /** Serve the static ./client site pages and assets directly from Express when
-   *  running without a Caddy reverse proxy in front (e.g. AI Studio preview). */
-  serveStaticClient?: boolean;
 }
 
 export function buildApp({
@@ -117,7 +114,6 @@ export function buildApp({
   portalLimits,
   ops: opsDeps,
   shareLook,
-  serveStaticClient,
 }: AppDeps): Express {
   const app = express();
   app.disable('x-powered-by');
@@ -150,8 +146,6 @@ export function buildApp({
   // Manuscripts are whole-book JSON documents (pictures and snapshots
   // included); allow generous payloads.
   app.use(express.json({ limit: config.manuscriptMaxBytes }));
-  // Verify browser Origin matches host on state-changing API calls (CSRF protection for SameSite=None cookies).
-  app.use('/api', verifySameOriginCsrf());
 
   app.get('/api/health', async (_req, res) => {
     try {
@@ -198,11 +192,44 @@ export function buildApp({
   // P0 #5: forgot/reset password, change password, sign out everywhere.
   app.use('/api/auth', accountRoutes(db, config, mail, accountTasks, accountLimits, signInLimit));
   app.use('/api/manuscripts', manuscriptRoutes(db, config, accountTasks));
+  // Agora Part 1 (src/agora/WIRING.md section 4): the live co-writing hub, its HTTP API and the invite landing
+  // page. Built and mounted only while AGORA_ENABLED is on: with it off nothing here exists, /api/agora/* and
+  // /agora/* fall through to the ordinary 404s, and app.locals.agoraHub stays undefined (src/index.ts then
+  // attaches no /agora socket).
+  if (config.agora.enabled) {
+    const agoraNow = now ?? (() => new Date());
+    const agoraResolveAccess = async (userId: string): Promise<AccountAccess> => {
+      const access = await accountAccess({ db, config, billing: billingProvider, now: agoraNow }, userId);
+      // No such account (deleted mid-session): never paid, never trusted with a write.
+      return access ?? ({ billingOn: true, state: 'paused' } as AccountAccess);
+    };
+    const agoraResolveSession = async (req: import('node:http').IncomingMessage) => {
+      const token = readCookie(req as Request, SESSION_COOKIE);
+      const u = token ? await sessionUser(db, token) : null;
+      return u ? { id: u.id, email: u.email } : null;
+    };
+    const agoraHub = createAgoraHub({
+      db,
+      config: config.agora,
+      resolveSession: agoraResolveSession,
+      resolveAccess: agoraResolveAccess,
+    });
+    app.locals.agoraHub = agoraHub;
+    const agoraDeps = {
+      db,
+      config: config.agora,
+      mailer: mail,
+      hub: agoraHub,
+      resolveSession: agoraResolveSession,
+      resolveAccess: agoraResolveAccess,
+      now,
+    };
+    app.use('/api/agora', createAgoraApiRouter(agoraDeps));
+    app.use('/agora', createAgoraPageRouter(agoraDeps));
+  }
   app.use('/api/series-covenants', seriesCovenantRoutes(db, config));
   // My themes (migration 022): the writer's own themes, per account.
   app.use('/api/themes', userThemeRoutes(db, config));
-  // My signatures (migration 034): the writer's forged signature glyph fonts, per account.
-  app.use('/api/signatures', userSignatureRoutes(db, config));
   app.use('/api/pictures', pictureRoutes(db, config));
   app.use('/api/streak', streakRoutes(db, config, now));
   app.use('/api/exports', exportRoutes(db, config, now ?? (() => new Date())));
@@ -361,54 +388,6 @@ export function buildApp({
   // The studio: Beuk 2.0 (React) at /studio/, from the image's build. STUDIO_CLASSIC=true
   // serves 1.0's index.html at /studio instead (the rollback). Caddy proxies /studio and /studio/* here.
   app.use(studioRoutes({ classic: config.studioClassic }));
-
-  if (serveStaticClient) {
-    app.use(
-      '/dictation-model',
-      express.static(config.dictationModelDir, {
-        index: false,
-        redirect: false,
-        dotfiles: 'ignore',
-        setHeaders(res) {
-          res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-        },
-      }),
-    );
-    const staticRoot = clientDir();
-    const sendSiteFile = (rel: string, extraHeaders?: Record<string, string>) => (_req: Request, res: Response) => {
-      res.setHeader('Cache-Control', 'no-cache');
-      if (extraHeaders) {
-        for (const [k, v] of Object.entries(extraHeaders)) res.setHeader(k, v);
-      }
-      return res.sendFile(path.join(staticRoot, rel));
-    };
-    app.get('/', sendSiteFile('site/index.html', { 'X-Beuk-Page': 'landing' }));
-    app.get('/features', sendSiteFile('site/features.html'));
-    app.get('/ramp', sendSiteFile('site/ramp.html'));
-    app.get('/compare', sendSiteFile('site/compare/index.html'));
-    for (const slug of ['atticus', 'vellum', 'reedsy-studio', 'dabble', 'scrivener', 'novelcrafter']) {
-      app.get(`/compare/${slug}`, sendSiteFile(`site/compare/${slug}.html`));
-    }
-    app.get('/index.html', (req, res) => {
-      const q = req.originalUrl.indexOf('?');
-      return res.redirect(308, '/studio' + (q === -1 ? '' : req.originalUrl.slice(q)));
-    });
-    // Never publish bench scratch files (client/_*).
-    app.use((req, res, next) => {
-      if (req.path.startsWith('/_')) return res.status(404).end();
-      return next();
-    });
-    app.use(
-      express.static(staticRoot, {
-        index: false,
-        redirect: false,
-        dotfiles: 'ignore',
-        setHeaders(res) {
-          res.setHeader('Cache-Control', 'no-cache');
-        },
-      }),
-    );
-  }
 
   // Nothing above answered. A reader who asked for a PAGE (a GET whose
   // Accept names text/html, at an address with no file extension) gets the

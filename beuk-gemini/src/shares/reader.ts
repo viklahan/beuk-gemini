@@ -1,6 +1,6 @@
 import { escAttr, escText, langDir, t, tText } from '../i18n/server.js';
 import { sanitizeHtml } from './sanitize.js';
-import { barredWith, redactPlain, type Snapshot } from './render.js';
+import { TRACK_READER_CSS, barredWith, redactPlain, type Snapshot } from './render.js';
 import type { StoredLook } from './look.js';
 import { STUDIO_FONT_CSS } from '../book/studio/fonts.js';
 
@@ -99,6 +99,8 @@ const READER_CSS = `
 .rd-page figcaption{font-size:.95rem;color:var(--ink-soft);font-style:italic}
 .rd-page .endnotes{border-top:1px solid var(--line);margin-top:2em;padding-top:.6em;font-size:.98rem}
 .rd-page .endnotes-h{font-weight:700}
+.rd-page sup.wmark,.rd-page sub.wmark{font-size:.72em;line-height:0}
+.rd-page s{text-decoration:line-through}
 .rd-page [data-p].has-notes{background:linear-gradient(transparent 60%,var(--amber-soft) 60%)}
 .rd-pager{display:flex;justify-content:space-between;gap:1rem;max-width:40rem;margin:0 auto;padding:0 1.5rem 1.5rem}
 .rd-box{max-width:40rem;margin:0 auto 2rem;padding:0 1.5rem}
@@ -532,6 +534,8 @@ ${look ? `<div class="rd-booklook">${html}</div>` : html}
     script: true,
     extraCss:
       (who ? namedCss(stampText(stampSvgName(who.name), who.createdAt)) : '') +
+        // BEUK:tracking — the spacing of a span of words the writer spaced, on a page that holds one (a look page: the book's CSS)
+        (!look && html.includes('class="trk ') ? TRACK_READER_CSS : '') +
         (look ? LOOK_PAGE_CSS : '') +
         (look && who ? LOOK_STAMP_CSS : '') || undefined,
     // The look's stylesheets, all same origin (style-src and font-src 'self'): every font

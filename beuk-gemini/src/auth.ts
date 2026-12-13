@@ -52,68 +52,18 @@ export async function createSession(
 /** requireAuth refreshes sessions.last_seen_at at most this often per session. */
 export const LAST_SEEN_REFRESH_MINUTES = 10;
 
-/** True when the request arrived over HTTPS (directly or behind an HTTPS proxy/iframe). */
-export function isHttpsRequest(req?: Request): boolean {
-  if (!req) return false;
-  if (req.secure) return true;
-  const xf = req.get('x-forwarded-proto');
-  if (typeof xf === 'string' && xf.split(',')[0]?.trim().toLowerCase() === 'https') return true;
-  const origin = req.get('origin');
-  if (typeof origin === 'string' && origin.toLowerCase().startsWith('https://')) return true;
-  const referer = req.get('referer');
-  if (typeof referer === 'string' && referer.toLowerCase().startsWith('https://')) return true;
-  return false;
-}
-
-export function setSessionCookie(res: Response, token: string, expiresAt: Date, secure: boolean, req?: Request): void {
-  const useHttpsCrossSite = secure || isHttpsRequest(req);
-  if (useHttpsCrossSite) {
-    res.append(
-      'Set-Cookie',
-      `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; Expires=${expiresAt.toUTCString()}; HttpOnly; Secure; SameSite=None; Partitioned`,
-    );
-    return;
-  }
+export function setSessionCookie(res: Response, token: string, expiresAt: Date, secure: boolean): void {
   res.cookie(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: 'lax',
     path: '/',
-    secure: false,
+    secure,
     expires: expiresAt,
   });
 }
 
-export function clearSessionCookie(res: Response, secure: boolean, req?: Request): void {
-  const useHttpsCrossSite = secure || isHttpsRequest(req);
-  if (useHttpsCrossSite) {
-    res.append(
-      'Set-Cookie',
-      `${SESSION_COOKIE}=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=None; Partitioned`,
-    );
-    return;
-  }
-  res.clearCookie(SESSION_COOKIE, { httpOnly: true, sameSite: 'lax', path: '/', secure: false });
-}
-
-const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
-
-/** CSRF defense for SameSite=None session cookies: verify the browser Origin
- *  header matches the request host on state-changing API requests. */
-export function verifySameOriginCsrf() {
-  return (req: Request, res: Response, next: NextFunction): void => {
-    if (SAFE_METHODS.has(req.method)) return next();
-    const origin = req.get('origin');
-    if (!origin) return next();
-    const rawHost = req.get('x-forwarded-host')?.split(',')[0]?.trim() || req.get('host') || '';
-    if (!rawHost) return next();
-    try {
-      const originHost = new URL(origin).host.toLowerCase();
-      if (originHost === rawHost.toLowerCase()) return next();
-    } catch {
-      /* invalid or "null" origin falls through to 403 */
-    }
-    res.status(403).json({ error: 'cross-origin request refused' });
-  };
+export function clearSessionCookie(res: Response, secure: boolean): void {
+  res.clearCookie(SESSION_COOKIE, { httpOnly: true, sameSite: 'lax', path: '/', secure });
 }
 
 export async function destroySession(db: Db, req: Request): Promise<void> {

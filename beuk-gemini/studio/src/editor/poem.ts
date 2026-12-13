@@ -7,35 +7,54 @@ import { escKey } from '@book/editor/index.js';
 
 /* BEUK:poemmode — Poem Mode: a chapter the writer has marked as a poem.
 
-   THE TEXT IS THE SOURCE OF TRUTH. Poem Mode is optional metadata on the
-   section (docs/book-format.md):
-   - mode: "verse" (absent reads as prose)
-   - verseAlign: "left" | "right" (absent reads as centred)
-   - stanzaGap: "tight" | "airy" (absent reads as standard)
-   - stanzaKeep: false (absent reads as true — keep stanzas together in print)
-   - poemBg: "parchment" | "moonlight" | "blossom" | "sage" | "dusk" | "linen"
-     (absent reads as plain paper)
-   - poemFont: "cormorant" | "alegreya" | "caslon" | "hand" | "script" | "typewriter"
-     (absent reads as the book's body font)
-   Nothing here ever mutates the chapter's text: switching Poem Mode or any
-   of its controls writes only those keys in one Yjs transaction. */
+   THE TEXT IS THE SOURCE OF TRUTH. Poem Mode is optional fields on the
+   section (docs/book-format.md), each stored only when it differs from its
+   default:
+   - mode "verse" (absent, or anything else, reads as prose);
+   - verseAlign "left" or "right" (absent reads as centred);
+   - stanzaGap "tight" or "airy" (absent reads as standard);
+   - stanzaKeep false (absent reads as true: print and Word keep a stanza
+     whole on its page);
+   - poemBg "parchment", "moonlight", "blossom", "sage", "dusk" or "linen":
+     the poem's page, a light paper colour drawn by the stylesheet, never a
+     picture (absent reads as the book's plain page).
+   Nothing here ever writes the chapter's text: switching the mode on, off or
+   on again, or any of the strip's choices, changes those keys and nothing
+   else, in one transaction, so the stored text is the same characters before
+   and after (test/poem-mode.test.tsx reads it). Switching the mode off keeps
+   the other keys, so the writer's choices are remembered.
+
+   The typing model is the editor's own (behaviour.ts): Enter is a new line
+   of the same block, a blank line starts a new block. In prose a single new
+   line prints as a space; in a poem it prints as a line, and a block is a
+   stanza. So Poem Mode needs no typing model of its own. The one key that
+   differs is Shift-Enter: in prose it writes the book's mark of a line
+   break the page keeps (a backslash before the new line); in a poem every
+   new line is kept already, so it writes the plain new line (as it does in
+   a heading, a list or a quotation), and no backslash can reach the poem's
+   page. A mark already in the text (typed while the chapter was prose) is
+   read as the end of its line and never printed (client/index.html,
+   poemSeg). Tab and Shift-Tab in a poem put four spaces at the start of the
+   line, or take up to four away (behaviour.ts): the writer's own spaces,
+   which every surface keeps (a verse line's leading spaces are its indent).
+
+   The starter lines of an empty poem are a DECORATION of the editor's view
+   (a class and a data attribute on the one empty paragraph; the words are
+   drawn by the stylesheet). They are not in the document, so nothing that
+   reads the book can see them: not the stored text, not a count, not the
+   preview, not an export. One character typed and the document is no
+   longer empty, so they are gone.
+
+   The strip's count of lines and stanzas (measurePoemCadence) reads the text
+   and writes nothing. Its syllable figure is an estimate for words in Latin
+   letters only (a vowel-group count, English rules of thumb); for a line in
+   any other script it is not shown. */
 
 export type PoemAlign = 'center' | 'left' | 'right';
 export type PoemGap = 'tight' | 'normal' | 'airy';
 export const POEM_BGS = ['parchment', 'moonlight', 'blossom', 'sage', 'dusk', 'linen'] as const;
 export type PoemBgId = (typeof POEM_BGS)[number];
 export type PoemBg = '' | PoemBgId;
-export const POEM_FONTS = ['cormorant', 'alegreya', 'caslon', 'hand', 'script', 'typewriter'] as const;
-export type PoemFontId = (typeof POEM_FONTS)[number];
-export type PoemFont = '' | PoemFontId;
-export const POEM_FONT_FAMILY: Record<PoemFontId, string> = {
-  cormorant: 'Cormorant Garamond',
-  alegreya: 'Alegreya',
-  caslon: 'Libre Caslon Text',
-  hand: 'Patrick Hand',
-  script: 'Pinyon Script',
-  typewriter: 'IBM Plex Mono',
-};
 export type PoemState = { on: boolean; ghost: string };
 
 export type PoemCadence = {
@@ -47,7 +66,8 @@ export type PoemCadence = {
 };
 
 /** Poem Mode belongs to a body chapter (where the chapter's own switches show: EditorMeta), never to a Part and
- *  never to front or back matter. */
+ *  never to front or back matter. `kind` and `type` as 1.0's normalizeSection holds them (no kind is "body", no type
+ *  is "chapter"). */
 export function poemCan(section: Y.Map<unknown> | null): boolean {
   if (!section) return false;
   return (section.get(escKey('kind')) || 'body') === 'body' && (section.get(escKey('type')) || 'chapter') !== 'part';
@@ -74,11 +94,6 @@ export function poemKeep(section: Y.Map<unknown> | null): boolean {
 export function poemBg(section: Y.Map<unknown> | null): PoemBg {
   const v = section ? section.get(escKey('poemBg')) : undefined;
   return typeof v === 'string' && (POEM_BGS as readonly string[]).includes(v) ? (v as PoemBgId) : '';
-}
-/** Curated poetry typeface for the poem (absent / "" inherits the book's body font). */
-export function poemFont(section: Y.Map<unknown> | null): PoemFont {
-  const v = section ? section.get(escKey('poemFont')) : undefined;
-  return typeof v === 'string' && (POEM_FONTS as readonly string[]).includes(v) ? (v as PoemFontId) : '';
 }
 
 /** Switch Poem Mode on or off: the section's `mode` key, in one transaction. Off removes the key; the writer's
@@ -120,14 +135,6 @@ export function setPoemBg(ydoc: Y.Doc, section: Y.Map<unknown>, bg: PoemBg): voi
   ydoc.transact(() => {
     if (bg && (POEM_BGS as readonly string[]).includes(bg)) section.set(escKey('poemBg'), bg);
     else section.delete(escKey('poemBg'));
-  });
-}
-/** Choose a curated self-hosted poetry typeface ("" removes the key to inherit the book's body font). One transaction. */
-export function setPoemFont(ydoc: Y.Doc, section: Y.Map<unknown>, font: PoemFont): void {
-  if (!poemCan(section)) return;
-  ydoc.transact(() => {
-    if (font && (POEM_FONTS as readonly string[]).includes(font)) section.set(escKey('poemFont'), font);
-    else section.delete(escKey('poemFont'));
   });
 }
 

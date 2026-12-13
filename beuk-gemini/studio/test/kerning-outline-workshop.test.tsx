@@ -51,7 +51,7 @@ async function openStudio(book: Rec) {
 }
 
 describe('Kerning setting & writer toolbar control', () => {
-  it('hides Kerning on the writer toolbar by default, shows the full Kerning & tracking popover when enabled, and drives optical kerning, chapter headings, and selected-text tracking', async () => {
+  it('hides Kerning on the writer toolbar by default, shows it when enabled in Project Settings, and toggles data-kerning on the manuscript', async () => {
     const f = fixtures('real').find((x) => x.name === 'real/salt-road-standalone')!;
     await openStudio(structuredClone(f.book));
 
@@ -79,77 +79,15 @@ describe('Kerning setting & writer toolbar control', () => {
       expect(el).not.toBeNull();
       return el!;
     });
-    expect(btn.textContent).toContain('AV');
-    expect(btn.textContent).toContain('Kern');
-
     await act(async () => {
       fireEvent.click(btn);
     });
-
-    // Heading specimen & initial state
-    expect(document.getElementById('knPop')).not.toBeNull();
-    expect(document.getElementById('knSpecimenReadout')!.textContent).toBe('Kern On · 0em');
-    expect(document.querySelector('#knPop .kn-specimen')!.textContent).toContain('AV · To · Wa —');
-
-    // Optical kerning switch toggles book-wide kerning off and updates manuscript + specimen
-    const optSwitch = document.getElementById('knOpticalSwitch') as HTMLButtonElement;
-    expect(optSwitch.getAttribute('aria-checked')).toBe('true');
+    const offBtn = document.querySelector<HTMLButtonElement>('#knPop [data-kn-opt="off"]')!;
+    expect(offBtn).not.toBeNull();
     await act(async () => {
-      fireEvent.click(optSwitch);
+      fireEvent.click(offBtn);
     });
     await waitFor(() => expect(document.getElementById('manuscript')!.getAttribute('data-kerning')).toBe('off'));
-    expect(optSwitch.getAttribute('aria-checked')).toBe('false');
-    expect(document.getElementById('knSpecimenReadout')!.textContent).toBe('Kern Off · 0em');
-
-    // Chapter headings tracking updates specimen, active tile, and #chTitle
-    const wideHeadingBtn = document.querySelector<HTMLButtonElement>('#knPop [data-kn-heading="wide"]')!;
-    await act(async () => {
-      fireEvent.click(wideHeadingBtn);
-    });
-    await waitFor(() => expect(wideHeadingBtn.getAttribute('aria-pressed')).toBe('true'));
-    expect(document.getElementById('knSpecimenReadout')!.textContent).toBe('Kern Off · +0.07em');
-    const chTitle = document.getElementById('chTitle');
-    if (chTitle) expect(chTitle.getAttribute('data-title-tracking')).toBe('wide');
-
-    // Selected text tracking: disabled when nothing is highlighted, enabled when text is highlighted
-    const openTrackBtn = document.querySelector<HTMLButtonElement>('#knPop [data-kn-track="open"]')!;
-    const clearTrackBtn = document.querySelector<HTMLButtonElement>('#knPop [data-kn-track="clear"]')!;
-    expect(openTrackBtn.disabled).toBe(true);
-    expect(clearTrackBtn.disabled).toBe(true);
-    expect(document.getElementById('knSelectedHint')!.textContent).toBe('Highlight text to track');
-
-    const host = document.getElementById('manuscript') as HTMLDivElement & {
-      beukText: { read: () => { text: string; start: number; end: number }; select: (s: number, e: number) => void };
-    };
-    const initialText = host.beukText.read().text;
-    const firstWordEnd = Math.min(8, initialText.indexOf('\n') > 0 ? initialText.indexOf('\n') : initialText.length);
-    await act(async () => {
-      host.beukText.select(0, firstWordEnd);
-    });
-    await waitFor(() => expect(openTrackBtn.disabled).toBe(false));
-
-    // Apply Open (+0.05em) inline tracking to selection
-    await act(async () => {
-      fireEvent.click(openTrackBtn);
-    });
-    await waitFor(() => expect(host.beukText.read().text).toContain('{trk:open|'));
-    expect(document.querySelector('#manuscript .ms-trk-open')).not.toBeNull();
-    expect(openTrackBtn.getAttribute('aria-pressed')).toBe('true');
-    expect(clearTrackBtn.disabled).toBe(false);
-
-    // Switch preset to Display (+0.20em) without nesting
-    const displayBtn = document.querySelector<HTMLButtonElement>('#knPop [data-kn-track="display"]')!;
-    await act(async () => {
-      fireEvent.click(displayBtn);
-    });
-    await waitFor(() => expect(host.beukText.read().text).toContain('{trk:display|'));
-    expect(host.beukText.read().text).not.toContain('{trk:open|');
-
-    // Clear resets cleanly back to original text
-    await act(async () => {
-      fireEvent.click(clearTrackBtn);
-    });
-    await waitFor(() => expect(host.beukText.read().text).toBe(initialText));
   }, 60_000);
 });
 

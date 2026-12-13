@@ -1,4 +1,3 @@
-import { PGlite } from '@electric-sql/pglite';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import pg from 'pg';
@@ -16,35 +15,6 @@ export interface Db {
   query<T = Record<string, unknown>>(text: string, params?: unknown[]): Promise<QueryResult<T>>;
   /** Run fn inside a single transaction on one connection. */
   tx<T>(fn: (txDb: Db) => Promise<T>): Promise<T>;
-}
-
-/** In-process WASM Postgres (PGlite) fallback when DATABASE_URL is unset
- *  (e.g. AI Studio preview without an external PostgreSQL server). */
-export function createPgliteDb(): Db & { end: () => Promise<void> } {
-  const pglite = new PGlite();
-  const db: Db = {
-    query: async <T>(text: string, params?: unknown[]): Promise<QueryResult<T>> => {
-      if (!params || params.length === 0) {
-        const results = await pglite.exec(text);
-        const last = results[results.length - 1];
-        return { rows: (last?.rows ?? []) as T[] };
-      }
-      const result = await pglite.query(text, params as unknown[]);
-      return { rows: result.rows as T[] };
-    },
-    tx: async <T>(fn: (txDb: Db) => Promise<T>): Promise<T> => {
-      await pglite.exec('begin');
-      try {
-        const result = await fn(db);
-        await pglite.exec('commit');
-        return result;
-      } catch (err) {
-        await pglite.exec('rollback');
-        throw err;
-      }
-    },
-  };
-  return { ...db, end: () => pglite.close() };
 }
 
 export function createPgDb(

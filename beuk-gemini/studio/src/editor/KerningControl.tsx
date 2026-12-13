@@ -1,60 +1,76 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Editor } from '@tiptap/core';
 import type * as Y from 'yjs';
-import { escKey, getMetaValue, observeMetaKeys } from '@book/editor/index.js';
+import { TRACKING_EM, TRACKING_STEPS, getMetaValue, observeMetaKeys, type TrackingStep } from '@book/editor/index.js';
 import { setMeta } from '../book/hooks';
 import { useLocale } from '../i18n/LocaleProvider';
 import type { UiKey } from '../i18n/strings';
-import { previewIfLoaded } from '../preview/preview';
 import { Icon } from '../shell/Icon';
-import { applyTextEdit, editorText } from './insert';
-import {
-  applyInlineTracking,
-  INLINE_TRACKING_BY_KEY,
-  INLINE_TRACKING_STEPS,
-  inspectSelectionTracking,
-  TITLE_TRACKING_BY_KEY,
-  TITLE_TRACKING_STEPS,
-  type BookKerning,
-  type InlineTrackKey,
-  type SelectionTrackInfo,
-  type TitleTrackKey,
-} from './inlineTracking';
+import { useToast } from '../shell/Toasts';
+import { setTracking, trackingInfo, type TrackingInfo } from './tracking';
+import { TRACKING_LABEL, emText, refusalKey, trackingTitle } from './trackingUi';
 
-export type { BookKerning, InlineTrackKey, TitleTrackKey };
+/* Writer's toolbar Spacing control (labelled Kerning until 2026-12-12; the id stays btnKerning): shown when Project Settings enables meta.kerningToolbar. Reads and writes the
+   book's theme.kerning ("on" | "off", matching BEUK:finetune in the Style tab, EPUB, print and preview) so the writer
+   can toggle optical kerning directly from the writing toolbar and see the pair-spacing change live on the page.
 
-/* Writer's toolbar Kerning & tracking control: shown when Project Settings enables
-   meta.kerningToolbar. Combines:
-   1. Live Heading specimen showing optical kerning + chapter heading tracking
-   2. Optical kerning switch (theme.kerning: "on" | "off", matching BEUK:finetune)
-   3. Chapter headings tracking (theme.titleTracking: tight | standard | open | wide)
-   4. Selected text inline tracking (Tight / Snug / Open / Wide / Display / Clear) */
+   BEUK:tracking (V, 2026-12-10; docs/superpowers/specs/2026-12-10-letter-spacing-design.md) — the popover grows:
+   - Chapter headings: the book's theme.titleTracking, with EXACTLY the steps 1.0's renderer draws and its values
+     (client/index.html TITLE_TRACKINGS: tight, standard, open, wide; HEADING_TRACKINGS below, pinned to it by
+     studio/test/tracking-controls.test.tsx). Written as the Style tab's Fine-tune writes it: Standard takes the field
+     away (the theme exactly as before), a step makes the theme the writer's own (activePreset off).
+   - A live specimen of the chapter heading with those settings. Display only: it writes nothing. For Standard it
+     claims no spacing (the heading keeps its look's own), so the readout says "Standard", never "0 em".
+   - Selected text: the five steps and Clear on the words selected in the chapter, the same command as the selection
+     bar's Spacing menu (setTracking: the editor's own transaction; refused in Suggest mode, or where the words cannot
+     say the span back, with a toast). */
 
-const VALID_TITLE_TRACKS = new Set<string>(['tight', 'standard', 'open', 'wide']);
+export type BookKerning = 'on' | 'off';
+export type HeadingTracking = 'tight' | 'standard' | 'open' | 'wide';
+
+/** 1.0's TITLE_TRACKINGS: each heading step and the em it sets (standard: none). */
+export const HEADING_TRACKINGS: readonly (readonly [HeadingTracking, number])[] = [
+  ['tight', -0.02],
+  ['standard', 0],
+  ['open', 0.03],
+  ['wide', 0.07],
+];
+const HEADING_LABEL: Readonly<Record<HeadingTracking, UiKey>> = {
+  tight: 'type.titleSpacingTight',
+  standard: 'type.titleSpacingStandard',
+  open: 'type.titleSpacingOpen',
+  wide: 'type.titleSpacingWide',
+};
+const isHeadingStep = (v: unknown): v is HeadingTracking => typeof v === 'string' && HEADING_TRACKINGS.some(([k]) => k === v);
 
 export type KerningState = {
   /** Project Settings toggle: whether the Kerning button is shown on the writer's toolbar. */
   toolbarOn: boolean;
   /** Book-wide optical kerning (theme.kerning === 'off' ? 'off' : 'on'). */
   kerning: BookKerning;
-  /** Book-wide chapter title tracking (theme.titleTracking). */
-  titleTracking: TitleTrackKey;
-  /** Book heading font family name if configured. */
+  /** The chapter headings' spacing as 1.0 reads it (titleTrackingOf: anything not a step reads as standard). */
+  titleTracking: HeadingTracking;
+  /** The book's heading face, for the specimen ('' when none is set). */
   headFont: string;
+  /** Neither book-wide key is written (what Reset to default leaves): the Reset button is off. */
+  spacingDefault: boolean;
 };
 
 function readKerningState(ydoc: Y.Doc | null): KerningState {
-  if (!ydoc) return { toolbarOn: false, kerning: 'on', titleTracking: 'standard', headFont: '' };
+  if (!ydoc) return { toolbarOn: false, kerning: 'on', titleTracking: 'standard', headFont: '', spacingDefault: true };
   const meta = getMetaValue(ydoc, 'meta') as { kerningToolbar?: unknown } | undefined;
   const theme = getMetaValue(ydoc, 'theme') as { kerning?: unknown; titleTracking?: unknown; headFont?: unknown } | undefined;
-  const rawTrack = typeof theme?.titleTracking === 'string' && VALID_TITLE_TRACKS.has(theme.titleTracking) ? (theme.titleTracking as TitleTrackKey) : 'standard';
   return {
     toolbarOn: meta?.kerningToolbar === true,
     kerning: theme?.kerning === 'off' ? 'off' : 'on',
-    titleTracking: rawTrack,
+    titleTracking: isHeadingStep(theme?.titleTracking) ? theme.titleTracking : 'standard',
     headFont: typeof theme?.headFont === 'string' ? theme.headFont : '',
+    spacingDefault: !theme || (!Object.hasOwn(theme, 'kerning') && !Object.hasOwn(theme, 'titleTracking')),
   };
 }
+
+const sameState = (a: KerningState, b: KerningState): boolean =>
+  a.toolbarOn === b.toolbarOn && a.kerning === b.kerning && a.titleTracking === b.titleTracking && a.headFont === b.headFont && a.spacingDefault === b.spacingDefault;
 
 export function useKerningState(ydoc: Y.Doc | null): KerningState {
   const [state, setState] = useState<KerningState>(() => readKerningState(ydoc));
@@ -64,9 +80,7 @@ export function useKerningState(ydoc: Y.Doc | null): KerningState {
     return observeMetaKeys(ydoc, (keys) => {
       if (keys.has('meta') || keys.has('theme')) {
         const next = readKerningState(ydoc);
-        setState((cur) =>
-          cur.toolbarOn === next.toolbarOn && cur.kerning === next.kerning && cur.titleTracking === next.titleTracking && cur.headFont === next.headFont ? cur : next,
-        );
+        setState((cur) => (sameState(cur, next) ? cur : next));
       }
     });
   }, [ydoc]);
@@ -87,26 +101,49 @@ export function setBookKerning(ydoc: Y.Doc, value: BookKerning): void {
   }, 'kerning-toolbar');
 }
 
-/** Update theme.titleTracking in Yjs (matching BEUK:finetune: "standard" removes the key so untouched defaults stay clean). */
-export function setBookTitleTracking(ydoc: Y.Doc, value: TitleTrackKey): void {
+/** Update theme.titleTracking in Yjs, as 1.0's setTitleFineTune does: "standard" removes the key, so the theme is
+ *  again exactly what it was; the step already shown changes nothing. */
+export function setBookTitleTracking(ydoc: Y.Doc, value: HeadingTracking): void {
   const cur = (getMetaValue(ydoc, 'theme') as Record<string, unknown> | undefined) ?? {};
-  const currentVal: TitleTrackKey = typeof cur.titleTracking === 'string' && VALID_TITLE_TRACKS.has(cur.titleTracking) ? (cur.titleTracking as TitleTrackKey) : 'standard';
-  if (currentVal === value) return;
+  const shown: HeadingTracking = isHeadingStep(cur.titleTracking) ? cur.titleTracking : 'standard';
+  const had = Object.hasOwn(cur, 'titleTracking') ? cur.titleTracking : undefined;
+  const want = value === 'standard' ? undefined : value;
+  if (had === want && shown === value) return;
   const next: Record<string, unknown> = { ...cur };
-  if (value === 'standard') delete next.titleTracking;
-  else next.titleTracking = value;
+  if (want === undefined) delete next.titleTracking;
+  else next.titleTracking = want;
   ydoc.transact(() => {
     setMeta(ydoc, 'theme', next as never);
     setMeta(ydoc, 'activePreset', null as never);
   }, 'kerning-toolbar');
-  const pv = previewIfLoaded();
-  if (pv && typeof pv.api.pvShowTitle === 'function') pv.api.pvShowTitle();
 }
 
+/** Both of this popover's book-wide settings are at their defaults (kerning on, headings Standard). */
+export function spacingIsDefault(ydoc: Y.Doc): boolean {
+  const cur = (getMetaValue(ydoc, 'theme') as Record<string, unknown> | undefined) ?? {};
+  return !Object.hasOwn(cur, 'kerning') && !Object.hasOwn(cur, 'titleTracking');
+}
+
+/** Reset to default (V, 2026-12-12): ONLY the two book-wide settings this popover owns, theme.kerning and
+ *  theme.titleTracking, go back to what a theme without them means ("on", "standard": the keys removed). No other theme
+ *  key, no Fine-tune step, no {trk:} spacing in the text. One transaction, one undo step, as the setters; and
+ *  activePreset goes off for the same reason theirs does (the theme is no longer the preset's as it was chosen). */
+export function resetBookSpacing(ydoc: Y.Doc): void {
+  if (spacingIsDefault(ydoc)) return;
+  const cur = (getMetaValue(ydoc, 'theme') as Record<string, unknown> | undefined) ?? {};
+  const next: Record<string, unknown> = { ...cur };
+  delete next.kerning;
+  delete next.titleTracking;
+  ydoc.transact(() => {
+    setMeta(ydoc, 'theme', next as never);
+    setMeta(ydoc, 'activePreset', null as never);
+  }, 'kerning-toolbar');
+}
+
+/** The open chapter's title, for the specimen. */
 function useSectionTitle(sectionMap: Y.Map<unknown> | null): string {
   const read = () => {
-    if (!sectionMap) return '';
-    const v = sectionMap.get(escKey('title'));
+    const v = sectionMap?.get('title');
     return typeof v === 'string' ? v.trim() : '';
   };
   const [title, setTitle] = useState(read);
@@ -121,39 +158,19 @@ function useSectionTitle(sectionMap: Y.Map<unknown> | null): string {
   return title;
 }
 
-const EMPTY_SEL: SelectionTrackInfo = {
-  hasSelection: false,
-  selectedChars: 0,
-  enclosing: null,
-  activeStep: null,
-  hasTrackedInside: false,
-  canApply: false,
-  canClear: false,
-};
+const NO_SEL: TrackingInfo = { selected: false, step: null, any: false };
 
-function useSelectionTrackInfo(editor: Editor | null, active: boolean): SelectionTrackInfo {
-  const read = (): SelectionTrackInfo => {
-    if (!editor || editor.isDestroyed) return EMPTY_SEL;
-    return inspectSelectionTracking(editorText(editor));
-  };
-  const [info, setInfo] = useState<SelectionTrackInfo>(read);
+/** The chapter selection's letter spacing, followed while the popover is open. */
+function useSelectionTracking(editor: Editor | null, active: boolean): TrackingInfo {
+  const [info, setInfo] = useState<TrackingInfo>(NO_SEL);
   useEffect(() => {
     if (!active || !editor || editor.isDestroyed) {
-      setInfo(EMPTY_SEL);
+      setInfo(NO_SEL);
       return;
     }
     const sync = () => {
-      const next = read();
-      setInfo((cur) =>
-        cur.hasSelection === next.hasSelection &&
-        cur.selectedChars === next.selectedChars &&
-        cur.activeStep === next.activeStep &&
-        cur.canApply === next.canApply &&
-        cur.canClear === next.canClear &&
-        cur.hasTrackedInside === next.hasTrackedInside
-          ? cur
-          : next,
-      );
+      const k = editor.isDestroyed ? NO_SEL : trackingInfo(editor.state);
+      setInfo((c) => (c.selected === k.selected && c.step === k.step && c.any === k.any ? c : k));
     };
     sync();
     editor.on('selectionUpdate', sync);
@@ -162,38 +179,25 @@ function useSelectionTrackInfo(editor: Editor | null, active: boolean): Selectio
       editor.off('selectionUpdate', sync);
       editor.off('transaction', sync);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [editor, active]);
   return info;
 }
 
-const TITLE_STEP_LABEL: Readonly<Record<TitleTrackKey, UiKey>> = {
-  tight: 'type.titleSpacingTight',
-  standard: 'type.titleSpacingStandard',
-  open: 'type.titleSpacingOpen',
-  wide: 'type.titleSpacingWide',
-};
-
-const INLINE_STEP_LABEL: Readonly<Record<InlineTrackKey, UiKey>> = {
-  tight: 'type.titleSpacingTight',
-  snug: 'next.kerning.stepSnug',
-  open: 'type.titleSpacingOpen',
-  wide: 'type.titleSpacingWide',
-  display: 'next.kerning.stepDisplay',
-};
-
 type Props = {
   ydoc: Y.Doc | null;
+  /** The open chapter's editor (the "Selected text" part acts on its selection). */
   editor?: Editor | null;
+  /** The open section (its title is the specimen's). */
   sectionMap?: Y.Map<unknown> | null;
 };
 
 export function KerningButton({ ydoc, editor = null, sectionMap = null }: Props) {
-  const { t } = useLocale();
-  const { toolbarOn, kerning, titleTracking, headFont } = useKerningState(ydoc);
-  const sectionTitle = useSectionTitle(sectionMap);
+  const { t, lang } = useLocale();
+  const toast = useToast();
+  const { toolbarOn, kerning, titleTracking, headFont, spacingDefault } = useKerningState(ydoc);
+  const title = useSectionTitle(sectionMap);
   const [open, setOpen] = useState(false);
-  const selInfo = useSelectionTrackInfo(editor, open);
+  const sel = useSelectionTracking(editor, open);
   const wrapRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
@@ -227,7 +231,7 @@ export function KerningButton({ ydoc, editor = null, sectionMap = null }: Props)
     if (!open || !btnRef.current || !popRef.current) return;
     const br = btnRef.current.getBoundingClientRect();
     const pop = popRef.current;
-    const pw = pop.offsetWidth || 356;
+    const pw = pop.offsetWidth || 300;
     const ph = pop.offsetHeight || 420;
     const vw = window.innerWidth;
     const vh = window.innerHeight;
@@ -240,51 +244,35 @@ export function KerningButton({ ydoc, editor = null, sectionMap = null }: Props)
   if (!toolbarOn || !ydoc) return null;
 
   const stateLabel = t(kerning === 'off' ? 'type.kerningOff' : 'type.kerningOn');
-  const activeHeadingStep = TITLE_TRACKING_BY_KEY[titleTracking];
-  const specimenTitle = sectionTitle || t('next.kerning.fallbackTitle');
-  const specimenFont = headFont ? `"${headFont}", "EB Garamond", Georgia, serif` : '"EB Garamond", Georgia, serif';
-  const modified = kerning === 'off' || titleTracking !== 'standard';
-
-  const applySelectionTrack = (action: InlineTrackKey | 'clear') => {
+  const headingEm = HEADING_TRACKINGS.find(([k]) => k === titleTracking)![1];
+  const headingTitle = (k: HeadingTracking, em: number) => (k === 'standard' ? t(HEADING_LABEL[k]) : t('next.kerning.trackedState', { label: t(HEADING_LABEL[k]), em: emText(lang, em) }));
+  const canSpace = !!editor && !editor.isDestroyed && sel.selected;
+  const space = (step: TrackingStep | null) => {
     if (!editor || editor.isDestroyed) return;
-    const next = applyInlineTracking(editorText(editor), action);
-    if (!next) return;
-    applyTextEdit(editor, next);
-    editor.view.focus();
+    setTracking(editor, step, (why) => toast(t(refusalKey(why)), 'Info'));
   };
-
-  const selectedStatus = selInfo.activeStep
-    ? t('next.kerning.trackedState', {
-        label: t(INLINE_STEP_LABEL[selInfo.activeStep]),
-        em: INLINE_TRACKING_BY_KEY[selInfo.activeStep].emLabel,
-      })
-    : selInfo.canApply
-      ? t('next.kerning.selectedCount', { n: selInfo.selectedChars })
-      : t('next.kerning.highlightHint');
+  // the selection's step ("Wide · +0.12 em"); words selected with none: nothing to say; none selected: how to begin
+  const selectedHint = sel.step ? trackingTitle(t, lang, sel.step) : sel.selected ? '' : t('next.kerning.highlightHint');
 
   return (
     <div className="kn-wrap" ref={wrapRef}>
       <button
         ref={btnRef}
         type="button"
-        className={'tool-btn kn-trigger' + (open || modified ? ' is-open' : '')}
+        className="tool-btn"
         id="btnKerning"
         data-collapse={3}
         data-kerning={kerning}
-        data-title-tracking={titleTracking}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-pressed={open || modified}
+        aria-pressed={kerning === 'off'}
         title={t('next.kerning.title', { state: stateLabel })}
         onMouseDown={(e) => e.preventDefault()}
         onClick={() => setOpen((o) => !o)}
       >
-        <span className="kn-av" aria-hidden="true">
-          AV
-        </span>
-        <span className="tl">{t('next.kerning.btnLabel')}</span>
+        <Icon name="Type" />
+        <span className="tl">{t('next.kerning.btn')}</span>
       </button>
-
       {open && (
         <div
           className="cp-pop kn-pop"
@@ -292,13 +280,11 @@ export function KerningButton({ ydoc, editor = null, sectionMap = null }: Props)
           role="dialog"
           aria-label={t('next.kerning.popTitle')}
           ref={popRef}
-          onMouseDown={(e) => {
-            // Keep the writer's chapter selection intact when clicking controls inside the popover
-            e.preventDefault();
-          }}
+          // the chapter's selection stays the writer's while the popover's controls are used
+          onMouseDown={(e) => e.preventDefault()}
         >
           <div className="kn-head">
-            <h3 className="kn-title">{t('next.kerning.popTitle')}</h3>
+            <span className="cp-gname">{t('next.kerning.popTitle')}</span>
             <button
               type="button"
               className="kn-close"
@@ -313,106 +299,127 @@ export function KerningButton({ ydoc, editor = null, sectionMap = null }: Props)
             </button>
           </div>
 
-          <div className="kn-specimen-card">
-            <div className="kn-specimen-top">
-              <span className="kn-specimen-lab">{t('next.kerning.specimenLabel')}</span>
-              <span className="kn-specimen-readout" id="knSpecimenReadout">
-                {t('next.kerning.specimenReadout', { state: stateLabel, em: activeHeadingStep.emLabel })}
+          <div className="kn-sample-box kn-heading-box">
+            <div className="kn-sample-row">
+              <span className="kn-sample-lab">{t('next.kerning.specimenLabel')}</span>
+              <span className="kn-readout" id="knSpecimenReadout">
+                {t('next.kerning.specimenReadout', { state: stateLabel, em: titleTracking === 'standard' ? t('type.titleSpacingStandard') : emText(lang, headingEm) })}
               </span>
             </div>
             <div
-              className="kn-specimen"
+              className="kn-heading-specimen"
+              id="knSpecimen"
               data-kerning={kerning}
-              data-title-tracking={titleTracking}
+              aria-hidden="true"
               style={{
-                fontFamily: specimenFont,
-                letterSpacing: activeHeadingStep.em === 0 ? '0em' : `${activeHeadingStep.em}em`,
+                ...(headFont && { fontFamily: `"${headFont.replace(/["\\]/g, '')}", "EB Garamond", Georgia, serif` }),
+                ...(titleTracking !== 'standard' && { letterSpacing: `${headingEm}em` }),
               }}
             >
-              AV · To · Wa — {specimenTitle}
+              {title || t('next.kerning.fallbackTitle')}
             </div>
           </div>
 
-          <div className="kn-sec kn-optical-row">
-            <div className="kn-optical-copy">
-              <span className="kn-sec-h">{t('next.kerning.opticalLabel')}</span>
-              <span className="kn-sec-sub">{t('next.kerning.opticalDesc')}</span>
-            </div>
-            <div className="kn-switch-wrap">
+          <div className="kn-sec">
+            <span className="kn-sec-h">{t('next.kerning.opticalLabel')}</span>
+            <span className="kn-sec-sub">{t('next.kerning.opticalDesc')}</span>
+            <div className="seg kn-seg" role="group" aria-label={t('type.kerning')}>
               <button
                 type="button"
-                role="switch"
-                id="knOpticalSwitch"
-                className={'kn-switch' + (kerning === 'on' ? ' is-on' : '')}
-                aria-checked={kerning === 'on'}
-                aria-label={t('next.kerning.opticalLabel')}
-                data-kn-opt={kerning === 'on' ? 'off' : 'on'}
-                onClick={() => setBookKerning(ydoc, kerning === 'on' ? 'off' : 'on')}
+                className={kerning === 'on' ? 'active' : ''}
+                aria-pressed={kerning === 'on'}
+                data-kn-opt="on"
+                onClick={() => setBookKerning(ydoc, 'on')}
               >
-                <span className="kn-switch-thumb" aria-hidden="true" />
+                {t('type.kerningOn')}
               </button>
-              <span className="kn-switch-val">{stateLabel}</span>
+              <button
+                type="button"
+                className={kerning === 'off' ? 'active' : ''}
+                aria-pressed={kerning === 'off'}
+                data-kn-opt="off"
+                onClick={() => setBookKerning(ydoc, 'off')}
+              >
+                {t('type.kerningOff')}
+              </button>
+            </div>
+            <div className="kn-sample-box">
+              <span className="kn-sample-lab">{t('next.kerning.sampleLabel')}</span>
+              <div className="kn-specimen" data-kerning={kerning} aria-hidden="true">
+                AV · To · We · Ty · Va
+              </div>
+            </div>
+            <p className="kn-hint">{t('type.kerningHint')}</p>
+          </div>
+
+          <div className="kn-sec">
+            <span className="kn-sec-h" id="knHeadingsLab">
+              {t('next.kerning.headingsLabel')}
+            </span>
+            <div className="kn-tiles kn-tiles-4" role="group" aria-labelledby="knHeadingsLab">
+              {HEADING_TRACKINGS.map(([k, em]) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={'kn-tile' + (titleTracking === k ? ' active' : '')}
+                  aria-pressed={titleTracking === k}
+                  data-kn-heading={k}
+                  title={headingTitle(k, em)}
+                  onClick={() => setBookTitleTracking(ydoc, k)}
+                >
+                  {t(HEADING_LABEL[k])}
+                </button>
+              ))}
             </div>
           </div>
 
           <div className="kn-sec">
-            <div className="kn-sec-row">
-              <span className="kn-sec-h">{t('next.kerning.headingsLabel')}</span>
-            </div>
-            <div className="kn-grid-4" role="group" aria-label={t('next.kerning.headingsLabel')}>
-              {TITLE_TRACKING_STEPS.map((step) => {
-                const isActive = titleTracking === step.key;
-                return (
-                  <button
-                    key={step.key}
-                    type="button"
-                    className={'kn-tile' + (isActive ? ' is-active' : '')}
-                    data-kn-heading={step.key}
-                    aria-pressed={isActive}
-                    onClick={() => setBookTitleTracking(ydoc, step.key)}
-                  >
-                    <span className="kn-tile-name">{t(TITLE_STEP_LABEL[step.key])}</span>
-                    <span className="kn-tile-em">{step.emLabel}</span>
-                  </button>
-                );
-              })}
-            </div>
+            <button
+              type="button"
+              className="kn-tile"
+              id="knReset"
+              data-kn-reset
+              title={t('next.kerning.resetTitle')}
+              disabled={spacingDefault}
+              onClick={() => resetBookSpacing(ydoc)}
+            >
+              {t('next.kerning.reset')}
+            </button>
           </div>
 
           <div className="kn-sec">
             <div className="kn-sec-row">
-              <span className="kn-sec-h">{t('next.kerning.selectedLabel')}</span>
-              <span className="kn-sec-hint" id="knSelectedHint">
-                {selectedStatus}
+              <span className="kn-sec-h" id="knSelectedLab">
+                {t('next.kerning.selectedLabel')}
+              </span>
+              <span className="kn-readout" id="knSelectedHint">
+                {selectedHint}
               </span>
             </div>
-            <div className="kn-grid-3" role="group" aria-label={t('next.kerning.selectedLabel')}>
-              {INLINE_TRACKING_STEPS.map((step) => {
-                const isActive = selInfo.activeStep === step.key;
-                return (
-                  <button
-                    key={step.key}
-                    type="button"
-                    className={'kn-tile' + (isActive ? ' is-active' : '')}
-                    data-kn-track={step.key}
-                    aria-pressed={isActive}
-                    disabled={!selInfo.canApply}
-                    onClick={() => applySelectionTrack(step.key)}
-                  >
-                    <span className="kn-tile-name">{t(INLINE_STEP_LABEL[step.key])}</span>
-                    <span className="kn-tile-em">{step.emLabel}</span>
-                  </button>
-                );
-              })}
+            <div className="kn-tiles kn-tiles-3" role="group" aria-labelledby="knSelectedLab">
+              {TRACKING_STEPS.map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  className={'kn-tile' + (sel.step === k ? ' active' : '')}
+                  aria-pressed={sel.step === k}
+                  data-kn-track={k}
+                  title={trackingTitle(t, lang, k)}
+                  disabled={!canSpace}
+                  onClick={() => space(k)}
+                >
+                  <span style={{ letterSpacing: TRACKING_EM[k] + 'em' }}>{t(TRACKING_LABEL[k])}</span>
+                </button>
+              ))}
               <button
                 type="button"
-                className="kn-tile kn-tile-clear"
+                className="kn-tile"
                 data-kn-track="clear"
-                disabled={!selInfo.canClear}
-                onClick={() => applySelectionTrack('clear')}
+                title={t('next.kerning.clear')}
+                disabled={!canSpace || !sel.any}
+                onClick={() => space(null)}
               >
-                <span className="kn-tile-name">{t('next.kerning.clear')}</span>
-                <span className="kn-tile-em">{t('next.kerning.reset')}</span>
+                {t('next.kerning.clear')}
               </button>
             </div>
           </div>

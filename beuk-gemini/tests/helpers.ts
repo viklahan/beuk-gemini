@@ -6,6 +6,7 @@ import path from 'node:path';
 import { buildApp, type AppDeps } from '../src/app.js';
 import type { BillingProvider } from '../src/billing.js';
 import type { Config } from '../src/config.js';
+import { loadAgoraConfig } from '../src/agora/types.js';
 import { runMigrations, type Db, type QueryResult } from '../src/db.js';
 import type { Mailer } from '../src/mailer.js';
 import type { AccountLimits, BackgroundTasks } from '../src/routes/account.js';
@@ -154,7 +155,6 @@ export function testConfig(overrides?: Partial<Config>): Config {
     kofiUrl: null,
     // School: an empty media folder (no lesson has video or audio yet).
     schoolMediaDir: mkdtempSync(path.join(os.tmpdir(), 'beuk-school-media-')),
-    dictationModelDir: mkdtempSync(path.join(os.tmpdir(), 'beuk-dictation-model-')),
     // M5 jobs: no tools configured by default (the unconfigured path
     // is the honest default); jobs tests point these at stub tools.
     epubcheckJar: null,
@@ -188,6 +188,8 @@ export function testConfig(overrides?: Partial<Config>): Config {
     arisKeySecret: null,
     arisOpenrouterBase: 'https://openrouter.ai/api/v1',
     arisAnthropicBase: 'https://api.anthropic.com',
+    // Agora Part 1: off, as loadConfig gives it with AGORA_ENABLED unset; a test that needs it passes its own.
+    agora: loadAgoraConfig({}, 'http://localhost'),
     // Hardening: tests talk to the app directly; one trusted hop lets a
     // test pose as distinct clients via X-Forwarded-For. The auth rate
     // limit is generous by default so suites that register many users

@@ -3,10 +3,6 @@
    groups are its own (src/generated/export.css, print.css); these are only the frame around them. As everywhere in
    src/styles: logical properties, and colours only from the tokens (test/look.test.ts). */
 
-/* ---------- Dialog room: wider frames for Export and Shelf ---------- */
-#modalExport > .modal { max-width: 680px; }
-#modalShelf > .modal { max-width: 580px; }
-
 /* ---------- The proof: the whole book, offered before any export ---------- */
 .exp-proof { border: 1px solid var(--line); border-radius: 11px; background: var(--panel); padding: 14px 16px; margin: 0 0 12px; }
 .exp-proof:empty { display: none; }
@@ -37,6 +33,7 @@
 .exg-title { font-size: 14.5px; font-weight: 700; line-height: 19px; }
 .exg-sub { font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 18px; }
 .exg-chev { width: 16px; height: 16px; color: var(--muted); flex: 0 0 auto; transition: transform .15s ease-out; }
+/* the open group's head: an accent rule at its start and the chevron in ink (Gemini's drop, 2026-12-11) */
 .exg.open .exg-chev { transform: rotate(180deg); color: var(--ink); }
 .exg.open > .exg-h .exg-head { background: var(--panel); border-inline-start-color: var(--accent); }
 /* 1.0's sections keep their own box in a group, as wide and as tall as in 1.0's modal and drawn the same: no inline
@@ -46,14 +43,9 @@
 .exg-body > .fmt-sec:first-child { margin-block-start: 0; }
 /* the E-book group starts with 1.0's loose heading, which brings no space of its own */
 [data-exg="ebook"] > .exg-body { padding-block-start: 14px; }
-/* subtle polish on export choice tiles and tabular alignment on sizes and counts */
-#modalExport .platform-btn, #modalExport .trim-btn { transition: border-color .15s ease-out, background-color .15s ease-out; }
-#modalExport .export-tree, #modalExport .bs-row .bs-m, #modalExport .cov-check, #modalExport .val-item { font-variant-numeric: tabular-nums; }
 /* 1.0's Close keeps its distance from the last group */
 .exg-list + .modal-actions { margin-block-start: 18px; }
-@media (prefers-reduced-motion: reduce) {
-  .exg-head, .exg-chev, #modalExport .platform-btn, #modalExport .trim-btn { transition: none; }
-}
+@media (prefers-reduced-motion: reduce) { .exg-head, .exg-chev { transition: none; } }
 @media (forced-colors: active) {
   .exg-head:focus-visible { outline-color: Highlight; }
   .exg.open > .exg-h .exg-head { outline: 1px solid CanvasText; }

@@ -8,25 +8,20 @@ import { editorText } from './insert';
 import {
   measurePoemCadence,
   POEM_BGS,
-  POEM_FONTS,
-  POEM_FONT_FAMILY,
   poemAlign,
   poemBg,
   poemCan,
-  poemFont,
   poemGap,
   poemKeep,
   poemOn,
   setPoemAlign,
   setPoemBg,
-  setPoemFont,
   setPoemGap,
   setPoemKeep,
   setPoemOn,
   type PoemAlign,
   type PoemBg,
   type PoemCadence,
-  type PoemFont,
   type PoemGap,
 } from './poem';
 
@@ -36,13 +31,27 @@ import {
      aria-pressed says whether the open chapter is a poem, the tooltip and
      the accessible name are "Poem Mode". It writes the section's `mode`
      and nothing else.
-   - PoemStrip: the calm poetry desk strip directly above the page while the
-     chapter is a poem:
-     • Alignment (Centered / Left / Right — RTL-aware labels)
-     • Stanza spacing (Tight / Standard / Airy)
-     • Print keep-stanzas-whole toggle
-     • 6 curated image-free light Page Background Themes (+ Plain)
-     • Live line, stanza, and active-line syllable cadence counter */
+   - PoemStrip: the quiet strip under the toolbar while the chapter is a
+     poem. Its first row: the label; how the lines are set, Centred / Left /
+     Right (the desk's own .seg control: buttons, each with aria-pressed, as
+     the outline's view switch is; named with the cover maker's own words,
+     creator.alignCenter, creator.alignLeft, creator.alignRight); the space
+     between stanzas, Tight / Standard / Airy; and Keep stanzas whole (a
+     toggle, aria-pressed). Its second row: the poem's page, Plain and six
+     light paper colours (round swatches, each a button with its name as
+     its accessible name and tooltip), and the count of lines and stanzas,
+     with the syllables of the line the caret is on where the line is in
+     Latin letters (an estimate). The count is plain text, not a live
+     region: it changes with every key, and a screen reader would read it
+     out at each one.
+     In a right-to-left book the lines of a "left" poem range at the right,
+     where its lines begin (the book's stylesheet mirrors, as it does for a
+     verse block), so there "left" is named Right and "right" is named Left;
+     what is stored is the same.
+
+   Both show only what the section stores (usePoem re-reads it when the
+   section changes, here or in another tab), so they can never disagree
+   with the page beside them. */
 
 export type Poem = {
   can: boolean;
@@ -51,10 +60,9 @@ export type Poem = {
   gap: PoemGap;
   keep: boolean;
   bg: PoemBg;
-  font: PoemFont;
 };
 
-const KEYS = ['kind', 'type', 'mode', 'verseAlign', 'stanzaGap', 'stanzaKeep', 'poemBg', 'poemFont'].map(escKey);
+const KEYS = ['kind', 'type', 'mode', 'verseAlign', 'stanzaGap', 'stanzaKeep', 'poemBg'].map(escKey);
 const readPoem = (section: Y.Map<unknown> | null): Poem => ({
   can: poemCan(section),
   on: poemOn(section),
@@ -62,7 +70,6 @@ const readPoem = (section: Y.Map<unknown> | null): Poem => ({
   gap: poemGap(section),
   keep: poemKeep(section),
   bg: poemBg(section),
-  font: poemFont(section),
 });
 const same = (a: Poem, b: Poem): boolean =>
   a.can === b.can &&
@@ -70,8 +77,7 @@ const same = (a: Poem, b: Poem): boolean =>
   a.align === b.align &&
   a.gap === b.gap &&
   a.keep === b.keep &&
-  a.bg === b.bg &&
-  a.font === b.font;
+  a.bg === b.bg;
 
 /** The open section's Poem Mode, as stored; re-read when any poem field changes. */
 export function usePoem(section: Y.Map<unknown> | null): Poem {
@@ -132,18 +138,6 @@ const BG_LABEL: Record<PoemBg, UiKey> = {
 };
 
 const BG_CHOICES: readonly PoemBg[] = ['', ...POEM_BGS];
-
-const FONT_LABEL: Record<PoemFont, UiKey> = {
-  '': 'poem.fontDefault',
-  cormorant: 'poem.fontCormorant',
-  alegreya: 'poem.fontAlegreya',
-  caslon: 'poem.fontCaslon',
-  hand: 'poem.fontHand',
-  script: 'poem.fontScript',
-  typewriter: 'poem.fontTypewriter',
-};
-
-const FONT_CHOICES: readonly PoemFont[] = ['', ...POEM_FONTS];
 
 /** The P button. Rendered only for a chapter that can be a poem (a body chapter; never a Part, never front or back
  *  matter). */
@@ -259,7 +253,7 @@ export function PoemStrip({
             })}
           </div>
         </div>
-        <div className="poem-cadence" id="poemCadence" aria-live="polite">
+        <div className="poem-cadence" id="poemCadence">
           <span>{t('poem.countLines', { count: cadence.lines, n: fmt(cadence.lines) })}</span>
           <span className="poem-dot" aria-hidden="true">
             ·
@@ -273,31 +267,6 @@ export function PoemStrip({
               <span>{t('poem.lineSyllables', { line: fmt(cadence.activeLine), count: cadence.activeSyllables, syl: fmt(cadence.activeSyllables) })}</span>
             </>
           )}
-        </div>
-      </div>
-      <div className="poem-strip-row poem-strip-sub">
-        <div className="poem-font-group" id="segPoemFont" role="group" aria-label={t('poem.fontAria')}>
-          <span className="poem-sub-lab">{t('poem.fontLabel')}</span>
-          <div className="poem-font-choices">
-            {FONT_CHOICES.map((fn) => {
-              const active = poem.font === fn;
-              const name = t(FONT_LABEL[fn]);
-              const tip = fn ? `${name} — ${POEM_FONT_FAMILY[fn]}` : name;
-              return (
-                <button
-                  key={fn || 'default'}
-                  type="button"
-                  data-poem-font={fn}
-                  className={'poem-font-btn poem-fn-' + (fn || 'default') + (active ? ' active' : '')}
-                  aria-pressed={active ? 'true' : 'false'}
-                  title={tip}
-                  onClick={() => setPoemFont(ydoc, section, fn)}
-                >
-                  {name}
-                </button>
-              );
-            })}
-          </div>
         </div>
       </div>
     </div>

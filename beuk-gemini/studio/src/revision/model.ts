@@ -1,12 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { Editor } from '@tiptap/core';
 import type * as Y from 'yjs';
-import { escKey } from '@book/editor/index.js';
+import { noteFieldOfKey, readNoteField, writeNoteField } from '@book/editor/index.js';
 import { applyTextEdit, editorText } from '../editor/insert';
+import { suggestModeAvailable } from './state';
 
 /* Local-first Editorial Revision Studio data model & Yjs persistence.
-   Comments and suggestions are stored as structured arrays on each section's Y.Map
-   (`comments` and `revisions`) rather than inline prose markup, so:
+   Comments and suggestions are the section's book-format arrays `comments` and `revisions`, kept on its Y.Map one
+   entry per note (src/book/editor/notes.ts: two writers' changes at once both stay, review C1) rather than inline
+   prose markup, so:
    - bookSchema and ProseMirror serialization remain untouched,
    - published EPUB, Print PDF, Word DOCX, and Book Preview outputs stay 100% clean
      and byte-for-byte unaffected until a suggestion is explicitly Accepted,
@@ -60,13 +62,18 @@ export type ResolvedAnchor = {
 };
 
 const CONTEXT_LEN = 24;
-const COMMENTS_KEY = escKey('comments');
-const REVISIONS_KEY = escKey('revisions');
+/** The meta key on the revision studio's own edits to the chapter (Accept, Accept all, and the plugin putting back
+ *  what an IME composition wrote in Suggest mode): Suggest mode's guard (plugin.ts) lets these through. */
+export const REVISION_PASS_META = 'beukRevisionPass';
 
 let seq = 0;
+/** A note's id: unique across tabs and devices too (each note is its own entry under its id, notes.ts), so beside the
+ *  time and this page's count it carries 6 random base-36 characters: two pages minting in one millisecond differ. */
 export function makeEditorialId(prefix: 'cmt' | 'rep' | 'sug'): string {
   seq += 1;
-  return `${prefix}_${Date.now().toString(36)}_${seq.toString(36)}`;
+  const r = new Uint32Array(1);
+  globalThis.crypto.getRandomValues(r);
+  return `${prefix}_${Date.now().toString(36)}_${seq.toString(36)}${r[0]!.toString(36).padStart(7, '0').slice(-6)}`;
 }
 
 /** Capture an anchor range + surrounding prefix/suffix fingerprint from chapter text. */
@@ -270,28 +277,25 @@ export function normalizeRevisions(raw: unknown): TextSuggestion[] {
 }
 
 export function readSectionComments(sectionMap: Y.Map<unknown> | null): AuthorComment[] {
-  if (!sectionMap) return [];
-  const raw = sectionMap.get(COMMENTS_KEY);
-  return normalizeComments(raw instanceof Object && 'toJSON' in raw && typeof (raw as { toJSON: () => unknown }).toJSON === 'function' ? (raw as { toJSON: () => unknown }).toJSON() : raw);
+  return sectionMap ? normalizeComments(readNoteField(sectionMap, 'comments')) : [];
 }
 
 export function readSectionRevisions(sectionMap: Y.Map<unknown> | null): TextSuggestion[] {
-  if (!sectionMap) return [];
-  const raw = sectionMap.get(REVISIONS_KEY);
-  return normalizeRevisions(raw instanceof Object && 'toJSON' in raw && typeof (raw as { toJSON: () => unknown }).toJSON === 'function' ? (raw as { toJSON: () => unknown }).toJSON() : raw);
+  return sectionMap ? normalizeRevisions(readNoteField(sectionMap, 'revisions')) : [];
 }
 
+/* Every write is a read-modify-write within one synchronous call: `before` is read here, at the write, and only what
+   differs between it and `list` is written (notes.ts), so what another tab on this device changed meanwhile stays. An
+   empty list removes the field, as before. */
 function writeSectionComments(ydoc: Y.Doc, sectionMap: Y.Map<unknown>, list: AuthorComment[]): void {
   ydoc.transact(() => {
-    if (list.length === 0) sectionMap.delete(COMMENTS_KEY);
-    else sectionMap.set(COMMENTS_KEY, list);
+    writeNoteField(ydoc, sectionMap, 'comments', readSectionComments(sectionMap), list.length ? list : undefined);
   }, 'editorial-comments');
 }
 
 function writeSectionRevisions(ydoc: Y.Doc, sectionMap: Y.Map<unknown>, list: TextSuggestion[]): void {
   ydoc.transact(() => {
-    if (list.length === 0) sectionMap.delete(REVISIONS_KEY);
-    else sectionMap.set(REVISIONS_KEY, list);
+    writeNoteField(ydoc, sectionMap, 'revisions', readSectionRevisions(sectionMap), list.length ? list : undefined);
   }, 'editorial-revisions');
 }
 
@@ -336,9 +340,24 @@ export function setCommentResolved(ydoc: Y.Doc, sectionMap: Y.Map<unknown>, comm
   writeSectionComments(ydoc, sectionMap, next);
 }
 
-export function deleteSectionComment(ydoc: Y.Doc, sectionMap: Y.Map<unknown>, commentId: string): void {
-  const next = readSectionComments(sectionMap).filter((c) => c.id !== commentId);
-  writeSectionComments(ydoc, sectionMap, next);
+/** Delete a comment (with its replies). Returns the way back, for the Undo toast: restore() puts the comment back as it
+ *  was (same id, body, replies, state), after the comment that came before it if that one is still there, else at its
+ *  old place; false (and nothing written) when it is back already. Null when there was no such comment. */
+export function deleteSectionComment(ydoc: Y.Doc, sectionMap: Y.Map<unknown>, commentId: string): (() => boolean) | null {
+  const list = readSectionComments(sectionMap);
+  const at = list.findIndex((c) => c.id === commentId);
+  if (at < 0) return null;
+  const gone = list[at]!;
+  const prevId = at > 0 ? list[at - 1]!.id : null;
+  writeSectionComments(ydoc, sectionMap, list.filter((c) => c.id !== commentId));
+  return () => {
+    const now = readSectionComments(sectionMap);
+    if (now.some((c) => c.id === gone.id)) return false;
+    const after = prevId === null ? -1 : now.findIndex((c) => c.id === prevId);
+    const i = prevId === null ? 0 : after >= 0 ? after + 1 : Math.min(at, now.length);
+    writeSectionComments(ydoc, sectionMap, [...now.slice(0, i), gone, ...now.slice(i)]);
+    return true;
+  };
 }
 
 /** Add a new suggestion or coalesce consecutive typing / deletions at the same anchor point. */
@@ -346,7 +365,8 @@ export function addOrMergeSectionRevision(
   ydoc: Y.Doc,
   sectionMap: Y.Map<unknown>,
   text: string,
-  input: { start: number; end: number; proposed: string; note?: string; activeSuggestionId?: string | null },
+  /** `backspace`: the plugin's mark for a Backspace inside the active suggestion (the merge reads `proposed === ''`). */
+  input: { start: number; end: number; proposed: string; note?: string; activeSuggestionId?: string | null; backspace?: boolean },
 ): TextSuggestion {
   const list = readSectionRevisions(sectionMap);
   const start = Math.max(0, Math.min(text.length, Math.min(input.start, input.end)));
@@ -454,6 +474,86 @@ export function rejectAllSectionRevisions(ydoc: Y.Doc, sectionMap: Y.Map<unknown
   return cur.length;
 }
 
+/* ---- A chapter split in two, or two chapters joined (BEUK:chapterops, chapters/chop.ts) ----
+   The notes follow the words, as scene cards do: each comment and suggestion goes with the passage it is on and is
+   re-anchored there (resolveAnchor: the quote and its context, the offset only as a hint). A note that no longer
+   resolves stays on the first chapter, as it was. Every other field of a note is kept as stored. */
+
+/** A chapter's notes as stored (book format: the section's `comments` and `revisions`). */
+export type ChapterNotes = { comments: unknown[]; revisions: unknown[] };
+
+const notesOf = (raw: unknown): unknown[] => (Array.isArray(raw) ? raw : []);
+
+/** `item` re-anchored in `text`, the offset hint `hint` (its anchor as it stood, moved to where its text now is). */
+function reanchor(item: unknown, text: string, hint: AnchorRange): unknown {
+  const r = resolveAnchor(text, hint);
+  if (!isRec(item)) return item;
+  return { ...item, anchor: r.detached ? hint : buildAnchor(text, r.start, r.end) };
+}
+
+/** A chapter's notes when it is split: `oldText` cut at text offset `cut` (the first offset of the second part) into
+ *  `text1` and `text2` (1.0's chopSplitPlan c1 / c2). */
+export function splitChapterNotes(oldText: string, cut: number, text1: string, text2: string, comments: unknown, revisions: unknown): { a: ChapterNotes; b: ChapterNotes } {
+  const a: ChapterNotes = { comments: [], revisions: [] };
+  const b: ChapterNotes = { comments: [], revisions: [] };
+  const place = (list: unknown[], key: keyof ChapterNotes) => {
+    for (const item of list) {
+      const anchor = normAnchor(isRec(item) ? item.anchor : null);
+      const r = resolveAnchor(oldText, anchor);
+      if (r.detached) {
+        a[key].push(item);
+        continue;
+      }
+      const second = r.start >= cut;
+      const shift = second ? cut : 0;
+      const hint = { ...anchor, start: Math.max(0, r.start - shift), end: Math.max(0, r.end - shift) };
+      (second ? b : a)[key].push(reanchor(item, second ? text2 : text1, hint));
+    }
+  };
+  place(notesOf(comments), 'comments');
+  place(notesOf(revisions), 'revisions');
+  return { a, b };
+}
+
+/** The notes of two chapters joined: the first's, then the second's, re-anchored in `joined` (1.0's chopMergePlan
+ *  content). */
+/** A copy of a chapter's notes as new notes: each with a new id (a duplicated chapter's, so that merged back, no two
+ *  notes share an id: an id is its note's key, notes.ts). Everything else as it was. Not a list: as it is. */
+export function freshNoteIds(list: unknown, prefix: 'cmt' | 'sug'): unknown {
+  if (!Array.isArray(list)) return list;
+  return list.map((n) => (isRec(n) && typeof n.id === 'string' ? { ...n, id: makeEditorialId(prefix) } : n));
+}
+
+export function mergeChapterNotes(textA: string, textB: string, joined: string, first: { comments?: unknown; revisions?: unknown }, second: { comments?: unknown; revisions?: unknown }): ChapterNotes {
+  const off = joined.endsWith(textB) ? joined.length - textB.length : Math.max(0, joined.indexOf(textB.slice(0, 40)));
+  const move = (list: unknown[], from: string, shift: number) =>
+    list.map((item) => {
+      const anchor = normAnchor(isRec(item) ? item.anchor : null);
+      const r = resolveAnchor(from, anchor);
+      if (r.detached) return item;
+      return reanchor(item, joined, { ...anchor, start: r.start + shift, end: r.end + shift });
+    });
+  // a second chapter's note whose id the first already holds (a copy made before copies' notes got new ids) gets a
+  // new one, so the merged chapter never holds one id twice
+  const own = (a: unknown[], b: unknown[], prefix: 'cmt' | 'sug') => {
+    const seen = new Set(a.map((n) => (isRec(n) ? n.id : undefined)));
+    return b.map((n) => (isRec(n) && typeof n.id === 'string' && seen.has(n.id) ? { ...n, id: makeEditorialId(prefix) } : n));
+  };
+  const ca = move(notesOf(first.comments), textA, 0), ra = move(notesOf(first.revisions), textA, 0);
+  return {
+    comments: [...ca, ...own(ca, move(notesOf(second.comments), textB, off), 'cmt')],
+    revisions: [...ra, ...own(ra, move(notesOf(second.revisions), textB, off), 'sug')],
+  };
+}
+
+/** Write `notes` onto a section as book format: each array only while it holds something. */
+export function setChapterNotes(sec: Record<string, unknown>, notes: ChapterNotes): void {
+  if (notes.comments.length) sec.comments = notes.comments;
+  else delete sec.comments;
+  if (notes.revisions.length) sec.revisions = notes.revisions;
+  else delete sec.revisions;
+}
+
 /** Re-anchor remaining comments and suggestions after a text mutation so stored offsets stay fresh. */
 function refreshAnchorsAfterEdit(
   ydoc: Y.Doc,
@@ -470,10 +570,8 @@ function refreshAnchorsAfterEdit(
     return res.detached ? r : { ...r, anchor: buildAnchor(nextText, res.start, res.end) };
   });
   ydoc.transact(() => {
-    if (updatedComments.length === 0) sectionMap.delete(COMMENTS_KEY);
-    else sectionMap.set(COMMENTS_KEY, updatedComments);
-    if (updatedRevs.length === 0) sectionMap.delete(REVISIONS_KEY);
-    else sectionMap.set(REVISIONS_KEY, updatedRevs);
+    writeNoteField(ydoc, sectionMap, 'comments', readSectionComments(sectionMap), updatedComments.length ? updatedComments : undefined);
+    writeNoteField(ydoc, sectionMap, 'revisions', readSectionRevisions(sectionMap), updatedRevs.length ? updatedRevs : undefined);
   }, 'editorial-reanchor');
 }
 
@@ -495,7 +593,7 @@ export function acceptSuggestionInEditor(
 
   const nextText = snap.text.slice(0, res.start) + target.proposed + snap.text.slice(res.end);
   const caret = res.start + target.proposed.length;
-  applyTextEdit(editor, { text: nextText, start: caret, end: caret });
+  applyTextEdit(editor, { text: nextText, start: caret, end: caret }, { meta: [REVISION_PASS_META, true] });
   const remaining = list.filter((r) => r.id !== id);
   refreshAnchorsAfterEdit(ydoc, sectionMap, nextText, remaining);
   return true;
@@ -529,7 +627,7 @@ export function acceptAllSuggestionsInEditor(
   }
 
   if (appliedIds.size === 0) return 0;
-  applyTextEdit(editor, { text: nextText, start: Math.min(snap.start, nextText.length), end: Math.min(snap.start, nextText.length) });
+  applyTextEdit(editor, { text: nextText, start: Math.min(snap.start, nextText.length), end: Math.min(snap.start, nextText.length) }, { meta: [REVISION_PASS_META, true] });
   const remaining = list.filter((r) => !appliedIds.has(r.id));
   refreshAnchorsAfterEdit(ydoc, sectionMap, nextText, remaining);
   return appliedIds.size;
@@ -540,21 +638,28 @@ export function useSectionEditorial(sectionMap: Y.Map<unknown> | null): {
   comments: AuthorComment[];
   revisions: TextSuggestion[];
 } {
+  // Suggest mode held back (state.ts SUGGEST_MODE_AVAILABLE): the interface gets no suggestions to show or accept;
+  // the stored `revisions` stay as they are
   const read = () => ({
     comments: readSectionComments(sectionMap),
-    revisions: readSectionRevisions(sectionMap),
+    revisions: suggestModeAvailable() ? readSectionRevisions(sectionMap) : [],
   });
   const [data, setData] = useState(read);
   useEffect(() => {
     setData(read());
     if (!sectionMap) return;
-    const on = (e: Y.YMapEvent<unknown>) => {
-      if (e.keysChanged.has(COMMENTS_KEY) || e.keysChanged.has(REVISIONS_KEY)) {
-        setData(read());
-      }
+    // deep: a reply or a resolve changes inside a note's own entry (notes.ts), not a key of the section map
+    const on = (evs: Y.YEvent<Y.AbstractType<unknown>>[]) => {
+      const mine = evs.some((e) => {
+        if (e.target !== sectionMap) return true; // inside an entry: only notes are nested maps under a section
+        // an entry, the field stored whole, or an older build's copy of a note ("c:<id>", re-review I-1; a deleted
+        // key's old value is not at hand, so any key of that shape counts)
+        return [...e.keys.keys()].some((k) => noteFieldOfKey(k) !== null || k.startsWith('c:') || k.startsWith('r:'));
+      });
+      if (mine) setData(read());
     };
-    sectionMap.observe(on);
-    return () => sectionMap.unobserve(on);
+    sectionMap.observeDeep(on);
+    return () => sectionMap.unobserveDeep(on);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sectionMap]);
   return data;

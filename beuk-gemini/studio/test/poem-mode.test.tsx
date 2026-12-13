@@ -127,7 +127,6 @@ const P = () => document.getElementById('btnPoemMode') as HTMLButtonElement | nu
 const choice = (a: 'center' | 'left' | 'right') => document.querySelector<HTMLButtonElement>(`#segPoemAlign [data-poem-align="${a}"]`);
 const gapChoice = (g: 'tight' | 'normal' | 'airy') => document.querySelector<HTMLButtonElement>(`#segPoemGap [data-poem-gap="${g}"]`);
 const bgChoice = (b: string) => document.querySelector<HTMLButtonElement>(`#segPoemBg [data-poem-bg="${b}"]`);
-const fontChoice = (f: string) => document.querySelector<HTMLButtonElement>(`#segPoemFont [data-poem-font="${f}"]`);
 const click = async (el: Element) => {
   await act(async () => {
     fireEvent.click(el);
@@ -250,19 +249,8 @@ describe('the strip: the label and Centred / Left', () => {
     expect('poemBg' in section('s1')).toBe(false);
     expect(page().classList.contains('ms-poem-bg')).toBe(false);
 
-    // Curated poetry typeface picker
-    expect(fontChoice('')!.getAttribute('aria-pressed')).toBe('true');
-    await click(fontChoice('cormorant')!);
-    expect(section('s1').poemFont).toBe('cormorant');
-    expect(fontChoice('cormorant')!.getAttribute('aria-pressed')).toBe('true');
-    expect(page().classList.contains('ms-poem-font-cormorant')).toBe(true);
-    await click(fontChoice('script')!);
-    expect(section('s1').poemFont).toBe('script');
-    expect(page().classList.contains('ms-poem-font-script')).toBe(true);
-    expect(page().classList.contains('ms-poem-font-cormorant')).toBe(false);
-    await click(fontChoice('')!);
-    expect('poemFont' in section('s1')).toBe(false);
-    expect(page().classList.contains('ms-poem-font-script')).toBe(false);
+    // no typeface picker: per-poem fonts are out of scope (work order section 4)
+    expect(document.getElementById('segPoemFont')).toBeNull();
 
     // Live cadence readout shows line & stanza counts
     const cadence = document.getElementById('poemCadence')!;
@@ -350,7 +338,8 @@ describe('what a poem does not take', () => {
     expect(q('#insertToolbar [data-insert="verse"]')).not.toBeNull();
     expect(q('#insertToolbar [data-insert="blockquote"]')).not.toBeNull();
     expect(q('#insertToolbar [data-insert="ul"]')).not.toBeNull();
-    expect(q('#insertToolbar #btnSuggestMode')).not.toBeNull();
+    // (Suggest mode is held back on main, SUGGEST_MODE_AVAILABLE in src/revision/state.ts: its button is not drawn in prose
+    // either, so only its absence in a poem is checked)
     expect(q('#insertToolbar #btnBeautify')).not.toBeNull();
     await click(P()!);
     expect(q('#insertToolbar [data-insert="verse"]')).toBeNull();
@@ -365,7 +354,6 @@ describe('what a poem does not take', () => {
     expect(section('s1').content).toBe(POEM);
     await click(P()!);
     expect(q('#insertToolbar [data-insert="verse"]')).not.toBeNull();
-    expect(q('#insertToolbar #btnSuggestMode')).not.toBeNull();
     expect(q('#insertToolbar #btnBeautify')).not.toBeNull();
   });
 });
@@ -527,9 +515,8 @@ describe('the words, in every interface language', () => {
     'poem.gapAria', 'poem.gapTight', 'poem.gapStandard', 'poem.gapAiry',
     'poem.keepWhole', 'poem.keepTip',
     'poem.bgAria', 'poem.bgLabel', 'poem.bgPlain', 'poem.bgParchment', 'poem.bgMoonlight', 'poem.bgBlossom', 'poem.bgSage', 'poem.bgDusk', 'poem.bgLinen',
-    'poem.fontAria', 'poem.fontLabel', 'poem.fontDefault', 'poem.fontCormorant', 'poem.fontAlegreya', 'poem.fontCaslon', 'poem.fontHand', 'poem.fontScript', 'poem.fontTypewriter',
     'poem.autoformatBlocked', 'poem.suggestBlocked',
-    'ir.card.poemLede', 'ir.card.poemToProse', 'ir.card.poemToVerse',
+    'ir.card.poemLede', 'ir.card.poemToProse',
   ];
   const PARAM_KEYS = [
     'poem.countLines', 'poem.countLinesPlural', 'poem.countStanzas', 'poem.countStanzasPlural', 'poem.lineSyllables',

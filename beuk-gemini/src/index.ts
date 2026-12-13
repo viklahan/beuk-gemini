@@ -1,6 +1,3 @@
-import { existsSync } from 'node:fs';
-import path from 'node:path';
-import { spawn } from 'node:child_process';
 import { applyUpstreamKeepAlive } from './http-server.js';
 import type { Server } from 'node:http';
 import { buildApp } from './app.js';
@@ -11,15 +8,22 @@ import { createShutdown } from './shutdown.js';
 import { loadConfig } from './config.js';
 import { checkHelpContent, getHelpContent } from './help/content.js';
 import { rebuildHelpIndex } from './help/search.js';
-import { createPgDb, createPgliteDb, defaultMigrationsDir, runMigrations, type Db } from './db.js';
-import type { BootCheck, ScratchDbFactory } from './housekeeping/context.js';
+import { createPgDb, defaultMigrationsDir, runMigrations, type Db } from './db.js';
+import type { BootCheck } from './housekeeping/context.js';
 import { createPgScratchFactory } from './housekeeping/scratch.js';
 import type { JobRunner } from './jobs/runner.js';
 import type { BackupScheduler } from './housekeeping/offsite.js';
 import type { OpsService } from './ops/service.js';
 import type { TrialReminders } from './trial-mail.js';
+import { WebSocketServer } from 'ws';
+import { Hocuspocus, type WebSocketLike } from '@hocuspocus/server';
+import type { AgoraHub } from './agora/hocuspocus.js';
 
 const config = loadConfig();
+if (!config.databaseUrl) {
+  console.error('DATABASE_URL is required');
+  process.exit(1);
+}
 
 // ADMIN_EMAILS used to grant admin by email match; it is ignored now.
 if (process.env.ADMIN_EMAILS) {
@@ -28,16 +32,7 @@ if (process.env.ADMIN_EMAILS) {
   );
 }
 
-const db = config.databaseUrl ? createPgDb(config.databaseUrl) : createPgliteDb();
-if (!config.databaseUrl) {
-  console.warn('[AI Studio] DATABASE_URL not set — running with embedded in-memory PGlite Postgres');
-}
-const scratchFactory: ScratchDbFactory = config.databaseUrl
-  ? createPgScratchFactory(config.databaseUrl)
-  : async () => {
-      const scratch = createPgliteDb();
-      return { db: scratch, cleanup: () => scratch.end() };
-    };
+const db = createPgDb(config.databaseUrl);
 const applied = await runMigrations(db, defaultMigrationsDir());
 if (applied.length) console.log(`migrations applied: ${applied.join(', ')}`);
 
@@ -79,9 +74,8 @@ const bootCheck: BootCheck = async (scratchDb: Db) => {
 const app = buildApp({
   db,
   config,
-  serveStaticClient: true,
   housekeeping: {
-    scratchFactory,
+    scratchFactory: createPgScratchFactory(config.databaseUrl),
     bootCheck,
   },
 });
@@ -136,42 +130,73 @@ setTimeout(trialTick, 90_000).unref();
 // Idle keep-alive sockets outlive Caddy's pool (src/http-server.ts):
 // otherwise a request on a just-closed pooled socket is a 502.
 const server = applyUpstreamKeepAlive(
-  app.listen(config.port, '0.0.0.0', () => {
-    console.log(`beuk-api listening on http://0.0.0.0:${config.port} (timezone ${config.timeZone})`);
-    // On dev/sandbox cold starts, gitignored client/next/ may be absent even though studio/ is on disk.
-    // Never unpack studio/node_modules inside the workspace (keeps sandbox sync fast); build in /tmp instead.
-    const rootDir = process.cwd();
-    const studioDir = path.join(rootDir, 'studio');
-    const studioIndex = path.join(rootDir, 'client', 'next', 'index.html');
-    if (process.env.BEUK_AUTO_BUILD_STUDIO === '1' && !existsSync(studioIndex) && existsSync(path.join(studioDir, 'package.json'))) {
-      const cmd = existsSync(path.join(studioDir, 'node_modules'))
-        ? 'npm --prefix studio run build'
-        : [
-            'rm -rf /tmp/beuk-studio-build && mkdir -p /tmp/beuk-studio-build/client',
-            'for f in "$PWD"/*; do b=$(basename "$f"); [ "$b" != "studio" ] && [ "$b" != "client" ] && ln -s "$f" "/tmp/beuk-studio-build/$b"; done',
-            'for f in "$PWD"/client/*; do b=$(basename "$f"); [ "$b" != "next" ] && ln -s "$f" "/tmp/beuk-studio-build/client/$b"; done',
-            'cp -a "$PWD/studio" /tmp/beuk-studio-build/studio',
-            'npm --prefix /tmp/beuk-studio-build/studio ci --no-audit --no-fund --ignore-scripts',
-            'rm -rf /tmp/beuk-studio-build/studio/node_modules/onnxruntime-node /tmp/beuk-studio-build/studio/node_modules/@img /tmp/beuk-studio-build/studio/node_modules/sharp',
-            'npm --prefix /tmp/beuk-studio-build/studio run build',
-            'rm -rf "$PWD/client/next" && cp -a /tmp/beuk-studio-build/client/next "$PWD/client/next"',
-            'rm -rf /tmp/beuk-studio-build',
-          ].join(' && ');
-      console.log('[studio] client/next/index.html missing — building studio in background');
-      const child = spawn(cmd, { cwd: rootDir, shell: true, stdio: 'inherit' });
-      child.on('exit', (code) => {
-        console.log(`[studio] background build exited with code ${code ?? 'null'}`);
-      });
-      child.unref();
-    }
+  app.listen(config.port, () => {
+    console.log(`beuk-api listening on :${config.port} (timezone ${config.timeZone})`);
   }),
 );
+
+// Agora Part 1 (src/agora/WIRING.md section 5): the /agora WebSocket upgrade. app.locals.agoraHub exists only
+// while AGORA_ENABLED is on (src/app.ts), so with it off no upgrade listener is attached at all.
+const agoraHub = app.locals.agoraHub as AgoraHub | undefined;
+if (config.agora.enabled && agoraHub) {
+  const hocuspocus = new Hocuspocus(agoraHub.createHocuspocusConfig());
+  const wss = new WebSocketServer({ noServer: true, maxPayload: config.agora.maxPayloadBytes });
+  server.on('upgrade', async (req, socket, head) => {
+    const url = new URL(req.url ?? '/', config.appBaseUrl);
+    if (url.pathname !== '/agora') {
+      // No other upgrade is served here; answer instead of leaving the socket open.
+      socket.write('HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+    let check: Awaited<ReturnType<AgoraHub['checkUpgrade']>>;
+    try {
+      check = await agoraHub.checkUpgrade(req);
+    } catch (err) {
+      // A failed session or database read refuses the upgrade; it must not become an unhandled rejection.
+      console.error('[agora] upgrade check failed', err);
+      socket.write('HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n');
+      socket.destroy();
+      return;
+    }
+    if (!check.ok) {
+      socket.write(`HTTP/1.1 ${check.status} ${check.reason}\r\nConnection: close\r\n\r\n`);
+      socket.destroy();
+      return;
+    }
+    const user = check.user;
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      let conn: ReturnType<AgoraHub['registerConnection']>;
+      try {
+        conn = agoraHub.registerConnection(user, { close: (code, reason) => ws.close(code, reason) });
+      } catch {
+        // The per-user cap was reached between the check and here (registerConnection throws): refuse, never crash.
+        ws.close(4429, 'Connection limit reached');
+        return;
+      }
+      // Hocuspocus 4.8.0's handleConnection reads nothing from the socket itself: its host hands it every message
+      // and the close (its own Server does so through crossws). The drop's WIRING.md left these two out.
+      const client = hocuspocus.handleConnection(ws as unknown as WebSocketLike, req as never, { agoraConnection: conn });
+      ws.on('message', (data: Buffer | ArrayBuffer | Buffer[]) => {
+        const bytes = Array.isArray(data) ? Buffer.concat(data) : Buffer.from(data as ArrayBuffer);
+        client.handleMessage(new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength));
+      });
+      ws.on('close', (code: number, reason: Buffer) => {
+        client.handleClose({ code, reason: reason.toString() });
+        agoraHub.unregisterConnection(conn.id);
+      });
+    });
+  });
+}
 
 const shutdown = createShutdown({
   server,
   graceMs: config.shutdownGraceMs,
   runner: jobsRunner,
-  closeDb: () => db.end(),
+  closeDb: async () => {
+    await agoraHub?.shutdown();
+    await db.end();
+  },
   timers: [purgeTimer, backupTimer, trialTimer],
 });
 process.on('SIGTERM', () => void shutdown('SIGTERM'));

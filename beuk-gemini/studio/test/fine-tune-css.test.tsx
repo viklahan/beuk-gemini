@@ -209,7 +209,7 @@ describe('Fine-tune is kept with the book', () => {
     expect('titleScale' in (plain.theme as Rec) || 'titleTracking' in (plain.theme as Rec)).toBe(false);
     const ct = c.api.normalizeCustomTheme({ id: 'ct1', name: 'Mine', theme: THEME() }) as Rec;
     expect(ct.theme).toMatchObject({ titleScale: 'larger', titleTracking: 'wide' });
-  });
+   }, 60_000); // it boots 1.0's whole page (createImportOracle): 5.4 s on the Legion on main's page too, past the 5 s default
 
   it('the reader keeps it (and keeps, with a warning only, a value that is not a step)', () => {
     const r = readBook(BOOK());
@@ -265,7 +265,7 @@ describe('the Fine-tune controls in the Style tab (1.0\'s handlers on the 2.0 fr
   const click = (el: Element) => styleRun(() => fireEvent.click(el));
   const pressed = (root: HTMLElement, id: string) => Array.from(root.querySelectorAll('#' + id + ' button')).filter((b) => b.classList.contains('active')).map((b) => [b.textContent, b.getAttribute('aria-pressed')]);
 
-  it('closed by default; its steps are named, Standard pressed; a step is the theme\'s; Standard takes it away; a preset resets both', () => {
+  it('closed by default; its steps are named, Standard pressed; a step is the theme\'s; Standard takes it away; a preset keeps all three', () => {
     const book = Object.assign(fixture('real/lantern-coast-book-one'), { theme: preset0(), activePreset: 'classic' });
     const y = onDesk(book);
     const root = tab();
@@ -299,7 +299,8 @@ describe('the Fine-tune controls in the Style tab (1.0\'s handlers on the 2.0 fr
     const back = exportBook(y);
     expect(JSON.stringify(back.theme)).toBe(JSON.stringify(JSON.parse(before).theme));
 
-    // applying a typography preset preserves the writer's Fine-tune choices (titleScale, titleTracking, kerning)
+    // (V's report, 2026-12-11, fixed in Gemini's drop of that day) a typography preset keeps the writer's Fine-tune
+    // choices (title size, title spacing, kerning): before, it put all three back to Standard without a word
     click(root.querySelector('#segTitleScale [data-scale="smaller"]')!);
     click(root.querySelector('#segTitleTracking [data-tracking="open"]')!);
     click(root.querySelector('#segKerning [data-kerning="off"]')!);
@@ -311,6 +312,13 @@ describe('the Fine-tune controls in the Style tab (1.0\'s handlers on the 2.0 fr
     expect(pressed(root, 'segTitleScale')).toEqual([[t('type.titleSizeSmaller'), 'true']]);
     expect(pressed(root, 'segTitleTracking')).toEqual([[t('type.titleSpacingOpen'), 'true']]);
     expect(pressed(root, 'segKerning')).toEqual([[t('type.kerningOff'), 'true']]);
+
+    // at Standard, a preset is exactly the preset's theme: no Fine-tune field is written for a step left at Standard
+    click(root.querySelector('#segTitleScale [data-scale="standard"]')!);
+    click(root.querySelector('#segTitleTracking [data-tracking="standard"]')!);
+    click(root.querySelector('#segKerning [data-kerning="on"]')!);
+    act(() => click(root.querySelector('#presetGrid [data-preset="' + c.api.PRESETS[0]!.id + '"]')!));
+    expect(JSON.stringify(exportBook(y).theme)).toBe(JSON.stringify(c.api.PRESETS[0]!.theme));
   });
 
   it('a book holding a value that is not a step shows Standard pressed and writes nothing on opening', () => {

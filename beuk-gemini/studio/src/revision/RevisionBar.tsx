@@ -5,9 +5,11 @@ import type * as Y from 'yjs';
 import { textOffsetToPos } from '@book/editor/index.js';
 import { toBook } from '../editor/bridge';
 import { editorText } from '../editor/insert';
+import { fmtNum } from '../history/HistoryDialog';
 import { useLocale } from '../i18n/LocaleProvider';
 import type { UiKey } from '../i18n/strings';
 import { Icon } from '../shell/Icon';
+import { closureIfLoaded } from '../closure';
 import { useToast } from '../shell/Toasts';
 import {
   acceptAllSuggestionsInEditor,
@@ -30,11 +32,28 @@ import {
   focusEditorialItem,
   setSplitOpen,
   setWriteMode,
+  suggestModeAvailable,
   useEditorialUi,
 } from './state';
 
 /* Quiet editorial revision strip above the writing page + inline comment composer
    + compact focused-item card (when Split View is closed). */
+
+/** Beuk's delete-with-Undo (as a chapter's delete): "Comment deleted", Undo for CHOP_TOAST_MS; Undo puts it back as it
+ *  was (deleteSectionComment's restore). Shared by the focused-comment card and the side pane. */
+export function deletedToast(
+  toast: ReturnType<typeof useToast>,
+  t: (k: UiKey) => string,
+  restore: () => boolean,
+): void {
+  toast(t('next.rev.deletedToast'), 'Trash2', {
+    label: t('chop.undo'),
+    ms: closureIfLoaded()?.api.CHOP_TOAST_MS,
+    onClick: () => {
+      if (restore()) toast(t('chop.undone'), 'Undo2');
+    },
+  });
+}
 
 export const CATEGORY_KEY: Readonly<Record<CommentCategory, UiKey>> = {
   general: 'next.rev.cat.general',
@@ -67,7 +86,7 @@ type Props = {
 };
 
 export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: Props) {
-  const { t } = useLocale();
+  const { t, lang } = useLocale();
   const toast = useToast();
   const ui = useEditorialUi();
   const [cat, setCat] = useState<CommentCategory>('general');
@@ -125,14 +144,15 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
     setDraft('');
   };
 
+  const suggestOn = suggestModeAvailable();
   const focusedSuggestion = !ui.splitOpen && ui.activeId ? revisions.find((r) => r.id === ui.activeId) ?? null : null;
   const focusedComment = !ui.splitOpen && ui.activeId ? comments.find((c) => c.id === ui.activeId) ?? null : null;
 
   return (
     <div className="rev-wrap" id="revisionBarWrap">
-      <div className={'rev-bar' + (ui.mode === 'suggest' ? ' is-suggesting' : '')} id="revisionBar" role="region" aria-label={t('next.rev.tabRevisions')}>
+      <div className={'rev-bar' + (ui.mode === 'suggest' ? ' is-suggesting' : '')} id="revisionBar" role="region" aria-label={t(suggestOn ? 'next.rev.tabRevisions' : 'next.rev.filterComments')}>
         <div className="rev-bar-start">
-          <div className="rev-mode-seg" role="group" aria-label={t('next.rev.suggestMode')}>
+          {suggestOn && <div className="rev-mode-seg" role="group" aria-label={t('next.rev.suggestMode')}>
             <button
               type="button"
               className={ui.mode === 'write' ? 'is-active' : ''}
@@ -151,9 +171,12 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
             >
               {t('next.rev.suggestMode')}
             </button>
-          </div>
+          </div>}
           <span className="rev-bar-meta" id="revSummary">
-            {t('next.rev.summary', { s: revisions.length, c: openComments.length })}
+            {/* each count in its language's own plural form (t's count: the CLDR category, then the Plural twin);
+                with Suggest mode held back, the comments alone */}
+            {(suggestOn ? t('next.rev.summarySug', { count: revisions.length, n: fmtNum(revisions.length, lang) }) + ' · ' : '') +
+              t('next.rev.summaryCom', { count: openComments.length, n: fmtNum(openComments.length, lang) })}
           </span>
         </div>
 
@@ -180,7 +203,7 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
                   const n = acceptAllSuggestionsInEditor(ydoc, sectionMap, editor);
                   if (n > 0) {
                     focusEditorialItem(null);
-                    toast(t('next.rev.acceptedToast', { n }), 'Check');
+                    toast(t('next.rev.acceptedToast', { count: n, n: fmtNum(n, lang) }), 'Check');
                   }
                 }}
               >
@@ -196,7 +219,7 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
                   const n = rejectAllSectionRevisions(ydoc, sectionMap);
                   if (n > 0) {
                     focusEditorialItem(null);
-                    toast(t('next.rev.rejectedToast', { n }), 'X');
+                    toast(t('next.rev.rejectedToast', { count: n, n: fmtNum(n, lang) }), 'X');
                   }
                 }}
               >
@@ -206,7 +229,7 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
             </>
           )}
           {!ui.splitOpen && (
-            <button type="button" className="rev-btn" id="btnRevOpenPane" data-tip="next.rev.openFeedTip" onClick={() => setSplitOpen(true, 'revisions')}>
+            <button type="button" className="rev-btn" id="btnRevOpenPane" data-tip={suggestOn ? 'next.rev.openFeedTip' : 'next.rev.openFeedTipComments'} onClick={() => setSplitOpen(true, 'revisions')}>
               <Icon name="Columns2" />
               <span>{t('next.rev.openFeed')}</span>
             </button>
@@ -222,7 +245,7 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
           </div>
           <div className="rev-cat-row" role="group" aria-label={t('next.rev.composerTitle')}>
             {COMMENT_CATEGORIES.map((c) => (
-              <button key={c} type="button" className={'rev-cat-btn' + (cat === c ? ' is-active' : '')} aria-pressed={cat === c} onClick={() => setCat(c)}>
+              <button key={c} type="button" className={'rev-cat-btn' + (cat === c ? ' is-active' : '')} aria-pressed={cat === c} data-tip="next.rev.catTip" onClick={() => setCat(c)}>
                 {t(CATEGORY_KEY[c])}
               </button>
             ))}
@@ -246,10 +269,10 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
             }}
           />
           <div className="rev-composer-actions">
-            <button type="button" className="rev-btn" id="btnCancelComment" onClick={closeCommentComposer}>
+            <button type="button" className="rev-btn" id="btnCancelComment" data-tip="next.rev.cancelCommentTip" onClick={closeCommentComposer}>
               {t('next.rev.cancel')}
             </button>
-            <button type="button" className="rev-btn primary" id="btnSaveComment" disabled={!draft.trim()} onClick={saveComment}>
+            <button type="button" className="rev-btn primary" id="btnSaveComment" data-tip="next.rev.saveCommentTip" disabled={!draft.trim()} onClick={saveComment}>
               <Icon name="Check" />
               <span>{t('next.rev.saveComment')}</span>
             </button>
@@ -341,6 +364,7 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
             <button
               type="button"
               className="rev-btn"
+              data-tip="next.rev.replyTip"
               disabled={!replyDraft.trim()}
               onClick={() => {
                 addCommentReply(ydoc, sectionMap, focusedComment.id, replyDraft);
@@ -354,6 +378,8 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
             <button
               type="button"
               className="rev-btn"
+              id="btnRevCmtResolve"
+              data-tip={focusedComment.resolved ? 'next.rev.reopenTip' : 'next.rev.resolveTip'}
               onClick={() => {
                 setCommentResolved(ydoc, sectionMap, focusedComment.id, !focusedComment.resolved);
                 if (!focusedComment.resolved) focusEditorialItem(null);
@@ -365,9 +391,12 @@ export function RevisionBar({ ydoc, sectionMap, editor, comments, revisions }: P
             <button
               type="button"
               className="rev-btn"
+              id="btnRevCmtDelete"
+              data-tip="next.rev.deleteTip"
               onClick={() => {
-                deleteSectionComment(ydoc, sectionMap, focusedComment.id);
+                const restore = deleteSectionComment(ydoc, sectionMap, focusedComment.id);
                 focusEditorialItem(null);
+                if (restore) deletedToast(toast, t, restore);
               }}
             >
               <Icon name="Trash2" />

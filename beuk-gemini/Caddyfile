@@ -146,13 +146,6 @@
 	#  form-action / base-uri 'self', object-src 'none',
 	#  frame-ancestors 'self' — no foreign form targets, no <base>
 	#      hijack, no plugins, no framing by other sites.
-	#  script-src 'wasm-unsafe-eval' — ==== BEUK:dictlocal ==== allows
-	#      WebAssembly compilation for the opt-in on-device Whisper speech
-	#      engine (studio/src/dictation/) without enabling JS eval().
-	#      https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src#wasm-unsafe-eval
-	#      No blob: is added to script-src or worker-src: the AudioWorklet,
-	#      Module Worker, ONNX Runtime .mjs/.wasm and Whisper weights are all
-	#      loaded strictly from 'self' with useWasmCache=false and numThreads=1.
 	#  report-uri + report-to — violations POST to /api/csp-report
 	#      (src/routes/csp-report.ts: rate-limited, 16 KiB cap, one
 	#      PII-free log line each, nothing stored). report-uri is the
@@ -162,7 +155,7 @@
 	#      https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/report-to
 	# The /read reader sends its own stricter policy (the "?" prefix
 	# leaves it alone); /reset and the warmth pages get this one.
-	header ?Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://images.pexels.com https://api.openverse.org; connect-src 'self' https://images.pexels.com https://api.openverse.org; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; frame-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; report-uri /api/csp-report; report-to csp"
+	header ?Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://images.pexels.com https://api.openverse.org; connect-src 'self' https://images.pexels.com https://api.openverse.org; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; frame-src 'self' blob:; form-action 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; report-uri /api/csp-report; report-to csp"
 	# Reporting API endpoint for "report-to csp". A relative URL is
 	# resolved against the response URL (https://w3c.github.io/reporting/
 	# "process reporting endpoints": parsed "with base URL set to
@@ -205,6 +198,11 @@
 	handle /api/* {
 		reverse_proxy app:3000
 	}
+	# Agora Part 1: live co-writing WebSocket (/agora) and invite landing page (/agora/invite/*).
+	@agora path /agora /agora/*
+	handle @agora {
+		reverse_proxy app:3000
+	}
 
 	# OAuth 2.1 for the remote MCP server (src/routes/oauth.ts): the
 	# authorize + consent pages, and the RFC 8414 / RFC 9728 discovery
@@ -229,15 +227,6 @@
 		uri strip_prefix /school/media
 		root * /srv/school-media
 		header Cache-Control "public, max-age=3600"
-		file_server
-	}
-	# On-device dictation speech model & ONNX Runtime Web WASM (BEUK:dictlocal),
-	# fetched and SHA-256-verified by studio/scripts/fetch-dictation-model.mjs
-	# into ./dictation-model on the box. Immutable per pinned revision.
-	handle /dictation-model/* {
-		uri strip_prefix /dictation-model
-		root * /srv/dictation-model
-		header Cache-Control "public, max-age=31536000, immutable"
 		file_server
 	}
 	# Beuk School pages (src/routes/school.ts), server-rendered by the app.

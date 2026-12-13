@@ -171,7 +171,13 @@ describe('large-shelf archiving and shelf filtering', () => {
     const groups = Array.from($('archiveList').querySelectorAll('details.arc-book-group')) as HTMLDetailsElement[];
     // Current book is first and open; at least one later book group is collapsed for scannability
     expect(groups[0].open).toBe(true);
+    expect(groups[0].getAttribute('data-arc-book')).toBe(openBookId);
+    expect(groups[0].querySelector('.arc-book-cur')?.textContent).toBe(t('arc.thisBook'));
     expect(groups.some((g) => !g.open)).toBe(true);
+    // a book with one file says "1 file", not "1 files" (the …Plural twin)
+    const one = groups.find((g) => g.getAttribute('data-arc-book') === b3)!;
+    expect(one.querySelector('.arc-book-meta')?.textContent).toMatch(/^1 file · /);
+    expect(groups.find((g) => g.getAttribute('data-arc-book') === b4)!.querySelector('.arc-book-meta')?.textContent).toMatch(/^3 files · /);
     expect(hazards($('archiveList').innerHTML, 'archiveList')).toEqual([]);
 
     // Live filter keeps the exact same <input> node mounted (never loses focus)

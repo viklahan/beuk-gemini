@@ -4,29 +4,248 @@ What changed, in the order writers met it. Every entry exists because
 someone asked, in so many words, for the book on their desk to be easier
 to make well.
 
-## 2026-12-10 — On-device dictation (Whisper Base fallback, opt-in and Punjabi / Assamese)
+## 2026-12-12 — Changed: the spacing controls are one set, called Spacing, with a Reset
 
-- **Dictation without a browser speech service — or without sending your voice away.** Beuk 2.0 Studio on desktop
-  and tablet now includes an optional on-device speech engine (Whisper Base quantized, running inside your browser in
-  a Web Worker). Your browser's own `SpeechRecognition` remains the default when available.
-- **Explicit download, never automatic.** Zero model bytes are downloaded until you tap **Download** (~103 MB once
-  from Beuk on modern browsers, ~91 MB on Safari < 26 without WebGPU). After that, the model stays in its own browser
-  cache (`beuk-dictation-v1`) and works offline. Your voice never leaves your device.
-- **Per-device control.** Project Settings → *Beuk on this device* adds **Dictate on this device** (stored only in
-  this browser, never in the book) and **Remove speech model** to clear the cached model without touching anything
-  else. Hidden on phones (`<= 600px`).
-- **Punjabi (`pa`) and Assamese (`as`).** Both book languages are missing from browser `DICT_LANGS` but supported by
-  Whisper Base, so desktop and tablet writers can dictate in them via the on-device engine (after agreeing to the
-  download). Odia (`or`) is not in Whisper and continues to show the honest fallback notice.
-- **Security policy & hosting.** `Caddyfile` adds `'wasm-unsafe-eval'` to `script-src` (no JS `'unsafe-eval'`, no
-  `blob:` scripts, no `COOP`/`COEP`) and serves `/dictation-model/*` from a read-only `./dictation-model` volume
-  populated and SHA-256-verified by `studio/scripts/fetch-dictation-model.mjs`. The 18 new interface strings are
-  UNSIGNED drafts in 14 languages (`docs/strings-pending-signoff.md` §51).
-- **Not verified:** live microphone capture and real Whisper Base transcription accuracy/latency on Chrome, Firefox,
-  and Safari (desktop and iPad); WebGPU vs WASM throughput and memory usage on real hardware; a live Caddy container
-  serving `/dictation-model/*` under the enforced CSP with zero `/api/csp-report` events (automated Vitest and Node
-  server tests verified the VAD gate, language routing, CSP header pin, same-origin fetch guard, cache lifecycle,
-  consent dialog, settings, and `LocalSpeechRecognition` contract with stubbed audio and worker).
+The button on the writing toolbar that said "Kerning" now says "Spacing", because its popover sets more than kerning:
+the book's kerning, the chapter headings' spacing, and letter spacing on the words you have selected. The popover has
+a new "Reset to default" button: it puts the book's kerning back to On and the chapter headings back to Standard, and
+nothing else. Your other theme choices, Fine-tune's title size, and the spacing you gave to chosen words stay exactly as
+they are (that spacing has its own Clear). It is one Undo step, and it is greyed out while both are already at their
+defaults. The "A↔V" button on the selection bar, the one that spaces the words you have selected, used to appear on
+every selection; it now follows the same Project Settings box as the toolbar button, whose label says so ("Show the
+spacing controls on the toolbar and the selection bar"). Spacing already in your book is never touched by the box: it
+still shows and exports, and when you select words that carry spacing the button appears even with the box off, so you
+can clear it. The new interface words are English with unsigned drafts in the other 14 languages.
+
+## 2026-12-12 — Fixed: the small "Chapter One" line and Aris's proposals read clearly
+
+Fixed: the small line above a chapter title ("Chapter One"), and the small "Part" and "Book" lines, are set small and
+a little faded, and in some accent colours they were faint on the page: Seaglass, and any pale colour you chose, fell
+under the 4.5 to 1 that small type needs. These three lines now wear a shade of your accent made just dark enough on
+a white page or your page tint (just light enough on the phone preview and in Candlelight), in the preview, the
+EPUB, the standalone HTML and print. Your accent is untouched: titles, the drop cap, rules and ornaments keep
+exactly the colour you chose, and an accent that was already clear is not changed at all. Also: the text Aris
+proposes in the editor was drawn in a faded accent (3.91 to 1 on Paper); it is now the full accent, in italic so it
+still reads as a proposal. No interface words change.
+
+## 2026-12-11 — Fixed: Undo could leave words behind after moved text
+
+Fixed: Undo could leave words behind after you had moved text. Drag a few words to another place in a paragraph,
+join that paragraph to the one before it with Backspace, undo the join, then change something inside the moved
+words; undoing back from there could leave a stray copy of the moved words in the sentence, "Smiled road wasd road
+wasmi grey." where "Smiled road was grey." was written, and that text was saved. Now undoing those steps gives your
+words back as they were, and that is what is saved. The fix is in the shared-editing
+library the studio's editor is built on.
+
+## 2026-12-11 — Fixed: the Workshop asks before it replaces a chapter's epigraph, and can undo it
+
+Fixed: in the Workshop, "Attach to current chapter" on a chapter that already had a different epigraph replaced it
+without a word, and neither attaching nor "Remove chapter epigraph" could be undone. Now replacing one asks first,
+showing the epigraph there and the one coming; Cancel changes nothing. Every attach, replace and remove saves a
+snapshot in History first ("Before changing a chapter’s epigraph") and the message after it offers Undo. Undo puts
+the previous epigraph back only while the chapter still holds what the Workshop wrote; if it has changed since, Undo
+leaves it alone and says so, and the snapshot in History still holds the book as it was. Attaching the epigraph a
+chapter already has changes nothing. The new interface words are English with unsigned drafts in the other 14
+languages.
+
+## 2026-12-11 — Fixed: an illustration brief stays out of the book
+
+Fixed: "Insert brief in chapter" in the Workshop puts an illustration brief (its title, the prompt and the alt text)
+into the chapter as a note, but the book printed it as part of the chapter: in the preview, the print interior, the
+EPUB and Word. A note in a chapter is now yours alone. You still see it on the desk, drawn as a note with a label
+that says it never goes into the book. No book output carries any of it: the preview, print, the EPUB (the studio's
+and the server's), Word, the standalone HTML, the Markdown export, and a beta reader's share. Around it, the
+chapter is set exactly as it is without the note. The note stays in the chapter's text, so your book file, backups
+and History keep it. Other blocks, a letter or a text-message conversation, are set as before.
+
+## 2026-12-11 — Fixed: the Outline and Notebook say where their notes go
+
+Fixed: the Outline, its custom fields, the Notebook and the scene cards said their notes were "never exported". Since
+the Outline export and the Project archive came in, that was no longer true. They now say what is: these notes never
+go into the book (its EPUB, print or Word files) and are never counted as words; they leave Beuk only in the Outline
+export, the Project archive and backups. The Notebook names only the Project archive and backups, because the Outline
+export does not carry Notebook notes. Nothing about what is exported changed, only the words that describe it. The
+course lessons and the features page that repeated the old line say the same now.
+
+## 2026-12-11 — Fixed: comments and suggestions now travel with the shelf copy
+
+Fixed: the copy of a book saved to your shelf left out the Revision Studio's comments, their replies and the
+suggestions on each chapter. Opening that copy on another device showed none of them, and on the same device, taking
+the shelf's newer copy replaced the book with chapters that had lost them. The shelf copy now carries every chapter's
+comments, replies and suggestions exactly as the book holds them, and opening it brings them back. A book with none
+saves exactly as before.
+
+## 2026-12-11 — Fixed: a chapter restored from History keeps its comments
+
+Fixed: restoring one chapter from History brought back its words but not the comments it had in that snapshot;
+they were dropped. The chapter now returns with its comments as they stood then. Restoring the whole book, and
+backups, already kept them.
+
+## 2026-12-10 — Letter spacing on chosen words
+
+Select words and set how closely their letters sit: Tight, Snug, Open, Wide or Display. The Spacing button is on
+the small bar that comes up over a selection; its menu shows each step at its own spacing, and Clear takes the
+spacing away. The same steps are in the Kerning popover, when Project Settings shows it on the toolbar.
+
+The words are the writer's own and never change; only their spacing does. They are spaced in the preview, print,
+the EPUB (the studio's and the server's), the standalone HTML, Word and a beta reader's share. In Word the step is
+measured on the 12 pt body, so spaced words in a heading get less than their step (noted, not changed). Word counts,
+Insights, the narrator's script (its text and its Word file) and the Markdown export give the words alone. A book
+with no spaced words builds exactly as before; a span written inside a log block is the characters typed there.
+
+Spacing is set line by line. Enter or Shift-Enter inside spaced words closes them before the break and opens them
+again after it, and spacing set over a line break spaces each line's words. A brace typed inside spaced words is
+set outside the spacing. Spacing is refused, with a message saying why, on words that hold a brace or text kept as
+typed. Find and Replace finds words inside spaced words and keeps their spacing. Spacing is a change of form, so
+Suggest mode refuses it, as it refuses any other.
+
+A backslash typed right before spaced words, or before a struck, raised or lowered word, stays a backslash, and
+the spacing or the mark stays too. In the stored text two backslashes before the form are one the writer typed;
+one more makes the form the writer's characters. The editor, every surface and every import read it the same way.
+A count of the live books (2026-12-11) found no backslash before either form, so no stored book changes meaning.
+An import never makes spacing: characters in a file that spell its form ("{trk:") stay the words they are.
+
+The Kerning popover also sets the spacing of the chapter headings: Tight, Standard, Open or Wide, the steps the book
+already draws and the Style tab offers. A live specimen of the heading shows the choice. Every new control has its
+tooltip and can be reached from the keyboard. The new interface strings are in all 15 languages; the 14
+translations wait for V's sign-off (section 54).
+
+## 2026-12-10 — Comments and a side-by-side view on the desk
+
+Gemini's Editorial Revision Studio, taken in by V (2026-12-10), the first of two parts. Two new buttons on the
+writer's toolbar. Comment pins a note to the selected words, with a kind (general, prose, plot, continuity, fact),
+replies, and Resolve; Delete puts the note away with an Undo, as a chapter's delete does. The split view opens a
+second pane beside the page: the chapter's comments, another chapter to read from, the Covenant and the Outline;
+the line between the two moves with the mouse or the arrow keys. Selecting words brings up a small bar with Bold,
+Italic, Link, Redact, Quote and Comment; Alt+F10 reaches it from the keyboard and Escape puts it away. Shortcuts:
+Ctrl/Cmd+Alt+M for a comment, Ctrl/Cmd+\ for the split view. They are the desk's own: typing in the comment box or
+any other field leaves them alone, and none fires while AltGr is held, so AltGr's characters still type. Comments
+move with their words when a chapter is split, join when two are merged, and come back with Undo. Two tabs on one
+device adding, answering or resolving comments on one chapter at once all keep their changes. Two devices do not
+merge: as for any change to the book, when both save at once the shelf asks which copy to keep, and the other is
+kept as a snapshot in History (or, with Keep mine, replaced). Typing does not redraw a chapter's comment highlights
+from scratch at each key. A Beuk tab still open from before this change does not see the new comments, and its saves
+carry them in a form this version reads back; but it can bring back a comment deleted here, so reload open tabs after
+updating.
+
+The notes are the writer's own. They sit beside the chapter, never in it, so the EPUB, the print PDF, Word,
+Markdown, the standalone HTML and the preview build exactly as they would without them, and a beta reader's share,
+its look and an ARC copy never show them (tested byte for byte). A backup keeps them both ways. Writing a comment
+does not redraw the preview. Every new control has its tooltip, and the numbers use the interface's own digits.
+The new interface strings are in all 15 languages; the 14 translations wait for V's sign-off (section 53).
+
+Suggest mode (tracked changes) is not in this part. It is held back until it is reworked, and comes in its own
+change.
+
+## 2026-12-10 — Import keeps superscript, subscript and strikethrough
+
+The last of three steps (V, 2026-12-09: "keep what arrives"). A manuscript imported from Word, OpenDocument, RTF, a
+web page, an EPUB or Markdown now comes in with its "10³", "H₂O" and struck words as the file set them, ready in the
+editor, the preview, print and every export. Combined with bold, italics or a link, each is kept with them: a
+bold, struck, raised "4" stays all three. In Markdown that means `~~struck~~`, `<s>`, `<del>`, `<strike>`, `<sup>`,
+`<sub>` and a span styled as superscript.
+
+The import report no longer lists struck-through passages, or superscript and subscript passages, as left out:
+they are no longer left out. One kind is still listed: an RTF file's text shifted up or down off the line without
+being set as superscript or subscript; its words come in on the line, as before. A chapter title that holds any of
+the three comes in plain, as a title's bold already did. A raised number that is a footnote's mark is still the
+note, not a superscript.
+
+Words in a file that only look like one of these tags stay words: "<s>" written in the text of any file, in a
+plain-text file or a PDF, inside a Markdown code span or code block, or a lone "<sup>" in Markdown with nothing to
+close it. They are kept with a backslash before them (`\<s>`), so the book shows them exactly as typed. (Since the
+first step, such words in a .txt file or a PDF showed as the formatting they name.) Underline, small capitals and a
+typewriter font are still listed as before: a Beuk book has no mark for them.
+
+## 2026-12-10 — Scene cards, snippets, plot-thread details, desk comfort, the outline and project archive, kerning on the toolbar
+
+Six pieces of studio work V asked for, written with Gemini and brought in whole (V, 2026-12-09: "all the changes are
+requested"):
+
+- **Scene cards.** Each scene break in a chapter can carry a card: a working title, a synopsis, a point of view, a
+  status and tags. Cards are planning notes and are never printed or exported with the book. A card left behind
+  when its scene break goes is kept under "Cards without a scene", to be moved or deleted.
+- **Snippets.** Any Notebook note can be marked as a snippet and inserted at the cursor from the editor toolbar.
+- **Plot thread details.** A thread on the Outline opens to its name, colour, a summary of up to 400 characters and
+  the Covenant entries it involves (up to 30).
+- **Desk comfort.** Typewriter scrolling keeps the line being typed near the middle of the page (it pauses while
+  the writer scrolls by hand). "Pick up where I left off" reopens each book at its last chapter and cursor
+  position, on that device.
+- **The outline and the project archive.** The export screen downloads the outline (chapters, parts, synopses,
+  statuses, points of view, tags, custom fields, scene cards and plot threads) as Markdown or Word, and one zip
+  holding the book file exactly as Beuk's own save writes it, the outline, the Covenant, the Notebook and Research.
+  Both wait, and say what is missing, while a chapter is still arriving on the device.
+- **Kerning on the toolbar, the Outline's search, the Workshop's mood.** A writer who turns it on in Settings gets
+  a kerning switch on the writer's toolbar (it saves with the book); kerning stays book-wide, as it always was. The Outline
+  gains a search, a new-chapter button and word totals. The Workshop's prompt generators gain a mood and can fill
+  the premise from the book's blurb, active chapter or cast.
+
+The interface words are English; the 14 other languages are drafts, not yet approved (docs/strings-pending-signoff.md,
+sections 46 to 51). A book that uses none of this is unchanged: its EPUB and its pages were compared before and
+after.
+
+## 2026-12-10 — The editor shows superscript, subscript and strikethrough
+
+The second of three steps toward keeping a manuscript's superscript, subscript and strikethrough (V, 2026-12-09:
+"keep what arrives"). A chapter that holds them now opens in the editor with "10³", "H₂O" and a struck word drawn
+as they will print, and saves them back exactly as they were. Typing after a raised figure types ordinary text.
+Find & Replace finds a word inside them ("3" in "10³"); like a word half in italics, "103" is not found across the
+change of formatting.
+
+A tag typed into the editor, such as `<s>`, now stays the characters typed: it is saved with a backslash before it
+(`\<s>`), and the preview, print and EPUB show it as typed. (Since the first step, such a tag showed as the
+formatting it names.) Where the three are nested with bold, italics or a link in an order the editor cannot write
+back exactly, that stretch is kept as typed, tags and all, so the saved text never changes.
+
+Cut, copy and paste inside the editor keep them; pasted from another program they arrive as plain text.
+The editor has no button to add them; the importers, the third step, bring them in from Word and the other formats.
+The editor and the preview were checked to agree on 9,000 generated passages.
+
+## 2026-12-09 — Superscript, subscript and strikethrough can be shown (groundwork)
+
+The first of three steps toward keeping a manuscript's superscript, subscript and strikethrough when it is imported
+(V, 2026-12-09: "keep what arrives"). Every place a book is shown can now show the three: the preview, print, the
+EPUB, the web book, the Word file and the beta-reader copy. "10³", "H₂O" and a struck word are set as the file set
+them. The word count, Story Insights and the narration script read their words. Beuk itself writes none of them
+yet; the editor and the importers follow in their own changes. Until then, text that spells one of these tags out
+(`<sub>2</sub>` typed in the editor, or a .txt or Markdown file that holds it) shows as the formatting it names.
+No book on beuk.studio held any of them when this shipped.
+
+## 2026-12-09 — Import: a subtitle that reads "Book I of …" is the subtitle
+
+The line straight under the title on a manuscript's title page is its subtitle, even when it reads like a series
+line: "Book I of The Meridian Dossier — The Falsified Adriatic Plate" (V, 2026-12-09). Word, OpenDocument, RTF and
+EPUB set it aside as a series line and left the subtitle empty, where a web page, Markdown and text took it. A series
+line above the title ("The Meridian Dossier Trilogy · Book I of III") is still never the subtitle.
+
+And an OpenDocument or web-page file with no title of its own now takes its name for the title without the
+extension: "The Lantern Quay.odt" came in titled "The Lantern Quay.odt".
+
+## 2026-12-09 — Import: a no-break space between words stays a no-break space
+
+`Mr. Quay`, `9 p.m.`, `10 kg`: the space a writer types so two words never part at the end of a line now comes in
+as that space from Word, OpenDocument, RTF, a web page and an EPUB, as it already did from Markdown and plain text
+(V, 2026-12-09: "keep the no-break spaces in every format"). It used to become an ordinary space in those five.
+A paragraph's leading no-break spaces (a typewriter indent) are dropped in every format now: Markdown and plain
+text kept them as characters at the start of the paragraph, where the other five dropped them (V, 2026-12-09).
+
+## 2026-12-09 — Import: the same manuscript comes in the same, whatever format it was saved in
+
+Measured on one test manuscript saved in seven formats (Word, OpenDocument, RTF, web page, EPUB, Markdown, plain
+text). Each of these came in differently depending on the format; now they agree:
+
+- **`Copyright (c) 2026 by …`** is the copyright page. It was filed as the Dedication in five formats: Beuk knew
+  `©`, not the `(c)` a keyboard types.
+- **A paragraph that is only `* * *`, `# # #` or `~ ~ ~`** is a scene break. An EPUB kept the first two as text
+  (and then read `# # #` as a heading, which made two empty-looking sections titled `# #`); `~ ~ ~` was a break in
+  no format.
+- **A web page whose title is "Title — Subtitle"** gives the title and the subtitle, where the page sets both as
+  lines of their own. The title used to be the whole line.
+- **Soft hyphens** in an RTF file are kept, as every other format keeps them (V, 2026-12-08).
+- **A Markdown or text file written one paragraph per line**, with no empty line between, comes in one paragraph per
+  line (V, 2026-12-08: the file's look, not Markdown's rule). A line over 120 characters is a paragraph of its own;
+  short lines next to each other (verse, dialogue, a hard-wrapped paragraph) stay together. A file hard-wrapped
+  near 70 characters with only an indent between paragraphs is the import repair's to rejoin, if you ask for it.
 
 ## 2026-12-09 — Beta readers: the book's Contents page, and a tap to any chapter
 

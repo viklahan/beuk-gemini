@@ -12,7 +12,6 @@ import {
   GeneratedBookDataSchema,
   type BookTitleItem,
   type ChapterNameItem,
-  type EpigraphItem,
   type FrameItem,
   type ImagePromptItem,
   type InsertPlacement,
@@ -23,21 +22,16 @@ import { loadClosure, setClosureLang, setClosureT, type Closure } from '../src/c
 import { arriveForExport, loadSerialize } from '../src/export/state';
 import { generateDeterministic } from '../src/generators/deterministic';
 import { formatFrameAsContainer } from '../src/generators/frames';
-import { acceptGenerated, readGenerated, setSectionEpigraph } from '../src/generators/model';
+import { acceptGenerated, readGenerated } from '../src/generators/model';
 import {
   applyBookTitleRecorded,
   applyChapterTitleRecorded,
-  attachEpigraphRecorded,
-  epigraphNow,
-  epigraphStatuses,
   insertRecorded,
   insertStatuses,
   removeInsert,
-  restoreEpigraph,
   restoreTitle,
   TakeBackError,
   titleStatuses,
-  undoEpigraphWrite,
   undoTakeBack,
   wholeBlockAt,
   withoutBlock,
@@ -153,7 +147,7 @@ describe("the History snapshot's kind", () => {
   /* Found 2026-12-02: 1.0's normalizeHistory (and the reader, src/book/read.ts, and the schema) knew no Workshop kind, so
      "wsrename" and "wsremove" became null on the next read of History: shown without their name, and kept as if the
      writer had named them. The Workshop's three kinds now survive both reads. */
-  for (const kind of ['wsrename', 'wsremove', 'wstakeback']) {
+  for (const kind of ['wsrename', 'wsremove', 'wstakeback', 'wsepigraph']) {
     it(`"${kind}" survives History's next read and the book's reader`, () => {
       const ydoc = book();
       expect(autoSnapshot(c, ydoc, kind, false)?.auto).toBe(kind);
@@ -310,45 +304,5 @@ describe('taking it back', () => {
     expect(undoTakeBack(tb)).toBe(true);
     expect(metaOf()).toEqual([bt.title, 'New sub']);
     expect(itemOf<BookTitleItem>(ydoc, 'titles', bt.id).placements).toEqual([p]);
-  });
-
-  it('attaching an epigraph records what it replaced, supports Restore + Undo, and survives round-trip', () => {
-    const ydoc = book();
-    const [ep1, ep2] = generateDeterministic({ kind: 'epigraphs', count: 2, language: 'en', seed: 'pl-ep' }).items as EpigraphItem[];
-    acceptGenerated(ydoc, 'epigraphs', ep1!);
-    acceptGenerated(ydoc, 'epigraphs', ep2!);
-
-    const p1 = attachEpigraphRecorded(ydoc, 'sec-ch1', ep1!)!;
-    expect(p1.before).toBeNull();
-    expect(epigraphNow(ydoc, 'sec-ch1')).toEqual({ text: ep1!.text, attributedTo: ep1!.attributedTo });
-
-    // Replacing with ep2 records ep1 as `before`
-    const p2 = attachEpigraphRecorded(ydoc, 'sec-ch1', ep2!)!;
-    expect(p2.before).toEqual({ text: ep1!.text, attributedTo: ep1!.attributedTo });
-    expect(p2.after).toEqual({ text: ep2!.text, attributedTo: ep2!.attributedTo });
-    expect(epigraphStatuses(ydoc, ((readGenerated(ydoc).epigraphs ?? []).find((x) => x.id === ep2!.id))!).map((s) => s.state)).toEqual(['applies']);
-
-    // Schema round-trip preserves epigraph placements
-    const exported = exportBook(ydoc);
-    expect(readBook(exported).status).toBe('ok');
-    expect(BookV1.safeParse(exported).success).toBe(true);
-    expect(GeneratedBookDataSchema.safeParse(exported.generated).success).toBe(true);
-
-    // Restore puts ep1 back; Undo re-attaches ep2
-    const tb = restoreEpigraph(ydoc, ep2!.id, p2);
-    expect(epigraphNow(ydoc, 'sec-ch1')).toEqual({ text: ep1!.text, attributedTo: ep1!.attributedTo });
-    expect(undoTakeBack(tb)).toBe(true);
-    expect(epigraphNow(ydoc, 'sec-ch1')).toEqual({ text: ep2!.text, attributedTo: ep2!.attributedTo });
-
-    // Immediate Undo toast path puts ep1 back and clears the placement record
-    expect(undoEpigraphWrite(ydoc, 'sec-ch1', p2.before, p2.after, ep2!.id, p2)).toBe(true);
-    expect(epigraphNow(ydoc, 'sec-ch1')).toEqual({ text: ep1!.text, attributedTo: ep1!.attributedTo });
-
-    // Clearing + Undo restores the cleared epigraph
-    const beforeClear = epigraphNow(ydoc, 'sec-ch1') as { text: string; attributedTo: string };
-    setSectionEpigraph(ydoc, 'sec-ch1', null);
-    expect(epigraphNow(ydoc, 'sec-ch1')).toBeNull();
-    expect(undoEpigraphWrite(ydoc, 'sec-ch1', beforeClear, null)).toBe(true);
-    expect(epigraphNow(ydoc, 'sec-ch1')).toEqual(beforeClear);
   });
 });

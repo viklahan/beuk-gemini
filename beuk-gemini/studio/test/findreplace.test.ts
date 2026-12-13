@@ -118,6 +118,88 @@ describe('changing: checked before it is written', () => {
   });
 });
 
+/* BEUK:supsubs — the three marks' tags are markup like "*"; a tag the writer typed is words, written "\<s>" (the
+   backslash is the escape's, never the writer's: never found, never left behind by a change). */
+describe('raised, lowered and struck words; a tag typed as words', () => {
+  const edit = (text: string, q: string, to: string) => {
+    const r = readText(text)!;
+    return applyEdits(r, findIn(r, O(q)).map((m) => ({ start: m.start, end: m.end, to })));
+  };
+  it('a raised figure is found and replaced in its mark; "103" in "10<sup>3</sup>" is not one match (as "Ele*na*")', () => {
+    const t = '10<sup>3</sup> and H<sub>2</sub>O and <s>gone</s>';
+    expect(spans(t, O('3'))).toEqual([[7, 8]]);
+    expect(findIn(readText(t)!, O('3'))[0]!.run.marks).toBe('sup');
+    expect(edit(t, '3', '4')).toBe('10<sup>4</sup> and H<sub>2</sub>O and <s>gone</s>');
+    expect(edit(t, 'gone', 'went')).toBe('10<sup>3</sup> and H<sub>2</sub>O and <s>went</s>');
+    expect(found(t, O('103'))).toEqual([]);
+    expect(found(t, O('sup'))).toEqual([]); // the tags are markup
+    expect(edit(t, 'gone', '')).toBeNull(); // the strikethrough would go with its words
+  });
+  it('a typed tag is found as its characters, over the escape, and never the backslash', () => {
+    const t = 'a \\<s> b \\</sup>';
+    const r = readText(t)!;
+    const m = findIn(r, O('<s>'));
+    expect(m.map((x) => [x.start, x.end, x.found])).toEqual([[2, 6, '<s>']]); // the escape's backslash goes with its tag
+    expect(r.blocks[m[0]!.run.block]).toBe('a <s> b </sup>');
+    const doc = toDoc(t);
+    expect(doc.textBetween(m[0]!.from, m[0]!.to)).toBe('<s>');
+    expect(found(t, O('\\'))).toEqual([]);
+    expect(found(t, O('b <'))).toEqual(['b <']);
+    expect(spans(t, O('</sup>'))).toEqual([[9, 16]]); // from its backslash to the end
+  });
+  it('a change writes a typed tag escaped, and removes the escape with its tag', () => {
+    expect(edit('a \\<s> b', '<s>', 'x')).toBe('a x b');
+    expect(edit('a \\<s> b', 's', 'sup')).toBe('a \\<sup> b');
+    expect(edit('a \\<s> b', '<', '')).toBe('a s> b');
+    expect(edit('a tide b', 'tide', '<s>')).toBe('a \\<s> b'); // words, not a strikethrough
+    expect(edit('a <x> b', 'x', 's')).toBe('a \\<s> b'); // a tag the change completes is escaped too
+    expect(edit('a tide and tide', 'tide', '</sub>')).toBe('a \\</sub> and \\</sub>');
+    expect(edit('<s>a</s> tide', 'tide', '<s>')).toBe('<s>a</s> \\<s>');
+  });
+  it('an em dash after a typed tag: the place is the dash', () => {
+    const t = 'a \\<s> b—c';
+    const d = dash(t, 'en');
+    expect(d.places).toEqual([['—', ' – ', null, true]]);
+    expect(d.out).toBe('a \\<s> b – c');
+  });
+});
+
+/* BEUK:tracking — a spaced span's "{trk:STEP|" and "}" are markup like "*"; "{trk:" typed as words is written
+   "\{trk:", the backslash the escape's. */
+describe('spaced words; a span\'s opening typed as words', () => {
+  const edit = (text: string, q: string, to: string) => {
+    const r = readText(text)!;
+    return applyEdits(r, findIn(r, O(q)).map((m) => ({ start: m.start, end: m.end, to })));
+  };
+  it('words inside a span are found and replaced in it; the syntax is never found', () => {
+    const t = 'One {trk:wide|two three} four';
+    expect(spans(t, O('three'))).toEqual([[18, 23]]);
+    expect(findIn(readText(t)!, O('three'))[0]!.run.marks).toBe('tracking{"step":"wide"}'); // the step is part of the run's marks
+    expect(edit(t, 'three', 'six')).toBe('One {trk:wide|two six} four');
+    expect(found(t, O('trk'))).toEqual([]);
+    expect(found(t, O('wide'))).toEqual([]);
+    expect(found(t, O('two three four'))).toEqual([]); // across the span's edge, as across "*"
+    expect(edit(t, 'two three', '')).toBeNull(); // the spacing would go with its words
+  });
+  it('a typed "{trk:" is found as its characters, and a change writes one escaped', () => {
+    const t = 'a \\{trk:wide|x} b';
+    expect(found(t, O('{trk:'))).toEqual(['{trk:']);
+    expect(found(t, O('\\'))).toEqual([]);
+    expect(edit('a tide b', 'tide', '{trk:wide|x}')).toBe('a \\{trk:wide|x} b');
+    expect(edit(t, '{trk:', '')).toBe('a wide|x} b');
+  });
+  it('a change that puts a brace into spaced words is refused (the span could not hold it)', () => {
+    expect(edit('One {trk:wide|two} four', 'two', 'a}b')).toBeNull();
+    expect(edit('One {trk:wide|two} four', 'two', 'a{b')).toBeNull();
+  });
+  it('a backslash of the writer\'s right before spaced words or a mark: found as one, and a change that ends in one writes it doubled (review fix pass, I1)', () => {
+    expect(found('a \\\\{trk:wide|b} c', O('\\'))).toEqual(['\\']);
+    expect(edit('a x{trk:wide|b} c', 'x', '\\')).toBe('a \\\\{trk:wide|b} c');
+    expect(edit('a x<s>b</s> c', 'x', 'y\\')).toBe('a y\\\\<s>b</s> c');
+    expect(edit('a \\\\{trk:wide|b} c', '\\', '')).toBe('a {trk:wide|b} c');
+  });
+});
+
 /* ---- the book ---- */
 
 function book(sections: Record<string, unknown>[]): BookV1 {

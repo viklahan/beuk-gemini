@@ -91,9 +91,8 @@ function precacheList(): Plugin {
         for (const f of e.assets ?? []) files.add(f);
       }
       // wave 3a: 1.0's Zen paintings too (1.0's sw.js precaches them "so Zen is whole offline"); the sounds, as in 1.0,
-      // are not precached. BEUK:dictlocal: never precache the optional Whisper worker or any .wasm binary.
-      const coreFiles = [...files].filter((f) => !f.endsWith('.wasm') && !/(^|\/)worker-[^/]+\.js$/.test(f)).sort();
-      const assets = [...coreFiles, ...ZEN_MEDIA.filter((f) => f.endsWith('.webp')).map((f) => 'assets/' + f)].map((f) => BASE + f);
+      // are not precached
+      const assets = [...[...files].sort(), ...ZEN_MEDIA.filter((f) => f.endsWith('.webp')).map((f) => 'assets/' + f)].map((f) => BASE + f);
       if (!assets.some((a) => a.endsWith('.js'))) throw new Error('beuk-precache: the manifest lists no script');
       const html = readFileSync(path.join(outDir, 'index.html'), 'utf8');
       const sw = readFileSync(path.join(outDir, 'sw.js'), 'utf8');
@@ -109,7 +108,7 @@ function precacheList(): Plugin {
    ("assets/zen/<id>.webp" as a background image; new URL("assets/sound/<scene>.mp3", document.baseURI)), which at
    /studio is /assets/…; at /studio/ (2.0's page) the same words name /studio/assets/…. The build copies 1.0's files there, byte for
    byte (test/environment.test.tsx compares them): the same files, fetched same-origin, nothing synthesised. */
-export const ZEN_MEDIA = ['zen/bliss.webp', 'zen/calm.webp', 'zen/mind.webp', 'zen/sakura.webp', 'sound/rain.mp3', 'sound/waves.mp3', 'sound/wind.mp3'];
+export const ZEN_MEDIA = ['zen/bliss.webp', 'zen/calm.webp', 'zen/mind.webp', 'zen/sakura.webp', 'zen/guitar.webp', 'zen/hut.webp', 'zen/music.webp', 'sound/rain.mp3', 'sound/waves.mp3', 'sound/wind.mp3', 'sound/lofi.mp3'];
 function zenMedia(): Plugin {
   return {
     name: 'beuk-zen-media',
@@ -157,31 +156,9 @@ export const BOOK_DEPS = ['yjs', 'y-prosemirror', 'prosemirror-model', 'prosemir
 /** The studio's address: Vite's base, the service worker's scope and its precache paths. */
 export const STUDIO_BASE = '/studio/';
 
-/* BEUK:dictlocal — @huggingface/transformers contains a fallback new URL('ort-wasm-*.wasm', import.meta.url)
-   reference that Vite copies into client/next/assets/ (~27 MB). The dictation worker sets
-   env.backends.onnx.wasm.wasmPaths strictly to /dictation-model/ort/, so drop the duplicate .wasm
-   asset from the studio bundle. */
-function stripUnusedOrtWasm(): Plugin {
-  return {
-    name: 'beuk-strip-ort-wasm',
-    apply: 'build',
-    generateBundle(_options, bundle) {
-      for (const fileName of Object.keys(bundle)) {
-        if (/(^|\/)ort-wasm-[^/]+\.wasm$/.test(fileName)) {
-          delete bundle[fileName];
-        }
-      }
-    },
-  };
-}
-
 export default defineConfig({
   base: STUDIO_BASE,
-  plugins: [react(), ...beukHtml(), stripUnusedOrtWasm(), precacheList(), zenMedia()],
-  worker: {
-    format: 'es',
-    plugins: () => [stripUnusedOrtWasm()],
-  },
+  plugins: [react(), ...beukHtml(), precacheList(), zenMedia()],
   resolve: {
     alias: [
       /* The book-format code is imported straight from the server's

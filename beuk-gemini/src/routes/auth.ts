@@ -1,6 +1,5 @@
 import { randomBytes } from 'node:crypto';
 import { Router, type Request, type Response } from 'express';
-import { z } from 'zod';
 import type { Config } from '../config.js';
 import type { Db } from '../db.js';
 import { checkPassword, dummyPasswordHash, hashPassword, verifyAgainstDummy } from '../password.js';
@@ -18,12 +17,6 @@ import { initStreakState } from '../streak.js';
 import { accessSummary, accountAccess, type AccessDeps } from '../access.js';
 import { twoStepOn, twoStepStatus, verifySecondFactor } from '../twostep/store.js';
 import { deviceLabel } from '../account/device.js';
-import { readAccountTourSnapshot, writeAccountTourState } from '../tour-state.js';
-
-const tourPatchSchema = z.object({
-  track: z.enum(['login', 'import']),
-  status: z.enum(['pending', 'done', 'skipped']),
-});
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -130,7 +123,7 @@ export function authRoutes(
   /** The session, its cookie and the sign-in hook: one path for both ways in. */
   const signIn = async (req: Request, res: Response, user: { id: string; email: string }) => {
     const session = await createSession(db, user.id, config.sessionTtlDays, deviceLabel(req.get('user-agent') ?? ''));
-    setSessionCookie(res, session.token, session.expiresAt, config.cookieSecure, req);
+    setSessionCookie(res, session.token, session.expiresAt, config.cookieSecure);
     res.json({ user: { id: user.id, email: user.email } });
     if (hooks.onSignedIn) runHook('onSignedIn', () => hooks.onSignedIn!({ id: user.id, email: user.email }, req, session.token));
   };
@@ -177,7 +170,7 @@ export function authRoutes(
       await initStreakState(db, user.id);
       // Labelled like every session; sign-up sends the welcome, not a new-sign-in email.
       const session = await createSession(db, user.id, config.sessionTtlDays, deviceLabel(req.get('user-agent') ?? ''));
-      setSessionCookie(res, session.token, session.expiresAt, config.cookieSecure, req);
+      setSessionCookie(res, session.token, session.expiresAt, config.cookieSecure);
       const extra = hooks.afterRegister?.({ id: user.id, email: user.email }) ?? {};
       return res.status(201).json({ ...extra, user: { id: user.id, email: user.email } });
     } catch (err) {
@@ -311,7 +304,7 @@ export function authRoutes(
   router.post('/logout', async (req, res, next) => {
     try {
       await destroySession(db, req);
-      clearSessionCookie(res, config.cookieSecure, req);
+      clearSessionCookie(res, config.cookieSecure);
       return res.status(204).end();
     } catch (err) {
       return next(err);
@@ -331,51 +324,16 @@ export function authRoutes(
       // (oauthScopes is only set for bearers; undefined serializes to
       // nothing).
       const scopes = req.oauthScopes;
-      const emailVerificationRequired = Boolean(config.smtpUrl && config.mailFrom);
-      let emailConfirmed: boolean | undefined;
-      let tour: { login: string; import: string } | undefined;
-      if (req.user) {
-        try {
-          const snap = await readAccountTourSnapshot(db, req.user.id);
-          emailConfirmed = snap.emailConfirmed;
-          tour = snap.tour;
-        } catch {
-          // Non-fatal: never block boot if tour table is absent in an isolated test mock.
-        }
-      }
-      if (!access || !req.user) {
-        return res.json({ user: req.user, scopes, emailConfirmed, emailVerificationRequired, tour });
-      }
+      if (!access || !req.user) return res.json({ user: req.user, scopes });
       // A failed access lookup must never sign the writer out: the studio
       // boots on this answer. Say who they are, leave `access` out, log it.
       try {
         const found = await accountAccess({ db, config, billing: access.billing, now: access.now }, req.user.id);
-        return res.json({
-          user: req.user,
-          scopes,
-          access: found ? accessSummary(found) : undefined,
-          emailConfirmed,
-          emailVerificationRequired,
-          tour,
-        });
+        return res.json({ user: req.user, scopes, access: found ? accessSummary(found) : undefined });
       } catch (err) {
         console.log(JSON.stringify({ event: 'auth.me.access_failed', at: new Date().toISOString(), userId: req.user.id, error: err instanceof Error ? err.message : String(err) }));
-        return res.json({ user: req.user, scopes, emailConfirmed, emailVerificationRequired, tour });
+        return res.json({ user: req.user, scopes });
       }
-    } catch (err) {
-      return next(err);
-    }
-  });
-
-  router.patch('/tour', requireSessionOrBearer(db, config), async (req, res, next) => {
-    try {
-      if (!req.user) return res.status(401).json({ error: 'authentication required' });
-      const parsed = tourPatchSchema.safeParse(req.body);
-      if (!parsed.success) {
-        return res.status(400).json({ error: 'invalid tour status update' });
-      }
-      const tour = await writeAccountTourState(db, req.user.id, parsed.data.track, parsed.data.status);
-      return res.json({ ok: true, tour });
     } catch (err) {
       return next(err);
     }
