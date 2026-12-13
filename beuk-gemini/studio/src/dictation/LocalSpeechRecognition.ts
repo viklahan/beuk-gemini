@@ -27,6 +27,8 @@ export interface SpeechResultEvent {
 export interface SpeechErrorEvent {
   error: 'not-allowed' | 'service-not-allowed' | 'audio-capture' | 'network' | 'language-not-supported';
   message?: string;
+  /** Always true: 1.0's dictOnError names the on-device engine (dictlocal.errEngine), not the browser's speech service. */
+  beukLocal: true;
 }
 
 export interface WorkerPortLike {
@@ -65,6 +67,8 @@ let sharedAudioCtx: AudioContext | null = null;
 let micGraceTimer: ReturnType<typeof setTimeout> | null = null;
 let nextReqId = 1;
 let globalGen = 0;
+/* Set once a worker reports that WebGPU failed to load (worker.ts): every later worker on this page runs wasm only. */
+let wasmOnlyWorker = false;
 
 let activeHooks: LocalEngineHooks = {};
 
@@ -74,6 +78,7 @@ export function configureLocalEngineHooks(hooks: LocalEngineHooks): void {
 
 export function resetLocalEngineHooks(): void {
   activeHooks = {};
+  wasmOnlyWorker = false;
 }
 
 export function disposeLocalEngineResources(): void {
@@ -145,6 +150,7 @@ function getOrCreateWorker(): WorkerPortLike {
   } else {
     sharedWorker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }) as unknown as WorkerPortLike;
   }
+  if (wasmOnlyWorker) sharedWorker.postMessage({ type: 'config', wasmOnly: true });
   return sharedWorker;
 }
 
@@ -279,7 +285,7 @@ export class LocalSpeechRecognition {
     if (!mapped) {
       this.aborted = true;
       queueMicrotask(() => {
-        this.onerror?.({ error: 'language-not-supported' });
+        this.onerror?.({ error: 'language-not-supported', beukLocal: true });
         this.finishEnd();
       });
       return;
@@ -301,7 +307,7 @@ export class LocalSpeechRecognition {
     } catch {
       this.running = false;
       queueMicrotask(() => {
-        this.onerror?.({ error: 'network' });
+        this.onerror?.({ error: 'network', beukLocal: true });
         this.finishEnd();
       });
       return;
@@ -333,7 +339,24 @@ export class LocalSpeechRecognition {
         if (msg.gen !== undefined && msg.gen !== myGen) return;
         this.inFlight = Math.max(0, this.inFlight - 1);
         const code = msg.code === 'language-not-supported' ? 'language-not-supported' : 'network';
-        this.onerror?.({ error: code, message: msg.message });
+        if (msg.webgpuFailed) {
+          // that worker can load nothing more (worker.ts): drop it, so the writer's next try gets a wasm-only one
+          wasmOnlyWorker = true;
+          const spent = sharedWorker;
+          if (spent && spent === this.worker) {
+            if (workerIdleTimer) {
+              clearTimeout(workerIdleTimer);
+              workerIdleTimer = null;
+            }
+            try {
+              spent.terminate();
+            } catch {
+              /* ignore */
+            }
+            sharedWorker = null;
+          }
+        }
+        this.onerror?.({ error: code, message: msg.message, beukLocal: true });
         this.audioInput?.releaseNow();
         this.running = false;
         this.finishEnd();
@@ -342,7 +365,7 @@ export class LocalSpeechRecognition {
 
     this.worker.onerror = () => {
       if (this.aborted || myGen !== this.gen) return;
-      this.onerror?.({ error: 'network' });
+      this.onerror?.({ error: 'network', beukLocal: true });
       this.audioInput?.releaseNow();
       this.running = false;
       this.finishEnd();
@@ -380,7 +403,7 @@ export class LocalSpeechRecognition {
       .catch((err) => {
         if (this.aborted || myGen !== this.gen) return;
         this.running = false;
-        this.onerror?.({ error: mapMediaError(err) });
+        this.onerror?.({ error: mapMediaError(err), beukLocal: true });
         this.finishEnd();
       });
   }

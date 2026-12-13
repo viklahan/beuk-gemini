@@ -1,6 +1,6 @@
 /* BEUK:dictlocal — Same-origin model manifest, Cache API downloader, status check, and clean removal.
    - Zero bytes are downloaded until the writer explicitly triggers downloadDictationModel().
-   - Every URL is asserted to be same-origin (/dictation-model/...).
+   - Every URL is asserted to be same-origin (the manifest's basePath, /studio/dictation-model/...).
    - Stored in a dedicated Cache API bucket (beuk-dictation-v1) so Remove deletes only the speech
      model without touching Beuk's service-worker precache (beuk-next-*). */
 

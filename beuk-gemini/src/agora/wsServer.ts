@@ -18,6 +18,7 @@ import type { Duplex } from 'node:stream';
 import { WebSocketServer, type WebSocket } from 'ws';
 import * as Y from 'yjs';
 import { AgoraAuthError, type AgoraHub, type ManagedConnection } from './hub.js';
+import { agoraT, pickAgoraLang } from './strings.js';
 import { parseAgoraDocName, type AgoraWireMessage } from './types.js';
 
 function toBase64(bytes: Uint8Array): string {
@@ -87,16 +88,37 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
     }
   };
 
+  const refuse = (socket: Duplex, status: string): void => {
+    try {
+      socket.write(`HTTP/1.1 ${status}\r\nConnection: close\r\n\r\n`);
+    } catch {
+      /* socket already gone */
+    }
+    socket.destroy();
+  };
+
   const onUpgrade = async (req: IncomingMessage, socket: Duplex, head: Buffer) => {
     let pathname = '/';
     try {
       pathname = new URL(req.url ?? '/', 'http://localhost').pathname;
     } catch {
+      pathname = '';
+    }
+    if (pathname !== '/agora') {
+      // No other upgrade is served here; answer instead of leaving the socket open (the branch's index.ts did so).
+      refuse(socket, '404 Not Found');
       return;
     }
-    if (pathname !== '/agora') return;
 
-    const check = await hub.checkUpgrade(req);
+    let check: Awaited<ReturnType<AgoraHub['checkUpgrade']>>;
+    try {
+      check = await hub.checkUpgrade(req);
+    } catch (err) {
+      // A failed session or database read refuses the upgrade; it must not become an unhandled rejection.
+      console.error('[agora] upgrade check failed', err);
+      refuse(socket, '503 Service Unavailable');
+      return;
+    }
     if (!check.ok) {
       socket.write(`HTTP/1.1 ${check.status} ${check.reason}\r\nConnection: close\r\n\r\n`);
       socket.destroy();
@@ -104,6 +126,7 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
     }
 
     wss.handleUpgrade(req, socket, head, (ws) => {
+      const lang = pickAgoraLang(req.headers['accept-language']);
       let conn: ManagedConnection;
       try {
         conn = hub.registerConnection(check.user, {
@@ -140,7 +163,7 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
           },
         });
       } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Connection refused';
+        const msg = err instanceof Error ? err.message : agoraT('agora.error.connectionRefused', undefined, lang);
         ws.close(4429, msg);
         return;
       }
@@ -154,34 +177,59 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
       };
 
       ws.on('message', (raw) => {
-        void (async () => {
-          let msg: AgoraWireMessage;
+        if (conn.closed) return;
+
+        let msg: AgoraWireMessage;
+        try {
+          const text = typeof raw === 'string' ? raw : raw.toString('utf8');
+          msg = JSON.parse(text) as AgoraWireMessage;
+        } catch {
+          return;
+        }
+        if (!msg || typeof msg.type !== 'string' || typeof msg.documentName !== 'string') {
+          return;
+        }
+
+        const docName = msg.documentName;
+        // Enforce unauthQueueLimit synchronously BEFORE any async DB auth call so a burst of
+        // unauthenticated frames closes the socket with 4408 immediately without hitting the DB.
+        const needsDocAuth = !conn.documents.has(docName);
+        if (needsDocAuth) {
           try {
-            const text = typeof raw === 'string' ? raw : raw.toString('utf8');
-            msg = JSON.parse(text) as AgoraWireMessage;
-          } catch {
+            hub.recordUnauthMessage(conn);
+          } catch (err) {
+            if (err instanceof AgoraAuthError) {
+              sendJson(ws, {
+                type: 'error',
+                documentName: docName,
+                code: err.code,
+                message: err.message,
+              });
+            }
             return;
           }
-          if (!msg || typeof msg.type !== 'string' || typeof msg.documentName !== 'string') {
-            return;
-          }
+        }
 
-          const docName = msg.documentName;
-          const parsed = parseAgoraDocName(docName);
-          if (!parsed) {
-            sendJson(ws, {
-              type: 'error',
-              documentName: docName,
-              code: 'invalid_doc_name',
-              message: 'Invalid document name',
-            });
-            return;
-          }
+        const parsed = parseAgoraDocName(docName);
+        if (!parsed) {
+          sendJson(ws, {
+            type: 'error',
+            documentName: docName,
+            code: 'invalid_doc_name',
+            message: agoraT('agora.error.invalidDocName', undefined, lang),
+          });
+          return;
+        }
 
+        void (async () => {
           let ctx;
           try {
             ctx = await ensureDocAuth(docName);
+            if (needsDocAuth) {
+              conn.unauthQueued = Math.max(0, conn.unauthQueued - 1);
+            }
           } catch (err) {
+            if (conn.closed) return;
             if (err instanceof AgoraAuthError) {
               if (err.code === 'removed' || err.code === 'not_member') {
                 sendJson(ws, {
@@ -206,13 +254,16 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
               type: 'error',
               documentName: docName,
               code: 'auth_failed',
-              message: 'Authentication failed',
+              message: agoraT('agora.error.authFailed', undefined, lang),
             });
             return;
           }
 
+          if (conn.closed) return;
+
           if (msg.type === 'sync_step_1') {
             const doc = await hub.loadDocument(docName);
+            if (conn.closed) return;
             const clientSv = msg.payload ? fromBase64(msg.payload) : null;
             const diff = clientSv && clientSv.byteLength > 0
               ? Y.encodeStateAsUpdate(doc, clientSv)
@@ -259,8 +310,9 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
               sendJson(ws, {
                 type: 'error',
                 documentName: docName,
-                code: 'write_refused',
+                code: result.code ?? 'write_refused',
                 message: result.reason,
+                seq: typeof msg.seq === 'number' ? msg.seq : undefined,
               });
               return;
             }
@@ -319,7 +371,10 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
 
   return {
     onUpgrade: (req, socket, head) => {
-      void onUpgrade(req, socket, head);
+      onUpgrade(req, socket, head).catch((err) => {
+        console.error('[agora] upgrade failed', err);
+        socket.destroy();
+      });
     },
     close: () => {
       wss.close();

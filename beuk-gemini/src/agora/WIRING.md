@@ -1,5 +1,16 @@
 # Agora Part 1 — Exact Wiring Diffs (against `feat/agora-part-1` @ `52bcf2ba`)
 
+> **Applied (Claude, 2026-12-12, round-2 port).** Every section below is applied on `feat/agora-part-1`, by hand,
+> with these differences from the diffs as written:
+> - §1: the migration is `migrations/035_agora.sql` (renumbered; 033 and 034 are claimed by the tour and signatures
+>   branches), and its `circle_closed` reason and `agora_removal_notices` table are in that file.
+> - §4: `src/index.ts` calls `attachAgoraWebSocket` (the same handler), and `src/agora/wsServer.ts` keeps the branch's
+>   two upgrade guards that the diff dropped: 404 for an upgrade on any other path, and 503 (never an unhandled
+>   rejection) when the session or database read behind `checkUpgrade` throws.
+> - `src/agora/access.ts` no longer swallows a missing `agora_removal_notices` table: the table ships in the same
+>   migration as `agora_books`, so a missing table is a real failure and must not lose notices without a word.
+> - `aistudio-preview.ts` (the preview's PGlite lock, `AGORA_ENABLED=true` and localhost Origin fallback) is not taken.
+
 Per hand-off rule 2, none of the off-limits paths below were modified in this delivery.
 Every change Agora Part 1 requires outside `src/agora/` and `studio/src/agora/` is provided
 below as an **exact unified diff** generated directly against commit `52bcf2ba` of `feat/agora-part-1`.

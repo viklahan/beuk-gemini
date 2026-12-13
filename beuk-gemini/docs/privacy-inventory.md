@@ -22,10 +22,11 @@ That is a fact about the code, not a policy decision.
 | Sessions | user_id, **SHA-256 hash** of the session token, created_at, expires_at; since migration 025 a coarse device label ("Firefox on Windows", no versions, from src/account/device.ts `deviceLabel`; the User-Agent itself is not kept) and last_seen_at (refreshed by `requireAuth` at most once every 10 minutes). No IP, no raw user agent. Listed to the writer at GET /api/account/sessions (src/routes/sessions.ts) and in security.json. | migrations/001_users_sessions.sql:9-15, 025_account_hardening.sql; src/auth.ts `createSession`, `requireAuth` | SESSION_TTL_DAYS (default 30, src/config.ts `sessionTtlDays`); expired rows are purged at boot and every SESSION_PURGE_INTERVAL_MS (default 1 h): src/index.ts:78-88, src/auth.ts:73. Sign-out deletes the row (src/auth.ts:65); "sign out everywhere" deletes all of them (src/routes/account.ts:254). |
 | Two-step sign-in (optional) | user_two_step: user_id, the TOTP secret (base32, stored as it is: the server needs it to check codes), enabled_at, last_step, created_at; two_step_recovery_codes: user_id, **SHA-256 hash** of each normalized code, used_at; sign_in_challenges: user_id, **SHA-256 hash** of the 5-minute challenge token, expires_at, attempts, created_at | migrations/025_account_hardening.sql; src/twostep/store.ts; src/routes/two-step.ts; src/routes/auth.ts `/login/code` | Until two-step is turned off (`clearTwoStep` deletes the row, the codes and pending challenges) or the account is deleted; a challenge is deleted when used, after 5 wrong codes or found dead, on a password reset, a password change or "Sign out everywhere", and once expired by `purgeExpiredSessions` (src/auth.ts: at boot, then every SESSION_PURGE_INTERVAL_MS, 1 hour by default) or at the next password sign-in that needs a code. In backups (BACKUP_TABLES). security.json in the export carries only on/since/recoveryLeft. |
 | Manuscripts (the shelf) | the whole book as one JSON document (text, settings, snapshot history), title, revision, timestamps. Since migration 017 a book saved by the studio names each of its pictures ("beuk-pic:<sha256>") instead of carrying the bytes; an older doc, or one saved by an older studio, still carries them inline | migrations/002_manuscripts.sql:4-11, 009_manuscript_revision.sql:9 | Until the writer deletes it (src/routes/manuscripts.ts, DELETE) or the account goes (on delete cascade) |
-| Agora circles (`agora_books`, `agora_docs`) | links an owned manuscript to a live co-writing circle (book id, manuscript id, owner id) and stores the binary Yjs state (`bytea`) of its spine and chapter body documents; mirrored back into the owner's `manuscripts.doc` after each debounced store | migrations/033_agora.sql; src/agora/storage.ts | Deleted when the owner deletes the book or deletes their account (on delete cascade; members are notified by email and their devices remove local copies). In backups (BACKUP_TABLES) |
-| Agora circle memberships (`agora_members`) | circle id, member user id, role (`owner`, `co_author`, `viewer`), inviter id, added/removed timestamps, removal reason (`removed`, `left`, `book_deleted`, `owner_deleted`), and whether the member's device has acknowledged local cleanup | migrations/033_agora.sql; src/agora/access.ts, src/agora/routes.ts | Deleted with the circle or when the member deletes their account (`on delete cascade`). In backups (BACKUP_TABLES) |
-| Agora invitations (`agora_invites`) | circle id, invited email address, invited role, **SHA-256 hash** of the 32-char single-use token (plaintext token is returned once at creation and never stored), inviter id, expiry (default 14 days), accepted/revoked timestamps | migrations/033_agora.sql; src/agora/invites.ts | Expires after `AGORA_INVITE_EXPIRY_DAYS` (14 days) or on revoke/acceptance; deleted with the circle (`on delete cascade`); `invited_by` set null if the inviter deletes their account. In backups (BACKUP_TABLES) |
-| Agora snapshots (`agora_snapshots`) | server-held whole-book History snapshots for a circle: snapshot id, circle id, creator user id, kind (`auto`, `manual`, `chapterop`, `pre_restore`), label, full book JSON, word count, timestamp | migrations/033_agora.sql; src/agora/snapshots.ts | Deleted with the circle (`on delete cascade`); `created_by` set null if the snapshot creator deletes their account. In backups (BACKUP_TABLES) |
+| Agora circles (`agora_books`, `agora_docs`) | links an owned manuscript to a live co-writing circle (book id, manuscript id, owner id) and stores the binary Yjs state (`bytea`) of its spine and chapter body documents; mirrored back into the owner's `manuscripts.doc` after each debounced store | migrations/035_agora.sql; src/agora/storage.ts | Deleted when the owner deletes the book or deletes their account (on delete cascade; members are notified by email and their devices remove local copies). In backups (BACKUP_TABLES) |
+| Agora circle memberships (`agora_members`) | circle id, member user id, role (`owner`, `co_author`, `viewer`), inviter id, added/removed timestamps, removal reason (`removed`, `left`, `circle_closed`, `book_deleted`, `owner_deleted`), and whether the member's device has acknowledged local cleanup | migrations/035_agora.sql; src/agora/access.ts, src/agora/routes.ts | Deleted with the circle or when the member deletes their account (`on delete cascade`). In backups (BACKUP_TABLES) |
+| Agora invitations (`agora_invites`) | circle id, invited email address, invited role, **SHA-256 hash** of the 32-char single-use token (plaintext token is returned once at creation and never stored), inviter id, expiry (default 14 days), accepted/revoked timestamps | migrations/035_agora.sql; src/agora/invites.ts | Expires after `AGORA_INVITE_EXPIRY_DAYS` (14 days) or on revoke/acceptance; deleted with the circle (`on delete cascade`); `invited_by` set null if the inviter deletes their account. In backups (BACKUP_TABLES) |
+| Agora snapshots (`agora_snapshots`) | server-held whole-book History snapshots for a circle: snapshot id, circle id, creator user id, kind (`auto`, `manual`, `chapterop`, `pre_restore`), label, full book JSON, word count, timestamp | migrations/035_agora.sql; src/agora/snapshots.ts | Deleted with the circle (`on delete cascade`); `created_by` set null if the snapshot creator deletes their account. In backups (BACKUP_TABLES) |
+| Agora removal notices (`agora_removal_notices`) | the notice a removed member must see on their next visit: member user id, circle id, manuscript id, book title, owner's display name, reason (`removed`, `left`, `circle_closed`, `book_deleted`, `owner_deleted`), when it happened, and when the member's device acknowledged it | migrations/035_agora.sql; src/agora/access.ts, src/agora/routes.ts | Kept after the circle, the book or the owner's account is deleted (no foreign key to them), so the member still sees it; deleted when the member deletes their account (`on delete cascade`). In backups (BACKUP_TABLES) |
 | Shelf pictures | each picture a shelf book holds (images, cover, uploaded fonts, and the copies its History keeps), stored once per account: the account id, the SHA-256 of the bytes, media type, decoded size, the bytes (base64), created and last-touched times. Plus which shelf books name which picture (manuscript id, account id, hash). Per account only: two accounts with the same picture each hold their own row; another account's hash is answered "not found" | migrations/017_pictures.sql; src/pictures.ts; src/routes/pictures.ts | A picture is deleted as soon as no shelf book of that account names it and it has not been uploaded or asked about for PICTURE_GC_GRACE_SECONDS (default 1 hour): checked after every shelf save and book deletion (src/pictures.ts collectUnusedPictures). Deleting the account deletes them all (src/account/data.ts deleteAccount). Limits: PICTURE_MAX_BYTES per picture (default 32 MiB), PICTURE_QUOTA_BYTES per account (default 2 GiB) |
 | Series Covenants | the shared Covenant (story bible) of a series as one JSON document, the series name as the writer typed it, a key derived from it (lower-cased, spaces collapsed), revision, timestamps. One row per account and series | migrations/019_series_covenants.sql; src/routes/series-covenants.ts | Until the writer deletes it (DELETE /api/series-covenants/:key) or deletes the account (src/account/data.ts `deleteAccount`). Included in "Download all my data" as series-covenants.json |
 | Writing streak | the days the server saw activity, freeze ledger, freeze balance | migrations/003_streaks.sql:8-30; heartbeat every ≥10 min while signed in: client/index.html `cloudHeartbeat` (~27494) | No limit (with the account) |
@@ -185,7 +186,7 @@ docs/email-setup.md.
 | Backblaze B2 | the server, if off-site backups are configured | encrypted backup snapshots | §6 |
 | Alert webhook (e.g. Slack or Discord), only if ALERT_WEBHOOK_URL is set | the server, when a backup incident opens or closes, or on a test | the server's address (APP_BASE_URL), the time, the red backup check names and their scrubbed detail. No writer data | src/ops/alerts.ts |
 | An outside uptime monitor (not set up; V's choice) | the monitor, on a timer | it fetches /api/health or /api/status/public: no writer data in either | docs/uptime-monitoring.md |
-| CDN scripts | **none**: script-src is 'self' 'unsafe-inline'; the libraries are vendored under /assets/vendor/ | — | Caddyfile CSP comment + header; client/index.html:36-42 |
+| CDN scripts | **none**: script-src is 'self' 'unsafe-inline' 'wasm-unsafe-eval' (WebAssembly compile only, for on-device dictation's engine served from /studio/dictation-model/); the libraries are vendored under /assets/vendor/ | — | Caddyfile CSP comment + header; client/index.html:36-42 |
 
 ## 8b. "Download all my data"
 
@@ -220,7 +221,11 @@ are left out (src/account/data.ts `writeAccountExport`, `securityExport`).
   the server, as the series Covenant save (client/index.html,
   BEUK:bible `bibleSeriesCachePut`).
 - **localStorage** (all prefixed `beuk.`): theme.v1, uiLang.v1,
-  sidebar.v1, streak.v1, writelog.v1, dictSeen.v1, zenScene.v1,
+  sidebar.v1, streak.v1, writelog.v1, dictSeen.v1, dictLocal.v1 ("on"
+  when the writer turns on "Dictate on this device" in Project Settings;
+  absent = off), dictLocalModel.v1 (the pinned Whisper revision id, set
+  once the writer has downloaded the on-device speech model; no content),
+  zenScene.v1,
   zenSound.v1, errors.v1 ("on" when the writer turns error reports on
   in Project Settings; absent = off), betaTokens.v1 — the share-link tokens the writer made,
   kept so the studio can show the links again (client/index.html:38224-38231) —
@@ -234,7 +239,8 @@ are left out (src/account/data.ts `writeAccountExport`, `securityExport`).
   deskSpacing.v1 ("1.5" or "2" while the desk's line spacing is not
   Standard; absent = Standard). Both are this device's view settings,
   never in the book and never sent to the server
-  (studio/src/editor/specialChars.ts, studio/src/editor/deskSpacing.ts).
+  (studio/src/editor/specialChars.ts, studio/src/editor/deskSpacing.ts,
+  studio/src/dictation/prefs.ts, studio/src/dictation/modelCache.ts).
   For a signed-in writer whose book names a series, also
   `beuk.bible.series.<account id>`: the series keys this device left or
   renamed on purpose (so a late save never makes them again), the series
@@ -255,6 +261,16 @@ are left out (src/account/data.ts `writeAccountExport`, `securityExport`).
   only as part of an export the writer makes of the sample. When the sample is on the
   desk its pictures are copied into the book (state.images / the cover) exactly as before,
   and saved with it in IndexedDB like any book picture.
+- **On-device speech model cache** (`beuk-dictation-v1`, Cache API): made
+  only when the writer presses Download for on-device dictation (about
+  105 MB on most browsers, 92 MB on Safari before 26, both counted in MiB).
+  It holds only the Whisper Base model files, fetched from Beuk's own
+  /studio/dictation-model/ (studio/src/dictation/modelCache.ts); the speech
+  runtime beside them is fetched from the same address into the browser's
+  ordinary cache. Listening and transcribing run inside the browser
+  (studio/src/dictation/worker.ts): no audio and no transcript is sent
+  anywhere by this engine. Project Settings' **Remove speech model**
+  deletes the cache and the dictLocalModel.v1 marker.
 - **Backup files** (.beuk-backup.json) and exports are files the writer
   downloads; Beuk does not see where they go.
 

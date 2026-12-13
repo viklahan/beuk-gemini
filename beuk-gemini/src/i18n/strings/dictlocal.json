@@ -19,7 +19,8 @@
       "dictlocal.modelReady": "Speech model saved on this device (~{mb} MB).",
       "dictlocal.removeModel": "Remove speech model",
       "dictlocal.removedToast": "Speech model removed from this device.",
-      "dictlocal.slowNotice": "On-device dictation is taking a while on this machine. Pause briefly between sentences to let it catch up."
+      "dictlocal.slowNotice": "On-device dictation is taking a while on this machine. Pause briefly between sentences to let it catch up.",
+      "dictlocal.errEngine": "On-device dictation stopped: the speech model couldn't run in this browser. Try again in a moment."
     },
     "es": {
       "dictlocal.dlTitle": "Descargar modelo de voz para este dispositivo",
@@ -39,7 +40,8 @@
       "dictlocal.modelReady": "Modelo de voz guardado en este dispositivo (~{mb} MB).",
       "dictlocal.removeModel": "Eliminar modelo de voz",
       "dictlocal.removedToast": "Modelo de voz eliminado de este dispositivo.",
-      "dictlocal.slowNotice": "El dictado en este dispositivo está tardando un poco. Haz una breve pausa entre frases para darle tiempo."
+      "dictlocal.slowNotice": "El dictado en este dispositivo está tardando un poco. Haz una breve pausa entre frases para darle tiempo.",
+      "dictlocal.errEngine": "El dictado en este dispositivo se detuvo: el modelo de voz no pudo ejecutarse en este navegador. Vuelve a intentarlo en un momento."
     },
     "fr": {
       "dictlocal.dlTitle": "Télécharger le modèle vocal sur cet appareil",
@@ -59,7 +61,8 @@
       "dictlocal.modelReady": "Modèle vocal enregistré sur cet appareil (~{mb} Mo).",
       "dictlocal.removeModel": "Supprimer le modèle vocal",
       "dictlocal.removedToast": "Modèle vocal supprimé de cet appareil.",
-      "dictlocal.slowNotice": "La dictée sur cet appareil prend un peu de temps. Marquez une courte pause entre vos phrases pour le laisser suivre."
+      "dictlocal.slowNotice": "La dictée sur cet appareil prend un peu de temps. Marquez une courte pause entre vos phrases pour le laisser suivre.",
+      "dictlocal.errEngine": "La dictée sur cet appareil s'est arrêtée : le modèle vocal n'a pas pu fonctionner dans ce navigateur. Réessayez dans un instant."
     },
     "de": {
       "dictlocal.dlTitle": "Sprachmodell für dieses Gerät herunterladen",
@@ -79,7 +82,8 @@
       "dictlocal.modelReady": "Sprachmodell auf diesem Gerät gespeichert (~{mb} MB).",
       "dictlocal.removeModel": "Sprachmodell entfernen",
       "dictlocal.removedToast": "Sprachmodell von diesem Gerät entfernt.",
-      "dictlocal.slowNotice": "Das lokale Diktieren dauert auf diesem Gerät etwas länger. Machen Sie zwischen Sätzen eine kurze Pause."
+      "dictlocal.slowNotice": "Das lokale Diktieren dauert auf diesem Gerät etwas länger. Machen Sie zwischen Sätzen eine kurze Pause.",
+      "dictlocal.errEngine": "Das lokale Diktieren wurde beendet: Das Sprachmodell konnte in diesem Browser nicht ausgeführt werden. Versuchen Sie es gleich noch einmal."
     },
     "it": {
       "dictlocal.dlTitle": "Scarica il modello vocale per questo dispositivo",
@@ -99,7 +103,8 @@
       "dictlocal.modelReady": "Modello vocale salvato su questo dispositivo (~{mb} MB).",
       "dictlocal.removeModel": "Rimuovi modello vocale",
       "dictlocal.removedToast": "Modello vocale rimosso da questo dispositivo.",
-      "dictlocal.slowNotice": "La dettatura su questo dispositivo richiede un po' di tempo. Fai una breve pausa tra le frasi."
+      "dictlocal.slowNotice": "La dettatura su questo dispositivo richiede un po' di tempo. Fai una breve pausa tra le frasi.",
+      "dictlocal.errEngine": "La dettatura su questo dispositivo si è interrotta: il modello vocale non è riuscito a funzionare in questo browser. Riprova tra un momento."
     },
     "pt": {
       "dictlocal.dlTitle": "Descarregar modelo de voz para este dispositivo",
@@ -119,7 +124,8 @@
       "dictlocal.modelReady": "Modelo de voz guardado neste dispositivo (~{mb} MB).",
       "dictlocal.removeModel": "Remover modelo de voz",
       "dictlocal.removedToast": "Modelo de voz removido deste dispositivo.",
-      "dictlocal.slowNotice": "O ditado neste dispositivo está a demorar um pouco. Faz uma breve pausa entre frases para acompanhar."
+      "dictlocal.slowNotice": "O ditado neste dispositivo está a demorar um pouco. Faz uma breve pausa entre frases para acompanhar.",
+      "dictlocal.errEngine": "O ditado neste dispositivo parou: o modelo de voz não conseguiu funcionar neste navegador. Tenta novamente daqui a pouco."
     },
     "nl": {
       "dictlocal.dlTitle": "Spraakmodel voor dit apparaat downloaden",
@@ -139,7 +145,8 @@
       "dictlocal.modelReady": "Spraakmodel opgeslagen op dit apparaat (~{mb} MB).",
       "dictlocal.removeModel": "Spraakmodel verwijderen",
       "dictlocal.removedToast": "Spraakmodel van dit apparaat verwijderd.",
-      "dictlocal.slowNotice": "Lokaal dicteren duurt even op dit apparaat. Pauzeer kort tussen zinnen om het bij te laten blijven."
+      "dictlocal.slowNotice": "Lokaal dicteren duurt even op dit apparaat. Pauzeer kort tussen zinnen om het bij te laten blijven.",
+      "dictlocal.errEngine": "Lokaal dicteren is gestopt: het spraakmodel kon niet draaien in deze browser. Probeer het zo meteen opnieuw."
     },
     "pl": {
       "dictlocal.dlTitle": "Pobierz model mowy na to urządzenie",
@@ -159,7 +166,8 @@
       "dictlocal.modelReady": "Model mowy zapisany na tym urządzeniu (~{mb} MB).",
       "dictlocal.removeModel": "Usuń model mowy",
       "dictlocal.removedToast": "Usunięto model mowy z tego urządzenia.",
-      "dictlocal.slowNotice": "Lokalne dyktowanie działa wolniej na tym urządzeniu. Rób krótkie przerwy między zdaniami."
+      "dictlocal.slowNotice": "Lokalne dyktowanie działa wolniej na tym urządzeniu. Rób krótkie przerwy między zdaniami.",
+      "dictlocal.errEngine": "Lokalne dyktowanie zostało przerwane: model mowy nie mógł działać w tej przeglądarce. Spróbuj ponownie za chwilę."
     },
     "ru": {
       "dictlocal.dlTitle": "Загрузить речевую модель на это устройство",
@@ -179,7 +187,8 @@
       "dictlocal.modelReady": "Речевая модель сохранена на этом устройстве (~{mb} МБ).",
       "dictlocal.removeModel": "Удалить речевую модель",
       "dictlocal.removedToast": "Речевая модель удалена с этого устройства.",
-      "dictlocal.slowNotice": "Локальная диктовка на этом устройстве работает медленно. Делайте короткие паузы между фразами."
+      "dictlocal.slowNotice": "Локальная диктовка на этом устройстве работает медленно. Делайте короткие паузы между фразами.",
+      "dictlocal.errEngine": "Локальная диктовка остановлена: речевая модель не смогла работать в этом браузере. Попробуйте ещё раз чуть позже."
     },
     "tr": {
       "dictlocal.dlTitle": "Bu cihaz için konuşma modelini indir",
@@ -199,7 +208,8 @@
       "dictlocal.modelReady": "Konuşma modeli bu cihaza kaydedildi (~{mb} MB).",
       "dictlocal.removeModel": "Konuşma modelini kaldır",
       "dictlocal.removedToast": "Konuşma modeli bu cihazdan kaldırıldı.",
-      "dictlocal.slowNotice": "Cihaz içi dikte bu bilgisayarda biraz zaman alıyor. Yetişebilmesi için cümleler arasında kısa duraklamalar yapın."
+      "dictlocal.slowNotice": "Cihaz içi dikte bu bilgisayarda biraz zaman alıyor. Yetişebilmesi için cümleler arasında kısa duraklamalar yapın.",
+      "dictlocal.errEngine": "Cihaz içi dikte durdu: konuşma modeli bu tarayıcıda çalışamadı. Birazdan tekrar deneyin."
     },
     "ar": {
       "dictlocal.dlTitle": "تنزيل نموذج الصوت على هذا الجهاز",
@@ -219,7 +229,8 @@
       "dictlocal.modelReady": "نموذج الصوت محفوظ على هذا الجهاز (~{mb} ميغابايت).",
       "dictlocal.removeModel": "إزالة نموذج الصوت",
       "dictlocal.removedToast": "أُزيل نموذج الصوت من هذا الجهاز.",
-      "dictlocal.slowNotice": "يستغرق الإملاء على هذا الجهاز بعض الوقت. توقّف قليلاً بين الجمل ليتمكّن من المتابعة."
+      "dictlocal.slowNotice": "يستغرق الإملاء على هذا الجهاز بعض الوقت. توقّف قليلاً بين الجمل ليتمكّن من المتابعة.",
+      "dictlocal.errEngine": "توقّف الإملاء على هذا الجهاز: تعذّر تشغيل نموذج الصوت في هذا المتصفح. حاول مجدداً بعد قليل."
     },
     "hi": {
       "dictlocal.dlTitle": "इस डिवाइस के लिए स्पीच मॉडल डाउनलोड करें",
@@ -239,7 +250,8 @@
       "dictlocal.modelReady": "स्पीच मॉडल इस डिवाइस पर सहेजा गया है (~{mb} MB)।",
       "dictlocal.removeModel": "स्पीच मॉडल हटाएं",
       "dictlocal.removedToast": "इस डिवाइस से स्पीच मॉडल हटा दिया गया।",
-      "dictlocal.slowNotice": "इस मशीन पर डिवाइस में बोलकर लिखना थोड़ा समय ले रहा है। वाक्यों के बीच थोड़ा रुकें।"
+      "dictlocal.slowNotice": "इस मशीन पर डिवाइस में बोलकर लिखना थोड़ा समय ले रहा है। वाक्यों के बीच थोड़ा रुकें।",
+      "dictlocal.errEngine": "इस डिवाइस पर बोलकर लिखना रुक गया: स्पीच मॉडल इस ब्राउज़र में नहीं चल सका। थोड़ी देर में दोबारा कोशिश करें।"
     },
     "mr": {
       "dictlocal.dlTitle": "या डिव्हाइससाठी स्पीच मॉडेल डाउनलोड करा",
@@ -259,7 +271,8 @@
       "dictlocal.modelReady": "स्पीच मॉडेल या डिव्हाइसवर जतन आहे (~{mb} MB).",
       "dictlocal.removeModel": "स्पीच मॉडेल काढा",
       "dictlocal.removedToast": "या डिव्हाइसवरून स्पीच मॉडेल काढले.",
-      "dictlocal.slowNotice": "या मशीनवर डिव्हाइसमधील बोलून लिहिण्याला थोडा वेळ लागत आहे. वाक्यांदरम्यान थोडा विराम घ्या."
+      "dictlocal.slowNotice": "या मशीनवर डिव्हाइसमधील बोलून लिहिण्याला थोडा वेळ लागत आहे. वाक्यांदरम्यान थोडा विराम घ्या.",
+      "dictlocal.errEngine": "या डिव्हाइसवर बोलून लिहिणे थांबले: स्पीच मॉडेल या ब्राउझरमध्ये चालू शकले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा."
     },
     "ja": {
       "dictlocal.dlTitle": "この端末用に音声モデルをダウンロード",
@@ -279,7 +292,8 @@
       "dictlocal.modelReady": "音声モデルはこの端末に保存されています（約 {mb} MB）。",
       "dictlocal.removeModel": "音声モデルを削除",
       "dictlocal.removedToast": "この端末から音声モデルを削除しました。",
-      "dictlocal.slowNotice": "この端末での音声入力に時間がかかっています。文と文の間で少し間を置いてください。"
+      "dictlocal.slowNotice": "この端末での音声入力に時間がかかっています。文と文の間で少し間を置いてください。",
+      "dictlocal.errEngine": "この端末での音声入力が止まりました。このブラウザでは音声モデルを実行できませんでした。少し待ってから、もう一度お試しください。"
     },
     "zh-Hans": {
       "dictlocal.dlTitle": "为此设备下载语音模型",
@@ -299,7 +313,8 @@
       "dictlocal.modelReady": "语音模型已保存在此设备（约 {mb} MB）。",
       "dictlocal.removeModel": "移除语音模型",
       "dictlocal.removedToast": "已从此设备移除语音模型。",
-      "dictlocal.slowNotice": "本地听写在这台设备上速度较慢。请在句间稍作停顿以便跟上。"
+      "dictlocal.slowNotice": "本地听写在这台设备上速度较慢。请在句间稍作停顿以便跟上。",
+      "dictlocal.errEngine": "本地听写已停止：语音模型无法在此浏览器中运行。请稍后再试。"
     }
   }
 }

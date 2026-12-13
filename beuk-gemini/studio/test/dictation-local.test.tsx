@@ -276,12 +276,12 @@ describe('Model cache, same-origin guard, and clean removal', () => {
     expect(() => assertSameOriginUrl('https://cdn.jsdelivr.net/npm/onnxruntime-web', 'https://beuk.studio')).toThrow(
       /non-same-origin/i,
     );
-    expect(assertSameOriginUrl('/dictation-model/whisper-base/config.json', 'https://beuk.studio')).toBe(
-      'https://beuk.studio/dictation-model/whisper-base/config.json',
+    expect(assertSameOriginUrl('/studio/dictation-model/whisper-base/config.json', 'https://beuk.studio')).toBe(
+      'https://beuk.studio/studio/dictation-model/whisper-base/config.json',
     );
   });
 
-  it('downloads only from same-origin /dictation-model/, caches in beuk-dictation-v1, and remove deletes only that bucket', async () => {
+  it('downloads only from same-origin /studio/dictation-model/, caches in beuk-dictation-v1, and remove deletes only that bucket', async () => {
     const fakeCaches = makeFakeCaches();
     await fakeCaches.open('beuk-next-keepme');
     vi.stubGlobal('caches', fakeCaches);
@@ -298,7 +298,8 @@ describe('Model cache, same-origin guard, and clean removal', () => {
     });
 
     expect(fetched.length).toBe(DICTATION_MANIFEST.files.length + 2);
-    expect(fetched.every((u) => u.startsWith('/dictation-model/'))).toBe(true);
+    expect(DICTATION_MANIFEST.basePath).toBe('/studio/dictation-model/');
+    expect(fetched.every((u) => u.startsWith('/studio/dictation-model/'))).toBe(true);
     expect(hasModelMarker()).toBe(true);
     expect(progressPct[progressPct.length - 1]).toBe(100);
     expect(await fakeCaches.has(DICTATION_CACHE_KEY)).toBe(true);
@@ -380,6 +381,41 @@ describe('LocalSpeechRecognition contract', () => {
     expect(r2Events).toHaveLength(0);
   });
 
+  it('after a worker reports that WebGPU failed to load, the next try gets a fresh worker told to run wasm only', async () => {
+    const workers: FakeWorker[] = [];
+    const audio = new FakeAudioInput();
+    configureLocalEngineHooks({
+      createWorker: () => {
+        const w = new FakeWorker();
+        workers.push(w);
+        return w;
+      },
+      createAudioInput: () => audio,
+      vadOptions: { hangoverMs: 200, minSpeechMs: 200, preRollMs: 0, idleTimeoutMs: 5000 },
+    });
+
+    const rec = new LocalSpeechRecognition();
+    const errs: string[] = [];
+    rec.onerror = (e) => errs.push(e.error);
+    rec.start();
+    await waitFor(() => expect(audio.started).toBe(1));
+    expect(workers).toHaveLength(1);
+    expect(workers[0]!.sent.some((m) => m.type === 'config')).toBe(false); // the first worker may try WebGPU
+    for (let i = 0; i < 3; i++) audio.push(makeFrame(0.09, 1600));
+    for (let i = 0; i < 2; i++) audio.push(makeFrame(0.0, 1600));
+    const req = workers[0]!.sent[0] as Extract<WorkerRequest, { type: 'transcribe' }>;
+    workers[0]!.reply({ type: 'error', id: req.id, gen: req.gen, code: 'network', message: 'no adapter', webgpuFailed: true });
+    expect(errs).toEqual(['network']);
+    expect(workers[0]!.terminated).toBe(true);
+
+    const rec2 = new LocalSpeechRecognition();
+    rec2.start();
+    await waitFor(() => expect(audio.started).toBe(2));
+    expect(workers).toHaveLength(2);
+    expect(workers[1]!.sent[0]).toEqual({ type: 'config', wasmOnly: true });
+    rec2.abort();
+  });
+
   it('maps microphone NotAllowedError to not-allowed', async () => {
     const worker = new FakeWorker();
     const audio = new FakeAudioInput();
@@ -390,13 +426,19 @@ describe('LocalSpeechRecognition contract', () => {
     configureLocalEngineHooks({ createWorker: () => worker, createAudioInput: () => audio });
     const rec = new LocalSpeechRecognition();
     const errs: string[] = [];
+    const marks: boolean[] = [];
     let ended = 0;
-    rec.onerror = (e) => errs.push(e.error);
+    rec.onerror = (e) => {
+      errs.push(e.error);
+      marks.push(e.beukLocal);
+    };
     rec.onend = () => ended++;
 
     rec.start();
     await waitFor(() => expect(ended).toBe(1));
     expect(errs).toEqual(['not-allowed']);
+    // every error the on-device engine raises says it is the on-device engine's (1.0's dictOnError reads it)
+    expect(marks).toEqual([true]);
   });
 });
 
@@ -442,7 +484,7 @@ describe('Studio 2.0 integration: consent dialog, zero auto-download, settings, 
     const realFetch = globalThis.fetch;
     vi.stubGlobal('fetch', (async (u: string | URL, init?: RequestInit) => {
       const s = String(u);
-      if (s.startsWith('/dictation-model/')) {
+      if (s.startsWith('/studio/dictation-model/')) {
         fetched.push(s);
         return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
       }
@@ -509,6 +551,38 @@ describe('Studio 2.0 integration: consent dialog, zero auto-download, settings, 
     // Switching off resets preference
     writeLocalDictationPref(false);
     expect(localStorage.getItem(DICT_LOCAL_PREF_KEY)).toBeNull();
+  }, 60_000);
+
+  it('an on-device engine failure says so (dictlocal.errEngine) and stops listening; it never blames the browser speech service', async () => {
+    setDictationDeviceOverrides({ device: 'desktop', supported: true });
+    // the model is already saved on this device: no download dialog
+    localStorage.setItem(DICTATION_MODEL_MARKER_KEY, DICTATION_MANIFEST.hfRevision);
+    const worker = new FakeWorker();
+    const audio = new FakeAudioInput();
+    configureLocalEngineHooks({
+      createWorker: () => worker,
+      createAudioInput: () => audio,
+      vadOptions: { hangoverMs: 200, minSpeechMs: 200, preRollMs: 0 },
+    });
+
+    await studioWith(bookOf(['Hello there.']));
+    act(() => activeEditor()!.editor.commands.focus('end'));
+    c.api.dict.seen = true;
+    act(() => $('btnDictate').click());
+    expect(document.getElementById('modalDictLocalDownload')).toBeNull();
+    await waitFor(() => expect(audio.started).toBeGreaterThanOrEqual(1));
+    expect(c.api.dict.want).toBe(true);
+    act(() => {
+      for (let i = 0; i < 3; i++) audio.push(makeFrame(0.09, 1600));
+      for (let i = 0; i < 2; i++) audio.push(makeFrame(0.0, 1600));
+    });
+    const req = worker.sent[0] as Extract<WorkerRequest, { type: 'transcribe' }>;
+    act(() => worker.reply({ type: 'error', id: req.id, gen: req.gen, code: 'network', message: 'no backend' }));
+
+    const toasts = document.getElementById('toasts')?.textContent ?? '';
+    expect(toasts).toContain(t('dictlocal.errEngine'));
+    expect(toasts).not.toContain(t('dict.errNetwork'));
+    expect(c.api.dict.want).toBe(false);
   }, 60_000);
 
   it('routes Punjabi (pa) and Assamese (as) to on-device engine without fallback, while Odia (or) stays on honest dict.hearFallback', async () => {

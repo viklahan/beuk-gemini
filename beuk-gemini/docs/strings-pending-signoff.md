@@ -1,8 +1,8 @@
 # Interface strings waiting for V's sign-off
 
-**Sections 1 to 13, 25 to 31, 37, 38 and 40 to 62 are not approved.** Every translation in them is a draft: it is not approved, has not been reviewed by a
+**Sections 1 to 13, 25 to 31, 37, 38 and 40 to 64 are not approved.** Every translation in them is a draft: it is not approved, has not been reviewed by a
 native speaker, and has not been signed off. V signs off every UI translation personally; until he does, each draft stays on this list.
-Sections 14 to 24, 32 to 36 and 39 are signed off: see "Signed off" below. Sections 25 to 31, 37, 38 and 40 to 62 are not: V's sign-off covers 14 to 24, 32 to 36 and 39 only. English text is the source; it is the only column that is final wording.
+Sections 14 to 24, 32 to 36 and 39 are signed off: see "Signed off" below. Sections 25 to 31, 37, 38 and 40 to 64 are not: V's sign-off covers 14 to 24, 32 to 36 and 39 only. English text is the source; it is the only column that is final wording.
 
 ## Signed off
 
@@ -25,7 +25,8 @@ language). Whether to translate them is V's decision, still pending. They stay E
 **Still to do in section 32:** Gemini's 107 Portuguese drafts are Brazilian Portuguese, and Beuk's Portuguese pack is European. Each is still
 marked *(Brazilian: needs a European rewrite)*; the rewrite has not been done. The sign-off of 32 to 36 leaves those drafts as they are.
 
-Last updated 2026-12-12 (section 62 added: Agora Part 1's studio strings, 34 keys, Gemini's English and 14 UNSIGNED drafts, taken as delivered; numbered after main's 59, 60 and 61; 62 joins the sections not approved).
+Last updated 2026-12-12 (section 64 grows by Agora round 2's 83 keys, 74 of them with no draft in any language, the English carried in every pack). Before that: 2026-12-12 (section 64 added: Agora Part 1's studio strings, 34 keys, Gemini's English and 14 UNSIGNED drafts, taken as delivered; renumbered 64 at its merge with main, whose 62 is on-device dictation (#255) and 63 the frontispiece (#127); 64 was the next free number on main then, and a branch that merges after this one takes the next; 64 joins the sections not approved).
+Last updated 2026-12-12 (section 63 added: a frontispiece shows only its picture, the retype asks and the editor says so, 5 keys, English and 14 UNSIGNED drafts by Claude, written 2026-12-01 as section 31 on PR #127 and renumbered 63 at its merge with main, whose sections 31 to 62 were taken meanwhile (62 is on-device dictation, #255); 63 joins the sections not approved).
 Last updated 2026-12-12 (section 61 added: the spacing controls, 3 new keys and 3 changed, English and 14 UNSIGNED drafts by Claude; renumbered 61 at merge: main's 59 and 60 are the archive work (#248) and the .doc refusal (#247); 61 joins the sections not approved).
 Last updated 2026-12-12 (section 60 added: an older Word file (.doc) is refused, 1 key, English and 14 UNSIGNED drafts by Claude; renumbered 60 at merge (main's 59 is the archive); 60 joins the sections not approved). Before that: 2026-12-11 (section 58 added: Poem Mode's second round, 27 keys, Gemini's English and 14 UNSIGNED drafts; numbered after sections 55, 56 and 57, each on its own branch; 58 joins the sections not approved). Before that: 2026-12-11 (section 57 added: the Workshop's epigraph, a question before a replace and Undo, 9 keys, English and 14 UNSIGNED drafts by Claude; numbered after sections 55 (the Outline and Notebook notes' wording) and 56 (a note in the chapter), each on its own branch; 57 joins the sections not approved). Before that: 2026-12-11 (section 56 added: a note in the chapter shows as a note, 1 key, English and 14 UNSIGNED drafts by Claude; 56 joins the sections not approved; before it, section 55 added: the Outline, Notebook and scene-card notes say where they go, 4 changed keys, English and 14 UNSIGNED drafts by Claude; 55 joins the sections not approved). Before that: 2026-12-10 (section 54 added: letter spacing on chosen words, 17 keys: 14 of Gemini's and 3 of Claude's, all UNSIGNED; before it, section 53 added: the Editorial Revision Studio, 103 keys: Gemini's English and 14 UNSIGNED drafts, from the fix pass the same day Claude's rewritten shortcut labels, the counts in plural forms and the Suggest-mode toast, and from the split pass the tooltips, the Delete toast and the held mode's two lines, all UNSIGNED; Suggest mode held, its 30 keys marked "held with Suggest mode (not shown)"; 53 joins the sections not approved. Earlier that day, section 52 added: the zen Lo-fi beats scene; earlier, sections 46 to 51 added with Gemini's drop: 46 scene cards, 47 snippets, 48 plot thread detail, 49 desk comfort, 50 outline export and project archive, 51 the toolbar kerning, the Outline search and the Workshop's mood and book context; English and 14 UNSIGNED drafts each; all join the sections not approved). Before that: 2026-12-08 (V's sign-off of section 39 recorded, given 2026-12-08 as "Signed on the first one"; the lines above now say 39 is signed off). Before that: 2026-12-03 (section 38 added: the sample's cover-updated message, 1 changed key, English and 14 UNSIGNED drafts by Claude; 38 joins the sections not approved). Before that: 2026-12-02 (section 37 added: special characters and the desk's line spacing, 61 keys, English and 14 UNSIGNED drafts by Claude; the two lines above now count 37 among the sections not approved). Before that: 2026-12-02 (V's blanket sign-off of sections 32 to 36 recorded, given 2026-12-02 as "Yes on sections 32-36"; the two lines above now say 1 to 13 and 25 to 31 are not approved and the sign-off covers 14 to 24 and 32 to 36; Gemini's Brazilian Portuguese in section 32 still needs a European rewrite). Before that: 2026-12-02 (Find and Replace, and Auto-Format says what it did, 68 keys, section 36, numbered after section 35 (the Workshop's way back); the two lines above now say 25 to 36). Before that: 2026-12-02 (the Workshop's way back: Remove from a chapter, Restore a previous title, 20 keys, section 35; the two lines above now say 25 to 35). Before that: 2026-12-02 (Fine-tune: the chapter title's size and spacing, 10 keys, section 34; the two lines above now say 25 to 34). Before that: 2026-12-02 (the indent ruler's Undo toast, 1 key, section 33; the two lines above now say 25 to 33). Before that: 2026-12-02 (the Workshop, 183 keys, section 32, renumbered from 30 when it merged after main's sections 30 (a frontispiece's type has a name) and 31 ("Remove from every chapter"): 107 with Gemini's drafts, 76 with Claude's; Gemini's Portuguese is Brazilian and needs a European rewrite; the two lines above now say 25 to 32). Before that: 2026-12-01 ("Remove from every chapter", 15 keys, section 31; the two lines above now say 25 to 31). Before that: 2026-12-01 (a frontispiece's type has a name, 1 key, section 30; the two lines above now say 25 to 30, as section 29 is UNSIGNED too). Before that: 2026-12-01 (chapter backdrops on Kindle: 3 new keys, 1 changed key and 1 English-only line, section 28, numbered after section 27 when it merged). Before that: 2026-12-01 (Copy report and Download report, 23 keys, section 27, numbered after section 26 when it merged). Before that: 2026-12-01 (the print preflight's clean line, 1 key, section 26, numbered after section 25 when it merged). Before that: 2026-12-01 (a blank or placeholder title is flagged, 8 keys, section 25). Before that: 2026-12-01 (V's blanket sign-off of sections 14 to 24 recorded: 11-30 for 14 to 18, 12-01 for 19 to 24; the 7 English-only trim notes in section 20 stay open). Before that: 2026-12-01 (KDP follow-up: the body-style line and a Contents page at the end, 2 keys, section 24). Before that: 2026-11-30 (Store-ready? for eBooks: Amazon KDP, 192 keys, section 23, numbered after main’s sections 20 to 22 when they merged; bringing a book to the desk, 16 keys, section 22, numbered after main’s sections 20 (KDP’s custom paperback trims) and 21 (the print wrap’s paper menu) when they merged; the print wrap’s paper menu, KDP’s spine factors: 2 new keys and 2 changed numbers, section 21, numbered after main’s section 20; KDP's custom paperback trims, 3 new keys, section 20, numbered after main's sections 18 (the indent ruler) and 19 (EPUBCheck) when both merged; the EPUBCheck fail line names its version, 1 key, section 19, numbered after sections 14-18, which are taken or claimed elsewhere; the indent ruler, 5 keys, section 18, numbered after main's sections 14 to 17; its keys are indentRuler.*, apart from the page rulers' ruler.*). Before that: 2026-11-30 (your own trim size and the page rulers, 19 keys, section 17, numbered after Agora 0B's sections 14 and 15 and the import overlay's section 16 when they merged). Before that: 2026-11-30 (the import's overlay, 13 keys, section 16, numbered after Agora 0B's sections 14 and 15 when both merged). Before that: 2026-11-29 (Agora Part 0B: opening a device book stored by an older build, section 14, and part of the book not arrived in this tab, section 15, numbered after main's sections 11–13 when both merged; the keys in "See the whole book first": section 12, 3 keys; an imported advance review copy: section 11, 3 keys; Across both pages: section 10, numbered after ARC's sections 8 and 9 when both merged; the ARC final fix wave: new and changed drafts in sections 8 and 9, listed at the top of each; ARC reader pages and reader emails: section 9; the ARC panel: section 8; Hindi and Marathi: section 7, with the 14 keys main added since 340cb22; the keystroke rescue's two strings: section 6). Before that: 2026-11-24 ("Use on every chapter": section 5; Poem Mode: section 4; the export screen: section 3, the proof's link words); 2026-11-12 (studio 2.0 cutover, task 6).
 Last updated 2026-12-11 (section 59 added: the shelf and the archive on a large account, 25 keys, Gemini's English and 14 UNSIGNED drafts with Claude's singulars and Portuguese file words; 59 joins the sections not approved). Before that: 2026-12-11 (section 58 added: Poem Mode's second round, 27 keys, Gemini's English and 14 UNSIGNED drafts; numbered after sections 55, 56 and 57, each on its own branch; 58 joins the sections not approved). Before that: 2026-12-11 (section 57 added: the Workshop's epigraph, a question before a replace and Undo, 9 keys, English and 14 UNSIGNED drafts by Claude; numbered after sections 55 (the Outline and Notebook notes' wording) and 56 (a note in the chapter), each on its own branch; 57 joins the sections not approved). Before that: 2026-12-11 (section 56 added: a note in the chapter shows as a note, 1 key, English and 14 UNSIGNED drafts by Claude; 56 joins the sections not approved; before it, section 55 added: the Outline, Notebook and scene-card notes say where they go, 4 changed keys, English and 14 UNSIGNED drafts by Claude; 55 joins the sections not approved). Before that: 2026-12-10 (section 54 added: letter spacing on chosen words, 17 keys: 14 of Gemini's and 3 of Claude's, all UNSIGNED; before it, section 53 added: the Editorial Revision Studio, 103 keys: Gemini's English and 14 UNSIGNED drafts, from the fix pass the same day Claude's rewritten shortcut labels, the counts in plural forms and the Suggest-mode toast, and from the split pass the tooltips, the Delete toast and the held mode's two lines, all UNSIGNED; Suggest mode held, its 30 keys marked "held with Suggest mode (not shown)"; 53 joins the sections not approved. Earlier that day, section 52 added: the zen Lo-fi beats scene; earlier, sections 46 to 51 added with Gemini's drop: 46 scene cards, 47 snippets, 48 plot thread detail, 49 desk comfort, 50 outline export and project archive, 51 the toolbar kerning, the Outline search and the Workshop's mood and book context; English and 14 UNSIGNED drafts each; all join the sections not approved). Before that: 2026-12-08 (V's sign-off of section 39 recorded, given 2026-12-08 as "Signed on the first one"; the lines above now say 39 is signed off). Before that: 2026-12-03 (section 38 added: the sample's cover-updated message, 1 changed key, English and 14 UNSIGNED drafts by Claude; 38 joins the sections not approved). Before that: 2026-12-02 (section 37 added: special characters and the desk's line spacing, 61 keys, English and 14 UNSIGNED drafts by Claude; the two lines above now count 37 among the sections not approved). Before that: 2026-12-02 (V's blanket sign-off of sections 32 to 36 recorded, given 2026-12-02 as "Yes on sections 32-36"; the two lines above now say 1 to 13 and 25 to 31 are not approved and the sign-off covers 14 to 24 and 32 to 36; Gemini's Brazilian Portuguese in section 32 still needs a European rewrite). Before that: 2026-12-02 (Find and Replace, and Auto-Format says what it did, 68 keys, section 36, numbered after section 35 (the Workshop's way back); the two lines above now say 25 to 36). Before that: 2026-12-02 (the Workshop's way back: Remove from a chapter, Restore a previous title, 20 keys, section 35; the two lines above now say 25 to 35). Before that: 2026-12-02 (Fine-tune: the chapter title's size and spacing, 10 keys, section 34; the two lines above now say 25 to 34). Before that: 2026-12-02 (the indent ruler's Undo toast, 1 key, section 33; the two lines above now say 25 to 33). Before that: 2026-12-02 (the Workshop, 183 keys, section 32, renumbered from 30 when it merged after main's sections 30 (a frontispiece's type has a name) and 31 ("Remove from every chapter"): 107 with Gemini's drafts, 76 with Claude's; Gemini's Portuguese is Brazilian and needs a European rewrite; the two lines above now say 25 to 32). Before that: 2026-12-01 ("Remove from every chapter", 15 keys, section 31; the two lines above now say 25 to 31). Before that: 2026-12-01 (a frontispiece's type has a name, 1 key, section 30; the two lines above now say 25 to 30, as section 29 is UNSIGNED too). Before that: 2026-12-01 (chapter backdrops on Kindle: 3 new keys, 1 changed key and 1 English-only line, section 28, numbered after section 27 when it merged). Before that: 2026-12-01 (Copy report and Download report, 23 keys, section 27, numbered after section 26 when it merged). Before that: 2026-12-01 (the print preflight's clean line, 1 key, section 26, numbered after section 25 when it merged). Before that: 2026-12-01 (a blank or placeholder title is flagged, 8 keys, section 25). Before that: 2026-12-01 (V's blanket sign-off of sections 14 to 24 recorded: 11-30 for 14 to 18, 12-01 for 19 to 24; the 7 English-only trim notes in section 20 stay open). Before that: 2026-12-01 (KDP follow-up: the body-style line and a Contents page at the end, 2 keys, section 24). Before that: 2026-11-30 (Store-ready? for eBooks: Amazon KDP, 192 keys, section 23, numbered after main’s sections 20 to 22 when they merged; bringing a book to the desk, 16 keys, section 22, numbered after main’s sections 20 (KDP’s custom paperback trims) and 21 (the print wrap’s paper menu) when they merged; the print wrap’s paper menu, KDP’s spine factors: 2 new keys and 2 changed numbers, section 21, numbered after main’s section 20; KDP's custom paperback trims, 3 new keys, section 20, numbered after main's sections 18 (the indent ruler) and 19 (EPUBCheck) when both merged; the EPUBCheck fail line names its version, 1 key, section 19, numbered after sections 14-18, which are taken or claimed elsewhere; the indent ruler, 5 keys, section 18, numbered after main's sections 14 to 17; its keys are indentRuler.*, apart from the page rulers' ruler.*). Before that: 2026-11-30 (your own trim size and the page rulers, 19 keys, section 17, numbered after Agora 0B's sections 14 and 15 and the import overlay's section 16 when they merged). Before that: 2026-11-30 (the import's overlay, 13 keys, section 16, numbered after Agora 0B's sections 14 and 15 when both merged). Before that: 2026-11-29 (Agora Part 0B: opening a device book stored by an older build, section 14, and part of the book not arrived in this tab, section 15, numbered after main's sections 11–13 when both merged; the keys in "See the whole book first": section 12, 3 keys; an imported advance review copy: section 11, 3 keys; Across both pages: section 10, numbered after ARC's sections 8 and 9 when both merged; the ARC final fix wave: new and changed drafts in sections 8 and 9, listed at the top of each; ARC reader pages and reader emails: section 9; the ARC panel: section 8; Hindi and Marathi: section 7, with the 14 keys main added since 340cb22; the keystroke rescue's two strings: section 6). Before that: 2026-11-24 ("Use on every chapter": section 5; Poem Mode: section 4; the export screen: section 3, the proof's link words); 2026-11-12 (studio 2.0 cutover, task 6).
@@ -26750,13 +26751,519 @@ Changed. The box’s help text.
 - **ja** 日本語: `字間には、カーニング（AV や To のような文字ペアの間隔）、章見出しの字間、選んだ語の字間が含まれます。オンにすると、書き込みツールバーに「字間」ボタン、選択バーに文字間隔ボタンが表示されます。本にすでにある字間は、どちらの場合も残ります。`
 - **zh-Hans** 简体中文: `间距包括字距调整（AV、To 这类字母对之间的空隙）、章节标题的间距，以及所选文字的字间距。开启后，写作工具栏会显示“间距”按钮，选择栏会显示字间距按钮。书中已有的间距在两种情况下都会保留。`
 
-## 62. Agora Part 1: the circle in the studio — start, badge, sync line, members, removal notice (34 keys, 2026-12-12) — unapproved
+## 62. On-device dictation: the download dialog, the Project Settings switch, the on-device error (19 keys, 2026-12-12) — unapproved
+
+UNSIGNED drafts, all of `src/i18n/strings/dictlocal.json`. The English and the 14 drafts of the first 18 keys are Gemini’s (its on-device dictation drop, where they were its section 51), ported as written; `dictlocal.errEngine` is Claude’s, English and drafts. No native speaker has read them. The number is the next free one on main when this was written (62); another branch may take it first, and whichever merges later renumbers.
+
+### `dictlocal.dlTitle`
+
+The download dialog’s heading.
+
+- **en** (source, unapproved): Download speech model for this device
+- **es** Español: `Descargar modelo de voz para este dispositivo`
+- **fr** Français: `Télécharger le modèle vocal sur cet appareil`
+- **de** Deutsch: `Sprachmodell für dieses Gerät herunterladen`
+- **it** Italiano: `Scarica il modello vocale per questo dispositivo`
+- **pt** Português: `Descarregar modelo de voz para este dispositivo`
+- **nl** Nederlands: `Spraakmodel voor dit apparaat downloaden`
+- **pl** Polski: `Pobierz model mowy na to urządzenie`
+- **ru** Русский: `Загрузить речевую модель на это устройство`
+- **tr** Türkçe: `Bu cihaz için konuşma modelini indir`
+- **ar** العربية: `تنزيل نموذج الصوت على هذا الجهاز`
+- **hi** हिन्दी: `इस डिवाइस के लिए स्पीच मॉडल डाउनलोड करें`
+- **mr** मराठी: `या डिव्हाइससाठी स्पीच मॉडेल डाउनलोड करा`
+- **ja** 日本語: `この端末用に音声モデルをダウンロード`
+- **zh-Hans** 简体中文: `为此设备下载语音模型`
+
+### `dictlocal.dlReasonFallback`
+
+The dialog’s first line when the browser has no speech recognition of its own.
+
+- **en** (source, unapproved): This browser doesn't have built-in speech recognition. You can dictate on this device instead using an open speech model.
+- **es** Español: `Este navegador no tiene reconocimiento de voz integrado. Puedes dictar en este dispositivo con un modelo de voz abierto.`
+- **fr** Français: `Ce navigateur ne dispose pas de reconnaissance vocale intégrée. Vous pouvez dicter sur cet appareil grâce à un modèle vocal ouvert.`
+- **de** Deutsch: `Dieser Browser bietet keine eingebaute Spracherkennung. Sie können stattdessen mit einem offenen Sprachmodell direkt auf diesem Gerät diktieren.`
+- **it** Italiano: `Questo browser non dispone di riconoscimento vocale integrato. Puoi dettare su questo dispositivo usando un modello vocale aperto.`
+- **pt** Português: `Este navegador não tem reconhecimento de voz integrado. Podes ditar neste dispositivo com um modelo de voz aberto.`
+- **nl** Nederlands: `Deze browser heeft geen ingebouwde spraakherkenning. U kunt in plaats daarvan op dit apparaat dicteren met een open spraakmodel.`
+- **pl** Polski: `Ta przeglądarka nie ma wbudowanego rozpoznawania mowy. Możesz dyktować na tym urządzeniu za pomocą otwartego modelu mowy.`
+- **ru** Русский: `В этом браузере нет встроенного распознавания речи. Вы можете диктовать на этом устройстве с помощью открытой речевой модели.`
+- **tr** Türkçe: `Bu tarayıcıda yerleşik konuşma tanıma yok. Bunun yerine açık bir konuşma modeliyle bu cihazda dikte edebilirsiniz.`
+- **ar** العربية: `لا يوفّر هذا المتصفح التعرّف على الصوت مدمجاً. يمكنك الإملاء على هذا الجهاز بدلاً من ذلك باستخدام نموذج صوت مفتوح.`
+- **hi** हिन्दी: `इस ब्राउज़र में अंतर्निहित वाक् पहचान नहीं है। आप एक खुले स्पीच मॉडल के साथ इसी डिवाइस पर बोलकर लिख सकते हैं।`
+- **mr** मराठी: `या ब्राउझरमध्ये अंगभूत वाक् ओळख नाही. तुम्ही खुल्या स्पीच मॉडेलसह याच डिव्हाइसवर बोलून लिहू शकता.`
+- **ja** 日本語: `このブラウザーには音声認識が組み込まれていません。代わりにオープンな音声モデルを使って、この端末上で音声入力できます。`
+- **zh-Hans** 简体中文: `此浏览器没有内置语音识别。你可以改用开放的语音模型在这台设备上听写。`
+
+### `dictlocal.dlReasonOptIn`
+
+The dialog’s first line when the writer turned on “Dictate on this device”.
+
+- **en** (source, unapproved): You chose to dictate on this device. Download the speech model once to transcribe locally.
+- **es** Español: `Elegiste dictar en este dispositivo. Descarga el modelo de voz una sola vez para transcribir localmente.`
+- **fr** Français: `Vous avez choisi de dicter sur cet appareil. Téléchargez le modèle vocal une seule fois pour transcrire localement.`
+- **de** Deutsch: `Sie haben das Diktieren auf diesem Gerät gewählt. Laden Sie das Sprachmodell einmalig herunter, um lokal zu transkribieren.`
+- **it** Italiano: `Hai scelto di dettare su questo dispositivo. Scarica il modello vocale una sola volta per trascrivere in locale.`
+- **pt** Português: `Escolheste ditar neste dispositivo. Descarrega o modelo de voz uma única vez para transcrever localmente.`
+- **nl** Nederlands: `U hebt ervoor gekozen op dit apparaat te dicteren. Download het spraakmodel eenmalig om lokaal te transcriberen.`
+- **pl** Polski: `Wybrano dyktowanie na tym urządzeniu. Pobierz model mowy raz, aby transkrybować lokalnie.`
+- **ru** Русский: `Вы выбрали диктовку на этом устройстве. Загрузите речевую модель один раз для локальной расшифровки.`
+- **tr** Türkçe: `Bu cihazda dikte etmeyi seçtiniz. Yerel olarak yazıya dökmek için konuşma modelini bir kez indirin.`
+- **ar** العربية: `اخترت الإملاء على هذا الجهاز. نزّل نموذج الصوت مرة واحدة للتحويل محلياً.`
+- **hi** हिन्दी: `आपने इसी डिवाइस पर बोलकर लिखना चुना है। स्थानीय रूप से लिखने के लिए स्पीच मॉडल एक बार डाउनलोड करें।`
+- **mr** मराठी: `तुम्ही याच डिव्हाइसवर बोलून लिहिणे निवडले आहे. स्थानिक पातळीवर लिहिण्यासाठी स्पीच मॉडेल एकदा डाउनलोड करा.`
+- **ja** 日本語: `この端末での音声入力を選択しました。ローカルで文字起こしするために音声モデルを一度だけダウンロードしてください。`
+- **zh-Hans** 简体中文: `你选择了在这台设备上听写。只需下载一次语音模型即可本地转写。`
+
+### `dictlocal.dlReasonLang`
+
+The dialog’s first line when the book’s language has no browser recogniser but the on-device model takes it (Punjabi, Assamese).
+
+- **en** (source, unapproved): This browser has no dictation voice for this language, so Beuk can listen on this device instead.
+- **es** Español: `Este navegador no tiene voz de dictado para este idioma, así que Beuk puede escuchar en este dispositivo.`
+- **fr** Français: `Ce navigateur n'a pas de voix de dictée pour cette langue : Beuk peut écouter sur cet appareil à la place.`
+- **de** Deutsch: `Dieser Browser hat keine Diktierstimme für diese Sprache — Beuk kann stattdessen auf diesem Gerät zuhören.`
+- **it** Italiano: `Questo browser non ha una voce di dettatura per questa lingua: Beuk può ascoltare su questo dispositivo.`
+- **pt** Português: `Este navegador não tem voz de ditado para este idioma, por isso o Beuk pode ouvir neste dispositivo.`
+- **nl** Nederlands: `Deze browser heeft geen dicteerstem voor deze taal; Beuk kan in plaats daarvan op dit apparaat meeluisteren.`
+- **pl** Polski: `Ta przeglądarka nie ma głosu dyktowania dla tego języka — Beuk może zamiast tego słuchać na tym urządzeniu.`
+- **ru** Русский: `В этом браузере нет голоса диктовки для этого языка — Beuk может распознавать речь прямо на этом устройстве.`
+- **tr** Türkçe: `Bu tarayıcıda bu dil için dikte sesi yok; Beuk bunun yerine bu cihazda dinleyebilir.`
+- **ar** العربية: `لا يملك هذا المتصفح صوت إملاء لهذه اللغة، لذا يمكن لـ Beuk الاستماع على هذا الجهاز بدلاً منه.`
+- **hi** हिन्दी: `इस ब्राउज़र में इस भाषा के लिए बोलकर लिखने की सुविधा नहीं है, इसलिए Beuk इसी डिवाइस पर सुन सकता है।`
+- **mr** मराठी: `या ब्राउझरमध्ये या भाषेसाठी बोलून लिहिण्याची सुविधा नाही, म्हणून Beuk याच डिव्हाइसवर ऐकू शकते.`
+- **ja** 日本語: `このブラウザーはこの言語の音声入力に対応していないため、代わりに Beuk がこの端末上で聞き取れます。`
+- **zh-Hans** 简体中文: `此浏览器不支持该语言的听写语音，Beuk 可以改在这台设备上为你收听。`
+
+### `dictlocal.dlBody`
+
+The size and what happens after the download. {mb} is the download in MiB, rounded (about 105 on most browsers, 92 on Safari before 26).
+
+- **en** (source, unapproved): This is a one-time download of about {mb} MB from Beuk. Once saved in this browser, dictation works offline without downloading again.
+- **es** Español: `Es una descarga única de unos {mb} MB desde Beuk. Una vez guardado en este navegador, el dictado funciona sin conexión y sin volver a descargarlo.`
+- **fr** Français: `Il s'agit d'un téléchargement unique d'environ {mb} Mo depuis Beuk. Une fois enregistré dans ce navigateur, la dictée fonctionne hors ligne sans nouveau téléchargement.`
+- **de** Deutsch: `Dies ist ein einmaliger Download von etwa {mb} MB von Beuk. Einmal im Browser gespeichert, funktioniert das Diktieren offline ohne erneutes Herunterladen.`
+- **it** Italiano: `È un download unico di circa {mb} MB da Beuk. Una volta salvato in questo browser, la dettatura funziona offline senza scaricarlo di nuovo.`
+- **pt** Português: `Trata-se de uma transferência única de cerca de {mb} MB a partir do Beuk. Depois de guardado neste navegador, o ditado funciona offline sem voltar a descarregar.`
+- **nl** Nederlands: `Dit is een eenmalige download van ongeveer {mb} MB vanaf Beuk. Eenmaal opgeslagen in deze browser werkt dicteren offline zonder opnieuw te downloaden.`
+- **pl** Polski: `To jednorazowe pobranie około {mb} MB z Beuk. Po zapisaniu w tej przeglądarce dyktowanie działa offline bez ponownego pobierania.`
+- **ru** Русский: `Это разовая загрузка около {mb} МБ с сервера Beuk. После сохранения в браузере диктовка работает офлайн без повторной загрузки.`
+- **tr** Türkçe: `Bu, Beuk'tan yaklaşık {mb} MB boyutunda tek seferlik bir indirmedir. Bu tarayıcıya kaydedildikten sonra dikte yeniden indirilmeden çevrimdışı çalışır.`
+- **ar** العربية: `هذا تنزيل لمرة واحدة بحجم نحو {mb} ميغابايت من Beuk. بعد حفظه في هذا المتصفح، يعمل الإملاء دون اتصال ودون إعادة تنزيل.`
+- **hi** हिन्दी: `यह Beuk से लगभग {mb} MB का एक बार का डाउनलोड है। इस ब्राउज़र में सहेजे जाने के बाद, बोलकर लिखना बिना दोबारा डाउनलोड किए ऑफ़लाइन काम करता है।`
+- **mr** मराठी: `हे Beuk कडून सुमारे {mb} MB चे एकदाच होणारे डाउनलोड आहे. या ब्राउझरमध्ये जतन झाल्यावर पुन्हा डाउनलोड न करता ऑफलाइन बोलून लिहिता येते.`
+- **ja** 日本語: `Beuk から約 {mb} MB を一度だけダウンロードします。このブラウザーに保存されると、再ダウンロードなしでオフラインでも音声入力できます。`
+- **zh-Hans** 简体中文: `这是从 Beuk 进行的一次性下载，约 {mb} MB。保存到此浏览器后，听写即可离线使用，无需再次下载。`
+
+### `dictlocal.privacy`
+
+The privacy line, in the dialog and in the dictation popover when the on-device engine is the one listening.
+
+- **en** (source, unapproved): Dictation runs on this device. Your voice is never sent to Beuk or any other server.
+- **es** Español: `El dictado se ejecuta en este dispositivo. Tu voz nunca se envía a Beuk ni a ningún otro servidor.`
+- **fr** Français: `La dictée s'exécute sur cet appareil. Votre voix n'est jamais envoyée à Beuk ni à aucun autre serveur.`
+- **de** Deutsch: `Das Diktieren läuft auf diesem Gerät. Ihre Stimme wird niemals an Beuk oder einen anderen Server gesendet.`
+- **it** Italiano: `La dettatura gira su questo dispositivo. La tua voce non viene mai inviata a Beuk né ad altri server.`
+- **pt** Português: `O ditado corre neste dispositivo. A tua voz nunca é enviada para o Beuk nem para qualquer outro servidor.`
+- **nl** Nederlands: `Dicteren draait op dit apparaat. Uw stem wordt nooit naar Beuk of een andere server verzonden.`
+- **pl** Polski: `Dyktowanie działa na tym urządzeniu. Twój głos nigdy nie jest wysyłany do Beuk ani na żaden inny serwer.`
+- **ru** Русский: `Диктовка работает на этом устройстве. Ваш голос никогда не отправляется в Beuk или на какой-либо другой сервер.`
+- **tr** Türkçe: `Dikte bu cihazda çalışır. Sesiniz asla Beuk'a veya başka bir sunucuya gönderilmez.`
+- **ar** العربية: `يعمل الإملاء على هذا الجهاز. لا يُرسل صوتك أبداً إلى Beuk أو أي خادم آخر.`
+- **hi** हिन्दी: `बोलकर लिखना इसी डिवाइस पर चलता है। आपकी आवाज़ कभी Beuk या किसी अन्य सर्वर को नहीं भेजी जाती।`
+- **mr** मराठी: `बोलून लिहिणे याच डिव्हाइसवर चालते. तुमचा आवाज कधीही Beuk किंवा इतर कोणत्याही सर्व्हरवर पाठवला जात नाही.`
+- **ja** 日本語: `音声入力はこの端末上で行われます。音声が Beuk や他のサーバーに送信されることはありません。`
+- **zh-Hans** 简体中文: `听写在这台设备上本地运行。你的声音绝不会发送到 Beuk 或任何其他服务器。`
+
+### `dictlocal.download`
+
+The dialog’s Download button, and Project Settings’ download button.
+
+- **en** (source, unapproved): Download ({mb} MB)
+- **es** Español: `Descargar ({mb} MB)`
+- **fr** Français: `Télécharger ({mb} Mo)`
+- **de** Deutsch: `Herunterladen ({mb} MB)`
+- **it** Italiano: `Scarica ({mb} MB)`
+- **pt** Português: `Descarregar ({mb} MB)`
+- **nl** Nederlands: `Downloaden ({mb} MB)`
+- **pl** Polski: `Pobierz ({mb} MB)`
+- **ru** Русский: `Загрузить ({mb} МБ)`
+- **tr** Türkçe: `İndir ({mb} MB)`
+- **ar** العربية: `تنزيل ({mb} ميغابايت)`
+- **hi** हिन्दी: `डाउनलोड करें ({mb} MB)`
+- **mr** मराठी: `डाउनलोड करा ({mb} MB)`
+- **ja** 日本語: `ダウンロード（{mb} MB）`
+- **zh-Hans** 简体中文: `下载（{mb} MB）`
+
+### `dictlocal.retry`
+
+The Download button after a failed download.
+
+- **en** (source, unapproved): Try again
+- **es** Español: `Volver a intentarlo`
+- **fr** Français: `Réessayer`
+- **de** Deutsch: `Erneut versuchen`
+- **it** Italiano: `Riprova`
+- **pt** Português: `Tentar novamente`
+- **nl** Nederlands: `Opnieuw proberen`
+- **pl** Polski: `Spróbuj ponownie`
+- **ru** Русский: `Повторить`
+- **tr** Türkçe: `Tekrar dene`
+- **ar** العربية: `حاول مجدداً`
+- **hi** हिन्दी: `फिर से कोशिश करें`
+- **mr** मराठी: `पुन्हा प्रयत्न करा`
+- **ja** 日本語: `再試行`
+- **zh-Hans** 简体中文: `重试`
+
+### `dictlocal.cancel`
+
+The dialog’s Cancel button.
+
+- **en** (source, unapproved): Cancel
+- **es** Español: `Cancelar`
+- **fr** Français: `Annuler`
+- **de** Deutsch: `Abbrechen`
+- **it** Italiano: `Annulla`
+- **pt** Português: `Cancelar`
+- **nl** Nederlands: `Annuleren`
+- **pl** Polski: `Anuluj`
+- **ru** Русский: `Отмена`
+- **tr** Türkçe: `İptal`
+- **ar** العربية: `إلغاء`
+- **hi** हिन्दी: `रद्द करें`
+- **mr** मराठी: `रद्द करा`
+- **ja** 日本語: `キャンセル`
+- **zh-Hans** 简体中文: `取消`
+
+### `dictlocal.dlProgress`
+
+The progress line while downloading.
+
+- **en** (source, unapproved): Downloading… {pct}%
+- **es** Español: `Descargando… {pct}%`
+- **fr** Français: `Téléchargement… {pct} %`
+- **de** Deutsch: `Wird heruntergeladen… {pct} %`
+- **it** Italiano: `Download… {pct}%`
+- **pt** Português: `A descarregar… {pct}%`
+- **nl** Nederlands: `Downloaden… {pct}%`
+- **pl** Polski: `Pobieranie… {pct}%`
+- **ru** Русский: `Загрузка… {pct}%`
+- **tr** Türkçe: `İndiriliyor… %{pct}`
+- **ar** العربية: `جارٍ التنزيل… {pct}%`
+- **hi** हिन्दी: `डाउनलोड हो रहा है… {pct}%`
+- **mr** मराठी: `डाउनलोड होत आहे… {pct}%`
+- **ja** 日本語: `ダウンロード中… {pct}%`
+- **zh-Hans** 简体中文: `正在下载… {pct}%`
+
+### `dictlocal.dlSize`
+
+The size beside the progress line.
+
+- **en** (source, unapproved): About {mb} MB
+- **es** Español: `Unos {mb} MB`
+- **fr** Français: `Environ {mb} Mo`
+- **de** Deutsch: `Etwa {mb} MB`
+- **it** Italiano: `Circa {mb} MB`
+- **pt** Português: `Cerca de {mb} MB`
+- **nl** Nederlands: `Ongeveer {mb} MB`
+- **pl** Polski: `Około {mb} MB`
+- **ru** Русский: `Около {mb} МБ`
+- **tr** Türkçe: `Yaklaşık {mb} MB`
+- **ar** العربية: `نحو {mb} ميغابايت`
+- **hi** हिन्दी: `लगभग {mb} MB`
+- **mr** मराठी: `सुमारे {mb} MB`
+- **ja** 日本語: `約 {mb} MB`
+- **zh-Hans** 简体中文: `约 {mb} MB`
+
+### `dictlocal.dlError`
+
+A failed download (no connection, a full disk, or the server without the model).
+
+- **en** (source, unapproved): The speech model could not be downloaded. Check your connection and free space, then try again.
+- **es** Español: `No se pudo descargar el modelo de voz. Comprueba tu conexión y el espacio libre, y vuelve a intentarlo.`
+- **fr** Français: `Impossible de télécharger le modèle vocal. Vérifiez votre connexion et l'espace disponible, puis réessayez.`
+- **de** Deutsch: `Das Sprachmodell konnte nicht heruntergeladen werden. Prüfen Sie Ihre Verbindung und den freien Speicherplatz und versuchen Sie es erneut.`
+- **it** Italiano: `Impossibile scaricare il modello vocale. Controlla la connessione e lo spazio disponibile, poi riprova.`
+- **pt** Português: `Não foi possível descarregar o modelo de voz. Verifica a tua ligação e o espaço livre e tenta novamente.`
+- **nl** Nederlands: `Het spraakmodel kon niet worden gedownload. Controleer uw verbinding en vrije schijfruimte en probeer het opnieuw.`
+- **pl** Polski: `Nie udało się pobrać modelu mowy. Sprawdź połączenie oraz wolne miejsce i spróbuj ponownie.`
+- **ru** Русский: `Не удалось загрузить речевую модель. Проверьте соединение и свободное место и попробуйте снова.`
+- **tr** Türkçe: `Konuşma modeli indirilemedi. Bağlantınızı ve boş alanı kontrol edip tekrar deneyin.`
+- **ar** العربية: `تعذّر تنزيل نموذج الصوت. تحقّق من اتصالك والمساحة المتاحة ثم حاول مجدداً.`
+- **hi** हिन्दी: `स्पीच मॉडल डाउनलोड नहीं हो सका। अपना कनेक्शन और खाली जगह जांचें, फिर दोबारा कोशिश करें।`
+- **mr** मराठी: `स्पीच मॉडेल डाउनलोड होऊ शकले नाही. तुमचे कनेक्शन आणि मोकळी जागा तपासा, नंतर पुन्हा प्रयत्न करा.`
+- **ja** 日本語: `音声モデルをダウンロードできませんでした。接続と空き容量を確認して、もう一度お試しください。`
+- **zh-Hans** 简体中文: `无法下载语音模型。请检查网络连接和可用空间后再试。`
+
+### `dictlocal.settingLabel`
+
+Project Settings: the per-device switch (desktop and tablet only).
+
+- **en** (source, unapproved): Dictate on this device
+- **es** Español: `Dictar en este dispositivo`
+- **fr** Français: `Dicter sur cet appareil`
+- **de** Deutsch: `Auf diesem Gerät diktieren`
+- **it** Italiano: `Detta su questo dispositivo`
+- **pt** Português: `Ditar neste dispositivo`
+- **nl** Nederlands: `Op dit apparaat dicteren`
+- **pl** Polski: `Dyktuj na tym urządzeniu`
+- **ru** Русский: `Диктовать на этом устройстве`
+- **tr** Türkçe: `Bu cihazda dikte et`
+- **ar** العربية: `الإملاء على هذا الجهاز`
+- **hi** हिन्दी: `इसी डिवाइस पर बोलकर लिखें`
+- **mr** मराठी: `याच डिव्हाइसवर बोलून लिहा`
+- **ja** 日本語: `この端末で音声入力する`
+- **zh-Hans** 简体中文: `在这台设备上听写`
+
+### `dictlocal.settingDesc`
+
+Project Settings: what the switch does.
+
+- **en** (source, unapproved): Use the on-device speech model (about {mb} MB, downloaded once) instead of your browser's speech service. Stored on this device only, never in the book.
+- **es** Español: `Usa el modelo de voz local (unos {mb} MB, descarga única) en lugar del servicio de voz de tu navegador. Solo se guarda en este dispositivo, nunca en el libro.`
+- **fr** Français: `Utiliser le modèle vocal local (environ {mb} Mo, téléchargé une fois) au lieu du service vocal du navigateur. Enregistré sur cet appareil uniquement, jamais dans le livre.`
+- **de** Deutsch: `Das lokale Sprachmodell (etwa {mb} MB, einmaliger Download) statt des Sprachdienstes Ihres Browsers verwenden. Nur auf diesem Gerät gespeichert, nie im Buch.`
+- **it** Italiano: `Usa il modello vocale locale (circa {mb} MB, scaricato una volta) al posto del servizio vocale del browser. Salvato solo su questo dispositivo, mai nel libro.`
+- **pt** Português: `Usar o modelo de voz local (cerca de {mb} MB, descarregado uma vez) em vez do serviço de voz do navegador. Guardado apenas neste dispositivo, nunca no livro.`
+- **nl** Nederlands: `Gebruik het lokale spraakmodel (ongeveer {mb} MB, eenmalig gedownload) in plaats van de spraakdienst van uw browser. Alleen op dit apparaat opgeslagen, nooit in het boek.`
+- **pl** Polski: `Używaj lokalnego modelu mowy (około {mb} MB, pobierany raz) zamiast usługi mowy przeglądarki. Zapisywane tylko na tym urządzeniu, nigdy w książce.`
+- **ru** Русский: `Использовать локальную речевую модель (около {mb} МБ, загружается один раз) вместо речевой службы браузера. Хранится только на этом устройстве, никогда не попадает в книгу.`
+- **tr** Türkçe: `Tarayıcınızın konuşma hizmeti yerine cihaz içi konuşma modelini (yaklaşık {mb} MB, bir kez indirilir) kullanın. Yalnızca bu cihazda saklanır, asla kitapta saklanmaz.`
+- **ar** العربية: `استخدم نموذج الصوت المحلي (نحو {mb} ميغابايت، يُنزّل مرة واحدة) بدلاً من خدمة الصوت في المتصفح. يُحفظ على هذا الجهاز فقط، ولا يُحفظ في الكتاب أبداً.`
+- **hi** हिन्दी: `ब्राउज़र की वाक् सेवा के बजाय इसी डिवाइस का स्पीच मॉडल (लगभग {mb} MB, एक बार डाउनलोड) उपयोग करें। केवल इस डिवाइस पर सहेजा जाता है, किताब में कभी नहीं।`
+- **mr** मराठी: `ब्राउझरच्या वाक् सेवेऐवजी डिव्हाइसवरील स्पीच मॉडेल (सुमारे {mb} MB, एकदा डाउनलोड) वापरा. फक्त या डिव्हाइसवर जतन होते, पुस्तकात कधीच नाही.`
+- **ja** 日本語: `ブラウザーの音声サービスの代わりに、端末内の音声モデル（約 {mb} MB、一度だけダウンロード）を使います。この端末にのみ保存され、書籍には保存されません。`
+- **zh-Hans** 简体中文: `使用本地语音模型（约 {mb} MB，仅下载一次），代替浏览器的语音服务。仅保存在此设备，绝不写入书稿。`
+
+### `dictlocal.modelReady`
+
+Project Settings: the model is saved on this device.
+
+- **en** (source, unapproved): Speech model saved on this device (~{mb} MB).
+- **es** Español: `Modelo de voz guardado en este dispositivo (~{mb} MB).`
+- **fr** Français: `Modèle vocal enregistré sur cet appareil (~{mb} Mo).`
+- **de** Deutsch: `Sprachmodell auf diesem Gerät gespeichert (~{mb} MB).`
+- **it** Italiano: `Modello vocale salvato su questo dispositivo (~{mb} MB).`
+- **pt** Português: `Modelo de voz guardado neste dispositivo (~{mb} MB).`
+- **nl** Nederlands: `Spraakmodel opgeslagen op dit apparaat (~{mb} MB).`
+- **pl** Polski: `Model mowy zapisany na tym urządzeniu (~{mb} MB).`
+- **ru** Русский: `Речевая модель сохранена на этом устройстве (~{mb} МБ).`
+- **tr** Türkçe: `Konuşma modeli bu cihaza kaydedildi (~{mb} MB).`
+- **ar** العربية: `نموذج الصوت محفوظ على هذا الجهاز (~{mb} ميغابايت).`
+- **hi** हिन्दी: `स्पीच मॉडल इस डिवाइस पर सहेजा गया है (~{mb} MB)।`
+- **mr** मराठी: `स्पीच मॉडेल या डिव्हाइसवर जतन आहे (~{mb} MB).`
+- **ja** 日本語: `音声モデルはこの端末に保存されています（約 {mb} MB）。`
+- **zh-Hans** 简体中文: `语音模型已保存在此设备（约 {mb} MB）。`
+
+### `dictlocal.removeModel`
+
+Project Settings: the button that deletes the saved model.
+
+- **en** (source, unapproved): Remove speech model
+- **es** Español: `Eliminar modelo de voz`
+- **fr** Français: `Supprimer le modèle vocal`
+- **de** Deutsch: `Sprachmodell entfernen`
+- **it** Italiano: `Rimuovi modello vocale`
+- **pt** Português: `Remover modelo de voz`
+- **nl** Nederlands: `Spraakmodel verwijderen`
+- **pl** Polski: `Usuń model mowy`
+- **ru** Русский: `Удалить речевую модель`
+- **tr** Türkçe: `Konuşma modelini kaldır`
+- **ar** العربية: `إزالة نموذج الصوت`
+- **hi** हिन्दी: `स्पीच मॉडल हटाएं`
+- **mr** मराठी: `स्पीच मॉडेल काढा`
+- **ja** 日本語: `音声モデルを削除`
+- **zh-Hans** 简体中文: `移除语音模型`
+
+### `dictlocal.removedToast`
+
+The toast after Remove.
+
+- **en** (source, unapproved): Speech model removed from this device.
+- **es** Español: `Modelo de voz eliminado de este dispositivo.`
+- **fr** Français: `Modèle vocal supprimé de cet appareil.`
+- **de** Deutsch: `Sprachmodell von diesem Gerät entfernt.`
+- **it** Italiano: `Modello vocale rimosso da questo dispositivo.`
+- **pt** Português: `Modelo de voz removido deste dispositivo.`
+- **nl** Nederlands: `Spraakmodel van dit apparaat verwijderd.`
+- **pl** Polski: `Usunięto model mowy z tego urządzenia.`
+- **ru** Русский: `Речевая модель удалена с этого устройства.`
+- **tr** Türkçe: `Konuşma modeli bu cihazdan kaldırıldı.`
+- **ar** العربية: `أُزيل نموذج الصوت من هذا الجهاز.`
+- **hi** हिन्दी: `इस डिवाइस से स्पीच मॉडल हटा दिया गया।`
+- **mr** मराठी: `या डिव्हाइसवरून स्पीच मॉडेल काढले.`
+- **ja** 日本語: `この端末から音声モデルを削除しました。`
+- **zh-Hans** 简体中文: `已从此设备移除语音模型。`
+
+### `dictlocal.slowNotice`
+
+The notice when one phrase took more than 8 seconds to transcribe.
+
+- **en** (source, unapproved): On-device dictation is taking a while on this machine. Pause briefly between sentences to let it catch up.
+- **es** Español: `El dictado en este dispositivo está tardando un poco. Haz una breve pausa entre frases para darle tiempo.`
+- **fr** Français: `La dictée sur cet appareil prend un peu de temps. Marquez une courte pause entre vos phrases pour le laisser suivre.`
+- **de** Deutsch: `Das lokale Diktieren dauert auf diesem Gerät etwas länger. Machen Sie zwischen Sätzen eine kurze Pause.`
+- **it** Italiano: `La dettatura su questo dispositivo richiede un po' di tempo. Fai una breve pausa tra le frasi.`
+- **pt** Português: `O ditado neste dispositivo está a demorar um pouco. Faz uma breve pausa entre frases para acompanhar.`
+- **nl** Nederlands: `Lokaal dicteren duurt even op dit apparaat. Pauzeer kort tussen zinnen om het bij te laten blijven.`
+- **pl** Polski: `Lokalne dyktowanie działa wolniej na tym urządzeniu. Rób krótkie przerwy między zdaniami.`
+- **ru** Русский: `Локальная диктовка на этом устройстве работает медленно. Делайте короткие паузы между фразами.`
+- **tr** Türkçe: `Cihaz içi dikte bu bilgisayarda biraz zaman alıyor. Yetişebilmesi için cümleler arasında kısa duraklamalar yapın.`
+- **ar** العربية: `يستغرق الإملاء على هذا الجهاز بعض الوقت. توقّف قليلاً بين الجمل ليتمكّن من المتابعة.`
+- **hi** हिन्दी: `इस मशीन पर डिवाइस में बोलकर लिखना थोड़ा समय ले रहा है। वाक्यों के बीच थोड़ा रुकें।`
+- **mr** मराठी: `या मशीनवर डिव्हाइसमधील बोलून लिहिण्याला थोडा वेळ लागत आहे. वाक्यांदरम्यान थोडा विराम घ्या.`
+- **ja** 日本語: `この端末での音声入力に時間がかかっています。文と文の間で少し間を置いてください。`
+- **zh-Hans** 简体中文: `本地听写在这台设备上速度较慢。请在句间稍作停顿以便跟上。`
+
+### `dictlocal.errEngine`
+
+New in the port (Claude’s English and drafts, not Gemini’s). The toast when the on-device engine fails (the model or its runtime would not load or run); before, that failure showed `dict.errNetwork`, which blames the browser’s speech service.
+
+- **en** (source, unapproved): On-device dictation stopped: the speech model couldn't run in this browser. Try again in a moment.
+- **es** Español: `El dictado en este dispositivo se detuvo: el modelo de voz no pudo ejecutarse en este navegador. Vuelve a intentarlo en un momento.`
+- **fr** Français: `La dictée sur cet appareil s'est arrêtée : le modèle vocal n'a pas pu fonctionner dans ce navigateur. Réessayez dans un instant.`
+- **de** Deutsch: `Das lokale Diktieren wurde beendet: Das Sprachmodell konnte in diesem Browser nicht ausgeführt werden. Versuchen Sie es gleich noch einmal.`
+- **it** Italiano: `La dettatura su questo dispositivo si è interrotta: il modello vocale non è riuscito a funzionare in questo browser. Riprova tra un momento.`
+- **pt** Português: `O ditado neste dispositivo parou: o modelo de voz não conseguiu funcionar neste navegador. Tenta novamente daqui a pouco.`
+- **nl** Nederlands: `Lokaal dicteren is gestopt: het spraakmodel kon niet draaien in deze browser. Probeer het zo meteen opnieuw.`
+- **pl** Polski: `Lokalne dyktowanie zostało przerwane: model mowy nie mógł działać w tej przeglądarce. Spróbuj ponownie za chwilę.`
+- **ru** Русский: `Локальная диктовка остановлена: речевая модель не смогла работать в этом браузере. Попробуйте ещё раз чуть позже.`
+- **tr** Türkçe: `Cihaz içi dikte durdu: konuşma modeli bu tarayıcıda çalışamadı. Birazdan tekrar deneyin.`
+- **ar** العربية: `توقّف الإملاء على هذا الجهاز: تعذّر تشغيل نموذج الصوت في هذا المتصفح. حاول مجدداً بعد قليل.`
+- **hi** हिन्दी: `इस डिवाइस पर बोलकर लिखना रुक गया: स्पीच मॉडल इस ब्राउज़र में नहीं चल सका। थोड़ी देर में दोबारा कोशिश करें।`
+- **mr** मराठी: `या डिव्हाइसवर बोलून लिहिणे थांबले: स्पीच मॉडेल या ब्राउझरमध्ये चालू शकले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.`
+- **ja** 日本語: `この端末での音声入力が止まりました。このブラウザでは音声モデルを実行できませんでした。少し待ってから、もう一度お試しください。`
+- **zh-Hans** 简体中文: `本地听写已停止：语音模型无法在此浏览器中运行。请稍后再试。`
+
+## 63. A frontispiece shows only its picture: the retype asks, the editor says so (5 keys, 2026-12-01; renumbered 2026-12-12) — unapproved
+
+UNSIGNED drafts. A frontispiece draws only its picture (the engine's `frontBackHtml` in `client/index.html`: the first
+picture marker in its text, with that marker's caption). Retyping a section that has words into a frontispiece made those
+words vanish from the EPUB and print without a word to the writer, though they stay in the book. Now the 2.0 studio's
+retype asks first, with Cancel as the default (`studio/src/structure/StructureUi.tsx` `SecTypeControl`), and a
+frontispiece whose text holds words it does not draw says so in a quiet line above its editor
+(`studio/src/editor/ChapterEditor.tsx` `FrontisNote`). Both use the same words, `frontis.hidden` and its `Plural`
+twin. The keys are in `src/i18n/strings/frontishidden.json` (the generated `BEUK:frontishidden` block, and for Hindi and
+Marathi the `BEUK:ui-hi-mr` block). The English of `frontis.hidden` is the controller's wording (review of #127,
+2026-12-01); the rest of the English is Claude's, for V to confirm. All 14 other languages below are drafts written by
+Claude by hand: not approved, not read by a native speaker. No translation service or API was called. Written
+2026-12-01 as section 31 on PR #127; renumbered 63 when that PR was brought up to main on 2026-12-12 (main's sections 31
+to 62 were taken meanwhile, 62 being on-device dictation (#255); other open PRs claim 63 too; whoever lands later renumbers).
+
+- `frontis.hidden` / `frontis.hiddenPlural` take `{n}` (the number, formatted) and are chosen by the count, as
+  `editor.countSection` is. Polish, Russian and Arabic have more plural forms than one twin can hold, so their twin puts
+  the number in brackets after a colon, which fits every count. Turkish, Japanese and Chinese do not inflect after a
+  number, so their two strings match.
+- `frontis.cancel` is each pack's existing word for Cancel (the same as `imglib.cancel`).
+- Each language's word for the frontispiece is its `import.type.frontispiece` draft (section 30).
+
+### `frontis.retypeTitle`
+
+- **en** (source, unapproved): Make this section a frontispiece?
+- **es** Español: `¿Convertir esta sección en frontispicio?`
+- **fr** Français: `Faire de cette section un frontispice ?`
+- **de** Deutsch: `Diesen Abschnitt zum Frontispiz machen?`
+- **it** Italiano: `Trasformare questa sezione in antiporta?`
+- **pt** Português: `Transformar esta secção num frontispício?`
+- **nl** Nederlands: `Dit deel een frontispice maken?`
+- **pl** Polski: `Zmienić tę sekcję we frontyspis?`
+- **ru** Русский: `Сделать этот раздел фронтисписом?`
+- **tr** Türkçe: `Bu bölüm ön resim yapılsın mı?`
+- **ar** العربية: `هل تجعل هذا القسم صورة الواجهة؟`
+- **hi** हिन्दी: `इस सेक्शन को मुख-चित्र बनाएँ?`
+- **mr** मराठी: `हा विभाग मुखचित्र करायचा?`
+- **ja** 日本語: `このセクションを口絵にしますか？`
+- **zh-Hans** 简体中文: `把这一部分设为卷首插图？`
+
+### `frontis.hidden`
+
+- **en** (source, unapproved): A frontispiece shows only its picture. This section's {n} word stays in your book but won't appear in the EPUB or print until you change its type back.
+- **es** Español: `Un frontispicio muestra solo su imagen. La {n} palabra de esta sección sigue en tu libro, pero no aparecerá en el EPUB ni en la impresión hasta que vuelvas a cambiar su tipo.`
+- **fr** Français: `Un frontispice n’affiche que son image. Le {n} mot de cette section reste dans votre livre, mais n’apparaîtra ni dans l’EPUB ni à l’impression tant que vous n’aurez pas rétabli son type.`
+- **de** Deutsch: `Ein Frontispiz zeigt nur sein Bild. Dieser Abschnitt hat {n} Wort; es bleibt in Ihrem Buch, erscheint aber weder im EPUB noch im Druck, bis Sie den Typ zurückändern.`
+- **it** Italiano: `Un'antiporta mostra solo la sua immagine. La {n} parola di questa sezione resta nel libro, ma non comparirà né nell'EPUB né nella stampa finché non ne cambi di nuovo il tipo.`
+- **pt** Português: `Um frontispício mostra apenas a sua imagem. A {n} palavra desta secção continua no seu livro, mas não aparecerá no EPUB nem na impressão até voltar a mudar o tipo.`
+- **nl** Nederlands: `Een frontispice toont alleen de afbeelding. Het {n} woord van dit deel blijft in uw boek, maar verschijnt niet in de EPUB of de druk tot u het type terugzet.`
+- **pl** Polski: `Frontyspis pokazuje tylko swój obraz. {n} słowo tej sekcji zostaje w książce, ale nie pojawi się w EPUB ani w druku, dopóki nie zmienisz z powrotem jej typu.`
+- **ru** Русский: `Фронтиспис показывает только своё изображение. {n} слово этого раздела остаётся в книге, но не появится ни в EPUB, ни в печати, пока вы не вернёте прежний тип.`
+- **tr** Türkçe: `Ön resim yalnızca resmini gösterir. Bu bölümün {n} kelimesi kitabınızda kalır, ancak türünü geri değiştirene kadar EPUB'da ve baskıda görünmez.`
+- **ar** العربية: `تعرض صورة الواجهة صورتها فقط. تبقى كلمات هذا القسم (عددها: {n}) في كتابك، لكنها لن تظهر في EPUB ولا في الطباعة حتى تعيد نوعه كما كان.`
+- **hi** हिन्दी: `मुख-चित्र में सिर्फ़ उसकी तस्वीर दिखती है। इस सेक्शन का {n} शब्द आपकी किताब में रहेगा, लेकिन जब तक आप इसका प्रकार वापस नहीं बदलते, वह EPUB या प्रिंट में नहीं दिखेगा।`
+- **mr** मराठी: `मुखचित्रात फक्त त्याचे चित्र दिसते. या विभागातील {n} शब्द तुमच्या पुस्तकात राहील, पण तुम्ही त्याचा प्रकार परत बदलेपर्यंत तो EPUB किंवा प्रिंटमध्ये दिसणार नाही.`
+- **ja** 日本語: `口絵には絵だけが表示されます。このセクションの {n} 語は本の中に残りますが、種類を元に戻すまで EPUB にも印刷にも表示されません。`
+- **zh-Hans** 简体中文: `卷首插图只显示它的图片。本节的 {n} 个词仍保留在你的书中，但在你把类型改回去之前，不会出现在 EPUB 或印刷版中。`
+
+### `frontis.hiddenPlural`
+
+- **en** (source, unapproved): A frontispiece shows only its picture. This section's {n} words stay in your book but won't appear in the EPUB or print until you change its type back.
+- **es** Español: `Un frontispicio muestra solo su imagen. Las {n} palabras de esta sección siguen en tu libro, pero no aparecerán en el EPUB ni en la impresión hasta que vuelvas a cambiar su tipo.`
+- **fr** Français: `Un frontispice n’affiche que son image. Les {n} mots de cette section restent dans votre livre, mais n’apparaîtront ni dans l’EPUB ni à l’impression tant que vous n’aurez pas rétabli son type.`
+- **de** Deutsch: `Ein Frontispiz zeigt nur sein Bild. Dieser Abschnitt hat {n} Wörter; sie bleiben in Ihrem Buch, erscheinen aber weder im EPUB noch im Druck, bis Sie den Typ zurückändern.`
+- **it** Italiano: `Un'antiporta mostra solo la sua immagine. Le {n} parole di questa sezione restano nel libro, ma non compariranno né nell'EPUB né nella stampa finché non ne cambi di nuovo il tipo.`
+- **pt** Português: `Um frontispício mostra apenas a sua imagem. As {n} palavras desta secção continuam no seu livro, mas não aparecerão no EPUB nem na impressão até voltar a mudar o tipo.`
+- **nl** Nederlands: `Een frontispice toont alleen de afbeelding. De {n} woorden van dit deel blijven in uw boek, maar verschijnen niet in de EPUB of de druk tot u het type terugzet.`
+- **pl** Polski: `Frontyspis pokazuje tylko swój obraz. Słowa tej sekcji (liczba: {n}) zostają w książce, ale nie pojawią się w EPUB ani w druku, dopóki nie zmienisz z powrotem jej typu.`
+- **ru** Русский: `Фронтиспис показывает только своё изображение. Слова этого раздела (всего: {n}) остаются в книге, но не появятся ни в EPUB, ни в печати, пока вы не вернёте прежний тип.`
+- **tr** Türkçe: `Ön resim yalnızca resmini gösterir. Bu bölümün {n} kelimesi kitabınızda kalır, ancak türünü geri değiştirene kadar EPUB'da ve baskıda görünmez.`
+- **ar** العربية: `تعرض صورة الواجهة صورتها فقط. تبقى كلمات هذا القسم (عددها: {n}) في كتابك، لكنها لن تظهر في EPUB ولا في الطباعة حتى تعيد نوعه كما كان.`
+- **hi** हिन्दी: `मुख-चित्र में सिर्फ़ उसकी तस्वीर दिखती है। इस सेक्शन के {n} शब्द आपकी किताब में रहेंगे, लेकिन जब तक आप इसका प्रकार वापस नहीं बदलते, वे EPUB या प्रिंट में नहीं दिखेंगे।`
+- **mr** मराठी: `मुखचित्रात फक्त त्याचे चित्र दिसते. या विभागातील {n} शब्द तुमच्या पुस्तकात राहतील, पण तुम्ही त्याचा प्रकार परत बदलेपर्यंत ते EPUB किंवा प्रिंटमध्ये दिसणार नाहीत.`
+- **ja** 日本語: `口絵には絵だけが表示されます。このセクションの {n} 語は本の中に残りますが、種類を元に戻すまで EPUB にも印刷にも表示されません。`
+- **zh-Hans** 简体中文: `卷首插图只显示它的图片。本节的 {n} 个词仍保留在你的书中，但在你把类型改回去之前，不会出现在 EPUB 或印刷版中。`
+
+### `frontis.retypeYes`
+
+- **en** (source, unapproved): Make it a frontispiece
+- **es** Español: `Convertir en frontispicio`
+- **fr** Français: `En faire un frontispice`
+- **de** Deutsch: `Zum Frontispiz machen`
+- **it** Italiano: `Trasforma in antiporta`
+- **pt** Português: `Transformar em frontispício`
+- **nl** Nederlands: `Maak er een frontispice van`
+- **pl** Polski: `Zmień we frontyspis`
+- **ru** Русский: `Сделать фронтисписом`
+- **tr** Türkçe: `Ön resim yap`
+- **ar** العربية: `اجعله صورة الواجهة`
+- **hi** हिन्दी: `मुख-चित्र बनाएँ`
+- **mr** मराठी: `मुखचित्र करा`
+- **ja** 日本語: `口絵にする`
+- **zh-Hans** 简体中文: `设为卷首插图`
+
+### `frontis.cancel`
+
+- **en** (source, unapproved): Cancel
+- **es** Español: `Cancelar`
+- **fr** Français: `Annuler`
+- **de** Deutsch: `Abbrechen`
+- **it** Italiano: `Annulla`
+- **pt** Português: `Cancelar`
+- **nl** Nederlands: `Annuleren`
+- **pl** Polski: `Anuluj`
+- **ru** Русский: `Отмена`
+- **tr** Türkçe: `Vazgeç`
+- **ar** العربية: `إلغاء`
+- **hi** हिन्दी: `रद्द करें`
+- **mr** मराठी: `रद्द करा`
+- **ja** 日本語: `キャンセル`
+- **zh-Hans** 简体中文: `取消`
+
+## 64. Agora Part 1: the circle in the studio — start, badge, sync line, members, removal notice; round 2: closing a circle, the notices, the guards, the emails and the invite page; round 3: storage-cap sync line, drawer close/revoke labels, and remaining server API/socket errors (170 keys: 34 + 83 + 53, 2026-12-13) — unapproved
 
 UNSIGNED drafts. Agora Part 1 (live co-writing) is switched off by default (`AGORA_ENABLED`); these keys show only
 while it is on. English and the 14 drafts are Gemini's, taken as delivered in its Agora Part 1 drop (V, 2026-12-12:
 "Port it, add the deps"); Claude did not rewrite them and no native speaker has read them. The keys are in
-`src/i18n/strings/agora.json`. The invite emails and the invite landing page (`src/agora/email.ts`,
-`src/agora/landing.ts`) are English-only and are not listed here.
+`src/i18n/strings/agora.json`. Round 2 (Gemini's round-2 drop, ported 2026-12-12) adds 83 keys, listed at the end of
+this section: closing a circle, the removal / circle-closed / book-deleted / owner-deleted notices, the guards while an
+Agora book is on the desk, and the server's own strings (the emails and the invite landing page, English-only in
+round 1, now read from `agora.json` through `src/agora/strings.ts`). Their English and drafts are Gemini's, taken as
+delivered; Claude did not rewrite them and no native speaker has read them. **74 of the 83 have no draft at all**: the
+drop carries their English text in all 14 packs, so they show in English in every interface language until they are
+translated; each such key says so below. The invite email's English replaces round 1's wording: V's call (see the
+round-2 review). Round 3 (2026-12-13) adds 53 keys at the end of this section: the chapter storage-cap sync line
+(`agora.docTooLargeOne`, `agora.docTooLarge`, `agora.error.docTooLarge`), dedicated Studio button labels replacing
+borrowed `history.close` (`agora.drawerClose`, `agora.revokeInvite`), and the remaining server API / WebSocket error
+and fallback strings. **All 53 have no draft in the other 14 languages yet**: `agora.json` carries their English text
+as a placeholder in every pack until translated.
 
 ### `agora.startCircle`
 
@@ -27369,3 +27876,793 @@ while it is on. English and the 14 drafts are Gemini's, taken as delivered in it
 - **mr** मराठी: `तुमचे पूर्वीचे सिंक न झालेले बदल या उपकरणावर वेगळ्या पुस्तकात जतन ठेवले आहेत.`
 - **ja** 日本語: `以前の未同期の編集はこのデバイスに別の単独の本として残しました。`
 - **zh-Hans** 简体中文: `你此前未同步的个人编辑已保留为此设备上的另一本独立书稿。`
+
+### Round 2: the 83 keys added (2026-12-12)
+
+### `agora.closeCircle`
+
+- **en** (source, unapproved): Close circle
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.closeCircleTitle`
+
+- **en** (source, unapproved): Close circle and return to solo
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.closeCircleConfirm`
+
+- **en** (source, unapproved): Close this circle and return “{book}” to solo mode? Everyone else loses access now, and everything written stays in your book.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.closeCircleSuccess`
+
+- **en** (source, unapproved): Circle closed — book returned to solo mode
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.removeMember`
+
+- **en** (source, unapproved): Remove
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.removeMemberAria`
+
+- **en** (source, unapproved): Remove {name}
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.ownerOnlyClose`
+
+- **en** (source, unapproved): Only the book owner can close this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.updateTooLarge`
+
+- **en** (source, unapproved): A change is too large to sync (over 4 MB) — {n} changes waiting
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.updateTooLargeOne`
+
+- **en** (source, unapproved): A change is too large to sync (over 4 MB) — 1 change waiting
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.closedHeadline`
+
+- **en** (source, unapproved): {owner} closed the circle for {book} on {date}. It will be removed from this device.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.bookDeletedHeadline`
+
+- **en** (source, unapproved): {owner} deleted {book} on {date}. It will be removed from this device.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.ownerDeletedHeadline`
+
+- **en** (source, unapproved): {owner} deleted their Beuk account on {date}. {book} will be removed from this device.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.inviteWrongEmail`
+
+- **en** (source, unapproved): This invitation was sent to a different email address. Sign in with the invited address to accept it.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.titleValid`
+
+- **en** (source, unapproved): You’re invited into the circle of {book} — Agora
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.titleInvalid`
+
+- **en** (source, unapproved): Invitation — Agora
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.headline`
+
+- **en** (source, unapproved): You’re invited into the circle of {book}
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.subtitle`
+
+- **en** (source, unapproved): {owner} invited you to join as {role}.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.notFoundHeading`
+
+- **en** (source, unapproved): This invitation could not be found
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.notFoundCopy`
+
+- **en** (source, unapproved): Check the link in your email, or ask the book owner to send a fresh invitation.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.expiredHeading`
+
+- **en** (source, unapproved): This invitation has expired
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.expiredCopy`
+
+- **en** (source, unapproved): Agora invitations keep for 14 days. Ask the book owner to send a new invitation.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.revokedHeading`
+
+- **en** (source, unapproved): This invitation was revoked
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.revokedCopy`
+
+- **en** (source, unapproved): The book owner cancelled this invitation before it was used.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.acceptedHeading`
+
+- **en** (source, unapproved): This invitation has already been used
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.acceptedCopy`
+
+- **en** (source, unapproved): If you already joined this circle, open Beuk Studio to find the book on your shelf.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.disabledHeading`
+
+- **en** (source, unapproved): Agora is not enabled on this server
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.disabledCopy`
+
+- **en** (source, unapproved): Live co-writing is currently turned off here.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.goToStudio`
+
+- **en** (source, unapproved): Go to Beuk Studio
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.openInStudio`
+
+- **en** (source, unapproved): Open in Beuk Studio
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.alreadyMember`
+
+- **en** (source, unapproved): You are already in this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.signInPrompt`
+
+- **en** (source, unapproved): Sign in or create a Beuk account with {email} to join this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.signInCta`
+
+- **en** (source, unapproved): Sign in to join
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.createAccountCta`
+
+- **en** (source, unapproved): Create account and join
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.passwordLabel`
+
+- **en** (source, unapproved): Password
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.switchToRegister`
+
+- **en** (source, unapproved): New to Beuk? Create an account
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.switchToLogin`
+
+- **en** (source, unapproved): Already have an account? Sign in
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.wrongEmail`
+
+- **en** (source, unapproved): This invitation was sent to {invitedEmail}, but you are signed in as {currentEmail}. Sign out and sign in with {invitedEmail} to join.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.signOutAndSwitch`
+
+- **en** (source, unapproved): Sign out and switch account
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.paidNote`
+
+- **en** (source, unapproved): Your invitation stays open until {expires}. Subscribe to a paid Beuk plan to join this circle — Beuk’s free trial does not include Agora.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.viewPlans`
+
+- **en** (source, unapproved): View Beuk plans
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.signedInAs`
+
+- **en** (source, unapproved): Signed in as {email}. Accepting adds “{book}” to your shelf in Beuk Studio.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.joining`
+
+- **en** (source, unapproved): Joining the circle…
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.couldNotAccept`
+
+- **en** (source, unapproved): Could not accept this invitation.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.networkError`
+
+- **en** (source, unapproved): Network error — please try again.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.landing.footerNote`
+
+- **en** (source, unapproved): Agora by Beuk · Invitations are single-use and valid for 14 days.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.inviteSubject`
+
+- **en** (source, V's approved wording, restored 2026-12-12; round 2 had replaced it): {owner} invited you to write {book} with them in Agora
+- **no draft in any of the 14 languages**: every pack carries the English text
+
+### `agora.email.inviteBody`
+
+- **en** (source, V's approved wording, restored 2026-12-12; round 2 had replaced it): {owner} asked you into the circle of {book}, as a {role}. Let's collaborate and write together.
+- **no draft in any of the 14 languages**: every pack carries the English text
+
+### `agora.email.inviteExpiry`
+
+- **en** (source, V's approved wording, restored 2026-12-12; round 2 had replaced it): This invitation keeps for {days} days.
+- **no draft in any of the 14 languages**: every pack carries the English text
+
+### `agora.email.removedSubject`
+
+- **en** (source, unapproved): You were removed from the circle of {book}
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.removedHeadline`
+
+- **en** (source, unapproved): Access to “{book}” has ended
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.removedBody`
+
+- **en** (source, unapproved): {owner} removed you from the Agora circle for “{book}”. Beuk will remove the book from your devices the next time you open it. What you wrote stays in the book.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.closedSubject`
+
+- **en** (source, unapproved): The circle for {book} was closed
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.closedHeadline`
+
+- **en** (source, unapproved): The circle for “{book}” has closed
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.closedBody`
+
+- **en** (source, unapproved): {owner} closed the Agora circle for “{book}” and returned the book to solo mode. Beuk will remove the book from your devices the next time you open it. What you wrote stays in the book.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.bookDeletedSubject`
+
+- **en** (source, unapproved): “{book}” was deleted by its owner
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.bookDeletedHeadline`
+
+- **en** (source, unapproved): “{book}” is no longer available
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.bookDeletedBody`
+
+- **en** (source, unapproved): {owner} deleted “{book}”. Beuk will remove the book from your devices the next time you open it.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.ownerDeletedSubject`
+
+- **en** (source, unapproved): “{book}” is no longer shared on Beuk
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.ownerDeletedHeadline`
+
+- **en** (source, unapproved): The circle for “{book}” has ended
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.email.ownerDeletedBody`
+
+- **en** (source, unapproved): {owner} deleted their Beuk account, which ended the Agora circle for “{book}”. Beuk will remove the book from your devices the next time you open it.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.exportHeading`
+
+- **en** (source, unapproved): Agora — Live Writing Circle
+- **es** Español: `Agora — Círculo de escritura en vivo`
+- **fr** Français: `Agora — Cercle d’écriture en direct`
+- **de** Deutsch: `Agora — Live-Schreibkreis`
+- **it** Italiano: `Agora — Circolo di scrittura dal vivo`
+- **pt** Português: `Agora — Círculo de escrita ao vivo`
+- **nl** Nederlands: `Agora — Live schrijfkring`
+- **pl** Polski: `Agora — Krąg pisania na żywo`
+- **ru** Русский: `Agora — Круг совместного письма`
+- **tr** Türkçe: `Agora — Canlı Yazım Çemberi`
+- **ar** العربية: `Agora — دائرة الكتابة المباشرة`
+- **hi** हिन्दी: `Agora — लाइव लेखन मंडल`
+- **mr** मराठी: `Agora — थेट लेखन मंडळ`
+- **ja** 日本語: `Agora — ライブ共同執筆サークル`
+- **zh-Hans** 简体中文: `Agora — 实时协作写作圈`
+
+### `agora.exportSignInDesc`
+
+- **en** (source, unapproved): Co-write this book live with collaborators in real time. Sign in to enable Agora.
+- **es** Español: `Coescribe este libro en vivo con colaboradores. Inicia sesión para activar Agora.`
+- **fr** Français: `Coécrivez ce livre en direct avec des collaborateurs. Connectez-vous pour activer Agora.`
+- **de** Deutsch: `Schreiben Sie dieses Buch live gemeinsam mit Mitwirkenden. Melden Sie sich an, um Agora zu aktivieren.`
+- **it** Italiano: `Scrivi questo libro dal vivo con altri collaboratori. Accedi per attivare Agora.`
+- **pt** Português: `Escreva este livro ao vivo com colaboradores. Entre na sua conta para ativar o Agora.`
+- **nl** Nederlands: `Schrijf dit boek live samen met medewerkers. Log in om Agora in te schakelen.`
+- **pl** Polski: `Współtwórz tę książkę na żywo ze współpracownikami. Zaloguj się, aby włączyć Agorę.`
+- **ru** Русский: `Пишите эту книгу вместе с соавторами в реальном времени. Войдите, чтобы включить Agora.`
+- **tr** Türkçe: `Bu kitabı ortak yazarlarla canlı olarak yazın. Agora’yı etkinleştirmek için oturum açın.`
+- **ar** العربية: `شارك في تأليف هذا الكتاب مباشرة مع المتعاونين. سجّل الدخول لتفعيل Agora.`
+- **hi** हिन्दी: `सहयोगियों के साथ इस पुस्तक को लाइव सह-लेखन करें। Agora सक्षम करने के लिए साइन इन करें।`
+- **mr** मराठी: `सहलेखकांसोबत हे पुस्तक थेट सहलेखन करा. Agora सक्षम करण्यासाठी साइन इन करा.`
+- **ja** 日本語: `共同執筆者と一緒にこの本をリアルタイムで執筆できます。Agoraを有効にするにはサインインしてください。`
+- **zh-Hans** 简体中文: `与协作者实时合著本书。请登录以启用 Agora。`
+
+### `agora.exportSignInBtn`
+
+- **en** (source, unapproved): Sign in to enable Agora
+- **es** Español: `Iniciar sesión para activar Agora`
+- **fr** Français: `Se connecter pour activer Agora`
+- **de** Deutsch: `Anmelden, um Agora zu aktivieren`
+- **it** Italiano: `Accedi per attivare Agora`
+- **pt** Português: `Entrar para ativar o Agora`
+- **nl** Nederlands: `Inloggen om Agora in te schakelen`
+- **pl** Polski: `Zaloguj się, aby włączyć Agorę`
+- **ru** Русский: `Войти, чтобы включить Agora`
+- **tr** Türkçe: `Agora’yı etkinleştirmek için oturum aç`
+- **ar** العربية: `تسجيل الدخول لتفعيل Agora`
+- **hi** हिन्दी: `Agora सक्षम करने के लिए साइन इन करें`
+- **mr** मराठी: `Agora सक्षम करण्यासाठी साइन इन करा`
+- **ja** 日本語: `サインインしてAgoraを有効化`
+- **zh-Hans** 简体中文: `登录以启用 Agora`
+
+### `agora.exportSoloDesc`
+
+- **en** (source, unapproved): Enable Agora to save this story to your shelf and switch this tab into live collaborative mode.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.exportEnableToggle`
+
+- **en** (source, unapproved): Enable Agora for this book
+- **es** Español: `Activar Agora para este libro`
+- **fr** Français: `Activer Agora pour ce livre`
+- **de** Deutsch: `Agora für dieses Buch aktivieren`
+- **it** Italiano: `Attiva Agora per questo libro`
+- **pt** Português: `Ativar Agora para este livro`
+- **nl** Nederlands: `Agora inschakelen voor dit boek`
+- **pl** Polski: `Włącz Agorę dla tej książki`
+- **ru** Русский: `Включить Agora для этой книги`
+- **tr** Türkçe: `Bu kitap için Agora’yı etkinleştir`
+- **ar** العربية: `تفعيل Agora لهذا الكتاب`
+- **hi** हिन्दी: `इस पुस्तक के लिए Agora सक्षम करें`
+- **mr** मराठी: `या पुस्तकासाठी Agora सक्षम करा`
+- **ja** 日本語: `この本でAgoraを有効にする`
+- **zh-Hans** 简体中文: `为本书启用 Agora`
+
+### `agora.exportSaveAndOpen`
+
+- **en** (source, unapproved): Save & start Agora
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.exportOpenTab`
+
+- **en** (source, unapproved): Open in Agora tab
+- **es** Español: `Abrir en pestaña de Agora`
+- **fr** Français: `Ouvrir dans un onglet Agora`
+- **de** Deutsch: `In Agora-Tab öffnen`
+- **it** Italiano: `Apri nella scheda Agora`
+- **pt** Português: `Abrir na aba do Agora`
+- **nl** Nederlands: `Openen in Agora-tabblad`
+- **pl** Polski: `Otwórz w karcie Agory`
+- **ru** Русский: `Открыть во вкладке Agora`
+- **tr** Türkçe: `Agora sekmesinde aç`
+- **ar** العربية: `فتح في علامة تبويب Agora`
+- **hi** हिन्दी: `Agora टैब में खोलें`
+- **mr** मराठी: `Agora टॅबमध्ये उघडा`
+- **ja** 日本語: `Agoraタブで開く`
+- **zh-Hans** 简体中文: `在 Agora 标签页中打开`
+
+### `agora.exportManageCircle`
+
+- **en** (source, unapproved): Manage circle
+- **es** Español: `Gestionar círculo`
+- **fr** Français: `Gérer le cercle`
+- **de** Deutsch: `Kreis verwalten`
+- **it** Italiano: `Gestisci circolo`
+- **pt** Português: `Gerenciar círculo`
+- **nl** Nederlands: `Kring beheren`
+- **pl** Polski: `Zarządzaj kręgiem`
+- **ru** Русский: `Управление кругом`
+- **tr** Türkçe: `Çemberi yönet`
+- **ar** العربية: `إدارة الدائرة`
+- **hi** हिन्दी: `मंडल प्रबंधित करें`
+- **mr** मराठी: `मंडळ व्यवस्थापित करा`
+- **ja** 日本語: `サークルを管理`
+- **zh-Hans** 简体中文: `管理写作圈`
+
+### `agora.exportActiveDesc`
+
+- **en** (source, unapproved): This book is an active Agora circle ({n} in the circle).
+- **es** Español: `Este libro es un círculo activo de Agora ({n} en el círculo).`
+- **fr** Français: `Ce livre est un cercle Agora actif ({n} dans le cercle).`
+- **de** Deutsch: `Dieses Buch ist ein aktiver Agora-Kreis ({n} im Kreis).`
+- **it** Italiano: `Questo libro è un circolo Agora attivo ({n} nel circolo).`
+- **pt** Português: `Este livro é um círculo ativo do Agora ({n} no círculo).`
+- **nl** Nederlands: `Dit boek is een actieve Agora-kring ({n} in de kring).`
+- **pl** Polski: `Ta książka jest aktywnym kręgiem Agory ({n} w kręgu).`
+- **ru** Русский: `Эта книга — активный круг Agora ({n} в круге).`
+- **tr** Türkçe: `Bu kitap etkin bir Agora çemberidir (çemberde {n} kişi).`
+- **ar** العربية: `هذا الكتاب دائرة Agora نشطة ({n} في الدائرة).`
+- **hi** हिन्दी: `यह पुस्तक एक सक्रिय Agora मंडल है (मंडल में {n})।`
+- **mr** मराठी: `हे पुस्तक सक्रिय Agora मंडळ आहे (मंडळात {n}).`
+- **ja** 日本語: `この本は有効なAgoraサークルです（サークル内 {n} 人）。`
+- **zh-Hans** 简体中文: `本书已是活跃的 Agora 写作圈（圈内 {n} 人）。`
+
+### `agora.modeIndicator`
+
+- **en** (source, unapproved): Agora mode
+- **es** Español: `Modo Agora`
+- **fr** Français: `Mode Agora`
+- **de** Deutsch: `Agora-Modus`
+- **it** Italiano: `Modalità Agora`
+- **pt** Português: `Modo Agora`
+- **nl** Nederlands: `Agora-modus`
+- **pl** Polski: `Tryb Agora`
+- **ru** Русский: `Режим Agora`
+- **tr** Türkçe: `Agora modu`
+- **ar** العربية: `وضع Agora`
+- **hi** हिन्दी: `Agora मोड`
+- **mr** मराठी: `Agora मोड`
+- **ja** 日本語: `Agoraモード`
+- **zh-Hans** 简体中文: `Agora 模式`
+
+### `agora.popupBlocked`
+
+- **en** (source, unapproved): Circle enabled and saved. Click "Open in Agora tab" if your browser blocked the new tab.
+- **es** Español: `Círculo activado y guardado. Haz clic en "Abrir en pestaña de Agora" si el navegador bloqueó la nueva pestaña.`
+- **fr** Français: `Cercle activé et enregistré. Cliquez sur « Ouvrir dans un onglet Agora » si votre navigateur a bloqué le nouvel onglet.`
+- **de** Deutsch: `Kreis aktiviert und gespeichert. Klicken Sie auf „In Agora-Tab öffnen“, falls Ihr Browser den neuen Tab blockiert hat.`
+- **it** Italiano: `Circolo attivato e salvato. Fai clic su "Apri nella scheda Agora" se il browser ha bloccato la nuova scheda.`
+- **pt** Português: `Círculo ativado e salvo. Clique em "Abrir na aba do Agora" se o navegador bloqueou a nova aba.`
+- **nl** Nederlands: `Kring ingeschakeld en opgeslagen. Klik op "Openen in Agora-tabblad" als je browser het nieuwe tabblad blokkeerde.`
+- **pl** Polski: `Krąg włączony i zapisany. Kliknij „Otwórz w karcie Agory”, jeśli przeglądarka zablokowała nową kartę.`
+- **ru** Русский: `Круг включён и сохранён. Нажмите «Открыть во вкладке Agora», если браузер заблокировал новую вкладку.`
+- **tr** Türkçe: `Çember etkinleştirildi ve kaydedildi. Tarayıcınız yeni sekmeyi engellediyse "Agora sekmesinde aç"a tıklayın.`
+- **ar** العربية: `تم تفعيل الدائرة وحفظها. انقر على «فتح في علامة تبويب Agora» إذا حظر متصفحك علامة التبويب الجديدة.`
+- **hi** हिन्दी: `मंडल सक्षम और सहेजा गया। यदि ब्राउज़र ने नया टैब ब्लॉक किया हो तो "Agora टैब में खोलें" पर क्लिक करें।`
+- **mr** मराठी: `मंडळ सक्षम आणि जतन केले गेले. ब्राउझरने नवीन टॅब ब्लॉक केल्यास "Agora टॅबमध्ये उघडा" वर क्लिक करा.`
+- **ja** 日本語: `サークルを有効化して保存しました。新しいタブがブロックされた場合は「Agoraタブで開く」をクリックしてください。`
+- **zh-Hans** 简体中文: `写作圈已启用并保存。如果浏览器阻止了新标签页，请点击“在 Agora 标签页中打开”。`
+
+### `agora.exportConfirmTitle`
+
+- **en** (source, unapproved): Share this story in Agora?
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.exportConfirmBody`
+
+- **en** (source, unapproved): Your current story “{book}” will be saved to your shelf and shared in an Agora circle so invited collaborators can write with you in real time.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.exportConfirmYes`
+
+- **en** (source, unapproved): Share & start Agora
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardBlocked`
+
+- **en** (source, unapproved): Close or leave the Agora circle before replacing the open book.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardImportTitle`
+
+- **en** (source, unapproved): Close or leave the Agora circle before importing a new manuscript.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardBackupTitle`
+
+- **en** (source, unapproved): Close or leave the Agora circle before opening a backup file.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardRestoreTitle`
+
+- **en** (source, unapproved): Whole-book local restore is unavailable while in Agora mode.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardSwitchTitle`
+
+- **en** (source, unapproved): Switch away from this Agora circle?
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardSwitchBody`
+
+- **en** (source, unapproved): You are currently collaborating in “{book}”. Switching books will leave this live session, while keeping the circle active on your shelf so you can reopen it anytime.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.guardSwitchYes`
+
+- **en** (source, unapproved): Switch books
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.docTooLargeOne`
+
+- **en** (source, unapproved): This chapter is too large to save to the circle — split it into two chapters or remove large pasted content (1 change waiting)
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.docTooLarge`
+
+- **en** (source, unapproved): This chapter is too large to save to the circle — split it into two chapters or remove large pasted content ({n} changes waiting)
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.docTooLarge`
+
+- **en** (source, unapproved): This chapter is too large to save to the circle. Split it into two chapters or remove large pasted content.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.drawerClose`
+
+- **en** (source, unapproved): Close
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.revokeInvite`
+
+- **en** (source, unapproved): Revoke invitation
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.untitledBook`
+
+- **en** (source, unapproved): Untitled Book
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.defaultOwner`
+
+- **en** (source, unapproved): The owner
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.signInRequired`
+
+- **en** (source, unapproved): Sign in required.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.notEnabled`
+
+- **en** (source, unapproved): Agora is not enabled.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.notAllowed`
+
+- **en** (source, unapproved): Agora is not enabled for this account.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.circleNotFound`
+
+- **en** (source, unapproved): Circle not found.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.notInCircle`
+
+- **en** (source, unapproved): Not in this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ifMatchRequired`
+
+- **en** (source, unapproved): Save your book first and send its current revision in If-Match before starting a circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.startFailed`
+
+- **en** (source, unapproved): Could not start the circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.invalidRole`
+
+- **en** (source, unapproved): Role must be co_author or viewer.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.invalidEmail`
+
+- **en** (source, unapproved): Please enter a valid email address.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.selfInvite`
+
+- **en** (source, unapproved): You are already the owner of this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerOnlyInvite`
+
+- **en** (source, unapproved): Only the book owner can send invitations.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerOnlyRevoke`
+
+- **en** (source, unapproved): Only the book owner can revoke invitations.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerOnlyRoles`
+
+- **en** (source, unapproved): Only the book owner can change member roles.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerOnlyRemove`
+
+- **en** (source, unapproved): Only the book owner can remove members.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerOnlyRestore`
+
+- **en** (source, unapproved): Only the book owner can restore a snapshot.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerRoleFixed`
+
+- **en** (source, unapproved): The book owner role cannot be changed.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerCannotBeRemoved`
+
+- **en** (source, unapproved): The book owner cannot be removed.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.ownerCannotLeave`
+
+- **en** (source, unapproved): The book owner cannot leave their own circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.memberCap`
+
+- **en** (source, unapproved): This circle already has the maximum of {max} members.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.alreadyMember`
+
+- **en** (source, unapproved): That writer is already in this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.memberNotFound`
+
+- **en** (source, unapproved): Member not found in this circle.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.inviteSendFailed`
+
+- **en** (source, unapproved): Could not send invitation.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.inviteNotFound`
+
+- **en** (source, unapproved): Invitation not found or already accepted.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.inviteRevokeFailed`
+
+- **en** (source, unapproved): Could not revoke invitation.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.inviteAcceptFailed`
+
+- **en** (source, unapproved): Could not accept invitation.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.cannotSnapshot`
+
+- **en** (source, unapproved): Cannot take snapshots with this role.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.snapshotNotFound`
+
+- **en** (source, unapproved): Snapshot not found.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.renewToRestore`
+
+- **en** (source, unapproved): Renew to restore snapshots.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.restoreConfirmRequired`
+
+- **en** (source, unapproved): Explicit confirmation is required before restoring a snapshot.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.restoreFailed`
+
+- **en** (source, unapproved): Could not restore snapshot.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.pictureNotFound`
+
+- **en** (source, unapproved): Picture not found.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.readOnlyPictureUpload`
+
+- **en** (source, unapproved): Read-only members cannot upload pictures.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.pictureStoreFailed`
+
+- **en** (source, unapproved): Could not store picture.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.invalidDocName`
+
+- **en** (source, unapproved): Invalid document name.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.authFailed`
+
+- **en** (source, unapproved): Authentication failed.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.connectionRefused`
+
+- **en** (source, unapproved): Connection refused.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.tooManyUpgrades`
+
+- **en** (source, unapproved): Too many upgrade requests.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.connectionLimit`
+
+- **en** (source, unapproved): Connection limit ({max}) reached.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.unauthQueueLimit`
+
+- **en** (source, unapproved): Unauthenticated message queue limit exceeded.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.connectionClosed`
+
+- **en** (source, unapproved): Connection closed.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.payloadTooLarge`
+
+- **en** (source, unapproved): Message exceeds maximum payload size.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.docNotAuthed`
+
+- **en** (source, unapproved): Document not authenticated on this connection.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.error.readOnlyDoc`
+
+- **en** (source, unapproved): Read-only access to this document.
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.close.removed`
+
+- **en** (source, unapproved): Removed from circle
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.close.left`
+
+- **en** (source, unapproved): Left circle
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+
+### `agora.close.accountDeleted`
+
+- **en** (source, unapproved): Account deleted
+- **no draft in any of the 14 languages**: the drop carries the English text in every pack
+

@@ -101,16 +101,6 @@ export type MembershipResolution =
       removal?: AgoraRemovalNotice;
     };
 
-/** Helper to detect PostgreSQL "undefined_table" (42P01) if `agora_removal_notices` hasn't been migrated yet. */
-function isMissingTableError(err: unknown): boolean {
-  return (
-    typeof err === 'object' &&
-    err !== null &&
-    'code' in err &&
-    (err as { code?: unknown }).code === '42P01'
-  );
-}
-
 /** Build a unified wire `AgoraRemovalNotice` with localized headline. */
 export function buildRemovalNotice(
   input: {
@@ -126,8 +116,8 @@ export function buildRemovalNotice(
   const base: AgoraRemovalNotice = {
     agoraBookId: input.agoraBookId,
     manuscriptId: input.manuscriptId,
-    bookTitle: input.bookTitle || 'Untitled Book',
-    ownerName: input.ownerName || 'The owner',
+    bookTitle: input.bookTitle || agoraT('agora.untitledBook', undefined, lang),
+    ownerName: input.ownerName || agoraT('agora.defaultOwner', undefined, lang),
     reason: input.reason,
     removedAt: input.removedAt,
     headline: '',
@@ -153,32 +143,28 @@ export async function recordAgoraRemovalNotice(
     removedAt: string;
   },
 ): Promise<void> {
-  try {
-    await db.query(
-      `insert into agora_removal_notices
-         (user_id, agora_book_id, manuscript_id, book_title, owner_name, reason, removed_at, acknowledged_at)
-       values ($1, $2, $3, $4, $5, $6, $7, null)
-       on conflict (user_id, agora_book_id)
-       do update set
-         manuscript_id = excluded.manuscript_id,
-         book_title = excluded.book_title,
-         owner_name = excluded.owner_name,
-         reason = excluded.reason,
-         removed_at = excluded.removed_at,
-         acknowledged_at = null`,
-      [
-        notice.userId,
-        notice.agoraBookId,
-        notice.manuscriptId,
-        notice.bookTitle || 'Untitled Book',
-        notice.ownerName || 'The owner',
-        notice.reason,
-        notice.removedAt,
-      ],
-    );
-  } catch (err) {
-    if (!isMissingTableError(err)) throw err;
-  }
+  await db.query(
+    `insert into agora_removal_notices
+       (user_id, agora_book_id, manuscript_id, book_title, owner_name, reason, removed_at, acknowledged_at)
+     values ($1, $2, $3, $4, $5, $6, $7, null)
+     on conflict (user_id, agora_book_id)
+     do update set
+       manuscript_id = excluded.manuscript_id,
+       book_title = excluded.book_title,
+       owner_name = excluded.owner_name,
+       reason = excluded.reason,
+       removed_at = excluded.removed_at,
+       acknowledged_at = null`,
+    [
+      notice.userId,
+      notice.agoraBookId,
+      notice.manuscriptId,
+      notice.bookTitle || agoraT('agora.untitledBook'),
+      notice.ownerName || agoraT('agora.defaultOwner'),
+      notice.reason,
+      notice.removedAt,
+    ],
+  );
 }
 
 /** Acknowledge a removal notice in both `agora_removal_notices` and `agora_members`. */
@@ -187,16 +173,12 @@ export async function ackAgoraRemovalNotice(
   userId: string,
   agoraBookId: string,
 ): Promise<void> {
-  try {
-    await db.query(
-      `update agora_removal_notices
-       set acknowledged_at = now()
-       where user_id = $1 and agora_book_id = $2 and acknowledged_at is null`,
-      [userId, agoraBookId],
-    );
-  } catch (err) {
-    if (!isMissingTableError(err)) throw err;
-  }
+  await db.query(
+    `update agora_removal_notices
+     set acknowledged_at = now()
+     where user_id = $1 and agora_book_id = $2 and acknowledged_at is null`,
+    [userId, agoraBookId],
+  );
   await db.query(
     `update agora_members
      set removal_acknowledged_at = now()
@@ -215,11 +197,11 @@ export async function resolveAgoraMembership(
   lang = 'en',
 ): Promise<MembershipResolution> {
   if (!config.enabled) {
-    return { ok: false, code: 'not_found', status: 404, reason: 'Agora is not enabled' };
+    return { ok: false, code: 'not_found', status: 404, reason: agoraT('agora.error.notEnabled', undefined, lang) };
   }
 
-  const bookRes = await db.query<{ id: string; manuscript_id: string; owner_id: string; title: string }>(
-    `select ab.id, ab.manuscript_id, ab.owner_id, coalesce(m.title, 'Untitled Book') as title
+  const bookRes = await db.query<{ id: string; manuscript_id: string; owner_id: string; title: string | null }>(
+    `select ab.id, ab.manuscript_id, ab.owner_id, m.title as title
      from agora_books ab
      left join manuscripts m on m.id = ab.manuscript_id
      where ab.id = $1`,
@@ -237,7 +219,7 @@ export async function resolveAgoraMembership(
         removal: notice,
       };
     }
-    return { ok: false, code: 'not_found', status: 404, reason: 'Circle not found' };
+    return { ok: false, code: 'not_found', status: 404, reason: agoraT('agora.error.circleNotFound', undefined, lang) };
   }
 
   const memRes = await db.query<{
@@ -254,15 +236,15 @@ export async function resolveAgoraMembership(
   );
   const mem = memRes.rows[0];
   if (!mem) {
-    return { ok: false, code: 'not_member', status: 403, reason: 'Not in this circle' };
+    return { ok: false, code: 'not_member', status: 403, reason: agoraT('agora.error.notInCircle', undefined, lang) };
   }
   if (mem.removed_at) {
     const notice = buildRemovalNotice(
       {
         agoraBookId: book.id,
         manuscriptId: book.manuscript_id,
-        bookTitle: book.title,
-        ownerName: displayNameFromEmail(mem.actor_email) || 'The owner',
+        bookTitle: book.title || agoraT('agora.untitledBook', undefined, lang),
+        ownerName: displayNameFromEmail(mem.actor_email) || agoraT('agora.defaultOwner', undefined, lang),
         reason: mem.removal_reason ?? 'removed',
         removedAt: new Date(mem.removed_at).toISOString(),
       },
@@ -424,38 +406,34 @@ export async function getPendingRemovalNotice(
   lang = 'en',
 ): Promise<AgoraRemovalNotice | null> {
   // 1. Check standalone `agora_removal_notices` first (survives circle close & book deletion).
-  try {
-    const standalone = await db.query<{
-      agora_book_id: string;
-      manuscript_id: string | null;
-      book_title: string;
-      owner_name: string;
-      reason: AgoraRemovalReason;
-      removed_at: string;
-    }>(
-      `select agora_book_id, manuscript_id, book_title, owner_name, reason, removed_at
-       from agora_removal_notices
-       where user_id = $1
-         and agora_book_id = $2
-         and acknowledged_at is null`,
-      [userId, bookId],
+  const standalone = await db.query<{
+    agora_book_id: string;
+    manuscript_id: string | null;
+    book_title: string;
+    owner_name: string;
+    reason: AgoraRemovalReason;
+    removed_at: string;
+  }>(
+    `select agora_book_id, manuscript_id, book_title, owner_name, reason, removed_at
+     from agora_removal_notices
+     where user_id = $1
+       and agora_book_id = $2
+       and acknowledged_at is null`,
+    [userId, bookId],
+  );
+  const s = standalone.rows[0];
+  if (s) {
+    return buildRemovalNotice(
+      {
+        agoraBookId: s.agora_book_id,
+        manuscriptId: s.manuscript_id,
+        bookTitle: s.book_title,
+        ownerName: s.owner_name,
+        reason: s.reason,
+        removedAt: new Date(s.removed_at).toISOString(),
+      },
+      lang,
     );
-    const s = standalone.rows[0];
-    if (s) {
-      return buildRemovalNotice(
-        {
-          agoraBookId: s.agora_book_id,
-          manuscriptId: s.manuscript_id,
-          bookTitle: s.book_title,
-          ownerName: s.owner_name,
-          reason: s.reason,
-          removedAt: new Date(s.removed_at).toISOString(),
-        },
-        lang,
-      );
-    }
-  } catch (err) {
-    if (!isMissingTableError(err)) throw err;
   }
 
   // 2. Fallback to `agora_members` for still-existing books.
@@ -469,7 +447,7 @@ export async function getPendingRemovalNotice(
   }>(
     `select am.book_id,
             ab.manuscript_id,
-            coalesce(am.removed_book_title, m.title, 'Untitled Book') as book_title,
+            coalesce(am.removed_book_title, m.title) as book_title,
             am.removed_at,
             am.removal_reason,
             coalesce(am.removed_by_label, u.email) as actor_email
@@ -489,8 +467,8 @@ export async function getPendingRemovalNotice(
     {
       agoraBookId: row.book_id,
       manuscriptId: row.manuscript_id,
-      bookTitle: row.book_title || 'Untitled Book',
-      ownerName: displayNameFromEmail(row.actor_email) || 'The owner',
+      bookTitle: row.book_title || agoraT('agora.untitledBook', undefined, lang),
+      ownerName: displayNameFromEmail(row.actor_email) || agoraT('agora.defaultOwner', undefined, lang),
       reason: row.removal_reason ?? 'removed',
       removedAt: new Date(row.removed_at).toISOString(),
     },
@@ -507,40 +485,36 @@ export async function listPendingRemovalNotices(
   const byBook = new Map<string, AgoraRemovalNotice>();
 
   // 1. Standalone notices that survive `agora_books` deletion (circle closed, book deleted, owner deleted, removed).
-  try {
-    const standalone = await db.query<{
-      agora_book_id: string;
-      manuscript_id: string | null;
-      book_title: string;
-      owner_name: string;
-      reason: AgoraRemovalReason;
-      removed_at: string;
-    }>(
-      `select agora_book_id, manuscript_id, book_title, owner_name, reason, removed_at
-       from agora_removal_notices
-       where user_id = $1
-         and acknowledged_at is null
-       order by removed_at desc`,
-      [userId],
+  const standalone = await db.query<{
+    agora_book_id: string;
+    manuscript_id: string | null;
+    book_title: string;
+    owner_name: string;
+    reason: AgoraRemovalReason;
+    removed_at: string;
+  }>(
+    `select agora_book_id, manuscript_id, book_title, owner_name, reason, removed_at
+     from agora_removal_notices
+     where user_id = $1
+       and acknowledged_at is null
+     order by removed_at desc`,
+    [userId],
+  );
+  for (const s of standalone.rows) {
+    byBook.set(
+      s.agora_book_id,
+      buildRemovalNotice(
+        {
+          agoraBookId: s.agora_book_id,
+          manuscriptId: s.manuscript_id,
+          bookTitle: s.book_title,
+          ownerName: s.owner_name,
+          reason: s.reason,
+          removedAt: new Date(s.removed_at).toISOString(),
+        },
+        lang,
+      ),
     );
-    for (const s of standalone.rows) {
-      byBook.set(
-        s.agora_book_id,
-        buildRemovalNotice(
-          {
-            agoraBookId: s.agora_book_id,
-            manuscriptId: s.manuscript_id,
-            bookTitle: s.book_title,
-            ownerName: s.owner_name,
-            reason: s.reason,
-            removedAt: new Date(s.removed_at).toISOString(),
-          },
-          lang,
-        ),
-      );
-    }
-  } catch (err) {
-    if (!isMissingTableError(err)) throw err;
   }
 
   // 2. Member-row notices for books whose `agora_books` row still exists.
@@ -554,7 +528,7 @@ export async function listPendingRemovalNotices(
   }>(
     `select am.book_id,
             ab.manuscript_id,
-            coalesce(am.removed_book_title, m.title, 'Untitled Book') as book_title,
+            coalesce(am.removed_book_title, m.title) as book_title,
             am.removed_at,
             am.removal_reason,
             coalesce(am.removed_by_label, u.email) as actor_email
@@ -576,8 +550,8 @@ export async function listPendingRemovalNotices(
           {
             agoraBookId: row.book_id,
             manuscriptId: row.manuscript_id,
-            bookTitle: row.book_title || 'Untitled Book',
-            ownerName: displayNameFromEmail(row.actor_email) || 'The owner',
+            bookTitle: row.book_title || agoraT('agora.untitledBook', undefined, lang),
+            ownerName: displayNameFromEmail(row.actor_email) || agoraT('agora.defaultOwner', undefined, lang),
             reason: row.removal_reason ?? 'removed',
             removedAt: new Date(row.removed_at).toISOString(),
           },

@@ -3,14 +3,19 @@
    - env.allowRemoteModels = false (never contacts huggingface.co or any remote host)
    - env.useWasmCache = false (prevents blob: URL creation for .mjs loader under script-src 'self')
    - env.backends.onnx.wasm.numThreads = 1 & proxy = false (no SharedArrayBuffer / COOP+COEP, no nested workers)
-   - env.backends.onnx.wasm.wasmPaths points strictly to same-origin /dictation-model/ort/
-   - env.fetch wrapped with assertSameOriginUrl as defense in depth */
+   - env.backends.onnx.wasm.wasmPaths points strictly to same-origin /studio/dictation-model/ort/ (the manifest's basePath)
+   - env.fetch wrapped with assertSameOriginUrl as defense in depth
+   WebGPU is tried only when the browser hands out an adapter, and only once per worker: in transformers 4.3.2 a
+   session that fails to load leaves its web init chain rejected (createInferenceSession's
+   `webInitChain = webInitChain.then(load)`), so no later session, wasm included, loads in the same worker. A failed
+   WebGPU load is reported with webgpuFailed; LocalSpeechRecognition then starts a fresh worker told wasmOnly. */
 
 import { env, pipeline, type AutomaticSpeechRecognitionPipeline } from '@huggingface/transformers';
 import { assertSameOriginUrl, DICTATION_CACHE_KEY, DICTATION_MANIFEST } from './modelCache';
 import { isSafariBelow26WithoutWebGpu } from './device';
 
 export type WorkerRequest =
+  | { type: 'config'; wasmOnly: boolean }
   | { type: 'warmup'; id: number }
   | { type: 'transcribe'; id: number; gen: number; audio: Float32Array; language: string }
   | { type: 'dispose'; id: number };
@@ -18,11 +23,24 @@ export type WorkerRequest =
 export type WorkerResponse =
   | { type: 'ready'; id: number; device: 'webgpu' | 'wasm' }
   | { type: 'result'; id: number; gen: number; text: string; elapsedMs: number }
-  | { type: 'error'; id: number; gen?: number; code: 'network' | 'language-not-supported' | 'internal'; message: string };
+  | { type: 'error'; id: number; gen?: number; code: 'network' | 'language-not-supported' | 'internal'; message: string; webgpuFailed?: boolean };
 
 let asrPromise: Promise<AutomaticSpeechRecognitionPipeline> | null = null;
 let activeDevice: 'webgpu' | 'wasm' = 'wasm';
 let configured = false;
+let wasmOnly = false;
+let webgpuFailed = false;
+
+/** A real WebGPU adapter, not just navigator.gpu (headless browsers and blocklisted GPUs expose gpu with no adapter). */
+async function webGpuAdapterAvailable(): Promise<boolean> {
+  const gpu = (navigator as Navigator & { gpu?: { requestAdapter?: () => Promise<unknown> } }).gpu;
+  if (!gpu || typeof gpu.requestAdapter !== 'function') return false;
+  try {
+    return !!(await gpu.requestAdapter());
+  } catch {
+    return false;
+  }
+}
 
 function configureTransformersEnv(): void {
   if (configured) return;
@@ -71,8 +89,7 @@ async function getPipeline(): Promise<AutomaticSpeechRecognitionPipeline> {
   configureTransformersEnv();
   if (!asrPromise) {
     asrPromise = (async () => {
-      const hasWebGpu = typeof navigator !== 'undefined' && 'gpu' in navigator && !!(navigator as Navigator & { gpu?: unknown }).gpu;
-      if (hasWebGpu) {
+      if (!wasmOnly && !webgpuFailed && (await webGpuAdapterAvailable())) {
         try {
           const p = await pipeline('automatic-speech-recognition', DICTATION_MANIFEST.modelId, {
             device: 'webgpu',
@@ -81,8 +98,10 @@ async function getPipeline(): Promise<AutomaticSpeechRecognitionPipeline> {
           });
           activeDevice = 'webgpu';
           return p;
-        } catch {
-          // Fall back cleanly to single-threaded CPU WASM if WebGPU cannot run q8 Whisper
+        } catch (err) {
+          // This worker can load no other session now (see the header): say so, and let a fresh worker use wasm.
+          webgpuFailed = true;
+          throw err;
         }
       }
       const p = await pipeline('automatic-speech-recognition', DICTATION_MANIFEST.modelId, {
@@ -109,6 +128,11 @@ ctx.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
   const msg = ev.data;
   if (!msg) return;
 
+  if (msg.type === 'config') {
+    wasmOnly = msg.wasmOnly;
+    return;
+  }
+
   if (msg.type === 'dispose') {
     if (asrPromise) {
       const p = await asrPromise.catch(() => null);
@@ -129,6 +153,7 @@ ctx.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
         id: msg.id,
         code: 'network',
         message: err instanceof Error ? err.message : String(err),
+        webgpuFailed,
       });
     }
     return;
@@ -154,6 +179,7 @@ ctx.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
         gen: msg.gen,
         code: 'network',
         message: err instanceof Error ? err.message : String(err),
+        webgpuFailed,
       });
     }
   }

@@ -112,7 +112,8 @@ function previewAllowOrigin(origin: string, req: IncomingMessage, appBaseUrl: st
 async function main(): Promise<void> {
   // Enable Agora inside the AI Studio preview environment only.
   process.env.AGORA_ENABLED = 'true';
-  if (!process.env.PORT) process.env.PORT = '3000';
+  // AI Studio expects the dev server on port 3000; ignore container-level PORT=8080 used by the proxy.
+  process.env.PORT = process.env.AISTUDIO_PORT || '3000';
 
   const config = loadConfig();
   const db = await createSerializedPgliteDb();

@@ -4,6 +4,38 @@ What changed, in the order writers met it. Every entry exists because
 someone asked, in so many words, for the book on their desk to be easier
 to make well.
 
+## 2026-12-12 — Fixed: a drop cap is as tall as you asked
+
+- **"2 / 3 / 4 lines tall" now means that many lines.** The drop cap drew about half its setting: one line at 2, a line and a half at 3, two lines at 4. Now its capital runs from the top of the first line's capitals to the baseline of the line you chose, and exactly that many lines sit beside it, in every theme's fonts. Measured in Chromium and WebKit for all fifteen themes at 2, 3 and 4 lines.
+- **Your own heading font is measured too.** A font you uploaded is sized from its own measurements. A font Beuk can't measure keeps the drop cap it had.
+- **Right to left:** in an Arabic or Hebrew book, a paragraph that opens on a Latin letter now has its drop cap on the right.
+- **Only the drop cap moves.** Every EPUB, print file and web page of every test book differs from before in the drop cap's one style rule and nowhere else. Kindle hasn't been checked yet; a Kindle file is ready to open in Kindle Previewer.
+
+## 2026-12-12 — Added: you can add a frontispiece, and choose it again
+
+A frontispiece, the picture page that faces the title page, could until now only come in with an import, and a
+section changed away from it could not be changed back. It is now in Add a page and in the Section type menu, right
+after the half title. Added, it lands where it stands in a printed book: after the half title, before the title page.
+A book has one, like its title page: adding a second takes you to the one you have. A page you add never lands after
+your contents page, even in a book whose frontispiece stands after its contents (as Beuk's sample book's does). A
+frontispiece shows only its first picture, in the EPUB and in print. So when you change a section that has words into
+a frontispiece, Beuk now asks first, saying how many words it will not show (Cancel is the default), and a
+frontispiece's editor says the same in a quiet line above the page. Your words stay in your book, untouched, and come
+back if you change the section's type back. The new interface words are English with unsigned drafts in the other 14
+languages.
+
+## 2026-12-12 — New: dictate on this device, with an open speech model
+
+On a desktop or tablet, dictation can now listen on your own device instead of through your browser's speech service.
+It uses the open Whisper Base model, which Beuk downloads only when you say so: the first time it is needed, a dialog
+says why and how big the download is (about 105 MB, from Beuk itself, once per browser), and nothing is fetched until
+you press Download. After that your voice is turned into text in your browser and is never sent to Beuk or anyone else.
+It is used when your browser has no speech recognition (Firefox, for instance), when you turn on "Dictate on this
+device" in Project Settings, and for books in Punjabi or Assamese, for which no browser recogniser is known. Odia,
+which neither a browser nor the model takes, still falls back to your interface language and says so. Project
+Settings also removes the saved model. Phones keep the browser's own dictation. The new interface words are English
+with unsigned drafts in the other 14 languages.
+
 ## 2026-12-12 — Changed: the spacing controls are one set, called Spacing, with a Reset
 
 The button on the writing toolbar that said "Kerning" now says "Spacing", because its popover sets more than kerning:
