@@ -50,7 +50,18 @@ export async function resolve(spec, ctx, next) {
   }
   if (spec === 'react') {
     return {
-      url: 'data:text/javascript,' + encodeURIComponent('export function useSyncExternalStore(_s, get) { return get(); }'),
+      url: 'data:text/javascript,' + encodeURIComponent(
+        'export function useSyncExternalStore(_s, get) { return get(); }' +
+        'export function useEffect() {}' +
+        'export function useLayoutEffect() {}' +
+        'export function useState(init) { return [typeof init === "function" ? init() : init, () => {}]; }' +
+        'export function useMemo(fn) { return fn(); }' +
+        'export function useCallback(fn) { return fn; }' +
+        'export function useRef(init) { return { current: init }; }' +
+        'export function useContext(ctx) { return ctx?._defaultValue; }' +
+        'export function createContext(v) { return { _defaultValue: v, Provider: () => null }; }' +
+        'export default {};'
+      ),
       shortCircuit: true,
     };
   }

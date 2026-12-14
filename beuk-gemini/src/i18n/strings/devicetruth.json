@@ -14,8 +14,8 @@
       "preview.display.colour": "Colours look softer and darker on this {device}’s colour e-ink screen than on a tablet or phone."
     },
     "de": {
-      "preview.display.mono": "This {device} shows colours as shades of grey. They show in colour in the {brand} app, on colour e-readers and on tablets.",
-      "preview.display.colour": "Colours look softer and darker on this {device}’s colour e-ink screen than on a tablet or phone."
+      "preview.display.mono": "Dieses {device} zeigt Farben als Graustufen. In der {brand}-App, auf Farb-E-Readern und auf Tablets erscheinen sie farbig.",
+      "preview.display.colour": "Auf dem Farb-E-Ink-Display dieses {device} wirken Farben weicher und dunkler als auf einem Tablet oder Smartphone."
     },
     "it": {
       "preview.display.mono": "This {device} shows colours as shades of grey. They show in colour in the {brand} app, on colour e-readers and on tablets.",

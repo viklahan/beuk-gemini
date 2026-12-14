@@ -23,11 +23,11 @@
       "wrap.failed": "The cover wrap could not be made: {error}"
     },
     "de": {
-      "wrap.offline": "The cover wrap is painted on the Beuk server, so it needs a connection. Your cover stays safe on this device. Try again when you are back online.",
-      "wrap.signin": "Sign in to download the cover wrap. The Beuk server paints it from the cover on your desk. To keep this design, choose “{use}” first, then “{signIn}” at the top of the studio.",
-      "wrap.building": "Painting on the server…",
-      "wrap.tooLarge": "This book is too large to send to the server for a cover wrap.",
-      "wrap.failed": "The cover wrap could not be made: {error}"
+      "wrap.offline": "Der Buchumschlag wird auf dem Beuk-Server gerendert und benötigt daher eine Verbindung. Ihr Cover bleibt sicher auf diesem Gerät. Versuchen Sie es erneut, sobald Sie wieder online sind.",
+      "wrap.signin": "Melden Sie sich an, um den Buchumschlag herunterzuladen. Der Beuk-Server rendert ihn aus dem Cover auf Ihrem Schreibtisch. Um diesen Entwurf zu behalten, wählen Sie zuerst „{use}“ und dann oben im Studio „{signIn}“.",
+      "wrap.building": "Wird auf dem Server gerendert…",
+      "wrap.tooLarge": "Dieses Buch ist zu groß, um es für einen Buchumschlag an den Server zu senden.",
+      "wrap.failed": "Der Buchumschlag konnte nicht erstellt werden: {error}"
     },
     "it": {
       "wrap.offline": "The cover wrap is painted on the Beuk server, so it needs a connection. Your cover stays safe on this device. Try again when you are back online.",

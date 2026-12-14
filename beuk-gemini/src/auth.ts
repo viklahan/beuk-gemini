@@ -83,32 +83,50 @@ export async function destroySession(db: Db, req: Request): Promise<string | nul
  *  /login/code already refuses, so an abandoned one is gone by the next
  *  run (index.ts: at boot, then every SESSION_PURGE_INTERVAL_MS, 1 hour
  *  by default). Returns the sessions removed. */
-export async function purgeExpiredSessions(db: Db): Promise<number> {
-  const result = await db.query<{ id: string }>(
-    'delete from sessions where expires_at <= now() returning id',
+export async function purgeExpiredSessions(
+  db: Db,
+  onExpiredSessions?: (expired: ReadonlyArray<{ userId: string; sessionTokenHash: string }>) => void,
+): Promise<number> {
+  const result = await db.query<{ user_id: string; token_hash: string }>(
+    'delete from sessions where expires_at <= now() returning user_id, token_hash',
   );
   await db.query('delete from sign_in_challenges where expires_at <= now()');
+  if (result.rows.length > 0 && onExpiredSessions) {
+    try {
+      onExpiredSessions(
+        result.rows.map((r) => ({ userId: r.user_id, sessionTokenHash: r.token_hash })),
+      );
+    } catch (err) {
+      console.error('[auth] onExpiredSessions hook failed', err);
+    }
+  }
   return result.rows.length;
 }
 
-/** Express middleware: resolves the session cookie to req.user, else 401. */
-/** The ONE cookie-session lookup: the live session's user, or null, with
- *  "last active" kept. requireAuth and the OAuth cookie-or-bearer
- *  middleware (src/oauth/bearer.ts) both call it, so a route moved onto
- *  either keeps the same session behaviour. */
-export async function sessionUser(db: Db, token: string): Promise<AuthedUser | null> {
-  const result = await db.query<{ id: string; email: string; session_id: string; stale: boolean }>(
-    `select u.id, u.email, s.id as session_id,
+export interface SessionDetails extends AuthedUser {
+  tokenHash: string;
+  expiresAt: Date;
+}
+
+/** Resolve a session cookie token to user identity plus its tokenHash and expiry timestamp. */
+export async function resolveSessionDetails(db: Db, token: string): Promise<SessionDetails | null> {
+  const hash = tokenHash(token);
+  const result = await db.query<{
+    id: string;
+    email: string;
+    session_id: string;
+    expires_at: string | Date;
+    stale: boolean;
+  }>(
+    `select u.id, u.email, s.id as session_id, s.expires_at,
             (s.last_seen_at is null or s.last_seen_at < now() - make_interval(mins => $2)) as stale
      from sessions s
      join users u on u.id = s.user_id
      where s.token_hash = $1 and s.expires_at > now()`,
-    [tokenHash(token), LAST_SEEN_REFRESH_MINUTES],
+    [hash, LAST_SEEN_REFRESH_MINUTES],
   );
   const row = result.rows[0];
   if (!row) return null;
-  // "Last active": one write per session per 10 minutes at most. A
-  // failed write is logged and never refuses the request.
   if (row.stale) {
     try {
       await db.query(
@@ -120,7 +138,22 @@ export async function sessionUser(db: Db, token: string): Promise<AuthedUser | n
       console.error(JSON.stringify({ event: 'auth.last_seen_failed', at: new Date().toISOString(), error: err instanceof Error ? err.message : String(err) }));
     }
   }
-  return { id: row.id, email: row.email };
+  return {
+    id: row.id,
+    email: row.email,
+    tokenHash: hash,
+    expiresAt: new Date(row.expires_at),
+  };
+}
+
+/** Express middleware: resolves the session cookie to req.user, else 401. */
+/** The ONE cookie-session lookup: the live session's user, or null, with
+ *  "last active" kept. requireAuth and the OAuth cookie-or-bearer
+ *  middleware (src/oauth/bearer.ts) both call it, so a route moved onto
+ *  either keeps the same session behaviour. */
+export async function sessionUser(db: Db, token: string): Promise<AuthedUser | null> {
+  const details = await resolveSessionDetails(db, token);
+  return details ? { id: details.id, email: details.email } : null;
 }
 
 export function requireAuth(db: Db) {

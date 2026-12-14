@@ -39,6 +39,12 @@
 
 import type { IncomingMessage } from 'node:http';
 import * as Y from 'yjs';
+import {
+  deepEqual,
+  readNoteField,
+  sectionByKey,
+  sectionKeys,
+} from '../book/editor/index.js';
 import type { Db } from '../db.js';
 import {
   evaluateAgoraPlan,
@@ -69,9 +75,154 @@ import {
 export interface SessionIdentity {
   id: string;
   email: string;
+  /** SHA-256 hash of the session cookie token (for per-session socket disconnect). */
+  sessionTokenHash?: string;
+  /** Session expiration timestamp; cached book auths never outlive this. */
+  expiresAt?: Date | number | string | null;
 }
 
 export type CookieSessionResolver = (req: IncomingMessage) => Promise<SessionIdentity | null>;
+
+function toEpochMs(v: Date | number | string | null | undefined): number | null {
+  if (v === null || v === undefined) return null;
+  if (typeof v === 'number') return Number.isFinite(v) ? v : null;
+  const ms = v instanceof Date ? v.getTime() : Date.parse(v);
+  return Number.isFinite(ms) ? ms : null;
+}
+
+interface SpineCommentEntry {
+  sectionKey: string;
+  sectionId: string | null;
+  value: Record<string, unknown>;
+}
+
+interface SpineCommentSnapshot {
+  sectionKeys: Set<string>;
+  sectionIds: Set<string>;
+  comments: Map<string, SpineCommentEntry>;
+  malformed: boolean;
+}
+
+function snapshotSpineComments(spine: Y.Doc): SpineCommentSnapshot {
+  const keys = sectionKeys(spine);
+  const sectionKeySet = new Set(keys);
+  const sectionIdSet = new Set<string>();
+  const comments = new Map<string, SpineCommentEntry>();
+  let malformed = false;
+
+  for (const key of keys) {
+    const map = sectionByKey(spine, key);
+    if (!(map instanceof Y.Map)) continue;
+    const rawId = map.get('id');
+    const secId = typeof rawId === 'string' && rawId ? rawId : null;
+    if (secId) sectionIdSet.add(secId);
+
+    const rawComments = readNoteField(map, 'comments');
+    if (rawComments === undefined) continue;
+    if (!Array.isArray(rawComments)) {
+      malformed = true;
+      continue;
+    }
+    for (const item of rawComments) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        malformed = true;
+        continue;
+      }
+      const rec = item as Record<string, unknown>;
+      const id = typeof rec.id === 'string' && rec.id ? rec.id : null;
+      if (!id || comments.has(id)) {
+        malformed = true;
+        continue;
+      }
+      comments.set(id, { sectionKey: key, sectionId: secId, value: rec });
+    }
+  }
+
+  return { sectionKeys: sectionKeySet, sectionIds: sectionIdSet, comments, malformed };
+}
+
+function rawUpdateMayTouchComments(rawUpdate: Uint8Array): boolean {
+  try {
+    const decoded = Y.decodeUpdate(rawUpdate);
+    for (const s of decoded.structs) {
+      const sub = (s as { parentSub?: unknown }).parentSub;
+      if (
+        typeof sub === 'string' &&
+        (sub === 'comments' || sub.startsWith('~c:') || sub.startsWith('c:'))
+      ) {
+        return true;
+      }
+    }
+    return false;
+  } catch {
+    return true;
+  }
+}
+
+function stripAnchor(rec: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(rec)) {
+    if (k !== 'anchor') out[k] = v;
+  }
+  return out;
+}
+
+function anchorQuoteOf(rec: Record<string, unknown>): string | null {
+  const a = rec.anchor;
+  if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+  const q = (a as Record<string, unknown>).quote;
+  return typeof q === 'string' ? q : null;
+}
+
+/**
+ * C-1 gate: every comment mutation must flow through the server REST endpoints.
+ * Refuses any WebSocket spine update that adds a comment id, removes a comment
+ * whose section still exists, duplicates a comment id, or modifies any field of
+ * an existing comment. Allows comments moving unchanged across sections on a
+ * chapter split/merge (including chop.ts anchor offset re-anchoring while
+ * keeping quote & all other fields identical) or disappearing with a deleted
+ * section.
+ */
+function validateSpineCommentIntegrity(
+  before: SpineCommentSnapshot,
+  after: SpineCommentSnapshot,
+): boolean {
+  if (after.malformed) return false;
+
+  const sectionsChanged =
+    before.sectionKeys.size !== after.sectionKeys.size ||
+    [...before.sectionKeys].some((k) => !after.sectionKeys.has(k));
+
+  // 1. No added ids, and no mutated fields on existing comments.
+  for (const [id, afterEntry] of after.comments) {
+    const beforeEntry = before.comments.get(id);
+    if (!beforeEntry) return false;
+
+    if (!sectionsChanged && beforeEntry.sectionKey === afterEntry.sectionKey) {
+      if (!deepEqual(beforeEntry.value, afterEntry.value)) return false;
+    } else {
+      if (!deepEqual(stripAnchor(beforeEntry.value), stripAnchor(afterEntry.value))) {
+        return false;
+      }
+      const beforeQuote = anchorQuoteOf(beforeEntry.value);
+      const afterQuote = anchorQuoteOf(afterEntry.value);
+      if (beforeQuote !== null && afterQuote !== beforeQuote) {
+        return false;
+      }
+    }
+  }
+
+  // 2. No removed ids while their original section still exists.
+  for (const [id, beforeEntry] of before.comments) {
+    if (after.comments.has(id)) continue;
+    const sectionStillExists =
+      after.sectionKeys.has(beforeEntry.sectionKey) ||
+      (beforeEntry.sectionId !== null && after.sectionIds.has(beforeEntry.sectionId));
+    if (sectionStillExists) return false;
+  }
+
+  return true;
+}
 
 /**
  * Exact Origin validation for WebSocket upgrade requests.
@@ -129,6 +280,8 @@ export interface CachedBookAuth {
   plan: AgoraPlanStatus;
   /** Membership generation observed when this auth check started. */
   membershipGen: number;
+  /** Session expiration epoch ms (null if resolver did not provide one). */
+  expiresAt: number | null;
 }
 
 export interface DocumentAuthContext {
@@ -155,7 +308,8 @@ export type AuthFailureCode =
   | 'not_member'
   | 'removed'
   | 'not_paid'
-  | 'connection_cap';
+  | 'connection_cap'
+  | 'auth_retry';
 
 export class AgoraAuthError extends Error {
   readonly code: AuthFailureCode;
@@ -174,6 +328,10 @@ export interface ManagedConnection {
   id: string;
   userId: string;
   email: string;
+  /** SHA-256 hash of the session cookie token that authenticated this socket. */
+  sessionTokenHash: string | null;
+  /** Session expiry timestamp in epoch ms (null if unknown). */
+  sessionExpiresAt: number | null;
   /** Per-document auth contexts multiplexed on this single socket. */
   documents: Map<string, DocumentAuthContext>;
   /** Per-book cached auth contexts shared across all chapters of that book on this socket. */
@@ -202,11 +360,20 @@ export interface ManagedConnection {
   ) => void;
 }
 
+export interface DisconnectSessionFilter {
+  /** Close only connections authenticated with this session token hash. */
+  sessionTokenHash?: string;
+  /** Close all connections for the user EXCEPT those matching this session token hash. */
+  excludeSessionTokenHash?: string;
+}
+
 export interface AgoraServerDeps {
   db: Db;
   config: AgoraConfig;
   resolveSession: CookieSessionResolver;
   resolveAccess: AccessResolver;
+  /** Optional injectable clock (defaults to `() => new Date()`). */
+  now?: () => Date;
   /** Optional rate-limiter check run on WebSocket upgrade before accepting. */
   checkUpgradeRateLimit?: (req: IncomingMessage) => Promise<boolean> | boolean;
   /** Optional preview-only Origin override (never set in production). */
@@ -216,6 +383,8 @@ export interface AgoraServerDeps {
 export interface AgoraHub {
   readonly config: AgoraConfig;
   readonly store: DebouncedAgoraStore;
+  /** Clock used for session expiry checks. */
+  readonly now: () => Date;
   /** Live Y.Docs currently held in memory, keyed by `docName`. */
   readonly docs: ReadonlyMap<string, Y.Doc>;
   /** Active connections by connection ID. */
@@ -292,7 +461,8 @@ export interface AgoraHub {
   invalidateMemberAuth(bookId: string, userId?: string): void;
 
   /**
-   * Close open connections for `userId` immediately (optionally scoped to one `bookId`).
+   * Close open connections for `userId` immediately (optionally scoped to one `bookId`
+   * and/or filtered by session token hash).
    * Used when a member is removed, leaves, signs out, or their account is deleted.
    */
   disconnectUser(
@@ -300,6 +470,7 @@ export interface AgoraHub {
     bookId?: string,
     reason?: string,
     notice?: AgoraRemovalNotice,
+    sessionFilter?: DisconnectSessionFilter,
   ): number;
 
   /**
@@ -333,6 +504,9 @@ export interface AgoraHub {
     context?: Record<string, unknown>,
   ): Promise<DirectConnectionHandle>;
 
+  /** Test-only helper to simulate a stale `docStateBytes` entry for I-3 verification. */
+  debugSetDocStateBytesForTest(docName: string, bytes: number): void;
+
   /** Flush all debounced writes and tear down live state cleanly. */
   shutdown(): Promise<void>;
 }
@@ -341,8 +515,10 @@ let nextConnSeq = 1;
 
 export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
   const { db, config, resolveSession, resolveAccess, checkUpgradeRateLimit, allowOrigin } = deps;
+  const now = deps.now ?? (() => new Date());
   const liveDocs = new Map<string, Y.Doc>();
   const docStateBytes = new Map<string, number>();
+  const poisonedDocs = new Set<string>();
   const connections = new Map<string, ManagedConnection>();
   let membershipGenSeq = 0;
   const bookMembershipGen = new Map<string, number>();
@@ -350,6 +526,20 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
 
   const currentMembershipGen = (bookId: string, userId: string): number =>
     Math.max(bookMembershipGen.get(bookId) ?? 0, memberBookMembershipGen.get(`${bookId}:${userId}`) ?? 0);
+
+  const evictPoisonedDocIfUnheld = (docName: string): void => {
+    if (!poisonedDocs.has(docName)) return;
+    for (const c of connections.values()) {
+      if (!c.closed && c.documents.has(docName)) return;
+    }
+    const parsed = parseAgoraDocName(docName);
+    if (parsed) store.cancelDoc(parsed.bookId, docName);
+    const stale = liveDocs.get(docName);
+    liveDocs.delete(docName);
+    docStateBytes.delete(docName);
+    poisonedDocs.delete(docName);
+    stale?.destroy();
+  };
 
   const invalidateMemberAuth: AgoraHub['invalidateMemberAuth'] = (bookId, userId) => {
     const nextGen = ++membershipGenSeq;
@@ -363,6 +553,11 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
       if (userId && c.userId !== userId) continue;
       c.bookAuths.delete(bookId);
       c.pendingBookAuths.delete(bookId);
+      const queuedForBook = c.pendingBookQueues.get(bookId) ?? 0;
+      if (queuedForBook > 0) {
+        c.pendingBookQueues.delete(bookId);
+        c.unauthQueued = Math.max(0, c.unauthQueued - queuedForBook);
+      }
     }
   };
 
@@ -446,6 +641,8 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
       id,
       userId: user.id,
       email: user.email,
+      sessionTokenHash: user.sessionTokenHash ?? null,
+      sessionExpiresAt: toEpochMs(user.expiresAt),
       documents: new Map(),
       bookAuths: new Map(),
       pendingBookAuths: new Map(),
@@ -456,10 +653,13 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
         if (conn.closed) return;
         conn.closed = true;
         conn.closeReason = reason;
+        const heldDocs = [...conn.documents.keys()];
+        conn.documents.clear();
         conn.pendingBookAuths.clear();
         conn.pendingBookQueues.clear();
         conn.unauthQueued = 0;
         connections.delete(id);
+        for (const dn of heldDocs) evictPoisonedDocIfUnheld(dn);
         hooks.close(code, reason);
       },
       sendUpdate: hooks.sendUpdate,
@@ -474,11 +674,14 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     const conn = connections.get(connId);
     if (conn) {
       conn.closed = true;
+      const heldDocs = [...conn.documents.keys()];
+      conn.documents.clear();
       conn.bookAuths.clear();
       conn.pendingBookAuths.clear();
       conn.pendingBookQueues.clear();
       conn.unauthQueued = 0;
       connections.delete(connId);
+      for (const dn of heldDocs) evictPoisonedDocIfUnheld(dn);
     }
   };
 
@@ -517,7 +720,8 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
       if (conn) {
         const cached = conn.bookAuths.get(parsed.bookId);
         if (cached) {
-          if (cached.membershipGen === currentMembershipGen(parsed.bookId, cached.userId)) {
+          const isExpired = cached.expiresAt !== null && cached.expiresAt <= now().getTime();
+          if (!isExpired && cached.membershipGen === currentMembershipGen(parsed.bookId, cached.userId)) {
             const ctx = buildDocumentAuthContext(cached, parsed);
             if (!conn.closed) conn.documents.set(parsed.docName, ctx);
             return ctx;
@@ -533,11 +737,16 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
         const runBookAuth = async (): Promise<CachedBookAuth> => {
           try {
             const user = await resolveSession(req);
-            if (!user) {
+            const sessionExpMs = toEpochMs(user?.expiresAt);
+            if (!user || (sessionExpMs !== null && sessionExpMs <= now().getTime())) {
               throw new AgoraAuthError('unauthenticated', 401, agoraT('agora.error.signInRequired', undefined, lang));
             }
             if (!isAccountAllowedForAgora(config, user.id)) {
               throw new AgoraAuthError('not_allowed', 403, agoraT('agora.error.notAllowed', undefined, lang));
+            }
+            if (conn) {
+              if (user.sessionTokenHash) conn.sessionTokenHash = user.sessionTokenHash;
+              conn.sessionExpiresAt = sessionExpMs;
             }
             const startGen = currentMembershipGen(parsed.bookId, user.id);
             const resolved = await resolveAgoraMembership(db, config, resolveAccess, parsed.bookId, user.id, lang);
@@ -555,6 +764,7 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
               readOnlyMessage: resolved.membership.readOnlyMessage,
               plan: resolved.membership.plan,
               membershipGen: startGen,
+              expiresAt: sessionExpMs,
             };
             // Only cache if membership generation has NOT changed while this DB check was in flight.
             const endGen = currentMembershipGen(parsed.bookId, user.id);
@@ -564,10 +774,8 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
             return bookAuth;
           } finally {
             settled = true;
-            if (conn) {
-              if (conn.pendingBookAuths.get(parsed.bookId) === myPending) {
-                conn.pendingBookAuths.delete(parsed.bookId);
-              }
+            if (conn && conn.pendingBookAuths.get(parsed.bookId) === myPending) {
+              conn.pendingBookAuths.delete(parsed.bookId);
               const queuedForBook = conn.pendingBookQueues.get(parsed.bookId) ?? 0;
               conn.pendingBookQueues.delete(parsed.bookId);
               conn.unauthQueued = Math.max(0, conn.unauthQueued - queuedForBook);
@@ -596,7 +804,8 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
       return ctx;
     }
 
-    throw new AgoraAuthError('not_member', 403, agoraT('agora.error.authFailed', undefined, lang));
+    // Retryable code (503) — never misreport concurrent role changes as terminal `removed` (M-3).
+    throw new AgoraAuthError('auth_retry', 503, agoraT('agora.error.authFailed', undefined, lang));
   };
 
   const recordUnauthMessage: AgoraHub['recordUnauthMessage'] = (conn, bookId = '__socket__') => {
@@ -678,16 +887,25 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     const doc = await loadDocument(docName);
     const knownBytes = docStateBytes.get(docName);
     const PROBE_MARGIN_BYTES = 131_072; // 128 KiB headroom before probing
-    const needsPreProbe =
-      knownBytes === undefined || knownBytes + rawUpdate.byteLength > MAX_AGORA_DOC_STATE_BYTES - PROBE_MARGIN_BYTES;
+    const needsSizeProbe =
+      knownBytes === undefined ||
+      knownBytes + rawUpdate.byteLength > MAX_AGORA_DOC_STATE_BYTES - PROBE_MARGIN_BYTES;
 
-    // Only encode the whole doc and probe on a disposable Y.Doc when the incoming update could
-    // push this document near the 5 MiB persisted-state cap. Normal edits skip the redundant
-    // pre-encode, and cap rejections leave the live Y.Doc completely untouched (never destroyed).
-    if (needsPreProbe) {
+    // C-1: Spine updates that may touch comments (~c: / comments / c:) or happen on a spine
+    // that already holds comments must pass server-side comment integrity verification on a
+    // disposable probe Y.Doc before touching the live doc.
+    const beforeSpineComments = ctx.docKind === 'spine' ? snapshotSpineComments(doc) : null;
+    const needsCommentProbe =
+      beforeSpineComments !== null &&
+      (beforeSpineComments.comments.size > 0 || rawUpdateMayTouchComments(rawUpdate));
+
+    if (needsSizeProbe || needsCommentProbe) {
       const beforeState = Y.encodeStateAsUpdate(doc);
       docStateBytes.set(docName, beforeState.byteLength);
-      if (beforeState.byteLength + rawUpdate.byteLength > MAX_AGORA_DOC_STATE_BYTES - 65_536) {
+      const mustProbeSize =
+        beforeState.byteLength + rawUpdate.byteLength > MAX_AGORA_DOC_STATE_BYTES - PROBE_MARGIN_BYTES;
+
+      if (mustProbeSize || needsCommentProbe) {
         const probe = new Y.Doc();
         try {
           if (beforeState.byteLength > 0) Y.applyUpdate(probe, beforeState, 'agora:probe');
@@ -696,13 +914,25 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
           } else {
             Y.applyUpdate(probe, rawUpdate, `agora:probe:${conn.id}`);
           }
-          const probeState = Y.encodeStateAsUpdate(probe);
-          if (probeState.byteLength > MAX_AGORA_DOC_STATE_BYTES) {
-            return {
-              accepted: false,
-              code: 'doc_too_large',
-              reason: agoraT('agora.error.docTooLarge'),
-            };
+          if (needsCommentProbe && beforeSpineComments) {
+            const afterSpineComments = snapshotSpineComments(probe);
+            if (!validateSpineCommentIntegrity(beforeSpineComments, afterSpineComments)) {
+              return {
+                accepted: false,
+                code: 'write_refused',
+                reason: agoraT('agora.error.commentSocketRefused'),
+              };
+            }
+          }
+          if (mustProbeSize) {
+            const probeState = Y.encodeStateAsUpdate(probe);
+            if (probeState.byteLength > MAX_AGORA_DOC_STATE_BYTES) {
+              return {
+                accepted: false,
+                code: 'doc_too_large',
+                reason: agoraT('agora.error.docTooLarge'),
+              };
+            }
           }
         } finally {
           probe.destroy();
@@ -720,12 +950,25 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
 
     const fullState = Y.encodeStateAsUpdate(doc);
     docStateBytes.set(docName, fullState.byteLength);
-    if (fullState.byteLength > MAX_AGORA_DOC_STATE_BYTES) {
+
+    // I-3: The pre-probe above is the sole size gate. If a post-apply size overflow ever
+    // happens anyway (e.g. stale `docStateBytes`), treat it as an internal error: never keep
+    // the refused update in the live doc — close the sender and evict/reload once unheld.
+    const handlePostApplyOverflow = (): { accepted: false; code: string; reason: string } => {
+      const reason = agoraT('agora.error.docTooLarge');
+      poisonedDocs.add(docName);
+      store.cancelDoc(ctx.bookId, docName);
+      conn.close(1011, 'doc_too_large');
+      evictPoisonedDocIfUnheld(docName);
       return {
         accepted: false,
         code: 'doc_too_large',
-        reason: agoraT('agora.error.docTooLarge'),
+        reason,
       };
+    };
+
+    if (fullState.byteLength > MAX_AGORA_DOC_STATE_BYTES) {
+      return handlePostApplyOverflow();
     }
 
     const diffForOthers = Y.encodeStateAsUpdate(doc, beforeSV);
@@ -735,11 +978,7 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
         await store.storeNow(ctx.bookId, docName, fullState, { mirrorImmediately: false });
       } catch (err) {
         if (err instanceof AgoraDocTooLargeError) {
-          return {
-            accepted: false,
-            code: 'doc_too_large',
-            reason: agoraT('agora.error.docTooLarge'),
-          };
+          return handlePostApplyOverflow();
         }
         throw err;
       }
@@ -759,6 +998,7 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     bookId,
     reason = agoraT('agora.close.removed'),
     notice,
+    sessionFilter,
   ) => {
     if (bookId) {
       invalidateMemberAuth(bookId, userId);
@@ -767,6 +1007,15 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     const closeCode = !bookId && reason === 'signed_out' ? 4401 : 4403;
     for (const c of [...connections.values()]) {
       if (c.closed || c.userId !== userId) continue;
+      if (sessionFilter?.sessionTokenHash && c.sessionTokenHash !== sessionFilter.sessionTokenHash) {
+        continue;
+      }
+      if (
+        sessionFilter?.excludeSessionTokenHash &&
+        c.sessionTokenHash === sessionFilter.excludeSessionTokenHash
+      ) {
+        continue;
+      }
       if (!bookId) {
         c.bookAuths.clear();
         c.pendingBookAuths.clear();
@@ -945,6 +1194,7 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
         const diff = Y.encodeStateAsUpdate(doc, beforeSV);
         if (diff.byteLength > 2) {
           dirty = true;
+          docStateBytes.set(parsed.docName, Y.encodeStateAsUpdate(doc).byteLength);
           broadcastUpdate(docName, diff);
         }
       },
@@ -959,6 +1209,10 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     };
   };
 
+  const debugSetDocStateBytesForTest: AgoraHub['debugSetDocStateBytesForTest'] = (docName, bytes) => {
+    docStateBytes.set(docName, bytes);
+  };
+
   const shutdown: AgoraHub['shutdown'] = async () => {
     const reason = agoraT('agora.close.shutdown');
     for (const c of [...connections.values()]) {
@@ -967,11 +1221,13 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     await store.flushAll();
     liveDocs.clear();
     docStateBytes.clear();
+    poisonedDocs.clear();
   };
 
   return {
     config,
     store,
+    now,
     docs: liveDocs,
     connections,
     checkUpgrade,
@@ -989,6 +1245,7 @@ export function createAgoraHub(deps: AgoraServerDeps): AgoraHub {
     updateUserPlanState,
     refreshConnectedPlanStates,
     openDirectConnection,
+    debugSetDocStateBytesForTest,
     shutdown,
   };
 }

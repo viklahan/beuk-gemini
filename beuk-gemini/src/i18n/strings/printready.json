@@ -38,16 +38,16 @@
       "pr.ready": "Your print-ready PDF is ready."
     },
     "de": {
-      "pr.paused": "Your free trial has ended, so print-ready PDFs are paused until you choose a plan. You can still write, typeset and preview, and download your own words any time: the backup file, Word and Markdown, and Download all my data.",
-      "pr.jobGone": "The server no longer has this job. Press the button again to make the PDF.",
-      "pr.note": "Open Print View and Download Print HTML are a print preview: use them to check the pages and to print them yourself. The file to send to a store is the print-ready PDF the server makes. Download print-ready PDF starts it.",
-      "pr.btn": "Download print-ready PDF",
-      "pr.signin": "Sign in to make the print-ready PDF. The server makes it from the copy on your shelf.",
-      "pr.running": "Making the print-ready PDF on the server. A long book can take several minutes. This line says when it is ready.",
-      "pr.stillRunning": "Still running on the server. It keeps going if you close this window. Press the button again to check on it.",
-      "pr.failed": "The print-ready PDF could not be made: {error}",
-      "pr.noFile": "The server finished, but there is no PDF to download. Try again.",
-      "pr.ready": "Your print-ready PDF is ready."
+      "pr.paused": "Ihre kostenlose Testphase ist abgelaufen, daher sind druckfertige PDFs pausiert, bis Sie einen Tarif wählen. Sie können weiterhin schreiben, setzen und die Vorschau ansehen sowie Ihre eigenen Worte jederzeit herunterladen: die Sicherungsdatei, Word und Markdown sowie „Alle meine Daten herunterladen“.",
+      "pr.jobGone": "Der Server hat diesen Auftrag nicht mehr. Klicken Sie erneut auf die Schaltfläche, um das PDF zu erstellen.",
+      "pr.note": "„Druckansicht öffnen“ und „Druck-HTML herunterladen“ sind eine Druckvorschau: Prüfen Sie damit die Seiten und drucken Sie sie selbst. Die Datei für Druckereien und Shops ist das druckfertige PDF vom Server. „Druckfertiges PDF herunterladen“ startet es.",
+      "pr.btn": "Druckfertiges PDF herunterladen",
+      "pr.signin": "Melden Sie sich an, um das druckfertige PDF zu erstellen. Der Server erzeugt es aus der Kopie in Ihrem Regal.",
+      "pr.running": "Das druckfertige PDF wird auf dem Server erstellt. Bei einem langen Buch kann das mehrere Minuten dauern. Diese Zeile zeigt an, wann es fertig ist.",
+      "pr.stillRunning": "Läuft noch auf dem Server. Der Vorgang läuft weiter, auch wenn Sie dieses Fenster schließen. Klicken Sie erneut auf die Schaltfläche, um den Stand zu prüfen.",
+      "pr.failed": "Das druckfertige PDF konnte nicht erstellt werden: {error}",
+      "pr.noFile": "Der Server ist fertig, aber es gibt kein PDF zum Herunterladen. Bitte versuchen Sie es erneut.",
+      "pr.ready": "Ihr druckfertiges PDF ist fertig."
     },
     "it": {
       "pr.paused": "Your free trial has ended, so print-ready PDFs are paused until you choose a plan. You can still write, typeset and preview, and download your own words any time: the backup file, Word and Markdown, and Download all my data.",

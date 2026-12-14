@@ -809,11 +809,15 @@
   margin: 0;
   padding-inline-start: 8px;
   border-inline-start: 1px solid var(--line-2);
-  font-family: var(--book-font, Georgia, serif);
+  font-family: "EB Garamond", Georgia, serif;
   font-size: 12.5px;
   font-style: italic;
   color: var(--muted);
   line-height: 1.45;
+}
+.agora-fb-deactivated {
+  color: var(--muted);
+  font-style: italic;
 }
 .agora-fb-body {
   margin: 0;

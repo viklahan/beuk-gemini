@@ -23,11 +23,11 @@
       "epub.failed": "The EPUB could not be built: {error}"
     },
     "de": {
-      "epub.offline": "The store-ready EPUB is built on the Beuk server, so it needs a connection. Your book stays safe on this device. Try again when you are back online.",
-      "epub.signin": "Sign in to download the store-ready EPUB. The Beuk server builds it from the book on your desk.",
-      "epub.building": "Building on the server…",
-      "epub.tooLarge": "This book is too large to send to the server for a store-ready EPUB.",
-      "epub.failed": "The EPUB could not be built: {error}"
+      "epub.offline": "Das shopfertige EPUB wird auf dem Beuk-Server erstellt und benötigt daher eine Verbindung. Ihr Buch bleibt sicher auf diesem Gerät. Versuchen Sie es erneut, sobald Sie wieder online sind.",
+      "epub.signin": "Melden Sie sich an, um das shopfertige EPUB herunterzuladen. Der Beuk-Server erstellt es aus dem Buch auf Ihrem Schreibtisch.",
+      "epub.building": "Wird auf dem Server erstellt…",
+      "epub.tooLarge": "Dieses Buch ist zu groß, um es für ein shopfertiges EPUB an den Server zu senden.",
+      "epub.failed": "Das EPUB konnte nicht erstellt werden: {error}"
     },
     "it": {
       "epub.offline": "The store-ready EPUB is built on the Beuk server, so it needs a connection. Your book stays safe on this device. Try again when you are back online.",

@@ -86,7 +86,19 @@ await jobsRunner?.recover().catch((err) => console.error('job recovery failed', 
 // indexed delete; requireAuth already refuses expired ones).
 // ARC claims whose address was never confirmed go after 24 hours.
 const purge = () =>
-  Promise.all([purgeExpiredSessions(db), purgeExpiredOAuthTokens(db), purgeArcUnverified(db, new Date())])
+  Promise.all([
+    purgeExpiredSessions(db, (expired) => {
+      const hub = app.locals.agoraHub as import('./agora/index.js').AgoraHub | undefined;
+      if (!hub) return;
+      for (const s of expired) {
+        hub.disconnectUser(s.userId, undefined, 'signed_out', undefined, {
+          sessionTokenHash: s.sessionTokenHash,
+        });
+      }
+    }),
+    purgeExpiredOAuthTokens(db),
+    purgeArcUnverified(db, new Date()),
+  ])
     // Clients after tokens: a registration whose last token just
     // expired is judged with that token gone.
     .then(async ([sessions, oauth, arc]) => [sessions, oauth, arc, await purgeIdleOAuthClients(db)] as const)

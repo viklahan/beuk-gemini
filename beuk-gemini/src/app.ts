@@ -61,7 +61,7 @@ import { wrapRoutes } from './routes/wrap.js';
 import { BuildQueue } from './book/studio/queue.js';
 import { statusPageRoutes } from './routes/status-page.js';
 import { accountAccess, type AccountAccess } from './access.js';
-import { readCookie, SESSION_COOKIE, sessionUser } from './auth.js';
+import { readCookie, resolveSessionDetails, SESSION_COOKIE } from './auth.js';
 import { createAgoraApiRouter, createAgoraHub, createAgoraPageRouter, type AgoraHub } from './agora/index.js';
 
 export interface AppDeps {
@@ -181,14 +181,17 @@ export function buildApp({
     };
     const agoraResolveSession = async (req: import('node:http').IncomingMessage) => {
       const token = readCookie(req as Request, SESSION_COOKIE);
-      const u = token ? await sessionUser(db, token) : null;
-      return u ? { id: u.id, email: u.email } : null;
+      const u = token ? await resolveSessionDetails(db, token) : null;
+      return u
+        ? { id: u.id, email: u.email, sessionTokenHash: u.tokenHash, expiresAt: u.expiresAt }
+        : null;
     };
     agoraHub = createAgoraHub({
       db,
       config: config.agora,
       resolveSession: agoraResolveSession,
       resolveAccess: agoraResolveAccess,
+      now: agoraNow,
     });
     app.locals.agoraHub = agoraHub;
     agoraDeps = {
@@ -219,8 +222,8 @@ export function buildApp({
         afterRegister: signupConfirmationHook({ db, config, mailer: mail, tasks: accountTasks, billing: billingProvider, now }),
         onSignedIn: (user, _req, sessionToken) => security.signedIn(user, sessionToken),
         onRecoveryUsed: (user, left) => security.recoveryUsed(user, left),
-        onSignedOut: (userId) => {
-          agoraHub?.disconnectUser(userId, undefined, 'signed_out');
+        onSignedOut: (userId, opts) => {
+          agoraHub?.disconnectUser(userId, undefined, 'signed_out', undefined, opts);
         },
       },
       { billing: billingProvider, now: now ?? (() => new Date()) },
@@ -230,8 +233,8 @@ export function buildApp({
   // P0 #5: forgot/reset password, change password, sign out everywhere.
   app.use(
     '/api/auth',
-    accountRoutes(db, config, mail, accountTasks, accountLimits, signInLimit, (userId) => {
-      agoraHub?.disconnectUser(userId, undefined, 'signed_out');
+    accountRoutes(db, config, mail, accountTasks, accountLimits, signInLimit, (userId, opts) => {
+      agoraHub?.disconnectUser(userId, undefined, 'signed_out', undefined, opts);
     }),
   );
   app.use('/api/manuscripts', manuscriptRoutes(db, config, accountTasks, agoraHub ? { hub: agoraHub, mailer: mail } : undefined));
@@ -348,8 +351,8 @@ export function buildApp({
   // Where you're signed in: the session list and signing one device out (never paused).
   app.use(
     '/api/account/sessions',
-    sessionRoutes(db, (userId) => {
-      agoraHub?.disconnectUser(userId, undefined, 'signed_out');
+    sessionRoutes(db, (userId, opts) => {
+      agoraHub?.disconnectUser(userId, undefined, 'signed_out', undefined, opts);
     }),
   );
   app.use('/api/account', portal.api);

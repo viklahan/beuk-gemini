@@ -292,6 +292,8 @@ export interface AgoraTransportOptions {
   persistLocal?: boolean;
   /** Injectable key/value storage for persisted pending queue & hydration flag (defaults to localStorage). */
   storage?: AgoraStorageLike | null;
+  /** Fallback timeout (ms) while waiting for spine status on reconnect before flushing chapter sync. Defaults to 8000. */
+  spineAuthTimeoutMs?: number;
   onPresenceChange?: (peers: AgoraPeerPresence[]) => void;
   onRemoved?: (notice: AgoraRemovalNotice | null, unsyncedCount: number) => void;
   onReadOnlyChange?: (readOnly: boolean, reason: AgoraReadOnlyReason) => void;
@@ -364,6 +366,7 @@ export class AgoraSyncController {
   private oversizedError: string | null = null;
   private spineHydrated = false;
   private awaitingSpineReconnectAuth = false;
+  private spineReconnectAuthTimer: ReturnType<typeof setTimeout> | null = null;
   private destroyed = false;
   private removed = false;
   private readOnly: boolean;
@@ -787,6 +790,7 @@ export class AgoraSyncController {
       );
       if (spineTracked) {
         this.awaitingSpineReconnectAuth = true;
+        this.armSpineReconnectAuthFallback();
         this.sendSyncStep1(spineTracked.docName, spineTracked.doc);
         if (!this.readOnly && pendingDocs.has(spineTracked.docName)) {
           const spineDiff = this.encodeDocDiffForServer(spineTracked, null);
@@ -808,6 +812,7 @@ export class AgoraSyncController {
       if (this.destroyed || this.socket !== ws) return;
       this.socket = null;
       this.awaitingSpineReconnectAuth = false;
+      this.clearSpineReconnectAuthTimer();
       this.inFlightResyncs.clear();
       // 4403 / 4401 = explicit server refusal / removal from circle
       if (ev.code === 4403 || ev.reason === 'removed' || ev.reason === 'not_member') {
@@ -825,6 +830,38 @@ export class AgoraSyncController {
     ws.onerror = () => {
       /* onclose follows and transitions cleanly to offline + backoff */
     };
+  }
+
+  private clearSpineReconnectAuthTimer(): void {
+    if (this.spineReconnectAuthTimer !== null) {
+      clearTimeout(this.spineReconnectAuthTimer);
+      this.spineReconnectAuthTimer = null;
+    }
+  }
+
+  private armSpineReconnectAuthFallback(): void {
+    this.clearSpineReconnectAuthTimer();
+    const timeoutMs =
+      typeof this.opts.spineAuthTimeoutMs === 'number' && this.opts.spineAuthTimeoutMs > 0
+        ? this.opts.spineAuthTimeoutMs
+        : 8_000;
+    this.spineReconnectAuthTimer = setTimeout(() => {
+      this.spineReconnectAuthTimer = null;
+      if (this.destroyed || this.removed || !this.awaitingSpineReconnectAuth) return;
+      if (!this.isSocketOpen()) {
+        this.awaitingSpineReconnectAuth = false;
+        return;
+      }
+      // Fallback: if the spine `status` frame never arrived (e.g. a transient
+      // auth retry or dropped frame), re-send spine sync_step_1 and release
+      // chapter sync so reconnect never stalls indefinitely.
+      this.awaitingSpineReconnectAuth = false;
+      const spineTracked = this.tracked.get(agoraSpineDocName(this.agoraBookId));
+      if (spineTracked) {
+        this.sendSyncStep1(spineTracked.docName, spineTracked.doc);
+      }
+      this.flushChapterReconnectSync();
+    }, timeoutMs);
   }
 
   private flushChapterReconnectSync(): void {
@@ -960,6 +997,7 @@ export class AgoraSyncController {
       }
       if (this.awaitingSpineReconnectAuth && msg.documentName === agoraSpineDocName(this.agoraBookId)) {
         this.awaitingSpineReconnectAuth = false;
+        this.clearSpineReconnectAuthTimer();
         this.flushChapterReconnectSync();
       }
       return;
@@ -1269,6 +1307,8 @@ export class AgoraSyncController {
       clearTimeout(this.reconnectTimer);
       this.reconnectTimer = null;
     }
+    this.clearSpineReconnectAuthTimer();
+    this.awaitingSpineReconnectAuth = false;
     this.offBookUpdates?.();
     this.offBookUpdates = null;
     this.offSections?.();

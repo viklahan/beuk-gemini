@@ -70,6 +70,7 @@ import {
 } from './snapshots.js';
 import {
   AgoraConversionError,
+  AgoraDocTooLargeError,
   convertManuscriptToAgora,
   mirrorAgoraToManuscript,
 } from './storage.js';
@@ -1300,9 +1301,16 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
   // -------------------------------------------------------------------------
   // Server-validated Margin Comments & Replies (Ask 7.1 — ALL roles)
   // -------------------------------------------------------------------------
-  const handleCommentError = (res: Response, err: unknown): void => {
+  const handleCommentError = (res: Response, err: unknown, lang: string): void => {
     if (err instanceof AgoraCommentError) {
       res.status(err.status).json({ code: err.code, error: err.message });
+      return;
+    }
+    if (err instanceof AgoraDocTooLargeError) {
+      res.status(413).json({
+        code: 'doc_too_large',
+        error: agoraT('agora.error.commentBookTooLarge', undefined, lang),
+      });
       return;
     }
     throw err;
@@ -1314,7 +1322,7 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
     if (!user) return;
     const lang = pickAgoraLang(req.header('accept-language'));
     try {
-      const comments = await listAgoraComments({
+      const { comments, deactivatedAuthorIds } = await listAgoraComments({
         db,
         config,
         hub,
@@ -1323,9 +1331,9 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
         user,
         lang,
       });
-      res.json({ comments });
+      res.json({ comments, deactivatedAuthorIds });
     } catch (err) {
-      handleCommentError(res, err);
+      handleCommentError(res, err, lang);
     }
   });
 
@@ -1349,7 +1357,7 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
       );
       res.status(201).json(result);
     } catch (err) {
-      handleCommentError(res, err);
+      handleCommentError(res, err, lang);
     }
   });
 
@@ -1371,11 +1379,11 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
       );
       res.status(201).json(result);
     } catch (err) {
-      handleCommentError(res, err);
+      handleCommentError(res, err, lang);
     }
   });
 
-  /** PATCH /api/agora/books/:bookId/comments/:commentId — Edit body/category or resolve/unresolve. */
+  /** PATCH /api/agora/books/:bookId/comments/:commentId — Edit body/category (author only) or resolve/unresolve. */
   router.patch('/books/:bookId/comments/:commentId', async (req: Request, res: Response) => {
     const user = await requireUser(req, res);
     if (!user) return;
@@ -1395,7 +1403,7 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
       );
       res.json(result);
     } catch (err) {
-      handleCommentError(res, err);
+      handleCommentError(res, err, lang);
     }
   });
 
@@ -1418,7 +1426,7 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
       );
       res.json(result);
     } catch (err) {
-      handleCommentError(res, err);
+      handleCommentError(res, err, lang);
     }
   });
 

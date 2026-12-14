@@ -19,6 +19,7 @@ import {
   sectionKeys,
 } from '@book/editor/index.js';
 import { useBook } from '../book/BookProvider';
+import { watchBook } from '../book/store';
 import { activeEditor } from '../editor/active';
 import { editorText } from '../editor/insert';
 import { useLocale } from '../i18n/LocaleProvider';
@@ -34,6 +35,7 @@ import { useToast } from '../shell/Toasts';
 import {
   createAgoraComment,
   deleteAgoraComment,
+  listAgoraComments,
   replyAgoraComment,
   updateAgoraComment,
 } from './api';
@@ -86,18 +88,16 @@ export function collectBookFeedback(
   return out;
 }
 
-/** Reactive hook observing all section comment entries across the open spine. */
+/** Reactive hook observing all section comment entries across the open spine via watchBook (G3). */
 export function useBookFeedback(spine: Y.Doc | null, untitledLabel: string): FeedbackEntry[] {
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
     if (!spine) return;
     const bump = () => setTick((n) => n + 1);
-    const onUpdate = () => bump();
-    spine.on('update', onUpdate);
-    return () => {
-      spine.off('update', onUpdate);
-    };
+    return watchBook(spine, (docKey) => {
+      if (docKey === '') bump();
+    });
   }, [spine]);
 
   return useMemo(() => collectBookFeedback(spine, untitledLabel), [spine, untitledLabel, tick]);
@@ -166,6 +166,7 @@ function MentionTextarea({
   rows = 3,
   onSubmitShortcut,
 }: MentionTextareaProps) {
+  const { t } = useLocale();
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [cursor, setCursor] = useState(0);
   const [activeIdx, setActiveIdx] = useState(0);
@@ -258,7 +259,7 @@ function MentionTextarea({
         <ul
           className="agora-mention-popover"
           role="listbox"
-          aria-label="Mention circle member"
+          aria-label={t('agora.mentionListAria')}
         >
           {candidates.map((m, idx) => (
             <li
@@ -288,9 +289,11 @@ function MentionTextarea({
 
 export interface FeedbackPanelProps {
   currentUserId: string | null;
+  /** Optional pre-populated set of deactivated author user IDs (e.g. for tests). */
+  initialDeactivatedAuthorIds?: ReadonlySet<string>;
 }
 
-export function FeedbackPanel({ currentUserId }: FeedbackPanelProps) {
+export function FeedbackPanel({ currentUserId, initialDeactivatedAuthorIds }: FeedbackPanelProps) {
   const { t } = useLocale();
   const toast = useToast();
   const ag = useAgoraState();
@@ -309,8 +312,41 @@ export function FeedbackPanel({ currentUserId }: FeedbackPanelProps) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editBody, setEditBody] = useState('');
   const [busy, setBusy] = useState(false);
+  const [fetchedDeactivated, setFetchedDeactivated] = useState<ReadonlySet<string>>(() => new Set());
 
   const allEntries = useBookFeedback(bk.spine, t('misc.untitledBook'));
+
+  // Key of all distinct comment/reply author IDs currently shown so we re-query deactivation
+  // status when the panel opens or new authors appear (M-7).
+  const authorIdSignature = useMemo(() => {
+    const ids = new Set<string>();
+    for (const e of allEntries) {
+      if (e.comment.authorId) ids.add(e.comment.authorId);
+      for (const r of e.comment.replies) {
+        if (r.authorId) ids.add(r.authorId);
+      }
+    }
+    return [...ids].sort().join(',');
+  }, [allEntries]);
+
+  useEffect(() => {
+    if (!open || !book || !authorIdSignature || initialDeactivatedAuthorIds) return;
+    let cancelled = false;
+    void listAgoraComments(book.agoraBookId)
+      .then((res) => {
+        if (cancelled) return;
+        const ids = Array.isArray(res.deactivatedAuthorIds) ? res.deactivatedAuthorIds : [];
+        setFetchedDeactivated(new Set(ids));
+      })
+      .catch(() => {
+        /* non-fatal: keep previous deactivation state */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, book?.agoraBookId, authorIdSignature, initialDeactivatedAuthorIds]);
+
+  const deactivatedAuthorIds = initialDeactivatedAuthorIds ?? fetchedDeactivated;
 
   const currentSectionKey = useMemo(() => {
     if (!bk.spine || bk.active === null) return null;
@@ -567,8 +603,10 @@ export function FeedbackPanel({ currentUserId }: FeedbackPanelProps) {
           scopedEntries.map((entry) => {
             const c = entry.comment;
             const isAuthor = Boolean(currentUserId && c.authorId === currentUserId);
+            const isDeactivated = Boolean(c.authorId && deactivatedAuthorIds.has(c.authorId));
             const canResolve = allowComment && (isOwner || isCoAuthor || isAuthor);
-            const canEditOrDelete = allowComment && (isOwner || isAuthor);
+            const canEdit = allowComment && isAuthor;
+            const canDelete = allowComment && (isOwner || isAuthor);
             const rel = formatRelativeTime(c.createdAt);
 
             return (
@@ -579,6 +617,12 @@ export function FeedbackPanel({ currentUserId }: FeedbackPanelProps) {
               >
                 <div className="agora-fb-card-meta">
                   <span className="agora-fb-author">{c.authorName || t('agora.defaultOwner')}</span>
+                  {isDeactivated && (
+                    <>
+                      <span className="agora-fb-sep" aria-hidden="true">·</span>
+                      <span className="agora-fb-deactivated">{t('agora.comment.deactivated')}</span>
+                    </>
+                  )}
                   {rel && (
                     <>
                       <span className="agora-fb-sep" aria-hidden="true">·</span>
@@ -642,26 +686,39 @@ export function FeedbackPanel({ currentUserId }: FeedbackPanelProps) {
 
                 {c.replies.length > 0 && (
                   <ul className="agora-fb-replies">
-                    {c.replies.map((rep) => (
-                      <li key={rep.id} className="agora-fb-reply">
-                        <div className="agora-fb-card-meta">
-                          <span className="agora-fb-author">
-                            {rep.authorName || t('agora.defaultOwner')}
-                          </span>
-                          {formatRelativeTime(rep.createdAt) && (
-                            <>
-                              <span className="agora-fb-sep" aria-hidden="true">·</span>
-                              <span className="agora-fb-time">
-                                {formatRelativeTime(rep.createdAt)}
-                              </span>
-                            </>
-                          )}
-                        </div>
-                        <p className="agora-fb-body">
-                          {renderWithMentions(rep.body, book.members)}
-                        </p>
-                      </li>
-                    ))}
+                    {c.replies.map((rep) => {
+                      const repDeactivated = Boolean(
+                        rep.authorId && deactivatedAuthorIds.has(rep.authorId),
+                      );
+                      return (
+                        <li key={rep.id} className="agora-fb-reply">
+                          <div className="agora-fb-card-meta">
+                            <span className="agora-fb-author">
+                              {rep.authorName || t('agora.defaultOwner')}
+                            </span>
+                            {repDeactivated && (
+                              <>
+                                <span className="agora-fb-sep" aria-hidden="true">·</span>
+                                <span className="agora-fb-deactivated">
+                                  {t('agora.comment.deactivated')}
+                                </span>
+                              </>
+                            )}
+                            {formatRelativeTime(rep.createdAt) && (
+                              <>
+                                <span className="agora-fb-sep" aria-hidden="true">·</span>
+                                <span className="agora-fb-time">
+                                  {formatRelativeTime(rep.createdAt)}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                          <p className="agora-fb-body">
+                            {renderWithMentions(rep.body, book.members)}
+                          </p>
+                        </li>
+                      );
+                    })}
                   </ul>
                 )}
 
@@ -735,28 +792,28 @@ export function FeedbackPanel({ currentUserId }: FeedbackPanelProps) {
                       {c.resolved ? t('agora.feedbackReopen') : t('agora.feedbackResolve')}
                     </button>
                   )}
-                  {canEditOrDelete && (
-                    <>
-                      <button
-                        type="button"
-                        className="agora-fb-link"
-                        disabled={busy}
-                        onClick={() => {
-                          setEditingId(c.id);
-                          setEditBody(c.body);
-                        }}
-                      >
-                        {t('agora.feedbackEdit')}
-                      </button>
-                      <button
-                        type="button"
-                        className="agora-fb-link is-danger"
-                        disabled={busy}
-                        onClick={() => void handleDelete(entry)}
-                      >
-                        {t('agora.feedbackDelete')}
-                      </button>
-                    </>
+                  {canEdit && (
+                    <button
+                      type="button"
+                      className="agora-fb-link"
+                      disabled={busy}
+                      onClick={() => {
+                        setEditingId(c.id);
+                        setEditBody(c.body);
+                      }}
+                    >
+                      {t('agora.feedbackEdit')}
+                    </button>
+                  )}
+                  {canDelete && (
+                    <button
+                      type="button"
+                      className="agora-fb-link is-danger"
+                      disabled={busy}
+                      onClick={() => void handleDelete(entry)}
+                    >
+                      {t('agora.feedbackDelete')}
+                    </button>
                   )}
                 </div>
               </article>

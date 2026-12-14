@@ -11,7 +11,7 @@
       "import.replaceBodyShelf": "Open {name} as a new book? The desk is cleared for it, and the book on the desk now stays on your shelf as it is, with a copy in {history}."
     },
     "de": {
-      "import.replaceBodyShelf": "Open {name} as a new book? The desk is cleared for it, and the book on the desk now stays on your shelf as it is, with a copy in {history}."
+      "import.replaceBodyShelf": "{name} als neues Buch öffnen? Der Schreibtisch wird dafür freigemacht, und das bisherige Buch bleibt unverändert in Ihrem Regal, mit einer Kopie in {history}."
     },
     "it": {
       "import.replaceBodyShelf": "Open {name} as a new book? The desk is cleared for it, and the book on the desk now stays on your shelf as it is, with a copy in {history}."

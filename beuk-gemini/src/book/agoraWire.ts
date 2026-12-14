@@ -30,6 +30,8 @@ export const AGORA_COMMENT_MAX_BODY_CHARS = 4000;
 export const AGORA_REPLY_MAX_BODY_CHARS = 2000;
 export const AGORA_COMMENT_MAX_MENTIONS = 10;
 export const AGORA_COMMENT_MAX_QUOTE_CHARS = 500;
+export const AGORA_MAX_COMMENTS_PER_SECTION = 200;
+export const AGORA_MAX_REPLIES_PER_COMMENT = 100;
 
 export interface AgoraCommentAnchor {
   quote: string;
@@ -44,6 +46,7 @@ export interface AgoraCommentReply {
   createdAt: string;
   authorId?: string;
   authorName?: string;
+  deactivated?: boolean;
   mentions?: string[];
 }
 
@@ -62,6 +65,7 @@ export interface AgoraComment {
   updatedAt: string;
   authorId?: string;
   authorName?: string;
+  deactivated?: boolean;
   mentions?: string[];
 }
 

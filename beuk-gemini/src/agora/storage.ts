@@ -413,6 +413,17 @@ export class DebouncedAgoraStore {
     this.timers.set(key, timer);
   }
 
+  /** Cancel a single queued debounced write (e.g., when evicting a poisoned live doc). */
+  cancelDoc(bookId: string, docName: string): void {
+    const key = `${bookId}:${docName}`;
+    const timer = this.timers.get(key);
+    if (timer) {
+      clearTimeout(timer);
+      this.timers.delete(key);
+    }
+    this.queued.delete(key);
+  }
+
   /** Cancel queued debounced writes for a book that is being closed or deleted. */
   cancelBook(bookId: string): void {
     const prefix = `${bookId}:`;

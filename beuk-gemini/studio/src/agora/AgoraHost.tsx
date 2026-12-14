@@ -73,6 +73,54 @@ export function getActiveAgoraController(): AgoraSyncController | null {
   return activeController;
 }
 
+/**
+ * I-4: Attach local auto-cancel listeners while Follow mode is active.
+ * - `keydown` (non-modifier) and `pointerdown` (outside Agora chrome) ALWAYS
+ *   cancel Follow immediately — never suppressed by peer caret movement.
+ * - `wheel` and `touchmove` ALWAYS cancel Follow immediately (programmatic
+ *   scrolling never dispatches wheel/touchmove events).
+ * - `scroll` cancels Follow unless `isProgrammaticScroll()` is true during
+ *   Follow's own `scrollIntoView` call.
+ */
+export function attachFollowAutoCancelListeners(opts: {
+  target: EventTarget;
+  isProgrammaticScroll: () => boolean;
+  onCancel: () => void;
+}): () => void {
+  const { target, isProgrammaticScroll, onCancel } = opts;
+  const onWheelOrTouch = () => {
+    onCancel();
+  };
+  const onScroll = () => {
+    if (isProgrammaticScroll()) return;
+    onCancel();
+  };
+  const onKeyDown = (e: Event) => {
+    const ke = e as KeyboardEvent;
+    if (ke.key === 'Shift' || ke.key === 'Control' || ke.key === 'Alt' || ke.key === 'Meta') return;
+    onCancel();
+  };
+  const onPointerDown = (e: Event) => {
+    const el = e.target as HTMLElement | null;
+    if (el && typeof el.closest === 'function' && el.closest('#agoraModeStrip, #modalAgoraCircle, #agoraFeedbackPanel')) {
+      return;
+    }
+    onCancel();
+  };
+  target.addEventListener('wheel', onWheelOrTouch, { passive: true });
+  target.addEventListener('touchmove', onWheelOrTouch, { passive: true });
+  target.addEventListener('scroll', onScroll, true);
+  target.addEventListener('keydown', onKeyDown, true);
+  target.addEventListener('pointerdown', onPointerDown, true);
+  return () => {
+    target.removeEventListener('wheel', onWheelOrTouch);
+    target.removeEventListener('touchmove', onWheelOrTouch);
+    target.removeEventListener('scroll', onScroll, true);
+    target.removeEventListener('keydown', onKeyDown, true);
+    target.removeEventListener('pointerdown', onPointerDown, true);
+  };
+}
+
 function currentLinkedManuscriptId(): string | null {
   return typeof cloudFacts.linkedId === 'string' && cloudFacts.linkedId
     ? cloudFacts.linkedId
@@ -198,7 +246,7 @@ export function AgoraHost() {
   );
   const [drawerInitialPrompt, setDrawerInitialPrompt] = useState<'close' | 'leave' | null>(null);
   const savedTitleRef = useRef<string | null>(null);
-  const programmaticScrollUntilRef = useRef(0);
+  const programmaticScrollDepthRef = useRef(0);
   const lastFollowTargetRef = useRef<{
     userId: string;
     chapterKey: string | null;
@@ -222,7 +270,6 @@ export function AgoraHost() {
   const jumpToPeer = useCallback(
     (peer: AgoraPeerPresence) => {
       if (!bk.spine) return;
-      programmaticScrollUntilRef.current = Date.now() + 500;
       const keys = sectionKeys(bk.spine);
       const targetIdx = peer.chapterKey ? keys.indexOf(peer.chapterKey) : -1;
       const switched = targetIdx >= 0 && targetIdx !== bk.active;
@@ -230,7 +277,14 @@ export function AgoraHost() {
         bk.select(targetIdx);
       }
       const doScroll = () => {
-        scrollEditorToCaretOffset(activeEditor()?.editor ?? null, peer.caretOffset);
+        programmaticScrollDepthRef.current += 1;
+        try {
+          scrollEditorToCaretOffset(activeEditor()?.editor ?? null, peer.caretOffset);
+        } finally {
+          queueMicrotask(() => {
+            programmaticScrollDepthRef.current = Math.max(0, programmaticScrollDepthRef.current - 1);
+          });
+        }
       };
       if (!switched) {
         doScroll();
@@ -483,32 +537,14 @@ export function AgoraHost() {
     }
   }, [ag.followingPeerId, ag.peers, jumpToPeer]);
 
-  // Follow mode auto-cancels immediately if the local user scrolls or begins typing/clicking in the manuscript.
+  // Follow mode auto-cancels immediately if the local user scrolls or begins typing/clicking in the manuscript (I-4).
   useEffect(() => {
     if (!ag.followingPeerId) return;
-    const cancelIfManual = () => {
-      if (Date.now() <= programmaticScrollUntilRef.current) return;
-      stopFollowingPeer();
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta') return;
-      cancelIfManual();
-    };
-    const onPointerDown = (e: Event) => {
-      const target = e.target as HTMLElement | null;
-      if (target && target.closest('#agoraModeStrip, #modalAgoraCircle, #agoraFeedbackPanel')) return;
-      cancelIfManual();
-    };
-    window.addEventListener('wheel', cancelIfManual, { passive: true });
-    window.addEventListener('touchmove', cancelIfManual, { passive: true });
-    window.addEventListener('keydown', onKeyDown, true);
-    window.addEventListener('pointerdown', onPointerDown, true);
-    return () => {
-      window.removeEventListener('wheel', cancelIfManual);
-      window.removeEventListener('touchmove', cancelIfManual);
-      window.removeEventListener('keydown', onKeyDown, true);
-      window.removeEventListener('pointerdown', onPointerDown, true);
-    };
+    return attachFollowAutoCancelListeners({
+      target: window,
+      isProgrammaticScroll: () => programmaticScrollDepthRef.current > 0,
+      onCancel: () => stopFollowingPeer(),
+    });
   }, [ag.followingPeerId]);
 
   const currentUserId =

@@ -109,7 +109,7 @@ export function accountRoutes(
   /** The per-account sign-in limit (src/routes/auth.ts): a successful reset clears it. */
   signInLimit?: SignInLimitHandle,
   /** Optional callback fired when a user's sessions are revoked (e.g. close Agora sockets). */
-  onSessionsRevoked?: (userId: string) => void,
+  onSessionsRevoked?: (userId: string, opts?: { excludeSessionTokenHash?: string }) => void,
 ): Router {
   const router = Router();
   const forgotIp = new SlidingWindowLimiter(limits.forgotPerIp.max, limits.forgotPerIp.windowMs);
@@ -220,7 +220,13 @@ export function accountRoutes(
       }
       // Whoever controls the inbox is never locked out of signing in.
       if (outcome.email) signInLimit?.clear(outcome.email);
-      onSessionsRevoked?.(outcome.userId);
+      if (onSessionsRevoked) {
+        try {
+          onSessionsRevoked(outcome.userId);
+        } catch (err) {
+          console.error('[account] onSessionsRevoked hook failed on reset', err);
+        }
+      }
       clearSessionCookie(res, config.cookieSecure);
       return res.json({ ok: true, sessionsRevoked: outcome.sessionsRevoked });
     } catch (err) {
@@ -265,7 +271,13 @@ export function accountRoutes(
         );
         return others.rows.length;
       });
-      if (revoked > 0) onSessionsRevoked?.(user.id);
+      if (revoked > 0 && onSessionsRevoked) {
+        try {
+          onSessionsRevoked(user.id, { excludeSessionTokenHash: currentHash });
+        } catch (err) {
+          console.error('[account] onSessionsRevoked hook failed on password change', err);
+        }
+      }
       return res.json({ ok: true, otherSessionsRevoked: revoked });
     } catch (err) {
       return next(err);
@@ -284,7 +296,13 @@ export function accountRoutes(
         await revokeUserOAuthTokens(tx, req.user!.id);
         return gone;
       });
-      onSessionsRevoked?.(req.user!.id);
+      if (onSessionsRevoked) {
+        try {
+          onSessionsRevoked(req.user!.id);
+        } catch (err) {
+          console.error('[account] onSessionsRevoked hook failed on revoke-all', err);
+        }
+      }
       clearSessionCookie(res, config.cookieSecure);
       return res.json({ ok: true, revoked: revoked.rows.length });
     } catch (err) {

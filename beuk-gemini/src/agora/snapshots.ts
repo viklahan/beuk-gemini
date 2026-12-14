@@ -16,16 +16,21 @@
 import { randomUUID } from 'node:crypto';
 import * as Y from 'yjs';
 import {
+  attachBody,
+  escKey,
+  exportBook,
   insertSectionsAt,
+  isNoteField,
   keyOfId,
+  readNoteField,
   removeSection,
   sectionByKey,
   sectionFields,
   sectionKeys,
   setSectionOrder,
   TEXT,
-  escKey,
   writeChanges,
+  writeNoteField,
 } from '../book/editor/index.js';
 import type { Db } from '../db.js';
 import { displayNameFromEmail } from './access.js';
@@ -56,19 +61,15 @@ function countBookWords(doc: Record<string, unknown>): number {
   return total;
 }
 
-/**
- * Take a server-held snapshot of the Agora book right now and wait for Postgres
- * to commit it before returning.
- */
-export async function createAgoraSnapshot(
+async function persistAgoraSnapshotRow(
   db: Db,
   bookId: string,
   createdBy: string | null,
   kind: SnapshotKind,
   label: string,
-  liveDocs?: ReadonlyMap<string, Y.Doc>,
+  exported: Record<string, unknown>,
+  exportedJson: string,
 ): Promise<SnapshotSummary> {
-  const { exported, exportedJson } = await assembleAgoraBook(db, bookId, liveDocs);
   const words = countBookWords(exported);
   const id = randomUUID();
   const cleanLabel = label.trim().slice(0, 140) || defaultLabelForKind(kind);
@@ -105,6 +106,22 @@ export async function createAgoraSnapshot(
     wordCount: row.words,
     createdAt: new Date(row.created_at).toISOString(),
   };
+}
+
+/**
+ * Take a server-held snapshot of the Agora book right now and wait for Postgres
+ * to commit it before returning.
+ */
+export async function createAgoraSnapshot(
+  db: Db,
+  bookId: string,
+  createdBy: string | null,
+  kind: SnapshotKind,
+  label: string,
+  liveDocs?: ReadonlyMap<string, Y.Doc>,
+): Promise<SnapshotSummary> {
+  const { exported, exportedJson } = await assembleAgoraBook(db, bookId, liveDocs);
+  return persistAgoraSnapshotRow(db, bookId, createdBy, kind, label, exported, exportedJson);
 }
 
 function defaultLabelForKind(kind: SnapshotKind): string {
@@ -233,117 +250,197 @@ export async function restoreAgoraSnapshotInPlace(
     throw new Error('Snapshot not found');
   }
 
-  // 1. Always take a pre-restore safety snapshot before overwriting live docs.
-  const preRestoreSnapshot = await createAgoraSnapshot(
-    db,
-    bookId,
-    ownerId,
-    'pre_restore',
-    `Before restoring "${target.label}"`,
-    getLiveDocs(bookId),
-  );
-
-  const currentExported = (await assembleAgoraBook(db, bookId, getLiveDocs(bookId))).exported;
   const targetDoc = target.doc;
   const targetSections = Array.isArray(targetDoc.sections)
     ? targetDoc.sections.filter((s): s is Record<string, unknown> => typeof s === 'object' && s !== null)
     : [];
 
-  const bodyWrites: Array<{ key: string; content: string }> = [];
-
-  // 2. Write spine meta & section list in place.
+  // 1. Pre-open the live spine and every existing section body BEFORE capturing
+  // the pre-restore checkpoint so there is ZERO await gap between snapshot capture
+  // and overwriting the live Y.Docs (M-6).
   const spineConn = await openDirectConnection(spineDocName(bookId), {
     source: 'agora:restore',
     actorUserId: ownerId,
     snapshotId,
   });
-  try {
-    await spineConn.transact((spine) => {
-      writeChanges(spine, currentExported, targetDoc);
-
-      const targetIds = new Set<string>();
-      for (const s of targetSections) {
-        if (typeof s.id === 'string') targetIds.add(s.id);
-      }
-
-      // Remove live sections that did not exist in the snapshot.
-      for (const existingKey of [...sectionKeys(spine)]) {
-        const sec = sectionByKey(spine, existingKey);
-        const existingId = sec instanceof Y.Map ? sec.get('id') : undefined;
-        if (typeof existingId !== 'string' || !targetIds.has(existingId)) {
-          removeSection(spine, existingKey);
-        }
-      }
-
-      // Restore or create every section in snapshot order.
-      const finalOrderKeys: string[] = [];
-      for (let i = 0; i < targetSections.length; i++) {
-        const sec = targetSections[i]!;
-        const secId = typeof sec.id === 'string' ? sec.id : null;
-        const existingKey = secId ? keyOfId(spine, secId) : null;
-
-        if (existingKey) {
-          const secMap = sectionByKey(spine, existingKey);
-          if (secMap instanceof Y.Map) {
-            // Remove fields absent in snapshot (except TEXT marker).
-            for (const [k] of sectionFields(secMap)) {
-              if (!Object.hasOwn(sec, k)) secMap.delete(escKey(k));
-            }
-            for (const [k, v] of Object.entries(sec)) {
-              if (k === 'content' && typeof v === 'string') {
-                secMap.set(TEXT, true);
-                secMap.delete('content');
-              } else {
-                secMap.set(escKey(k), structuredClone(v));
-              }
-            }
-          }
-          finalOrderKeys.push(existingKey);
-          if (typeof sec.content === 'string') {
-            bodyWrites.push({ key: existingKey, content: sec.content });
-          }
-        } else {
-          const inserted = insertSectionsAt(spine, sectionKeys(spine).length, [sec]);
-          const createdKey = inserted[0];
-          if (createdKey) {
-            finalOrderKeys.push(createdKey);
-            if (typeof sec.content === 'string') {
-              bodyWrites.push({ key: createdKey, content: sec.content });
-            }
-          }
-        }
-      }
-
-      if (finalOrderKeys.length > 0) {
-        setSectionOrder(spine, finalOrderKeys);
-      }
-    });
-  } finally {
-    await spineConn.disconnect();
-  }
-
-  // 3. Write every chapter body in place.
-  for (const bw of bodyWrites) {
-    const bodyConn = await openDirectConnection(sectionDocName(bookId, bw.key), {
+  const preOpenedBodies = new Map<string, Awaited<ReturnType<OpenDirectConnection>>>();
+  const initialKeys = [...sectionKeys(spineConn.document)];
+  for (const key of initialKeys) {
+    const conn = await openDirectConnection(sectionDocName(bookId, key), {
       source: 'agora:restore',
       actorUserId: ownerId,
       snapshotId,
     });
-    try {
-      await bodyConn.transact((bodyDoc) => {
-        replaceBodyFragmentText(bodyDoc, bw.content);
-      });
-    } finally {
-      await bodyConn.disconnect();
-    }
+    preOpenedBodies.set(key, conn);
   }
 
-  // 4. Refresh the owner's `manuscripts.doc` mirror immediately.
-  await mirrorAgoraToManuscript(db, bookId, getLiveDocs(bookId));
+  let currentExported: Record<string, unknown>;
+  let currentExportedJson: string;
+  const newSectionBodyWrites: Array<{ key: string; content: string }> = [];
+  const pendingTransacts: Array<Promise<void>> = [];
 
-  return {
-    restoredSnapshotId: snapshotId,
-    preRestoreSnapshot,
-    sectionCount: targetSections.length,
-  };
+  try {
+    // 2. Capture the pre-restore state synchronously from the live docs.
+    const snapSpine = new Y.Doc();
+    const snapBodies: Y.Doc[] = [];
+    try {
+      Y.applyUpdate(snapSpine, Y.encodeStateAsUpdate(spineConn.document));
+      for (const key of sectionKeys(snapSpine)) {
+        const liveBody =
+          preOpenedBodies.get(key)?.document ??
+          getLiveDocs(bookId).get(sectionDocName(bookId, key));
+        if (liveBody) {
+          const copy = new Y.Doc();
+          Y.applyUpdate(copy, Y.encodeStateAsUpdate(liveBody));
+          attachBody(snapSpine, key, copy);
+          snapBodies.push(copy);
+        }
+      }
+      currentExported = exportBook(snapSpine) as Record<string, unknown>;
+      currentExportedJson = JSON.stringify(currentExported);
+    } finally {
+      for (const b of snapBodies) b.destroy();
+      snapSpine.destroy();
+    }
+
+    // 3. Immediately overwrite the live spine and all existing section bodies in the
+    // SAME synchronous turn (zero awaits between checkpoint capture and overwrite).
+    const bodyWrites: Array<{ key: string; content: string }> = [];
+    pendingTransacts.push(
+      Promise.resolve(
+        spineConn.transact((spine) => {
+        writeChanges(spine, currentExported, targetDoc);
+
+        const targetIds = new Set<string>();
+        for (const s of targetSections) {
+          if (typeof s.id === 'string') targetIds.add(s.id);
+        }
+
+        // Remove live sections that did not exist in the snapshot.
+        for (const existingKey of [...sectionKeys(spine)]) {
+          const sec = sectionByKey(spine, existingKey);
+          const existingId = sec instanceof Y.Map ? sec.get('id') : undefined;
+          if (typeof existingId !== 'string' || !targetIds.has(existingId)) {
+            removeSection(spine, existingKey);
+          }
+        }
+
+        // Restore or create every section in snapshot order.
+        const finalOrderKeys: string[] = [];
+        for (let i = 0; i < targetSections.length; i++) {
+          const sec = targetSections[i]!;
+          const secId = typeof sec.id === 'string' ? sec.id : null;
+          const existingKey = secId ? keyOfId(spine, secId) : null;
+
+          if (existingKey) {
+            const secMap = sectionByKey(spine, existingKey);
+            if (secMap instanceof Y.Map) {
+              // Remove fields absent in snapshot (except TEXT marker).
+              for (const [k] of sectionFields(secMap)) {
+                if (!Object.hasOwn(sec, k)) {
+                  if (isNoteField(k)) {
+                    writeNoteField(spine, secMap, k, readNoteField(secMap, k), undefined);
+                  } else {
+                    secMap.delete(escKey(k));
+                  }
+                }
+              }
+              for (const [k, v] of Object.entries(sec)) {
+                if (k === 'content' && typeof v === 'string') {
+                  secMap.set(TEXT, true);
+                  secMap.delete('content');
+                } else if (isNoteField(k)) {
+                  writeNoteField(spine, secMap, k, readNoteField(secMap, k), v);
+                } else {
+                  secMap.set(escKey(k), structuredClone(v));
+                }
+              }
+            }
+            finalOrderKeys.push(existingKey);
+            if (typeof sec.content === 'string') {
+              bodyWrites.push({ key: existingKey, content: sec.content });
+            }
+          } else {
+            const inserted = insertSectionsAt(spine, sectionKeys(spine).length, [sec]);
+            const createdKey = inserted[0];
+            if (createdKey) {
+              finalOrderKeys.push(createdKey);
+              if (typeof sec.content === 'string') {
+                bodyWrites.push({ key: createdKey, content: sec.content });
+              }
+            }
+          }
+        }
+
+        if (finalOrderKeys.length > 0) {
+          setSectionOrder(spine, finalOrderKeys);
+        }
+      }),
+      ),
+    );
+
+    for (const bw of bodyWrites) {
+      const existingBody = preOpenedBodies.get(bw.key);
+      if (existingBody) {
+        pendingTransacts.push(
+          Promise.resolve(
+            existingBody.transact((bodyDoc) => {
+              replaceBodyFragmentText(bodyDoc, bw.content);
+            }),
+          ),
+        );
+      } else {
+        newSectionBodyWrites.push(bw);
+      }
+    }
+
+    await Promise.all(pendingTransacts);
+
+    // 4. Persist the pre-restore checkpoint row in Postgres.
+    const preRestoreSnapshot = await persistAgoraSnapshotRow(
+      db,
+      bookId,
+      ownerId,
+      'pre_restore',
+      `Before restoring "${target.label}"`,
+      currentExported,
+      currentExportedJson,
+    );
+
+    // 5. Populate any brand-new section bodies created by the restore.
+    for (const bw of newSectionBodyWrites) {
+      const bodyConn = await openDirectConnection(sectionDocName(bookId, bw.key), {
+        source: 'agora:restore',
+        actorUserId: ownerId,
+        snapshotId,
+      });
+      try {
+        await bodyConn.transact((bodyDoc) => {
+          replaceBodyFragmentText(bodyDoc, bw.content);
+        });
+      } finally {
+        await bodyConn.disconnect();
+      }
+    }
+
+    await spineConn.disconnect();
+    for (const bodyConn of preOpenedBodies.values()) {
+      await bodyConn.disconnect();
+    }
+
+    // 6. Refresh the owner's `manuscripts.doc` mirror immediately.
+    await mirrorAgoraToManuscript(db, bookId, getLiveDocs(bookId));
+
+    return {
+      restoredSnapshotId: snapshotId,
+      preRestoreSnapshot,
+      sectionCount: targetSections.length,
+    };
+  } catch (err) {
+    await Promise.resolve(spineConn.disconnect()).catch(() => {});
+    for (const bodyConn of preOpenedBodies.values()) {
+      await Promise.resolve(bodyConn.disconnect()).catch(() => {});
+    }
+    throw err;
+  }
 }

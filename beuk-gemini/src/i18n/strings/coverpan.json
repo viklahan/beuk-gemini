@@ -38,16 +38,16 @@
       "store.c.cdpi.okZoom": "The cover artwork “{image}” ({px} px) is zoomed to {zoom} on the front cover, which leaves it {dpi} DPI there, its lowest anywhere on the wrap ({need} needed)."
     },
     "de": {
-      "covermk.picHint": "Drag the picture on the cover, away from the text, to choose what shows. It always fills the cover.",
-      "covermk.picH": "Picture — across",
-      "covermk.picV": "Picture — down",
-      "covermk.picZoom": "Picture — zoom",
-      "covermk.resetPic": "Reset picture",
-      "covermk.picSoft": "At this zoom the picture prints at about {ppi} pixels per inch on the print cover — under {need}, so it may look soft. Zoom out, or use a larger picture.",
-      "store.c.cdpi.failZoom": "The cover artwork “{image}” is zoomed to {zoom} on the front cover, which leaves it {dpi} DPI there; {store} asks for {need}.",
-      "store.c.cdpi.fixZoom": "Zoom the picture out in the cover maker (Picture — zoom), or supply a larger picture.",
-      "covermk.picSoftLarger": "At this zoom the picture prints at about {ppi} pixels per inch on the print cover — under {need}, so it may look soft. Even at 100% it is about {full}, so zooming out will not sharpen it: use a larger picture.",
-      "store.c.cdpi.okZoom": "The cover artwork “{image}” ({px} px) is zoomed to {zoom} on the front cover, which leaves it {dpi} DPI there, its lowest anywhere on the wrap ({need} needed)."
+      "covermk.picHint": "Ziehen Sie das Bild auf dem Cover abseits des Textes, um den Ausschnitt zu wählen. Es füllt das Cover immer vollständig.",
+      "covermk.picH": "Bild — waagerecht",
+      "covermk.picV": "Bild — senkrecht",
+      "covermk.picZoom": "Bild — Zoom",
+      "covermk.resetPic": "Bild zurücksetzen",
+      "covermk.picSoft": "Bei diesem Zoom wird das Bild auf dem gedruckten Cover mit etwa {ppi} Pixeln pro Zoll gedruckt — weniger als {need}, sodass es weich wirken kann. Zoomen Sie heraus oder verwenden Sie ein größeres Bild.",
+      "store.c.cdpi.failZoom": "Das Coverbild „{image}“ ist auf dem Vordercover auf {zoom} gezoomt und hat dort nur {dpi} DPI; {store} verlangt {need}.",
+      "store.c.cdpi.fixZoom": "Zoomen Sie das Bild im Cover-Gestalter heraus (Bild — Zoom) oder verwenden Sie ein größeres Bild.",
+      "covermk.picSoftLarger": "Bei diesem Zoom wird das Bild auf dem gedruckten Cover mit etwa {ppi} Pixeln pro Zoll gedruckt — weniger als {need}, sodass es weich wirken kann. Selbst bei 100 % sind es etwa {full}, sodass Herauszoomen es nicht schärfer macht: Verwenden Sie ein größeres Bild.",
+      "store.c.cdpi.okZoom": "Das Coverbild „{image}“ ({px} px) ist auf dem Vordercover auf {zoom} gezoomt und erreicht dort {dpi} DPI — der niedrigste Wert auf dem gesamten Umschlag ({need} erforderlich)."
     },
     "it": {
       "covermk.picHint": "Drag the picture on the cover, away from the text, to choose what shows. It always fills the cover.",

@@ -210,8 +210,15 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
       sockets.set(conn.id, ws);
 
       const ensureDocAuth = async (docName: string) => {
-        const existing = conn.documents.get(docName);
-        if (existing) return existing;
+        const expired =
+          conn.sessionExpiresAt !== null && conn.sessionExpiresAt <= hub.now().getTime();
+        if (expired) {
+          conn.documents.clear();
+          conn.bookAuths.clear();
+        } else {
+          const existing = conn.documents.get(docName);
+          if (existing) return existing;
+        }
         return hub.authenticateDocument(req, docName, conn);
       };
 
@@ -290,6 +297,16 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
                   message: err.message,
                 });
                 conn.close(4403, err.code);
+                return;
+              }
+              if (err.code === 'unauthenticated') {
+                sendJson(ws, {
+                  type: 'error',
+                  documentName: docName,
+                  code: err.code,
+                  message: err.message,
+                });
+                conn.close(4401, 'signed_out');
                 return;
               }
               sendJson(ws, {

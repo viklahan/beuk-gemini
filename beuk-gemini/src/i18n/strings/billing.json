@@ -42,12 +42,12 @@
       "plan.price": "Ein Tarif, {price}, öffnet alles.",
       "plan.subscribed": "Ihr Tarif ist aktiv.",
       "plan.grace": "Die letzte Zahlung ist nicht durchgegangen. Alles bleibt bis {date} offen.",
-      "plan.paused": "Your free trial has ended. The store-ready EPUB, the print PDF, the cover wrap, adding new books to your shelf, new reader links, server checks and saving to your archive are paused. You can still write, typeset and preview, and download your own words: the backup file, Word and Markdown, and Download all my data.",
+      "plan.paused": "Ihre kostenlose Testphase ist abgelaufen. Das shopfertige EPUB, das Druck-PDF, der Buchumschlag, neue Bücher im Regal, neue Leser-Links, Serverprüfungen und das Speichern im Archiv sind pausiert. Sie können weiterhin schreiben, setzen und die Vorschau ansehen sowie Ihre eigenen Worte herunterladen: die Sicherungsdatei, Word und Markdown sowie „Alle meine Daten herunterladen“.",
       "plan.upgrade": "Tarif wählen",
       "plan.manage": "Abrechnung verwalten",
       "plan.test": "nur Testzahlungen",
       "plan.unreachable": "Stripe ist gerade nicht erreichbar. Nichts hat sich geändert; versuchen Sie es gleich noch einmal.",
-      "plan.pausedToast": "Your free trial has ended, so this is paused until you choose a plan. You can still write, typeset and preview, and download your own words: the backup file, Word and Markdown, and Download all my data."
+      "plan.pausedToast": "Ihre kostenlose Testphase ist abgelaufen, daher ist diese Funktion pausiert, bis Sie einen Tarif wählen. Sie können weiterhin schreiben, setzen und die Vorschau ansehen sowie Ihre eigenen Worte herunterladen: die Sicherungsdatei, Word und Markdown sowie „Alle meine Daten herunterladen“."
     },
     "it": {
       "plan.trial": "Prova gratuita fino al {date}.",
