@@ -33,6 +33,44 @@ function fromBase64(b64: string): Uint8Array | null {
   }
 }
 
+function httpStatusText(status: number): string {
+  switch (status) {
+    case 400:
+      return 'Bad Request';
+    case 401:
+      return 'Unauthorized';
+    case 403:
+      return 'Forbidden';
+    case 404:
+      return 'Not Found';
+    case 429:
+      return 'Too Many Requests';
+    case 503:
+      return 'Service Unavailable';
+    default:
+      return 'Error';
+  }
+}
+
+/**
+ * Truncates a WebSocket close reason to at most `maxBytes` UTF-8 bytes (RFC 6455
+ * limits close frame reasons to 123 bytes) without splitting a multi-byte Unicode
+ * code point, preventing `ws.close()` from throwing and degrading 4403/4408 to 1006.
+ */
+export function truncateWsCloseReason(reason: string, maxBytes = 123): string {
+  if (!reason) return '';
+  if (Buffer.byteLength(reason, 'utf8') <= maxBytes) return reason;
+  let out = '';
+  let used = 0;
+  for (const ch of reason) {
+    const chBytes = Buffer.byteLength(ch, 'utf8');
+    if (used + chBytes > maxBytes) break;
+    out += ch;
+    used += chBytes;
+  }
+  return out;
+}
+
 function sendJson(ws: WebSocket, msg: AgoraWireMessage): void {
   if (ws.readyState !== 1) return;
   try {
@@ -120,8 +158,8 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
       return;
     }
     if (!check.ok) {
-      socket.write(`HTTP/1.1 ${check.status} ${check.reason}\r\nConnection: close\r\n\r\n`);
-      socket.destroy();
+      // HTTP/1.1 reason-phrases must remain strictly ASCII even when user-facing errors are localized.
+      refuse(socket, `${check.status} ${httpStatusText(check.status)}`);
       return;
     }
 
@@ -132,7 +170,7 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
         conn = hub.registerConnection(check.user, {
           close: (code, reason) => {
             try {
-              ws.close(code ?? 1000, reason ?? '');
+              ws.close(code ?? 1000, truncateWsCloseReason(reason ?? ''));
             } catch {
               ws.terminate();
             }
@@ -150,6 +188,7 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
               documentName: docName,
               readOnly: payload.readOnly,
               readOnlyReason: payload.readOnlyReason,
+              maxPayloadBytes: hub.config.maxPayloadBytes,
             });
           },
           sendRemoved: (docName, payload) => {
@@ -164,7 +203,7 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
         });
       } catch (err) {
         const msg = err instanceof Error ? err.message : agoraT('agora.error.connectionRefused', undefined, lang);
-        ws.close(4429, msg);
+        ws.close(4429, truncateWsCloseReason(msg));
         return;
       }
 
@@ -191,12 +230,37 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
         }
 
         const docName = msg.documentName;
-        // Enforce unauthQueueLimit synchronously BEFORE any async DB auth call so a burst of
-        // unauthenticated frames closes the socket with 4408 immediately without hitting the DB.
-        const needsDocAuth = !conn.documents.has(docName);
-        if (needsDocAuth) {
+        const parsed = parseAgoraDocName(docName);
+        if (!parsed) {
           try {
-            hub.recordUnauthMessage(conn);
+            hub.recordUnauthMessage(conn, '__invalid__');
+          } catch (err) {
+            if (err instanceof AgoraAuthError) {
+              sendJson(ws, {
+                type: 'error',
+                documentName: docName,
+                code: err.code,
+                message: err.message,
+              });
+            }
+            return;
+          }
+          sendJson(ws, {
+            type: 'error',
+            documentName: docName,
+            code: 'invalid_doc_name',
+            message: agoraT('agora.error.invalidDocName', undefined, lang),
+          });
+          return;
+        }
+
+        // Enforce per-book unauthQueueLimit and maxPendingAuthBooks synchronously BEFORE any
+        // async DB auth call so floods close the socket with 4408 without hammering the DB,
+        // while all chapters of a single book share one cached auth promise.
+        const needsBookAuth = !conn.documents.has(docName) && !conn.bookAuths.has(parsed.bookId);
+        if (needsBookAuth) {
+          try {
+            hub.recordUnauthMessage(conn, parsed.bookId);
           } catch (err) {
             if (err instanceof AgoraAuthError) {
               sendJson(ws, {
@@ -210,24 +274,10 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
           }
         }
 
-        const parsed = parseAgoraDocName(docName);
-        if (!parsed) {
-          sendJson(ws, {
-            type: 'error',
-            documentName: docName,
-            code: 'invalid_doc_name',
-            message: agoraT('agora.error.invalidDocName', undefined, lang),
-          });
-          return;
-        }
-
         void (async () => {
           let ctx;
           try {
             ctx = await ensureDocAuth(docName);
-            if (needsDocAuth) {
-              conn.unauthQueued = Math.max(0, conn.unauthQueued - 1);
-            }
           } catch (err) {
             if (conn.closed) return;
             if (err instanceof AgoraAuthError) {
@@ -284,6 +334,7 @@ export function createAgoraUpgradeHandler(hub: AgoraHub): AgoraUpgradeHandler {
               documentName: docName,
               readOnly: ctx.readOnly,
               readOnlyReason: ctx.readOnlyReason,
+              maxPayloadBytes: hub.config.maxPayloadBytes,
             });
 
             // Replay current active peers in this book to the joining writer.

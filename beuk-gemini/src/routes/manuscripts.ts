@@ -14,6 +14,7 @@ import type { Mailer } from '../mailer.js';
 import {
   applyOutsideWriteToAgoraIfNeeded,
   notifyCircleMembersOfBookDeletion,
+  resolveManuscriptAccess,
   type AgoraHub,
 } from '../agora/index.js';
 
@@ -174,15 +175,28 @@ export function manuscriptRoutes(
 
   router.get('/:id', async (req, res, next) => {
     try {
-      const result = await db.query<ManuscriptRow>(
+      let ownerId = req.user!.id;
+      let result = await db.query<ManuscriptRow>(
         'select id, title, doc, revision, created_at, updated_at from manuscripts where id = $1 and user_id = $2',
-        [req.params.id, req.user!.id],
+        [req.params.id, ownerId],
       );
-      const row = result.rows[0];
+      let row = result.rows[0];
+      if (!row && agora?.hub) {
+        const access = await resolveManuscriptAccess(db, req.params.id, req.user!.id, 'read', true);
+        if (access) {
+          ownerId = access.ownerId;
+          result = await db.query<ManuscriptRow>(
+            'select id, title, doc, revision, created_at, updated_at from manuscripts where id = $1 and user_id = $2',
+            [req.params.id, ownerId],
+          );
+          row = result.rows[0];
+        }
+      }
       // 404 (not 403) for other users' manuscripts: existence is not leaked.
       if (!row) return res.status(404).json({ error: 'manuscript not found' });
       res.set('ETag', etagOf(row.revision));
-      return res.json({ manuscript: await withDoc(req, row) });
+      const doc = wantsRefs(req) ? row.doc : await hydrateDoc(db, ownerId, row.doc);
+      return res.json({ manuscript: { ...metadata(row), doc } });
     } catch (err) {
       return next(err);
     }

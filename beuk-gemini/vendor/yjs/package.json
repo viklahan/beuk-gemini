@@ -3,9 +3,9 @@
   "version": "13.6.33",
   "beukPatch": "yjs#810 (5 commits: 7c99a7666a 104478d51b bcad548fb5 bf0a2c66fd ea4383f846), built 2026-12-11",
   "description": "Shared Editing Library",
-  "main": "./dist/yjs.cjs",
-  "module": "./dist/yjs.mjs",
-  "types": "./dist/src/index.d.ts",
+  "main": "./built/yjs.cjs",
+  "module": "./built/yjs.mjs",
+  "types": "./built/src/index.d.ts",
   "type": "module",
   "sideEffects": false,
   "funding": {
@@ -28,22 +28,21 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/src/index.d.ts",
-      "module": "./dist/yjs.mjs",
-      "import": "./dist/yjs.mjs",
-      "require": "./dist/yjs.cjs"
+      "types": "./built/src/index.d.ts",
+      "module": "./built/yjs.mjs",
+      "import": "./built/yjs.mjs",
+      "require": "./built/yjs.cjs"
     },
     "./src/index.js": "./src/index.js",
     "./tests/testHelper.js": "./tests/testHelper.js",
-    "./testHelper": "./dist/testHelper.mjs",
+    "./testHelper": "./built/testHelper.mjs",
     "./package.json": "./package.json"
   },
   "files": [
-    "dist/yjs.*",
-    "dist/src",
+    "built/yjs.*",
+    "built/src",
     "src",
     "tests/testHelper.js",
-    "dist/testHelper.mjs",
     "sponsor-y.js"
   ],
   "dictionaries": {

@@ -1,0 +1,6 @@
+{
+  "name": "Beuk",
+  "description": "Beuk book writing, typesetting, and publishing studio and SaaS server.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

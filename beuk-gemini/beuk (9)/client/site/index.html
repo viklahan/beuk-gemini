@@ -1,0 +1,1705 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta name="description" content="Beuk is a writing and typesetting studio for your book. Bring a manuscript, typeset it, design the cover, check it, and export it for eleven stores and for print — from one browser tab, online or off." />
+    <title>Beuk — your EPUB &amp; print studio</title>
+    <link rel="canonical" href="https://beuk.studio/" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beuk" />
+    <meta property="og:url" content="https://beuk.studio/" />
+    <meta property="og:title" content="Beuk — your EPUB &amp; print studio" />
+    <meta property="og:description" content="Write, typeset, cover and check your book, then export it for eleven stores and for print — from one browser tab, online or off." />
+    <meta property="og:image" content="https://beuk.studio/site/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Beuk — one book, bound for every shore." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- Self-hosted (assets/fonts): opening Beuk tells no font host the visitor's address. -->
+    <link rel="stylesheet" href="/assets/fonts/fonts-site.css" />
+    <script>
+      /* A writer whose book is saved on this device goes straight back to
+         the studio (the studio sets beuk.desk once they have written).
+         /?home always shows this page. */
+      (function(){
+        document.documentElement.className += " js";
+        /* BEUK:deck — a wide, tall enough window gets the tour one scene at a
+           time; set here, before the first paint, so the long page never
+           flashes. The same query is watched by the page script. */
+        try { if (window.matchMedia("(min-width: 980px) and (min-height: 600px)").matches) document.documentElement.className += " deck"; } catch (e) {}
+        try {
+          if (!/[?&]home(=|&|$)/.test(location.search) && localStorage.getItem("beuk.desk") === "1") location.replace("/studio");
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      :root{
+        --bg:#f8f4e9; --bg2:#eef0e2; --card:#fffdf4; --ink:#22333a; --muted:#5d6d66;
+        --accent:#14607a; --accent2:#0d4a5f; --amber:#c99b3f; --amber2:#a87e2c;
+        --line:#d5dcc9; --cta:#14607a; --cta-ink:#f4fbfa;
+        --ui:'Karla',system-ui,sans-serif; --book:'Literata',Georgia,serif; --mono:'IBM Plex Mono',ui-monospace,monospace;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:var(--ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+      img{max-width:100%;display:block}
+      button{font-family:inherit;cursor:pointer}
+      input{font-family:inherit}
+      ::selection{background:#e8c877;color:#241c10}
+      :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+      .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+      section{padding:84px 0}
+      h1,h2,h3{font-family:var(--book);font-weight:600;line-height:1.12;margin:0}
+      p{line-height:1.65}
+
+      /* ---------- top bar ---------- */
+      .topbar{position:sticky;top:0;z-index:50;background:rgba(248,244,233,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+      .topbar-in{max-width:1120px;margin:0 auto;padding:10px 22px;display:flex;align-items:center;gap:18px}
+      .lockup{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink)}
+      .lockup .mark{flex:none;color:var(--ink)}
+      .lockup .word{font-family:var(--book);font-weight:700;font-size:25px;line-height:1;letter-spacing:-.01em}
+      .lockup .sub{font-size:9.5px;font-weight:800;letter-spacing:.3em;color:var(--accent);text-transform:uppercase;margin-top:3px}
+      .tagline{font-style:italic;font-family:var(--book);color:var(--muted);font-size:14.5px;border-left:1px solid var(--line);padding-left:14px;white-space:nowrap}
+      @media(max-width:1000px){.tagline{display:none}}
+      .topbar nav{margin-left:auto;display:flex;gap:4px;align-items:center}
+      .topbar nav a.nl{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:8px 11px;border-radius:999px;white-space:nowrap}
+      [data-aris][hidden]{display:none}
+      .topbar nav a.nl:hover{background:var(--bg2)}
+      @media(max-width:820px){.topbar nav{gap:2px}.topbar nav a.nl{font-size:13px;padding:8px 6px}}
+      @media(max-width:700px){.topbar nav a.nl{display:none}}
+      @media(max-width:560px){.topbar .btn-sm{display:none}.topbar-in{padding:10px 16px}}
+      .btn-sm{background:var(--cta);color:var(--cta-ink);text-decoration:none;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap;transition:transform .25s,box-shadow .25s}
+      .btn-sm:hover{transform:translateY(-1px);box-shadow:0 10px 22px -10px rgba(13,74,95,.55)}
+
+      /* ---------- shared bits ---------- */
+      .btn{display:inline-flex;align-items:center;gap:10px;background:var(--cta);color:var(--cta-ink);text-decoration:none;font-weight:800;font-size:16.5px;padding:15px 28px;border-radius:999px;border:1px solid var(--cta);transition:transform .25s,box-shadow .25s}
+      .btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(13,74,95,.5)}
+      .btn .arr{font-family:var(--mono);font-weight:600}
+      .micro{font-size:13px;color:var(--muted);margin-top:14px}
+      .micro b{color:var(--ink);font-weight:700}
+      .kicker{font-size:11.5px;font-weight:800;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+      .sec-head{max-width:640px;margin-bottom:38px}
+      .sec-head h2{font-size:clamp(28px,4vw,40px)}
+      .sec-head p{color:var(--muted);font-size:16.5px}
+      .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+      .js .reveal.in{opacity:1;transform:none}
+      .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}
+
+      /* ---------- hero ---------- */
+      .hero{padding:64px 0 26px}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;margin-top:10px}
+      @media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+      .hero h1{font-size:clamp(38px,5.6vw,62px);letter-spacing:-.015em}
+      .hero .lede{font-size:18.5px;color:var(--muted);max-width:34em;margin:20px 0 30px}
+      .routewrap{position:relative;margin:6px 0 2px}
+      .routewrap svg{width:100%;height:auto;display:block}
+
+      /* ---------- chooser ---------- */
+      .chooser-band{padding:8px 0 0}
+      .chooser{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+      .chipbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 19px;font-weight:700;font-size:14.5px;transition:all .25s}
+      .chipbtn:hover{border-color:var(--accent)}
+      .chipbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .chooser-line{font-family:var(--book);font-style:italic;font-size:17.5px;color:var(--muted);min-height:1.6em;margin:0;max-width:46em}
+      .chooser-line b{color:var(--ink);font-style:normal}
+
+      /* ---------- the voyage: one port per scene ---------- */
+      .scene{scroll-margin-top:112px}
+      .scene-port{padding:22px 0}
+      .port-scene{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"art copy";gap:20px 40px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:30px}
+      #port-2 .port-scene{grid-template-areas:"art copy" "art studio"}
+      .port-scene .stage-viz{grid-area:art}
+      .port-scene .port-copy{grid-area:copy}
+      .port-scene .blend-studio{grid-area:studio}
+      @media(max-width:760px){.port-scene,#port-2 .port-scene{grid-template-columns:1fr;grid-template-areas:"art" "copy" "studio";padding:20px}}
+      .port-copy h2{font-size:clamp(26px,3.2vw,36px);margin-bottom:12px}
+      .port-copy p{color:var(--muted);margin:0 0 12px}
+      .port-copy p b{color:var(--ink)}
+      .port-copy .kicker{margin-bottom:10px}
+      .voyage-note{font-family:var(--book);font-style:italic;font-size:15px;margin-top:18px !important}
+      .ch-go{margin-left:6px;border:0;background:none;padding:0;font:inherit;font-style:normal;font-weight:800;color:var(--accent2);border-bottom:1px solid var(--amber);cursor:pointer}
+      .ch-go:hover{color:var(--amber2)}
+      .stage-viz{min-height:190px;border:1px dashed var(--line);border-radius:10px;background:var(--bg2);display:flex;align-items:center;justify-content:center;padding:20px;position:relative;overflow:hidden}
+      .stage-viz.art{min-height:0;aspect-ratio:1200/775;padding:0;border:0;border-radius:12px;background:#fbf8f0;box-shadow:0 18px 34px -22px rgba(13,74,95,.55)}
+      .stage-viz.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+
+      /* ---------- ports ---------- */
+      .portlist{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+      @media(max-width:880px){.portlist{grid-template-columns:repeat(3,1fr)}}
+      @media(max-width:520px){.portlist{grid-template-columns:repeat(2,1fr)}}
+      .port{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px;text-align:center}
+      .port .anchor{font-family:var(--mono);color:var(--amber2);font-size:15px;font-weight:600}
+      .port h3{font-size:15.5px;margin:6px 0 3px}
+      .port p{margin:0;font-size:12.5px;color:var(--muted)}
+      .alsoline{margin-top:18px;color:var(--muted);font-size:15px;max-width:56em}
+      .alsoline b{color:var(--ink)}
+
+      /* ---------- manifest ---------- */
+      .manifest{display:grid;grid-template-columns:1fr 1fr;gap:0 54px}
+      @media(max-width:760px){.manifest{grid-template-columns:1fr}}
+      /* BEUK:manifest-cards — each item is a <details>: the summary is the stamped
+         one-liner, the card under it the detail, read from the studio's own tables
+         (tests/manifest-cards.test.ts pins the lists). One open at a time
+         (name="manifest"); an open card takes the whole row. */
+      .manifest .mf{border-bottom:1px dashed var(--line);min-width:0}
+      .manifest .mf>summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;padding:17px 0;align-items:baseline;cursor:pointer;list-style:none;border-radius:8px}
+      .manifest .mf>summary .stamp{grid-row:1/3}
+      .manifest .mf>summary h3,.manifest .mf>summary .mf-line{grid-column:2}
+      .manifest .mf>summary::-webkit-details-marker{display:none}
+      .manifest .mf>summary::after{content:"+";grid-column:3;grid-row:1/3;align-self:center;width:26px;height:26px;line-height:23px;text-align:center;font-family:var(--mono);font-size:17px;font-weight:600;color:var(--accent2);border:1.5px solid var(--line);border-radius:999px;transition:transform .25s ease,border-color .25s}
+      .manifest .mf>summary:hover::after{border-color:var(--accent)}
+      .manifest .mf[open]>summary::after{transform:rotate(45deg);border-color:var(--accent)}
+      .manifest .mf>summary:focus-visible{outline-offset:4px}
+      .manifest .mf[open]{grid-column:1/-1}
+      .manifest .mf .stamp{font-family:var(--mono);font-size:11px;border:1.5px solid var(--accent);color:var(--accent2);border-radius:4px;padding:2px 7px;transform:rotate(-3deg);flex:none;font-weight:600}
+      .manifest .mf .stamp.amber{border-color:var(--amber);color:var(--amber2)}
+      .manifest .mf h3{font-size:18px;margin-bottom:3px}
+      .manifest .mf .mf-line{display:block;margin:0;color:var(--muted);font-size:14px;line-height:1.65}
+      .mf-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 24px 20px;margin:0 0 20px;color:var(--ink)}
+      @media(max-width:560px){.mf-card{padding:4px 16px 16px}}
+      .mf-card h4{font-family:var(--ui);font-size:11.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin:18px 0 8px}
+      .mf-card h5.mf-sub{font-family:var(--book);font-size:15.5px;font-weight:600;margin:16px 0 4px;color:var(--ink)}
+      .mf-card h5.mf-sub span{font-family:var(--mono);font-size:11px;font-weight:600;color:var(--amber2);margin-inline-start:6px}
+      .mf-card p{color:var(--muted);font-size:14.5px;line-height:1.6;margin:8px 0}
+      .mf-card a{color:var(--accent2);font-weight:700}
+      .mf-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:0 20px}
+      .mf-grid li{font-size:14px;line-height:1.45;padding:7px 0;border-bottom:1px dotted var(--line);min-width:0;overflow-wrap:anywhere}
+      .mf-grid .ln{font-weight:700}
+      .mf-grid .nn{color:var(--muted)}
+      .mf-grid .lf{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+      .mf-grid .mf-st{color:var(--accent2)}
+      .mf-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:600;border:1px solid var(--amber);color:var(--amber2);border-radius:4px;padding:0 5px;margin-inline-start:6px}
+      .mf-list{margin:6px 0;padding-inline-start:20px;color:var(--muted);font-size:14.5px;line-height:1.55}
+      .mf-list li{margin:4px 0;padding-inline-start:2px}
+      .mf-list li::marker{color:var(--accent)}
+      @media(min-width:761px){.mf-list.mf-cols{columns:2;column-gap:36px}.mf-list.mf-cols li{break-inside:avoid}}
+
+      /* ---------- helm benches ---------- */
+      .playroom{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      @media(max-width:880px){.playroom{grid-template-columns:1fr}}
+      .lab{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+      .lab.wide{grid-column:1/-1}
+      .lab h3{font-size:21px;margin-bottom:6px}
+      .lab .lab-sub{color:var(--muted);font-size:14.5px;margin:0 0 18px}
+      .lab label{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:6px}
+      .lab input[type="text"]{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:11px 13px;font-size:16px;font-family:var(--book)}
+      .lab input[type="text"]:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+      .field{margin-bottom:14px}
+      .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+      .seg button{background:transparent;border:0;padding:8px 16px;font-weight:700;font-size:13.5px;color:var(--muted)}
+      .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+      input[type="range"]{width:100%;accent-color:var(--accent);height:28px}
+      .readout{font-family:var(--mono);font-size:13.5px;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:11px 14px;line-height:1.9}
+      .readout b{color:var(--accent2)}
+      .wrapbar{display:flex;height:52px;border:1px solid var(--line);border-radius:6px;overflow:visible;margin:16px 0 6px;font-size:11px;font-weight:700}
+      .wrapbar div{display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;overflow:hidden}
+      .wrapbar .wb-back{background:var(--bg2);color:var(--muted);border-radius:5px 0 0 5px}
+      .wrapbar .wb-front{border-radius:0 5px 5px 0}
+      .wrapbar .wb-spine{background:var(--accent);color:#fff;min-width:14px;overflow:visible;white-space:nowrap;position:relative;z-index:1;font-size:10px;padding:2px 0}
+      .wrapbar .wb-front{background:var(--card);color:var(--ink);border-left:1px dashed var(--line)}
+      .spineviz{display:flex;align-items:flex-end;gap:0;height:120px;margin:8px 0 2px}
+      .spineviz .sv-spine{background:linear-gradient(90deg,#0d3542,var(--accent) 55%,#0d3542);border-radius:3px 0 0 3px;transition:width .3s ease;height:100%}
+      .spineviz .sv-pages{flex:1;height:96%;background:repeating-linear-gradient(90deg,#efe8d4 0 3px,#e3dac2 3px 4px);border:1px solid var(--line);border-left:0;border-radius:0 4px 4px 0}
+      .cover-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 14px;color:#fdf6e3;text-shadow:0 1px 10px rgba(10,14,10,.65)}
+      .cover-txt .ct-title{font-family:var(--book);font-weight:700;font-size:20px;line-height:1.15}
+      .cover-txt .ct-rule{width:34px;height:2px;background:#e8c877;margin:10px 0;box-shadow:0 1px 6px rgba(10,14,10,.65)}
+      .cover-txt .ct-author{font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin-top:auto}
+
+      /* 3D book */
+      .book3d-wrap{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 2px}
+      .book3d-wrap .readout{align-self:stretch}
+      .scene3d{width:190px;height:258px;perspective:1100px}
+      .book3d{--sp:38px;width:100%;height:100%;position:relative;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform .18s ease-out;cursor:grab;touch-action:pan-y;border-radius:4px}
+      .book3d:active{cursor:grabbing}
+      .book3d:focus-visible{outline:2px solid var(--accent);outline-offset:8px}
+      .book3d .face{position:absolute;overflow:hidden;backface-visibility:hidden}
+      .book3d .f-front{width:190px;height:258px;transform:translateZ(calc(var(--sp)/2));border-radius:3px 7px 7px 3px;background:#20303a}
+      .book3d .f-front img{width:100%;height:100%;object-fit:cover}
+      .book3d .f-front::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.35),transparent 20%,transparent 84%,rgba(0,0,0,.25));pointer-events:none}
+      .book3d .f-back{width:190px;height:258px;transform:translateZ(calc(var(--sp)/-2)) rotateY(180deg);background:#0d3542;border-radius:7px 3px 3px 7px}
+      .book3d .f-spine{width:var(--sp);height:258px;left:calc(var(--sp)/-2);transform:rotateY(-90deg);background:linear-gradient(180deg,#14607a,#0d3542);color:#eaf4f1;display:flex;align-items:center;justify-content:center}
+      .book3d .f-spine span{writing-mode:vertical-rl;font-family:var(--book);font-size:12px;letter-spacing:.06em;max-height:94%;overflow:hidden;white-space:nowrap}
+      .book3d .f-pages{width:calc(var(--sp) - 2px);height:250px;right:calc((2px - var(--sp))/2);top:4px;transform:rotateY(90deg);background:repeating-linear-gradient(90deg,#f3ecd8 0 2px,#ddd2b8 2px 3px)}
+      .book3d .f-top{width:186px;height:calc(var(--sp) - 2px);top:calc((2px - var(--sp))/2);left:2px;transform:rotateX(90deg);background:repeating-linear-gradient(0deg,#f3ecd8 0 2px,#ddd2b8 2px 3px)}
+      .draghint{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
+      /* Full screen for the turning book (BEUK:fullscreen): the Fullscreen API, or, where a
+         browser has none (iPhone Safari), the same box filling the window ("Fill the window"). */
+      .fs3d{font:inherit;font-size:13px;font-weight:700;color:var(--accent);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+      .fs3d:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+      .fs3d[hidden]{display:none}
+      .fs3d-box:fullscreen{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+      .fs3d-box:-webkit-full-screen{background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px}
+      .fs3d-box.fs3d-imm{position:fixed;inset:0;z-index:2147483000;width:100vw;height:100vh;height:100dvh;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+      .fs3d-box.fs3d-on .scene3d{transform:scale(var(--fs3d,1.6));margin:calc((var(--fs3d,1.6) - 1) * 129px) 0}
+      html.fs3d-lock,html.fs3d-lock body{overflow:hidden}
+
+      /* type bench */
+      .type-prev{border:1px solid var(--line);border-radius:10px;padding:26px 28px;transition:background .4s,color .4s;margin-top:16px}
+      .type-prev .tp-chap{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.65;margin-bottom:10px;font-family:var(--ui);font-weight:800}
+      .type-prev p{font-size:17.5px;line-height:1.75;margin:0}
+      .type-prev[data-font="literata"] p,.type-prev[data-font="literata"] .tp-chap{font-family:var(--book)}
+      .type-prev[data-font="karla"] p{font-family:var(--ui)}
+      .type-prev[data-mode="paper"]{background:#fffdf6;color:#33302a}
+      .type-prev[data-mode="candle"]{background:#17110a;color:#eee0c2}
+      .type-ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+      .type-ctl .grp{display:flex;align-items:center;gap:8px}
+      .type-ctl .grp span{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+
+      /* ---------- tour progress ---------- */
+      .tourbar{border-top:1px solid var(--line);background:rgba(248,244,233,.92)}
+      .tourbar-in{max-width:1120px;margin:0 auto;padding:7px 22px;display:flex;align-items:center;gap:14px}
+      .tourbar .tb-label{font-size:10.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+      @media(max-width:560px){.tourbar .tb-label{display:none}.tourbar-in{padding:7px 16px}}
+      .tb-track{position:relative;flex:1;height:22px;display:flex;align-items:center}
+      .tb-track::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:var(--line);border-radius:2px}
+      .tb-fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;background:var(--accent);border-radius:2px;width:0;transition:width .3s ease}
+      .tb-dots{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center}
+      .tb-dot{width:15px;height:15px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);padding:0;position:relative;z-index:1;transition:background .25s,transform .25s;flex:none}
+      .tb-dot:hover{transform:scale(1.25)}
+      .tb-dot.seen{background:#bcd6de}
+      .tb-dot.now{background:var(--accent);border-color:var(--accent2)}
+      /* BEUK:tips — the dots carry no words: hover or keyboard focus shows each port's name beneath it (its aria-label, unchanged) */
+      .tb-dot::after{content:attr(aria-label);position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:240px;padding:5px 9px;border-radius:7px;background:var(--card);color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px rgba(34,51,58,.16);font-size:12px;font-weight:600;line-height:1.35;text-align:left;white-space:normal;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .12s ease-out;z-index:3}
+      .tb-dot:nth-child(-n+3)::after{left:0;transform:none}
+      .tb-dot:nth-last-child(-n+3)::after{left:auto;right:0;transform:none}
+      .tourbar{overflow-x:clip}
+      .tb-dot:hover::after,.tb-dot:focus-visible::after{opacity:1;visibility:visible}
+      .tb-dot:hover{z-index:4}
+      @media (prefers-reduced-motion: reduce){.tb-dot::after{transition:none}}
+      /* the boat sails the route line as the page scrolls; it bobs, and turns about when you scroll back */
+      .tb-boat{position:absolute;left:0;top:50%;width:24px;height:18px;margin-top:-16px;transform:translateX(-50%);transition:left .3s ease;z-index:2;pointer-events:none}
+      .tb-boat .tb-hull{display:block;transition:transform .35s ease}
+      .tb-boat.back .tb-hull{transform:scaleX(-1)}
+      .tb-boat svg{display:block;animation:tbBob 2.6s ease-in-out infinite;transform-origin:50% 90%}
+      @keyframes tbBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-1.5px) rotate(3deg)}}
+      @media (prefers-reduced-motion: reduce){.tb-boat,.tb-boat .tb-hull{transition:none}.tb-boat svg{animation:none}}
+      .tb-port{font-family:var(--mono);font-size:12px;color:var(--accent2);white-space:nowrap}
+      .tb-port b{color:var(--ink)}
+      @media(max-width:700px){.tb-port .tb-name{display:none}.tb-dot{width:11px;height:11px;border-width:1.5px}}
+
+      /* ---------- end-of-tour card ---------- */
+      .homecard{max-width:680px;margin:34px auto 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:36px 38px;text-align:center;box-shadow:0 24px 48px -28px rgba(13,74,95,.35)}
+      @media(max-width:560px){.homecard{padding:28px 22px}}
+      .homecard .hc-label{font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber2);margin:0 0 14px}
+      .homecard .hc-title{font-family:var(--book);font-weight:600;font-size:clamp(24px,3.4vw,32px);line-height:1.25;margin:0 0 12px}
+      .homecard .hc-title em{font-style:italic;color:var(--accent2)}
+      .homecard p.hc-copy{color:var(--muted);font-size:15.5px;margin:0 auto 24px;max-width:32em}
+      .hc-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+      .btn-ghost{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--accent2);text-decoration:none;font-weight:800;font-size:16.5px;padding:14px 26px;border-radius:999px;border:1.5px solid var(--accent);transition:background .25s,transform .25s}
+      .btn-ghost:hover{background:var(--bg2);transform:translateY(-2px)}
+      .hc-escape{margin:20px 0 0;font-size:14.5px;color:var(--muted)}
+      .hc-escape a{color:var(--accent2);font-weight:700;text-decoration:none;border-bottom:1px solid var(--amber)}
+      .hc-escape a:hover{color:var(--amber2)}
+
+      /* ===== BLEND (trial — Vellum proof moves; delete this block and every BLEND-marked markup block to revert) ===== */
+      .blend-facts{font-size:15px;color:var(--muted);margin:16px 0 0}
+      .blend-facts b{color:var(--ink);font-weight:700}
+      .blend-checks{list-style:none;margin:16px 0 0;padding:14px 0 0;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:7px 18px}
+      .blend-checks li{font-size:13.5px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:7px}
+      .blend-checks li::before{content:"✓";color:var(--accent);font-weight:800}
+
+      /* the helm: the real studio, in a browser frame */
+      .blend-studio{grid-column:1/-1}
+      .bs-frame{background:#faf7f2;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 22px 44px -26px rgba(13,74,95,.45);text-align:left}
+      .bs-bar{display:flex;align-items:center;gap:6px;background:var(--bg2);padding:8px 12px;border-bottom:1px solid var(--line)}
+      .bs-dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--muted);opacity:.55;flex:none}
+      .bs-url{margin-left:8px;font-family:var(--mono);font-size:11px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:3px 12px;color:var(--muted);white-space:nowrap;overflow:hidden}
+      .bs-head{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid var(--line)}
+      .bs-head .bs-word{font-family:var(--book);font-weight:700;font-size:19px;line-height:1}
+      .bs-head .bs-sub{display:block;font-size:7.5px;font-weight:800;letter-spacing:.28em;color:var(--accent);text-transform:uppercase;margin-top:2px}
+      .bs-tag{font-style:italic;font-family:var(--book);color:var(--muted);font-size:12.5px;border-left:1px solid var(--line);padding-left:10px}
+      @media(max-width:560px){.bs-tag{display:none}}
+      .bs-body{display:grid;grid-template-columns:148px 1fr}
+      @media(max-width:560px){.bs-body{grid-template-columns:104px 1fr}}
+      .bs-side{border-right:1px solid var(--line);padding:12px 9px;background:#f2eddd}
+      .bs-side .bs-book-t{font-family:var(--book);font-weight:700;font-size:12.5px;margin:0 4px 8px;color:var(--ink)}
+      .bs-side ul{list-style:none;margin:0;padding:0;font-size:11px;color:var(--muted)}
+      .bs-side li{padding:5px 7px;border-radius:6px;line-height:1.3}
+      .bs-side li.on{background:#fffdf7;border:1px solid var(--line);color:var(--ink);font-weight:700}
+      .bs-main{padding:12px 14px 16px}
+      .bs-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+      .bs-chips span{font-size:11px;font-weight:700;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;color:var(--ink)}
+      .bs-chips span.on{border-color:var(--amber);color:var(--amber2)}
+      .bs-page{background:#fffdf7;border:1px solid var(--line);box-shadow:0 10px 22px -12px rgba(13,74,95,.3);padding:18px 20px;font-family:var(--book);color:#33302a;max-width:350px;margin:0 auto}
+      .bs-page .bp-chap{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8a7c62;text-align:center;margin-bottom:9px}
+      .bs-page p{font-size:12px;line-height:1.6;margin:0 0 8px;color:#4c463c}
+      .bs-page p:last-child{margin-bottom:0}
+      .bs-page p.drop::first-letter{font-size:30px;float:left;line-height:.85;padding:2px 7px 0 0;color:var(--accent2);font-weight:700}
+      .bs-cap{font-family:var(--book);font-style:italic;font-size:14px;color:var(--muted);text-align:center;margin:12px 0 0}
+
+      /* proof band: one book, every shore */
+      .bp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      @media(max-width:880px){.bp-grid{grid-template-columns:1fr}}
+      .bp-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px 24px;text-align:center}
+      .bp-stage{min-height:272px;display:flex;align-items:center;justify-content:center}
+      .bp-card h3{font-size:19px;margin:6px 0 6px}
+      .bp-card p{color:var(--muted);font-size:14px;margin:0}
+      .bp-devices{display:flex;align-items:flex-end;gap:12px}
+      .bp-reader{width:126px;height:196px;border:6px solid #22333a;border-radius:10px;background:#fffdf7;padding:13px 11px;font-family:var(--book);color:#33302a;text-align:left;box-shadow:0 16px 28px -14px rgba(20,50,60,.5)}
+      .bp-reader .r-t{font-size:10px;font-weight:700;text-align:center;margin-bottom:2px}
+      .bp-reader .r-a{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;color:#8a7c62;text-align:center;margin-bottom:9px}
+      .bp-reader p{font-size:8.5px;line-height:1.55;color:#4c463c;margin:0 0 6px}
+      .bp-phone{width:62px;height:132px;border:5px solid #22333a;border-radius:13px;background:#fffdf7;padding:9px 7px;font-family:var(--book);text-align:left;box-shadow:0 14px 24px -12px rgba(20,50,60,.5)}
+      .bp-phone p{font-size:6.5px;line-height:1.5;color:#4c463c;margin:0 0 4px}
+      .bp-phone .r-t{font-size:7.5px;font-weight:700;text-align:center;margin-bottom:5px;color:#33302a}
+      .bp-wrap{display:flex;height:230px;width:100%;max-width:302px;border:1px solid var(--line);border-radius:4px;overflow:hidden;box-shadow:0 16px 30px -14px rgba(20,50,60,.45);background:var(--card)}
+      .bp-wrap .w-back{flex:1.15;background:var(--bg2);padding:14px 12px;text-align:left}
+      .bp-wrap .w-back i{display:block;height:5px;border-radius:3px;background:#c9cfba;margin-bottom:7px}
+      .bp-wrap .w-back i:nth-child(2){width:82%}.bp-wrap .w-back i:nth-child(3){width:91%}.bp-wrap .w-back i:nth-child(4){width:64%}
+      .bp-wrap .w-back .w-quote{font-family:var(--book);font-style:italic;font-size:10.5px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}
+      .bp-wrap .w-spine{width:27px;flex:none;background:linear-gradient(180deg,var(--accent),var(--accent2));color:#eaf4f1;display:flex;align-items:center;justify-content:center}
+      .bp-wrap .w-spine span{writing-mode:vertical-rl;font-family:var(--book);font-size:10.5px;letter-spacing:.05em;white-space:nowrap}
+      .bp-wrap .w-front{flex:1.15;position:relative}
+      .bp-wrap .w-front img{width:100%;height:100%;object-fit:cover}
+      .bp-stats{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:center;margin-top:34px;border-top:1px dashed var(--line);padding-top:26px}
+      .bp-stat{text-align:center;min-width:110px}
+      .bp-stat b{font-family:var(--book);font-weight:600;font-size:27px;display:block;line-height:1.1}
+      .bp-stat span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+      /* ---------- finale + footer ---------- */
+      .final-cta{text-align:center;padding:76px 0 26px}
+      .final-cta h2{font-size:clamp(28px,4vw,42px);margin-bottom:22px}
+      footer{border-top:1px solid var(--line);margin-top:56px}
+      .foot-in{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start;padding:34px 0 10px}
+      .foot-in .fl{flex:1;min-width:220px}
+      .foot-in p{margin:6px 0 0;color:var(--muted);font-size:14px;max-width:38em}
+      .foot-in nav{display:flex;gap:16px;flex-wrap:wrap}
+      .foot-in nav a{color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+      .foot-in nav a:hover{color:var(--accent)}
+      .footline{text-align:center;color:#8d8168;font-size:12.5px;padding:22px 16px 38px}
+
+      /* ===== BEUK:deck — the tour, one scene at a time (wide screens with script) =====
+         Without .deck (phones, short windows, no script) every scene is simply the
+         next stretch of one long page. With it, the scenes stack in the window under
+         the top bar and one shows at a time: the dots, Back / Next, the arrow keys,
+         the wheel or a swipe open the next. Hidden scenes are visibility:hidden, so
+         they are out of the Tab order and the accessibility tree too. A scene taller
+         than its window scrolls inside itself — nothing is ever cut off. */
+      html.deck,html.deck body{height:100%;overflow:hidden;scroll-behavior:auto}
+      .deck .topbar{position:fixed;top:0;left:0;right:0}
+      .deck main{position:fixed;left:0;right:0;bottom:0;top:var(--bar-h,104px)}
+      .deck .scene{position:absolute;inset:0;margin:0;padding:clamp(14px,3vh,34px) 0 86px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease,visibility 0s linear .5s}
+      .deck main[data-dir="back"] .scene:not(.on){transform:translateY(-18px)}
+      .deck .scene.snug{overflow-y:hidden}
+      .deck .scene.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease,visibility 0s}
+      @media(max-height:780px){
+        .deck .scene{padding:10px 0 62px}
+        .deck .tourbar-in{padding-top:4px;padding-bottom:4px}
+        .deck .topbar-in{padding-top:6px;padding-bottom:6px}
+        .deck .deck-nav{bottom:10px}
+      }
+      .deck .scene > :first-child{margin-top:auto}
+      .deck .scene > :last-child{margin-bottom:auto}
+      .deck .scene > .wrap{width:100%}
+      .js.deck .reveal{opacity:1;transform:none}
+      .deck .sec-head{max-width:none;margin-bottom:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:44px;align-items:end}
+      .deck .sec-head .kicker{grid-column:1/-1;margin-bottom:8px}
+      .deck .sec-head h2{font-size:clamp(26px,3.4vw,36px)}
+      .deck .sec-head p{font-size:15px;margin:0;line-height:1.55}
+      /* welcome */
+      .deck .hero{padding:0 0 22px}
+      .deck .hero h1{font-size:clamp(34px,min(5.2vw,7.6vh),62px)}
+      .deck .hero .lede{font-size:clamp(16px,2.2vh,18.5px);margin:16px 0 24px}
+      /* ports: the painting never pushes the words off the screen */
+      .deck .scene-port .stage-viz.art{max-height:calc(100vh - var(--bar-h,104px) - 170px)}
+      .deck #port-2 .port-copy h2{margin-bottom:8px}
+      .deck #port-2 .port-copy p{font-size:15px;line-height:1.6}
+      .deck #port-2 .blend-checks{margin-top:10px;padding-top:10px}
+      .deck #port-2 .bs-body{max-height:clamp(120px,calc(100vh - 690px),230px);overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+      .deck #port-2 .bs-head{padding:7px 14px}
+      .deck #port-2 .bs-cap{margin-top:8px;font-size:13px}
+      /* manifest in three columns, the helm's three instruments side by side */
+      .deck .manifest{grid-template-columns:repeat(3,1fr);gap:0 34px}
+      .deck .manifest .mf>summary{padding:9px 0;column-gap:12px}
+      .deck .manifest .mf h3{font-size:16.5px}
+      .deck .manifest .mf .mf-line{font-size:13px;line-height:1.5}
+      .deck .playroom{grid-template-columns:repeat(3,1fr);gap:16px}
+      .deck .lab{padding:18px 20px}
+      .deck .lab.wide{grid-column:auto}
+      .deck .lab h3{font-size:19px}
+      .deck .lab .lab-sub{font-size:13px;line-height:1.5;margin-bottom:10px}
+      .deck .lab .field{margin-bottom:8px}
+      .deck .lab input[type="text"]{padding:8px 11px;font-size:15px}
+      .deck .lab .readout{font-size:12.5px;line-height:1.65;padding:8px 12px}
+      .deck #helm .book3d-wrap{gap:6px;padding:0}
+      .deck #helm .scene3d{transform:scale(.7);margin:-39px 0}
+      .deck #helm .spineviz{height:64px}
+      .deck #helm .wrapbar{height:40px;margin:10px 0 4px}
+      .deck .type-prev{padding:16px 18px;margin-top:12px}
+      .deck .type-prev p{font-size:15.5px;line-height:1.7;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;line-clamp:5;overflow:hidden}
+      .deck .type-ctl{gap:8px}
+      /* proof + home */
+      .deck .bp-stage{min-height:236px}
+      .deck .bp-stats{margin-top:20px;padding-top:18px}
+      .deck .final-cta{padding:0}
+      .deck .final-cta h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:0}
+      .deck .homecard{margin-top:16px;padding:24px 34px}
+      .deck .homecard p.hc-copy{margin-bottom:18px}
+      .deck .homecard .hc-escape{margin-top:12px}
+      .deck .final-cta .micro{margin-top:10px}
+      .deck .scene-home footer{margin-top:18px}
+      .deck .scene-home .foot-in{padding:16px 0 4px}
+      .deck .scene-home .footline{padding:10px 16px 0}
+
+      /* back / next */
+      .deck-nav{position:fixed;z-index:40;bottom:18px;right:max(22px,calc((100vw - 1120px) / 2 + 22px));display:flex;align-items:center;gap:6px;background:rgba(248,244,233,.94);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 14px 30px -18px rgba(13,74,95,.55)}
+      .deck-nav[hidden]{display:none}
+      .dn-btn{border:0;background:transparent;color:var(--ink);font-weight:800;font-size:14px;padding:9px 16px;border-radius:999px;white-space:nowrap}
+      .dn-btn:hover{background:var(--bg2)}
+      .dn-btn:disabled{opacity:.35;cursor:default;background:transparent}
+      .dn-next{background:var(--cta);color:var(--cta-ink)}
+      .dn-next:hover{background:var(--accent2)}
+      .dn-next.hint{animation:dnHint 2.4s ease-in-out infinite}
+      @keyframes dnHint{0%,100%{box-shadow:0 0 0 0 rgba(20,96,122,0)}50%{box-shadow:0 0 0 7px rgba(20,96,122,.2)}}
+      .dn-count{font-family:var(--mono);font-size:12px;color:var(--muted);padding:0 6px}
+      .deck .tb-dot{width:13px;height:13px}
+
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{animation-duration:.001s !important;transition-duration:.001s !important}
+        .js .reveal{opacity:1;transform:none}
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar" id="topbar">
+      <div class="topbar-in">
+        <a class="lockup" href="#top" aria-label="Beuk — home">
+          <svg class="mark" width="24" height="31" viewBox="0 0 703 916" aria-hidden="true"><path fill="currentColor" d="M4.9.7l-3.6.4-.6 23.2c-.4 17.2-.2 886.8.2 891 .1.4 38.3.7 85 .7 82.4 0 85.3-.1 95.8-2.1 20.9-4.1 41.7-6.7 54.8-6.8 18.2-.2 71.9 2.6 85.1 4.4 22.5 3 83.8 5.1 103.9 3.4 38.6-3.1 73.4-12.8 107.6-30 16.6-8.2 23.9-12.7 38.9-23.4 27.7-19.9 52.7-45.7 73.2-75.5 29.7-43.1 48.3-95 55.4-154 2.2-18.2 2.5-67.9.6-84.5-6.8-57.4-23.9-105.2-53.5-149.5-11.6-17.3-21.1-28.6-38.6-46-44-43.8-98-72.5-157.1-83.4-25.3-4.6-30.5-5.1-58.5-5.1-30.2 0-42.9 1.5-70 8-26.5 6.4-50.2 16.8-74.5 32.9-20.6 13.6-41.7 35-56.1 56.8-5.7 8.8-18.4 32.6-17.7 33.4.2.2 3.8-2 8-4.9 23.4-16.3 57.4-29.3 89.8-34.4 15.9-2.4 49.2-2.4 64.5 0 49.4 7.9 92.9 30 129.3 66 42.5 41.9 65.6 92.3 70.3 153.6 1.8 23.5-1 51.1-7.7 75.8-11.2 41.4-34.2 79.8-65.6 109.8-16.5 15.8-38.8 29.3-70.3 42.5-8.7 3.6-27.9 10.4-34 12-32.9 8.7-45.9 11.9-50 12.4-9.7 1.4-32.1 6.9-41.2 10.1-14.4 5.3-32.7 14.5-46.3 23.6-9.8 6.5-15.6 11.4-27.1 22.8-8.4 8.4-17.1 18.2-20.5 23.1l-5.9 8.5-.3-457.3-.2-457.2-76.9 0c-42.3 0-78.1-.2-79.7-.4-1.6-.2-4.5-.1-6.5.1"/><path fill="#c99b3f" d="M27.3 20.1c-6.1 1.8-9.4 9.7-5.9 14.4 1.2 1.7 1.2 2.2-.5 4.4-4.3 5.4-1.1 13 6.4 15.3 5.8 1.8 117.2 1.7 123.4-.1 5-1.4 8.3-5.2 8.3-9.6 0-3.5-3-8-5.8-8.9-1.4-.5-1.7-1.4-1.4-4.4.5-4.9-3.3-9.7-8.6-11.2-4.7-1.3-111.4-1.2-115.9.1M32 224.9c-5.2.4-10.5 1.3-11.7 1.9-5.9 3.2-7.1 10.6-2.4 15.3 1.6 1.6 3.9 2.9 5 2.9 1.8 0 2.1.6 2.1 3.9 0 4.8 2.9 8.6 7.8 10.3 5.5 1.8 104.5 2.4 112.7.7 10.6-2.2 14.8-9.8 9.2-16.6-1.8-2.2-2.3-3.7-1.9-6.8.5-5-2.3-8.9-7.6-10.6-4.3-1.3-97.7-2.2-113.2-1M543.1 310.6c-1.3 1.7-2.1 4.1-2.1 6.5 0 3.3.8 4.8 5.3 9.7 24.9 27.2 41.2 64.5 47.3 108.8 2.4 17.4 2.4 53.2 0 73.4-3.6 29.5-7.9 49.6-16.3 75.5-13.3 41-33.7 79.9-57.9 110.5-3.3 4.1-7.6 10.4-9.6 14-13.8 24.7-41 55.8-60.1 68.8-8.8 6-29.8 17.9-38.4 21.8-15.9 7.2-41.8 17-51.3 19.3-1.9.5-13 3.4-24.5 6.4-11.5 3-23.2 5.8-26 6.1-9.3 1.3-32 6.8-39.8 9.7-13.3 4.9-31.6 14.3-44.2 22.7-12.9 8.5-32 25.9-41.7 37.9-7 8.7-7.6 9.7-5.2 9 1.1-.3 4.4-1.1 7.5-1.7 4.7-.9 7.3-2.4 15.9-9.1 19.1-14.9 40.1-27.6 60-36.5 15.6-6.9 49.3-17.7 68-21.9 43.6-9.6 67.8-18.2 97.5-34.3 34.5-18.7 57.8-36.4 85.5-64.8 26.7-27.3 46.3-55 64-90.4 22.4-44.7 34.5-86.8 39.5-137.9 1.9-19.6 1.9-57.3 0-75.1-4-37.6-16.4-73.6-35.1-101.7-5.6-8.5-7.9-11-14.3-15.6-7.2-5.1-20.7-13.7-21.5-13.7-.3 0-1.4 1.2-2.5 2.6M29 449.5c-7.5 1.8-10.4 5.2-9.7 11.4.4 3.6.1 5.1-1.4 7-4.3 5.3-1.1 13 6.4 15.3 6 1.8 117.3 1.8 123.4 0 7.3-2.2 10.6-9.5 6.8-15-1.2-1.6-1.3-2.7-.5-4.1 3-5.8-.3-13.3-6.8-15.1-5.9-1.6-111.2-1.2-118.2.5M20.3 660.1c-7.3 2.1-9.7 10.7-4.4 15.9 2.5 2.5 2.8 3.5 2.4 7.2-.6 5.4 2.1 9.3 7.5 10.8 2.3.6 25.2 1 62.2 1 37 0 59.9-.4 62.2-1 6.8-1.9 10-9.5 6.2-14.8-1.4-2-1.4-2.4 0-4.4 3.8-5.3.6-12.9-6.2-14.8-4.7-1.3-125.4-1.2-129.9.1M24.3 864.1c-6.1 1.8-9.4 9.7-5.9 14.4 1.2 1.7 1.2 2.2-.5 4.4-4.3 5.4-1.1 13 6.4 15.3 5.8 1.8 120.2 1.7 126.4 0 7.3-2.1 10.6-9.5 6.7-15-1.4-2-1.4-2.4 0-4.4 3.8-5.3.6-12.9-6.2-14.8-4.7-1.3-122.4-1.2-126.9.1"/></svg>
+          <span><span class="word">beuk</span><span class="sub" style="display:block">beuk.studio</span></span>
+          <span class="tagline">your EPUB &amp; print studio</span>
+        </a>
+        <!-- Site links only. The way around this page is the tour bar below. -->
+        <nav aria-label="Site">
+          <a class="nl" href="/features">Features</a>
+          <a class="nl" href="/ramp">Ramp</a>
+          <a class="nl" href="/compare">Compare</a>
+          <a class="nl" href="/school">School</a>
+          <a class="nl" href="/aris" data-aris hidden>Aris</a>
+          <a class="nl" href="/help">Help</a>
+          <a class="nl" href="/studio?signin">Sign in</a>
+          <a class="btn-sm" href="/studio">Start writing</a>
+        </nav>
+      </div>
+      <!-- BEUK:deck — the tour: one dot per scene of the page; a click opens that scene -->
+      <div class="tourbar" aria-label="Tour progress — twelve scenes">
+        <div class="tourbar-in">
+          <span class="tb-label">The tour</span>
+          <div class="tb-track">
+            <div class="tb-fill" id="tb-fill"></div>
+            <span class="tb-boat" id="tb-boat" aria-hidden="true"><span class="tb-hull"><svg viewBox="0 0 24 18" width="24" height="18"><path d="M12 1.2V12" stroke="var(--ink)" stroke-width="1.2"/><path d="M12.7 1.8 20 11.2h-7.3z" fill="var(--card)" stroke="var(--ink)" stroke-width=".8" stroke-linejoin="round"/><path d="M11.3 3.4 6.2 11.2h5.1z" fill="var(--amber)"/><path d="m12 1.2 4 1.2-4 1.2z" fill="#c8443a"/><path d="M2.5 12h19l-3 4H5.5z" fill="var(--accent2)"/></svg></span></span>
+            <div class="tb-dots" id="tb-dots">
+              <button class="tb-dot now" data-scene="0" aria-label="1 of 12 — Welcome aboard"></button>
+              <button class="tb-dot" data-scene="1" aria-label="2 of 12 — Port 1, Embarkation: bring your manuscript"></button>
+              <button class="tb-dot" data-scene="2" aria-label="3 of 12 — Port 2, The writing sea: write and typeset"></button>
+              <button class="tb-dot" data-scene="3" aria-label="4 of 12 — Port 3, The shipyard: design the cover"></button>
+              <button class="tb-dot" data-scene="4" aria-label="5 of 12 — Port 4, Customs: check it"></button>
+              <button class="tb-dot" data-scene="5" aria-label="6 of 12 — Port 5, Eleven ports of call: send it everywhere"></button>
+              <button class="tb-dot" data-scene="6" aria-label="7 of 12 — Port 6, Home port: your shelf"></button>
+              <button class="tb-dot" data-scene="7" aria-label="8 of 12 — Ports of call: every store"></button>
+              <button class="tb-dot" data-scene="8" aria-label="9 of 12 — The manifest: everything aboard"></button>
+              <button class="tb-dot" data-scene="9" aria-label="10 of 12 — Take the helm: try it here"></button>
+              <button class="tb-dot" data-scene="10" aria-label="11 of 12 — The proof: one book, every shore"></button>
+              <button class="tb-dot" data-scene="11" aria-label="12 of 12 — Come home: start the free trial"></button>
+            </div>
+          </div>
+          <span class="tb-port" id="tb-port"><b>1 of 12</b><span class="tb-name"> · Welcome aboard</span></span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" data-dir="fwd">
+      <!-- ================= 1 · WELCOME ABOARD ================= -->
+      <section class="scene on" id="aboard" data-alias="top" data-name="Welcome aboard" aria-label="Welcome aboard">
+        <div class="wrap">
+          <header class="hero">
+            <div class="hero-grid">
+              <div class="reveal in">
+                <h1>One book, bound for every shore.</h1>
+                <p class="lede">Your manuscript is a traveller. Beuk is the shipwright and the shipping line in one: it typesets the book, binds it, clears it through inspection — then sails it to eleven stores and the printing press, from a single browser tab.</p>
+                <a class="btn" href="/studio">Start writing <span class="arr">→</span></a>
+                <!-- BLEND (trial): true-facts line -->
+                <p class="blend-facts"><b>No download.</b> <b>Works on any computer, online or off.</b> <b>An account from day one.</b></p>
+                <!-- /BLEND -->
+                <p class="micro"><b>Free for 21 days, then $20 a month.</b> Everything is included. 45 book languages · 11 store presets · 24 trim sizes</p>
+              </div>
+              <div class="reveal in d1">
+                <div class="routewrap" id="routechart">
+                  <svg viewBox="0 0 800 240" role="img" aria-label="A dashed sea route from your desk, through the bindery, out to every shore">
+                    <path d="M30,190 C170,90 300,215 450,120 C580,40 690,90 770,60" fill="none" stroke="#d5dcc9" stroke-width="2.5" stroke-linecap="round"/>
+                    <path class="rl-draw" d="M30,190 C170,90 300,215 450,120 C580,40 690,90 770,60" fill="none" stroke="#14607a" stroke-width="2.5" stroke-dasharray="7 8" stroke-linecap="round"/>
+                    <g fill="#14607a"><circle cx="30" cy="190" r="7"/><circle cx="205" cy="138" r="5"/><circle cx="330" cy="168" r="5"/><circle cx="450" cy="120" r="5"/><circle cx="585" cy="66" r="5"/><circle cx="770" cy="60" r="7"/></g>
+                    <g fill="#c99b3f"><circle cx="205" cy="138" r="2.2"/><circle cx="330" cy="168" r="2.2"/><circle cx="450" cy="120" r="2.2"/><circle cx="585" cy="66" r="2.2"/></g>
+                    <g font-family="Karla,sans-serif" font-size="14" font-weight="700" fill="#22333a"><text x="18" y="222">Your desk</text><text x="408" y="98">The bindery</text><text x="700" y="38">Every shore</text></g>
+                  </svg>
+                </div>
+                <p class="micro" style="text-align:center">Charted next: the whole route, port by port.</p>
+              </div>
+            </div>
+          </header>
+
+          <!-- ================= CHOOSER ================= -->
+          <div class="chooser-band reveal" data-chooser>
+            <p class="kicker">Where are you with your book?</p>
+            <div class="chooser" role="group" aria-label="Where are you with your book?">
+              <button class="chipbtn" data-ch aria-pressed="false" data-go="port-1" data-line="Just an idea is a fine place to start — <b>step onto an empty desk</b>, settle into zen mode, and let a gentle daily streak lay the keel, page by page.">Just an idea</button>
+              <button class="chipbtn" data-ch aria-pressed="false" data-go="port-2" data-line="Drafting? <b>Bring the manuscript aboard as it stands</b> — chapters, footnotes and device previews meet you mid-crossing, in the studio fonts and themes.">Drafting</button>
+              <button class="chipbtn" data-ch aria-pressed="false" data-go="port-3" data-line="Ready to publish? Then chart the last ports: <b>the shipyard for the cover, customs for the check</b> — and eleven ports of call beyond.">Ready to publish</button>
+            </div>
+            <p class="chooser-line" data-ch-line>Every book is somewhere on this chart. <b>Say where — and we'll set the course from there.</b></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 2–7 · THE VOYAGE: six ports, one scene each ================= -->
+      <section class="scene scene-port" id="port-1" data-alias="voyage" data-name="Port 1 · Embarkation" aria-labelledby="port-1-h">
+        <div class="wrap">
+          <div class="port-scene">
+            <div class="stage-viz art"><img src="/site/ports/port1.webp" width="1200" height="771" alt="Dawn at the quay: three crates marked .docx, .md and .txt wait on a wooden pier beside a moored ship hung with bunting" decoding="async" /></div>
+            <div class="port-copy">
+              <p class="kicker">The voyage · Port 1 of 6 — Embarkation</p>
+              <h2 id="port-1-h">Bring your manuscript</h2>
+              <p>The manuscript boards as a <b>Word, Markdown, plain-text, RTF, PDF or EPUB</b> file — or is written on deck, starting from an empty desk. Its <b>language is recognised automatically</b>, one of 45, and you never have to set it.</p>
+              <!-- BLEND (trial): checklist strip --><ul class="blend-checks"><li>Word / Markdown / text import</li><li>Language recognised automatically</li><li>Or start from an empty desk</li></ul><!-- /BLEND -->
+              <p class="voyage-note">Six ports of one crossing — each one a real part of Beuk, the same studio charted as a journey.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-port" id="port-2" data-name="Port 2 · The writing sea" aria-labelledby="port-2-h">
+        <div class="wrap">
+          <div class="port-scene">
+            <div class="stage-viz art"><img src="/site/ports/port2.webp" width="1200" height="791" alt="Noon on open water: a small boat sails under a mainsail that is a typeset page, its first line opening with a gold drop cap" decoding="async" loading="lazy" /></div>
+            <div class="port-copy">
+              <p class="kicker">The voyage · Port 2 of 6 — The writing sea</p>
+              <h2 id="port-2-h">Write &amp; typeset</h2>
+              <p>Open water for writing and typesetting together: <b>studio fonts and themes</b>, chapter tools, <b>footnotes and images</b>, previews on <b>Kindle, phone and print</b> — with <b>zen mode</b> for the night watch and a <b>gentle streak</b> that rewards steady sailing, day after day.</p>
+              <!-- BLEND (trial): checklist strip --><ul class="blend-checks"><li>Book fonts &amp; themes</li><li>Drop caps &amp; chapter styles</li><li>Device previews</li><li>Zen mode</li></ul><!-- /BLEND -->
+            </div>
+            <!-- BLEND (trial): the helm — the real studio, in a browser frame -->
+            <div class="blend-studio">
+              <div class="bs-frame" role="img" aria-label="The Beuk studio in Paper: the beuk and beuk.studio lockup with its tagline, a chapter list for The Lantern Coast on the left, a typeset page with a drop cap in the middle, and Kindle, phone and print preview choices above the page">
+                <div class="bs-bar"><span class="bs-dot"></span><span class="bs-dot"></span><span class="bs-dot"></span><span class="bs-url">beuk.studio/studio</span></div>
+                <div class="bs-head">
+                  <svg width="18" height="24" viewBox="0 0 703 916" aria-hidden="true"><path fill="#22333a" d="M4.9.7l-3.6.4-.6 23.2c-.4 17.2-.2 886.8.2 891 .1.4 38.3.7 85 .7 82.4 0 85.3-.1 95.8-2.1 20.9-4.1 41.7-6.7 54.8-6.8 18.2-.2 71.9 2.6 85.1 4.4 22.5 3 83.8 5.1 103.9 3.4 38.6-3.1 73.4-12.8 107.6-30 16.6-8.2 23.9-12.7 38.9-23.4 27.7-19.9 52.7-45.7 73.2-75.5 29.7-43.1 48.3-95 55.4-154 2.2-18.2 2.5-67.9.6-84.5-6.8-57.4-23.9-105.2-53.5-149.5-11.6-17.3-21.1-28.6-38.6-46-44-43.8-98-72.5-157.1-83.4-25.3-4.6-30.5-5.1-58.5-5.1-30.2 0-42.9 1.5-70 8-26.5 6.4-50.2 16.8-74.5 32.9-20.6 13.6-41.7 35-56.1 56.8-5.7 8.8-18.4 32.6-17.7 33.4.2.2 3.8-2 8-4.9 23.4-16.3 57.4-29.3 89.8-34.4 15.9-2.4 49.2-2.4 64.5 0 49.4 7.9 92.9 30 129.3 66 42.5 41.9 65.6 92.3 70.3 153.6 1.8 23.5-1 51.1-7.7 75.8-11.2 41.4-34.2 79.8-65.6 109.8-16.5 15.8-38.8 29.3-70.3 42.5-8.7 3.6-27.9 10.4-34 12-32.9 8.7-45.9 11.9-50 12.4-9.7 1.4-32.1 6.9-41.2 10.1-14.4 5.3-32.7 14.5-46.3 23.6-9.8 6.5-15.6 11.4-27.1 22.8-8.4 8.4-17.1 18.2-20.5 23.1l-5.9 8.5-.3-457.3-.2-457.2-76.9 0c-42.3 0-78.1-.2-79.7-.4-1.6-.2-4.5-.1-6.5.1"/><path fill="#c99b3f" d="M27.3 20.1c-6.1 1.8-9.4 9.7-5.9 14.4 1.2 1.7 1.2 2.2-.5 4.4-4.3 5.4-1.1 13 6.4 15.3 5.8 1.8 117.2 1.7 123.4-.1 5-1.4 8.3-5.2 8.3-9.6 0-3.5-3-8-5.8-8.9-1.4-.5-1.7-1.4-1.4-4.4.5-4.9-3.3-9.7-8.6-11.2-4.7-1.3-111.4-1.2-115.9.1M32 224.9c-5.2.4-10.5 1.3-11.7 1.9-5.9 3.2-7.1 10.6-2.4 15.3 1.6 1.6 3.9 2.9 5 2.9 1.8 0 2.1.6 2.1 3.9 0 4.8 2.9 8.6 7.8 10.3 5.5 1.8 104.5 2.4 112.7.7 10.6-2.2 14.8-9.8 9.2-16.6-1.8-2.2-2.3-3.7-1.9-6.8.5-5-2.3-8.9-7.6-10.6-4.3-1.3-97.7-2.2-113.2-1M543.1 310.6c-1.3 1.7-2.1 4.1-2.1 6.5 0 3.3.8 4.8 5.3 9.7 24.9 27.2 41.2 64.5 47.3 108.8 2.4 17.4 2.4 53.2 0 73.4-3.6 29.5-7.9 49.6-16.3 75.5-13.3 41-33.7 79.9-57.9 110.5-3.3 4.1-7.6 10.4-9.6 14-13.8 24.7-41 55.8-60.1 68.8-8.8 6-29.8 17.9-38.4 21.8-15.9 7.2-41.8 17-51.3 19.3-1.9.5-13 3.4-24.5 6.4-11.5 3-23.2 5.8-26 6.1-9.3 1.3-32 6.8-39.8 9.7-13.3 4.9-31.6 14.3-44.2 22.7-12.9 8.5-32 25.9-41.7 37.9-7 8.7-7.6 9.7-5.2 9 1.1-.3 4.4-1.1 7.5-1.7 4.7-.9 7.3-2.4 15.9-9.1 19.1-14.9 40.1-27.6 60-36.5 15.6-6.9 49.3-17.7 68-21.9 43.6-9.6 67.8-18.2 97.5-34.3 34.5-18.7 57.8-36.4 85.5-64.8 26.7-27.3 46.3-55 64-90.4 22.4-44.7 34.5-86.8 39.5-137.9 1.9-19.6 1.9-57.3 0-75.1-4-37.6-16.4-73.6-35.1-101.7-5.6-8.5-7.9-11-14.3-15.6-7.2-5.1-20.7-13.7-21.5-13.7-.3 0-1.4 1.2-2.5 2.6M29 449.5c-7.5 1.8-10.4 5.2-9.7 11.4.4 3.6.1 5.1-1.4 7-4.3 5.3-1.1 13 6.4 15.3 6 1.8 117.3 1.8 123.4 0 7.3-2.2 10.6-9.5 6.8-15-1.2-1.6-1.3-2.7-.5-4.1 3-5.8-.3-13.3-6.8-15.1-5.9-1.6-111.2-1.2-118.2.5M20.3 660.1c-7.3 2.1-9.7 10.7-4.4 15.9 2.5 2.5 2.8 3.5 2.4 7.2-.6 5.4 2.1 9.3 7.5 10.8 2.3.6 25.2 1 62.2 1 37 0 59.9-.4 62.2-1 6.8-1.9 10-9.5 6.2-14.8-1.4-2-1.4-2.4 0-4.4 3.8-5.3.6-12.9-6.2-14.8-4.7-1.3-125.4-1.2-129.9.1M24.3 864.1c-6.1 1.8-9.4 9.7-5.9 14.4 1.2 1.7 1.2 2.2-.5 4.4-4.3 5.4-1.1 13 6.4 15.3 5.8 1.8 120.2 1.7 126.4 0 7.3-2.1 10.6-9.5 6.7-15-1.4-2-1.4-2.4 0-4.4 3.8-5.3.6-12.9-6.2-14.8-4.7-1.3-122.4-1.2-126.9.1"/></svg>
+                  <span><span class="bs-word">beuk</span><span class="bs-sub">beuk.studio</span></span>
+                  <span class="bs-tag">your EPUB &amp; print studio</span>
+                </div>
+                <div class="bs-body">
+                  <aside class="bs-side">
+                    <p class="bs-book-t">The Lantern Coast</p>
+                    <ul>
+                      <li>Prologue</li>
+                      <li class="on">One — The Ferry Crossing</li>
+                      <li>Two — The House at Gull Terrace</li>
+                      <li>Three — The Wrong-Way Water</li>
+                      <li>Four — The Tide Table for Next Year</li>
+                      <li>Back matter</li>
+                    </ul>
+                  </aside>
+                  <div class="bs-main">
+                    <div class="bs-chips"><span class="on">Kindle</span><span>Phone</span><span>Print</span></div>
+                    <div class="bs-page">
+                      <div class="bp-chap">Chapter One — The Ferry Crossing</div>
+                      <p class="drop">The ferry left the harbour at the first light, when the water was pewter and the gulls had not yet begun their arguing. Mara stood at the rail with her father’s chart case held against her ribs like a shield, watching the town fold itself slowly away behind the headland.</p>
+                      <p>She had not meant to come back.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <p class="bs-cap">The helm itself — the studio in Paper, exactly as it opens.</p>
+            </div>
+            <!-- /BLEND -->
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-port" id="port-3" data-name="Port 3 · The shipyard" aria-labelledby="port-3-h">
+        <div class="wrap">
+          <div class="port-scene">
+            <div class="stage-viz art"><img src="/site/ports/port3.webp" width="1200" height="798" alt="Afternoon in the shipyard: a hull on the slipway is painted as a book cover, a crane lowers a pot of colour, and a measuring rule across the spine reads 0.58 inches" decoding="async" loading="lazy" /></div>
+            <div class="port-copy">
+              <p class="kicker">The voyage · Port 3 of 6 — The shipyard</p>
+              <h2 id="port-3-h">Design the cover</h2>
+              <p>Here the vessel gets its colours: the <b>cover maker</b> for the front, a full <b>print wrap</b> with the <b>spine calculated</b> from true tonnage — page count and paper stock — and a <b>3D book</b> you can walk around before launch. Try it at the helm, further on.</p>
+              <!-- BLEND (trial): checklist strip --><ul class="blend-checks"><li>Cover maker</li><li>Print wrap + spine calculator</li><li>The turning 3D book</li></ul><!-- /BLEND -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-port" id="port-4" data-name="Port 4 · Customs" aria-labelledby="port-4-h">
+        <div class="wrap">
+          <div class="port-scene">
+            <div class="stage-viz art"><img src="/site/ports/port4.webp" width="1200" height="770" alt="Late afternoon at the customs house: an open crate is examined under a lamp and a large green stamp reads Checked, EPUB" decoding="async" loading="lazy" /></div>
+            <div class="port-copy">
+              <p class="kicker">The voyage · Port 4 of 6 — Customs</p>
+              <h2 id="port-4-h">Check it</h2>
+              <p>Every crate can be opened before it sails: <b>structural validation</b> and the <b>package inspector</b> read the exact package — files, links, metadata — whenever you ask, and with an account the <b>official EPUBCheck</b> runs on Beuk's server. A store's own rules come with each preset.</p>
+              <!-- BLEND (trial): checklist strip --><ul class="blend-checks"><li>Structural validation</li><li>Package inspector</li><li>Official EPUBCheck</li></ul><!-- /BLEND -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-port" id="port-5" data-name="Port 5 · Eleven ports of call" aria-labelledby="port-5-h">
+        <div class="wrap">
+          <div class="port-scene">
+            <div class="stage-viz art"><img src="/site/ports/port5.webp" width="1200" height="775" alt="A sea chart at golden hour: a dotted route winds from a small ship past eleven harbours, each marked with its own coloured flag" decoding="async" loading="lazy" /></div>
+            <div class="port-copy">
+              <p class="kicker">The voyage · Port 5 of 6 — Eleven ports of call</p>
+              <h2 id="port-5-h">Send it everywhere</h2>
+              <p><b>Eleven export presets</b> — one shaped for every port — plus <b>Markdown, HTML and DOCX</b> in the hold, <b>print-ready interiors</b> for paperback and hardback, and <b>narrator scripts</b> for an audiobook.</p>
+              <!-- BLEND (trial): checklist strip --><ul class="blend-checks"><li>Eleven store presets</li><li>Markdown / HTML / DOCX</li><li>Print-ready interiors</li><li>ACX narrator scripts</li></ul><!-- /BLEND -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="scene scene-port" id="port-6" data-name="Port 6 · Home port" aria-labelledby="port-6-h">
+        <div class="wrap">
+          <div class="port-scene">
+            <div class="stage-viz art"><img src="/site/ports/port6.webp" width="1200" height="770" alt="Dusk in the home harbour: lit windows climb the hill, the lighthouse sweeps its beam, and in the nearest window a shelf of coloured books" decoding="async" loading="lazy" /></div>
+            <div class="port-copy">
+              <p class="kicker">The voyage · Port 6 of 6 — Home port</p>
+              <h2 id="port-6-h">Home to your shelf</h2>
+              <p>An <b>account</b> keeps the log synced to a cloud shelf, with an archive of every crossing, <b>reading links for beta readers</b> and the <b>official EPUBCheck</b>. The first 21 days are free. After that, <b>your own words stay yours to export</b>: the backup file, Word and Markdown.</p>
+              <!-- BLEND (trial): checklist strip --><ul class="blend-checks"><li>Cloud shelf, device to device</li><li>Export archive</li><li>Beta-reader links</li><li>Free for 21 days</li></ul><!-- /BLEND -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 8 · PORTS OF CALL ================= -->
+      <section class="scene" id="ports" data-name="Ports of call" aria-label="Ports of call">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">Ports of call</p>
+            <h2>Every shore the book can land on.</h2>
+            <p>Eleven export presets, each shaped for its harbour — the right metadata, the right package, no re-typesetting between ports.</p>
+          </div>
+          <div class="portlist reveal">
+            <div class="port"><div class="anchor">01</div><h3>Amazon KDP</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">02</div><h3>Apple Books</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">03</div><h3>Kobo</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">04</div><h3>Barnes &amp; Noble Nook</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">05</div><h3>Draft2Digital</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">06</div><h3>Smashwords</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">07</div><h3>OverDrive</h3><p>Libraries included</p></div>
+            <div class="port"><div class="anchor">08</div><h3>Tolino</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">09</div><h3>Scribd</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">10</div><h3>Google Play Books</h3><p>Preset aboard</p></div>
+            <div class="port"><div class="anchor">11</div><h3>Everywhere else</h3><p>The generic EPUB</p></div>
+          </div>
+          <p class="alsoline reveal">Also in the hold: <b>Markdown, HTML and DOCX</b> exports for every shore that doesn't take EPUB — and <b>print-ready interiors in 24 trim sizes</b>, paperback or hardback, bound for print-on-demand.</p>
+        </div>
+      </section>
+
+      <!-- ================= 9 · MANIFEST ================= -->
+      <section class="scene" id="manifest" data-name="The manifest" aria-label="The ship's manifest">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">The ship's manifest</p>
+            <h2>Everything aboard, stamped and listed.</h2>
+            <p>No fine print below deck. This is the whole cargo — the studio, the checks, the exports — as it actually sails.</p>
+          </div>
+          <div class="manifest">
+            <details class="mf reveal" name="manifest" id="mf-trial">
+              <summary><span class="stamp amber">21 DAYS</span><h3>21 days free, then one price</h3><span class="mf-line">You need an account from the start. It gives you 21 days of everything — the shelf, beta-reader links, the official EPUBCheck and the store-ready files. After that it is $20 a month. If you stop paying you can still write, typeset and preview, and take your words with you as the backup file, Word or Markdown.</span></summary>
+              <div class="mf-card" data-card="trial">
+                <p>The 21 days start when the account is made, and Beuk's server keeps the clock. One reminder email comes before they end.</p>
+                <h4>After day 21 without a plan, these pause</h4>
+                <ul class="mf-list"><li>Adding new books to your shelf</li><li>New beta-reader links</li><li>Server EPUBCheck checks</li><li>Saving new files to your export archive</li><li>Store-ready EPUB files</li><li>Print-ready PDFs</li><li>Cover wraps</li><li>New authorship stamps</li><li>Turning on two-step sign-in</li></ul>
+                <h4>These never pause</h4>
+                <ul class="mf-list"><li>Writing, typesetting and preview</li><li>The backup file, Word (.docx) and Markdown</li><li>Books already on your shelf, which keep saving</li><li>Downloads from your export archive</li><li>Beta-reader links you already made: readers keep reading and commenting</li><li>Download all my data, and your authorship record</li><li>Signing in, and two-step sign-in once it is on</li></ul>
+                <h4>The plan</h4>
+                <p>One price for everything, paid through Stripe. Choose it during the trial, with at least 49 hours of it left, and the first charge waits until the trial ends.</p>
+              </div>
+            </details>
+            <details class="mf reveal d1" name="manifest" id="mf-epub">
+              <summary><span class="stamp">EPUB</span><h3>Checked, then checked again</h3><span class="mf-line">Before the book sails, Beuk's structural validation and the package inspector open the exact package it ships, when you ask; with an account, the official EPUBCheck runs on Beuk's server too.</span></summary>
+              <div class="mf-card" data-card="epub">
+                <h4>Structural validation: 16 checks</h4>
+                <p>Run from Export for the store preset you picked. Each check reads pass, warning or error, and each line that is not a pass links to its code in the <a href="/help/errors/">error dictionary</a>.</p>
+                <ul class="mf-list mf-cols"><li>The mimetype leads the archive, stored uncompressed</li><li>container.xml points at a package document that is there</li><li>Every XML and XHTML file is well-formed</li><li>The manifest and the package's files agree, both ways</li><li>The spine's reading order resolves</li><li>A navigation document with contents and landmarks</li><li>An NCX for older readers, its targets resolving</li><li>Every internal link and anchor resolves</li><li>Manifest properties match the content</li><li>Every linked document is in the reading order</li><li>Every image carries alt text</li><li>The required metadata is present</li><li>A description (a warning when there is none)</li><li>An ISBN as the identifier (a warning when the book's UUID stands in)</li><li>The cover image declared as the cover</li><li>No starter-page blanks left in the text</li></ul>
+                <h4>Accessibility</h4>
+                <p>A second check reads the same package for pictures without descriptions, heading levels that skip, sections the navigation cannot reach, incomplete landmarks, links with no text, an undeclared language, a missing title or author, and contents that disagree with the reading order. It follows EPUB Accessibility 1.1 and WCAG 2.1 AA as far as a check in the browser can; it is not DAISY Ace and never calls a book certified.</p>
+                <h4>The package inspector</h4>
+                <p>The file tree, each file's size and its text, highlighted: the package exactly as a store receives it.</p>
+                <h4>The official EPUBCheck</h4>
+                <p>With an account, W3C's EPUBCheck runs on Beuk's server, from Store-ready? or from Run EPUBCheck in your archive.</p>
+              </div>
+            </details>
+            <details class="mf reveal" name="manifest" id="mf-wrap">
+              <summary><span class="stamp">WRAP</span><h3>Cover, wrap &amp; 3D</h3><span class="mf-line">A cover maker, a print wrap with a true spine calculator, and a book that turns in 3D so you can inspect it before it exists.</span></summary>
+              <div class="mf-card" data-card="wrap">
+                <h4>The cover maker</h4>
+                <p>Seven layouts: Classic Centred, Modern Stacked, Editorial, Banded, Ornate Framed, Minimal and Free.</p>
+                <h4>The print wrap</h4>
+                <p>Back cover, spine and front as one sheet, at the trim size plus 0.125 in of bleed on every side. The spine is arithmetic: page count × the paper's thickness per page, for white or cream paper or the factor your printer publishes, and Store-ready? checks it against the store's own published formula. Below 0.5 in the spine carries no text. The sheet's background is the front image, a colour, a gradient or one of seven patterns.</p>
+                <p>Hardcover wraps too, case laminate and dust jacket, sized by the formula IngramSpark publishes. With an account, Beuk's server paints the wrap as a PDF or a JPG.</p>
+                <h4>The 3D book</h4>
+                <p>Cover, spine and page block, turned by drag or by the arrow keys — the one at the helm, further on.</p>
+              </div>
+            </details>
+            <details class="mf reveal d1" name="manifest" id="mf-print">
+              <summary><span class="stamp amber">PRINT</span><h3>Print-ready interiors</h3><span class="mf-line">24 trim sizes for print-on-demand, paperback or hardback, typeset once and bound for paper as carefully as for screens.</span></summary>
+              <div class="mf-card" data-card="print">
+                <p>The studio's 24 standard trims, in its own four groups, and your own size. Beside each trim, the stores that print it, as Beuk's Store-ready? check reads their published lists: a standard size, or one inside the store's custom-trim range.</p>
+                <h5 class="mf-sub">Pocket &amp; mass-market <span>4</span></h5>
+                <ul class="mf-grid" data-pin="trims" data-group="pocket">
+                <li data-trim="4.25x7" data-stores="KDP custom trim|IngramSpark"><span class="ln">4.25 × 7 in</span><span class="lf">Mass-market paperback</span><span class="lf mf-st">KDP custom trim · IngramSpark</span></li>
+                <li data-trim="5x7" data-stores="KDP custom trim|IngramSpark"><span class="ln">5 × 7 in</span><span class="lf">Small trade</span><span class="lf mf-st">KDP custom trim · IngramSpark</span></li>
+                <li data-trim="5x8" data-stores="KDP|IngramSpark"><span class="ln">5 × 8 in</span><span class="lf">Mass-market fiction</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="5.06x7.81" data-stores="KDP|IngramSpark"><span class="ln">5.06 × 7.81 in</span><span class="lf">KDP mass-market</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                </ul>
+                <h5 class="mf-sub">Trade paperback <span>6</span></h5>
+                <ul class="mf-grid" data-pin="trims" data-group="trade">
+                <li data-trim="5.25x8" data-stores="KDP|IngramSpark"><span class="ln">5.25 × 8 in</span><span class="lf">Trade paperback</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="5.5x8.5" data-stores="KDP|IngramSpark"><span class="ln">5.5 × 8.5 in</span><span class="lf">Trade paperback · digest</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="5.83x8.27" data-stores="KDP custom trim|IngramSpark"><span class="ln">5.83 × 8.27 in</span><span class="lf">A5 — the European trade standard</span><span class="lf mf-st">KDP custom trim · IngramSpark</span></li>
+                <li data-trim="6x9" data-stores="KDP|IngramSpark"><span class="ln">6 × 9 in</span><span class="lf">Standard trade — fiction &amp; nonfiction</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="6.14x9.21" data-stores="KDP|IngramSpark"><span class="ln">6.14 × 9.21 in</span><span class="lf">Royal — a hardback's proportions</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="6.69x9.61" data-stores="KDP|IngramSpark"><span class="ln">6.69 × 9.61 in</span><span class="lf">Large trade paperback</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                </ul>
+                <h5 class="mf-sub">Large &amp; illustrated <span>8</span></h5>
+                <ul class="mf-grid" data-pin="trims" data-group="large">
+                <li data-trim="7x10" data-stores="KDP|IngramSpark"><span class="ln">7 × 10 in</span><span class="lf">Workbooks &amp; illustrated books</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="7.44x9.69" data-stores="KDP|IngramSpark"><span class="ln">7.44 × 9.69 in</span><span class="lf">Trade octavo</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="7.5x9.25" data-stores="KDP|IngramSpark"><span class="ln">7.5 × 9.25 in</span><span class="lf">Large trade &amp; workbooks</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="7x9" data-stores="KDP custom trim|IngramSpark custom trim"><span class="ln">7 × 9 in</span><span class="lf">Workbooks &amp; journals</span><span class="lf mf-st">KDP custom trim · IngramSpark custom trim</span></li>
+                <li data-trim="6.63x10.25" data-stores="KDP custom trim|IngramSpark"><span class="ln">6.63 × 10.25 in</span><span class="lf">Graphic novels &amp; comics</span><span class="lf mf-st">KDP custom trim · IngramSpark</span></li>
+                <li data-trim="8x10" data-stores="KDP|IngramSpark"><span class="ln">8 × 10 in</span><span class="lf">Illustrated books &amp; workbooks</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="8.27x11.69" data-stores="KDP|IngramSpark"><span class="ln">8.27 × 11.69 in</span><span class="lf">A4 — manuals &amp; textbooks</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="8.5x11" data-stores="KDP|IngramSpark"><span class="ln">8.5 × 11 in</span><span class="lf">US Letter — manuals &amp; textbooks</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                </ul>
+                <h5 class="mf-sub">Square &amp; landscape <span>6</span></h5>
+                <ul class="mf-grid" data-pin="trims" data-group="square">
+                <li data-trim="8x8" data-stores="KDP custom trim|IngramSpark"><span class="ln">8 × 8 in</span><span class="lf">Square — children's &amp; photo books</span><span class="lf mf-st">KDP custom trim · IngramSpark</span></li>
+                <li data-trim="8.25x8.25" data-stores="KDP|IngramSpark custom trim"><span class="ln">8.25 × 8.25 in</span><span class="lf">Square — children's &amp; photo books</span><span class="lf mf-st">KDP · IngramSpark custom trim</span></li>
+                <li data-trim="8.5x8.5" data-stores="KDP|IngramSpark"><span class="ln">8.5 × 8.5 in</span><span class="lf">Square — photo &amp; gift books</span><span class="lf mf-st">KDP · IngramSpark</span></li>
+                <li data-trim="8.25x6" data-stores="KDP|IngramSpark custom trim"><span class="ln">8.25 × 6 in</span><span class="lf">Landscape — children's &amp; photo books</span><span class="lf mf-st">KDP · IngramSpark custom trim</span></li>
+                <li data-trim="10x8" data-stores=""><span class="ln">10 × 8 in</span><span class="lf">Landscape — photo &amp; children's books</span><span class="lf mf-st">Not a standard KDP or IngramSpark size</span></li>
+                <li data-trim="11x8.5" data-stores="IngramSpark, premium colour only"><span class="ln">11 × 8.5 in</span><span class="lf">Landscape — photo books &amp; portfolios</span><span class="lf mf-st">IngramSpark, premium colour only</span></li>
+                </ul>
+                <h4>Your own size</h4>
+                <p data-custom-trim data-min="2" data-max="24" data-units="in mm cm">Any width × height from 2 to 24 in on a side, typed in in, mm or cm, and kept in the unit you typed. A size that is one of the 24 becomes that trim. Store-ready? then says, store by store, whether it prints: a standard size, inside the store's custom-trim range for the paper, or not.</p>
+                <p data-kdp-custom data-w="4-8.5" data-h="6-11.69">KDP paperback's custom range: 4–8.5 in wide × 6–11.69 in high, for every paper, as KDP's Set Trim Size, Bleed, and Margins page (G201834180) gives it. That page names paperbacks only, so Store-ready? gives KDP hardcover no custom range. IngramSpark's custom ranges depend on the paper and the binding.</p>
+                <h4>Before it goes to the printer</h4>
+                <p>Store-ready? checks the book against KDP's or IngramSpark's own published print rules: trim, page count, margins, picture resolution, bleed, fonts, PDF/X, and the cover wrap's spine, barcode area and artwork. Nothing shows as passed unless it was checked. With an account, Beuk's server makes the print-ready PDF and converts the interior to PDF/X-1a.</p>
+              </div>
+            </details>
+            <details class="mf reveal" name="manifest" id="mf-languages">
+              <summary><span class="stamp">45</span><h3>45 book languages</h3><span class="mf-line">Your manuscript's language is recognised automatically at embarkation — and the studio itself speaks 15 languages.</span></summary>
+              <div class="mf-card" data-card="languages">
+                <p>One table drives each language: the EPUB's language tags, right-to-left pages, hyphenation in the preview, the smart quotes Auto-Format sets, and how the book is counted. 44 of the 45 are recognised from the text itself (a .docx can also declare its language); English (UK) is chosen by hand, and English text reads as English. A language picked by hand is never overridden. Where a script has its own face, the EPUB carries it.</p>
+                <h5 class="mf-sub">Latin <span>19</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Latin">
+                <li data-code="en" data-detect="text" data-count="words" data-dq="“”"><span class="ln">English</span> <bdi class="nn" lang="en">English</bdi><span class="lf">en · “…”</span></li>
+                <li data-code="en-GB" data-detect="hand" data-count="words" data-dq="“”"><span class="ln">English (UK)</span> <bdi class="nn" lang="en-GB">English · UK</bdi><span class="lf">en-GB · “…” · chosen by hand</span></li>
+                <li data-code="es" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Spanish</span> <bdi class="nn" lang="es">Español</bdi><span class="lf">es · «…»</span></li>
+                <li data-code="fr" data-detect="text" data-count="words" data-dq="«  »"><span class="ln">French</span> <bdi class="nn" lang="fr">Français</bdi><span class="lf">fr · «…»</span></li>
+                <li data-code="de" data-detect="text" data-count="words" data-dq="„“"><span class="ln">German</span> <bdi class="nn" lang="de">Deutsch</bdi><span class="lf">de · „…“</span></li>
+                <li data-code="it" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Italian</span> <bdi class="nn" lang="it">Italiano</bdi><span class="lf">it · «…»</span></li>
+                <li data-code="pt" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Portuguese</span> <bdi class="nn" lang="pt">Português</bdi><span class="lf">pt · «…»</span></li>
+                <li data-code="nl" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Dutch</span> <bdi class="nn" lang="nl">Nederlands</bdi><span class="lf">nl · “…”</span></li>
+                <li data-code="pl" data-detect="text" data-count="words" data-dq="„”"><span class="ln">Polish</span> <bdi class="nn" lang="pl">Polski</bdi><span class="lf">pl · „…”</span></li>
+                <li data-code="sv" data-detect="text" data-count="words" data-dq="””"><span class="ln">Swedish</span> <bdi class="nn" lang="sv">Svenska</bdi><span class="lf">sv · ”…”</span></li>
+                <li data-code="nb" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Norwegian Bokmål</span> <bdi class="nn" lang="nb">Norsk bokmål</bdi><span class="lf">nb · «…»</span></li>
+                <li data-code="da" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Danish</span> <bdi class="nn" lang="da">Dansk</bdi><span class="lf">da · «…»</span></li>
+                <li data-code="fi" data-detect="text" data-count="words" data-dq="””"><span class="ln">Finnish</span> <bdi class="nn" lang="fi">Suomi</bdi><span class="lf">fi · ”…”</span></li>
+                <li data-code="cs" data-detect="text" data-count="words" data-dq="„“"><span class="ln">Czech</span> <bdi class="nn" lang="cs">Čeština</bdi><span class="lf">cs · „…“</span></li>
+                <li data-code="ro" data-detect="text" data-count="words" data-dq="„”"><span class="ln">Romanian</span> <bdi class="nn" lang="ro">Română</bdi><span class="lf">ro · „…”</span></li>
+                <li data-code="hu" data-detect="text" data-count="words" data-dq="„”"><span class="ln">Hungarian</span> <bdi class="nn" lang="hu">Magyar</bdi><span class="lf">hu · „…”</span></li>
+                <li data-code="tr" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Turkish</span> <bdi class="nn" lang="tr">Türkçe</bdi><span class="lf">tr · “…”</span></li>
+                <li data-code="id" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Indonesian</span> <bdi class="nn" lang="id">Bahasa Indonesia</bdi><span class="lf">id · “…”</span></li>
+                <li data-code="vi" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Vietnamese</span> <bdi class="nn" lang="vi">Tiếng Việt</bdi><span class="lf">vi · “…”</span></li>
+                </ul>
+                <h5 class="mf-sub">Greek <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Greek">
+                <li data-code="el" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Greek</span> <bdi class="nn" lang="el">Ελληνικά</bdi><span class="lf">el · «…»</span></li>
+                </ul>
+                <h5 class="mf-sub">Cyrillic <span>4</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Cyrillic">
+                <li data-code="ru" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Russian</span> <bdi class="nn" lang="ru">Русский</bdi><span class="lf">ru · «…»</span></li>
+                <li data-code="uk" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Ukrainian</span> <bdi class="nn" lang="uk">Українська</bdi><span class="lf">uk · «…»</span></li>
+                <li data-code="bg" data-detect="text" data-count="words" data-dq="„“"><span class="ln">Bulgarian</span> <bdi class="nn" lang="bg">Български</bdi><span class="lf">bg · „…“</span></li>
+                <li data-code="sr" data-detect="text" data-count="words" data-dq="„“"><span class="ln">Serbian</span> <bdi class="nn" lang="sr">Српски</bdi><span class="lf">sr · „…“</span></li>
+                </ul>
+                <h5 class="mf-sub">Hebrew <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Hebrew">
+                <li data-code="he" data-rtl data-detect="text" data-count="words" data-dq="“”"><span class="ln">Hebrew</span> <bdi class="nn" lang="he" dir="rtl">עברית</bdi><span class="lf">he · “…” · right to left</span></li>
+                </ul>
+                <h5 class="mf-sub">Arabic <span>3</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Arabic">
+                <li data-code="ar" data-rtl data-face="Amiri" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Arabic</span> <bdi class="nn" lang="ar" dir="rtl">العربية</bdi><span class="lf">ar · «…» · right to left · Amiri</span></li>
+                <li data-code="fa" data-rtl data-face="Amiri" data-detect="text" data-count="words" data-dq="«»"><span class="ln">Persian</span> <bdi class="nn" lang="fa" dir="rtl">فارسی</bdi><span class="lf">fa · «…» · right to left · Amiri</span></li>
+                <li data-code="ur" data-rtl data-face="Noto Nastaliq Urdu" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Urdu</span> <bdi class="nn" lang="ur" dir="rtl">اردو</bdi><span class="lf">ur · “…” · right to left · Noto Nastaliq Urdu</span></li>
+                </ul>
+                <h5 class="mf-sub">Devanagari <span>3</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Devanagari">
+                <li data-code="hi" data-face="Noto Serif Devanagari" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Hindi</span> <bdi class="nn" lang="hi">हिन्दी</bdi><span class="lf">hi · “…” · Noto Serif Devanagari</span></li>
+                <li data-code="mr" data-face="Noto Serif Devanagari" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Marathi</span> <bdi class="nn" lang="mr">मराठी</bdi><span class="lf">mr · “…” · Noto Serif Devanagari</span></li>
+                <li data-code="ne" data-face="Noto Serif Devanagari" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Nepali</span> <bdi class="nn" lang="ne">नेपाली</bdi><span class="lf">ne · “…” · Noto Serif Devanagari</span></li>
+                </ul>
+                <h5 class="mf-sub">Bengali–Assamese <span>2</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Bengali–Assamese">
+                <li data-code="bn" data-face="Noto Serif Bengali" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Bengali</span> <bdi class="nn" lang="bn">বাংলা</bdi><span class="lf">bn · “…” · Noto Serif Bengali</span></li>
+                <li data-code="as" data-face="Noto Serif Bengali" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Assamese</span> <bdi class="nn" lang="as">অসমীয়া</bdi><span class="lf">as · “…” · Noto Serif Bengali</span></li>
+                </ul>
+                <h5 class="mf-sub">Gurmukhi <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Gurmukhi">
+                <li data-code="pa" data-face="Noto Serif Gurmukhi" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Punjabi (Gurmukhi)</span> <bdi class="nn" lang="pa">ਪੰਜਾਬੀ</bdi><span class="lf">pa · “…” · Noto Serif Gurmukhi</span></li>
+                </ul>
+                <h5 class="mf-sub">Gujarati <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Gujarati">
+                <li data-code="gu" data-face="Noto Serif Gujarati" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Gujarati</span> <bdi class="nn" lang="gu">ગુજરાતી</bdi><span class="lf">gu · “…” · Noto Serif Gujarati</span></li>
+                </ul>
+                <h5 class="mf-sub">Odia <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Odia">
+                <li data-code="or" data-face="Noto Serif Oriya" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Odia</span> <bdi class="nn" lang="or">ଓଡ଼ିଆ</bdi><span class="lf">or · “…” · Noto Serif Oriya</span></li>
+                </ul>
+                <h5 class="mf-sub">Tamil <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Tamil">
+                <li data-code="ta" data-face="Noto Serif Tamil" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Tamil</span> <bdi class="nn" lang="ta">தமிழ்</bdi><span class="lf">ta · “…” · Noto Serif Tamil</span></li>
+                </ul>
+                <h5 class="mf-sub">Telugu <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Telugu">
+                <li data-code="te" data-face="Noto Serif Telugu" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Telugu</span> <bdi class="nn" lang="te">తెలుగు</bdi><span class="lf">te · “…” · Noto Serif Telugu</span></li>
+                </ul>
+                <h5 class="mf-sub">Kannada <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Kannada">
+                <li data-code="kn" data-face="Noto Serif Kannada" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Kannada</span> <bdi class="nn" lang="kn">ಕನ್ನಡ</bdi><span class="lf">kn · “…” · Noto Serif Kannada</span></li>
+                </ul>
+                <h5 class="mf-sub">Malayalam <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Malayalam">
+                <li data-code="ml" data-face="Noto Serif Malayalam" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Malayalam</span> <bdi class="nn" lang="ml">മലയാളം</bdi><span class="lf">ml · “…” · Noto Serif Malayalam</span></li>
+                </ul>
+                <h5 class="mf-sub">Thai <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Thai">
+                <li data-code="th" data-detect="text" data-count="characters" data-dq="“”"><span class="ln">Thai</span> <bdi class="nn" lang="th">ไทย</bdi><span class="lf">th · “…” · counted in characters</span></li>
+                </ul>
+                <h5 class="mf-sub">Kana and kanji <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Kana and kanji">
+                <li data-code="ja" data-detect="text" data-count="characters" data-dq="「」"><span class="ln">Japanese</span> <bdi class="nn" lang="ja">日本語</bdi><span class="lf">ja · 「…」 · counted in characters</span></li>
+                </ul>
+                <h5 class="mf-sub">Chinese characters <span>2</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Chinese characters">
+                <li data-code="zh-Hans" data-detect="text" data-count="characters" data-dq="“”"><span class="ln">Chinese (Simplified)</span> <bdi class="nn" lang="zh-Hans">简体中文</bdi><span class="lf">zh-Hans · “…” · counted in characters</span></li>
+                <li data-code="zh-Hant" data-detect="text" data-count="characters" data-dq="“”"><span class="ln">Chinese (Traditional)</span> <bdi class="nn" lang="zh-Hant">繁體中文</bdi><span class="lf">zh-Hant · “…” · counted in characters</span></li>
+                </ul>
+                <h5 class="mf-sub">Hangul <span>1</span></h5>
+                <ul class="mf-grid" data-pin="book-languages" data-script="Hangul">
+                <li data-code="ko" data-detect="text" data-count="words" data-dq="“”"><span class="ln">Korean</span> <bdi class="nn" lang="ko">한국어</bdi><span class="lf">ko · “…”</span></li>
+                </ul>
+                <h4>The studio's own languages: 15</h4>
+                <p>Hindi and Marathi are complete drafts still being read by native speakers. In the other languages, some recently added words are also still in review.</p>
+                <ul class="mf-grid" data-pin="ui-languages">
+                <li data-code="en"><span class="ln">English</span> <bdi class="nn" lang="en">English</bdi></li>
+                <li data-code="es"><span class="ln">Spanish</span> <bdi class="nn" lang="es">Español</bdi></li>
+                <li data-code="fr"><span class="ln">French</span> <bdi class="nn" lang="fr">Français</bdi></li>
+                <li data-code="de"><span class="ln">German</span> <bdi class="nn" lang="de">Deutsch</bdi></li>
+                <li data-code="it"><span class="ln">Italian</span> <bdi class="nn" lang="it">Italiano</bdi></li>
+                <li data-code="pt"><span class="ln">Portuguese</span> <bdi class="nn" lang="pt">Português</bdi></li>
+                <li data-code="nl"><span class="ln">Dutch</span> <bdi class="nn" lang="nl">Nederlands</bdi></li>
+                <li data-code="pl"><span class="ln">Polish</span> <bdi class="nn" lang="pl">Polski</bdi></li>
+                <li data-code="ru"><span class="ln">Russian</span> <bdi class="nn" lang="ru">Русский</bdi></li>
+                <li data-code="tr"><span class="ln">Turkish</span> <bdi class="nn" lang="tr">Türkçe</bdi></li>
+                <li data-code="ar"><span class="ln">Arabic</span> <bdi class="nn" lang="ar" dir="rtl">العربية</bdi><span class="lf">right to left</span></li>
+                <li data-code="hi" data-review="whole"><span class="ln">Hindi</span> <bdi class="nn" lang="hi">हिन्दी</bdi><span class="mf-tag">translation in review</span></li>
+                <li data-code="mr" data-review="whole"><span class="ln">Marathi</span> <bdi class="nn" lang="mr">मराठी</bdi><span class="mf-tag">translation in review</span></li>
+                <li data-code="ja"><span class="ln">Japanese</span> <bdi class="nn" lang="ja">日本語</bdi></li>
+                <li data-code="zh-Hans"><span class="ln">Chinese (Simplified)</span> <bdi class="nn" lang="zh-Hans">简体中文</bdi></li>
+                </ul>
+              </div>
+            </details>
+            <details class="mf reveal d1" name="manifest" id="mf-doc">
+              <summary><span class="stamp">DOC</span><h3>Markdown, HTML &amp; DOCX</h3><span class="mf-line">For every shore that doesn't take EPUB, the book still lands — exported cleanly in the format that harbour wants.</span></summary>
+              <div class="mf-card" data-card="doc">
+                <h4>Markdown (.md)</h4>
+                <p>The manuscript as plain text, with front matter for title, subtitle, author, publisher, ISBN, language, year, rights and description. Download it or copy it.</p>
+                <h4>Standalone HTML</h4>
+                <p>The whole typeset book as one page, its styles and any fonts you uploaded inside it.</p>
+                <h4>Word (.docx)</h4>
+                <p>Word's own Title, Subtitle and Heading 1 to 6 styles, set in the book's fonts, with styles for quotes, verse, letters, text messages and transcripts, and endnotes gathered at the end.</p>
+                <h4>Submission manuscript</h4>
+                <p>A Word file in standard manuscript format for agents and publishers: 12 pt Times New Roman, double-spaced, one-inch margins, a title page with your contact details and word count, each chapter on a new page.</p>
+                <p>The Word file, the submission manuscript and the print-ready PDF can each be downloaded locked with a password.</p>
+              </div>
+            </details>
+            <details class="mf reveal" name="manifest" id="mf-type">
+              <summary><span class="stamp amber">TYPE</span><h3>A real typesetting engine</h3><span class="mf-line">Twenty-three studio typefaces and fifteen named book themes — drop caps, scene breaks, footnotes and endnotes set properly.</span></summary>
+              <div class="mf-card" data-card="type">
+                <h4>Text faces: 20</h4>
+                <p>17 for body text and 17 for headings, most of them both.</p>
+                <ul class="mf-grid" data-pin="text-faces">
+                <li data-face="Libre Baskerville" data-uses="body headings"><span class="ln">Libre Baskerville</span><span class="lf">body and headings</span></li>
+                <li data-face="EB Garamond" data-uses="body headings"><span class="ln">EB Garamond</span><span class="lf">body and headings</span></li>
+                <li data-face="Cinzel" data-uses="headings"><span class="ln">Cinzel</span><span class="lf">headings</span></li>
+                <li data-face="Playfair Display" data-uses="body headings"><span class="ln">Playfair Display</span><span class="lf">body and headings</span></li>
+                <li data-face="Newsreader" data-uses="body headings"><span class="ln">Newsreader</span><span class="lf">body and headings</span></li>
+                <li data-face="Spectral" data-uses="body headings"><span class="ln">Spectral</span><span class="lf">body and headings</span></li>
+                <li data-face="Montserrat" data-uses="headings"><span class="ln">Montserrat</span><span class="lf">headings</span></li>
+                <li data-face="Oswald" data-uses="headings"><span class="ln">Oswald</span><span class="lf">headings</span></li>
+                <li data-face="Cormorant Garamond" data-uses="body headings"><span class="ln">Cormorant Garamond</span><span class="lf">body and headings</span></li>
+                <li data-face="Merriweather" data-uses="body headings"><span class="ln">Merriweather</span><span class="lf">body and headings</span></li>
+                <li data-face="Lora" data-uses="body headings"><span class="ln">Lora</span><span class="lf">body and headings</span></li>
+                <li data-face="Crimson Pro" data-uses="body headings"><span class="ln">Crimson Pro</span><span class="lf">body and headings</span></li>
+                <li data-face="Alegreya" data-uses="body headings"><span class="ln">Alegreya</span><span class="lf">body and headings</span></li>
+                <li data-face="Libre Caslon Text" data-uses="body headings"><span class="ln">Libre Caslon Text</span><span class="lf">body and headings</span></li>
+                <li data-face="PT Serif" data-uses="body headings"><span class="ln">PT Serif</span><span class="lf">body and headings</span></li>
+                <li data-face="Inter" data-uses="body headings"><span class="ln">Inter</span><span class="lf">body and headings</span></li>
+                <li data-face="Source Sans 3" data-uses="body headings"><span class="ln">Source Sans 3</span><span class="lf">body and headings</span></li>
+                <li data-face="Source Serif 4" data-uses="body"><span class="ln">Source Serif 4</span><span class="lf">body</span></li>
+                <li data-face="Gentium Book Plus" data-uses="body"><span class="ln">Gentium Book Plus</span><span class="lf">body</span></li>
+                <li data-face="Literata" data-uses="body"><span class="ln">Literata</span><span class="lf">body</span></li>
+                </ul>
+                <h4>Display faces: 3</h4>
+                <p>For headings, never for running text.</p>
+                <ul class="mf-grid" data-pin="display-faces">
+                <li data-face="Pinyon Script"><span class="ln">Pinyon Script</span><span class="lf">headings only</span></li>
+                <li data-face="Patrick Hand"><span class="ln">Patrick Hand</span><span class="lf">headings only</span></li>
+                <li data-face="Abril Fatface"><span class="ln">Abril Fatface</span><span class="lf">headings only</span></li>
+                </ul>
+                <p>Your own TrueType or OpenType fonts can join them, and travel inside the EPUB.</p>
+                <h4>Book themes: 15</h4>
+                <p>Each sets the body and heading faces, size, leading, paragraphs, chapter opening, drop cap and scene-break ornament in one click; any of it can be changed after.</p>
+                <ul class="mf-grid" data-pin="themes">
+                <li data-theme="classic"><span class="ln">Classic Literary</span><span class="lf">Fiction · EB Garamond / Libre Baskerville</span></li>
+                <li data-theme="modern"><span class="ln">Modern Minimalist</span><span class="lf">Nonfiction · Source Serif 4 / Montserrat</span></li>
+                <li data-theme="romance"><span class="ln">Romance &amp; Flourish</span><span class="lf">Fiction · Romance · Cormorant Garamond / Cinzel</span></li>
+                <li data-theme="noir"><span class="ln">Noir &amp; Thriller</span><span class="lf">Fiction · Thriller · Merriweather / Oswald</span></li>
+                <li data-theme="epic"><span class="ln">Epic Fantasy</span><span class="lf">Fiction · Fantasy · Spectral / Cinzel</span></li>
+                <li data-theme="gothic"><span class="ln">Gothic &amp; Horror</span><span class="lf">Fiction · Gothic · Crimson Pro / Playfair Display</span></li>
+                <li data-theme="cozy"><span class="ln">Cozy Mystery</span><span class="lf">Fiction · Mystery · Lora / Libre Baskerville</span></li>
+                <li data-theme="scifi"><span class="ln">Science Fiction</span><span class="lf">Fiction · Sci-Fi · Newsreader / Montserrat</span></li>
+                <li data-theme="ya"><span class="ln">Young Adult</span><span class="lf">Fiction · Young Adult · Literata / Spectral</span></li>
+                <li data-theme="memoir"><span class="ln">Memoir &amp; Life Writing</span><span class="lf">Memoir · Alegreya / Lora</span></li>
+                <li data-theme="academic"><span class="ln">Academic &amp; Scholarly</span><span class="lf">Academic · PT Serif / Libre Caslon Text</span></li>
+                <li data-theme="history"><span class="ln">History &amp; Biography</span><span class="lf">Nonfiction · History · Libre Caslon Text / Playfair Display</span></li>
+                <li data-theme="practical"><span class="ln">Practical Nonfiction</span><span class="lf">Nonfiction · Practical · Source Sans 3 / Inter</span></li>
+                <li data-theme="childrens"><span class="ln">Children's Chapter Book</span><span class="lf">Children's · Gentium Book Plus / Montserrat</span></li>
+                <li data-theme="poetry"><span class="ln">Poetry &amp; Verse</span><span class="lf">Poetry · Cormorant Garamond / EB Garamond</span></li>
+                </ul>
+                <p>The studio itself works in Paper or Candlelight, a light and a dark room.</p>
+              </div>
+            </details>
+            <details class="mf reveal d1" name="manifest" id="mf-zen">
+              <summary><span class="stamp">ZEN</span><h3>Calm, on purpose</h3><span class="mf-line">Zen mode for undisturbed writing and a gentle daily streak that simply notices you showed up — nothing aboard shouts.</span></summary>
+              <div class="mf-card" data-card="zen">
+                <h4>Zen mode</h4>
+                <p>The manuscript fills the screen; the chapter's settings and its pictures fold behind one line each, and the word count waits for a hover.</p>
+                <h4>The streak</h4>
+                <ul class="mf-list"><li>Signed in and writing, the day is stamped by the server's own date, so no device clock can game it or lose it</li><li>A new account starts with one freeze; a missed day is covered by a freeze when you have one, and the ledger says so</li><li>A pause covers up to 30 days ahead and uses no freezes</li><li>Your longest streak is kept when a streak restarts</li><li>No leaderboard, and no streak emails</li></ul>
+              </div>
+            </details>
+            <details class="mf reveal" name="manifest" id="mf-look">
+              <summary><span class="stamp">LOOK</span><h3>Story Insights &amp; Goals</h3><span class="mf-line">The book at a glance, the rhythm of its chapters, the names on stage and the road so far — counted on your device, offered as things to look at, never as grades.</span></summary>
+              <div class="mf-card" data-card="look">
+                <h4>Story Insights</h4>
+                <ul class="mf-list"><li>At a glance: words, chapters, reading time at 238 words a minute, pages on your reading device, average sentence length and the share of dialogue</li><li>Chapter rhythm, Cadence, and Dialogue and narration, chapter by chapter</li><li>Reading ease, an approximate Flesch score, for English books</li><li>Words to look at: the small filter and hedge words, and the chapters where they gather</li><li>Names on stage: each name the book keeps returning to, section by section, found by capital letters</li></ul>
+                <h4>Goals</h4>
+                <p>A daily target, a project target, a deadline and the days you write; with a target and a deadline, the daily target can be worked out for you. The road so far draws the book's length only on the days the studio saw it, and leaves the other days as gaps.</p>
+              </div>
+            </details>
+            <details class="mf reveal d1" name="manifest" id="mf-safe">
+              <summary><span class="stamp amber">SAFE</span><h3>Nothing is lost</h3><span class="mf-line">Saved on this device as you write, online or off. History keeps snapshots before every big change, and deleting a chapter or a picture comes with Undo.</span></summary>
+              <div class="mf-card" data-card="safe">
+                <h4>On this device</h4>
+                <p>About a second after you pause, the whole book is saved in this browser: text, settings, cover, pictures, uploaded fonts and History. The save mark in the header says whether the browser promised to keep it; a backup file can be exported, and locked with a password.</p>
+                <h4>History</h4>
+                <p>Save a named snapshot whenever you like. Beuk takes one by itself before an import, a restore, opening a backup, loading the sample story, removing a picture, and deleting, duplicating, splitting or merging a chapter, and keeps a copy when the shelf and this device disagree. Restore the whole book or one section; a whole-book restore takes a snapshot first.</p>
+                <h4>On your shelf</h4>
+                <p>Signed in, the book also saves to your shelf. When the shelf and this device both changed, nothing is overwritten until you choose: keep mine, use the shelf copy, or keep both.</p>
+              </div>
+            </details>
+            <details class="mf reveal" name="manifest" id="mf-read">
+              <summary><span class="stamp">READ</span><h3>Beta readers, by the passage</h3><span class="mf-line">Send a reading link to a frozen copy of a draft; readers comment on the paragraph they mean, with no account of their own, and the comments come back to your desk.</span></summary>
+              <div class="mf-card" data-card="read">
+                <ul class="mf-list"><li>The copy is frozen until you republish it; your later edits stay with you</li><li>Choose when a link expires and whether comments are on</li><li>Named links: up to 50 readers per copy, each with a link of their own, closed one by one; a named reader sees only their own comments</li><li>A reader selects a passage and comments on it, or on the chapter; a comment holds up to 2,000 characters</li><li>Readers never see your email address</li><li>Comments arrive in Reader comments, grouped by section, each with a jump to its passage</li><li>Revoke a link and readers see that the copy is closed</li></ul>
+              </div>
+            </details>
+            <details class="mf reveal d1" name="manifest" id="mf-audio">
+              <summary><span class="stamp amber">AUDIO</span><h3>Ready for the narrator</h3><span class="mf-line">Narrator scripts in ACX order, one file per chapter, with a pronunciation guide for the names a narrator might stumble on.</span></summary>
+              <div class="mf-card" data-card="audio">
+                <p>One zip, in Word, plain text or both:</p>
+                <ul class="mf-list"><li>00 Opening Credits, then one script per narrated chapter or section, numbered in order, then the Closing Credits — the files ACX asks for</li><li>Each file opens with its spoken header; pictures become their descriptions, scene breaks become pauses, and footnotes become notes for the narrator to decide on</li><li>The contents, the copyright page and the colophon are left out by default and can be put back; the title pages are what the opening credits announce, and picture pages stay out</li><li>A pronunciation guide: Beuk suggests names, accented words and italic words from the manuscript, and you write how each sounds</li><li>A retail-sample suggestion, five minutes or less from the opening</li><li>Lengths estimated at ACX's average of 9,300 words an hour, with a warning for any file over 120 minutes</li></ul>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 10 · TAKE THE HELM ================= -->
+      <section class="scene" id="helm" data-name="Take the helm" aria-label="Take the helm">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">Take the helm</p>
+            <h2>Small instruments, true readings.</h2>
+            <p>These are the product in miniature. Name the vessel, take its measure, and read its first page in two weathers — nothing you type here is collected or sent anywhere.</p>
+          </div>
+          <div class="playroom">
+            <div class="lab reveal" data-lab="cover">
+              <h3>Christen the vessel</h3>
+              <p class="lab-sub">Type the name and watch it painted on the hull — front cover and down the spine, live. Then take the book for a turn.</p>
+              <div class="book3d-wrap fs3d-box">
+                <div class="scene3d"><div class="book3d" data-book3d tabindex="0" role="img" aria-label="A rotatable 3D book — drag to turn it, or focus it and use the arrow keys">
+                  <div class="face f-back"></div>
+                  <div class="face f-spine"><span data-cov="spine">The Lantern Coast · April Carooke</span></div>
+                  <div class="face f-pages"></div>
+                  <div class="face f-top"></div>
+                  <div class="face f-front"><img src="/site/lantern-coast.webp" alt="" /><div class="cover-txt"><span class="ct-title" data-cov="title">The Lantern Coast</span><span class="ct-rule"></span><span class="ct-author" data-cov="author">April Carooke</span></div></div>
+                </div></div>
+                <span class="draghint">← drag to turn the book · arrow keys work too →</span>
+                <button type="button" class="fs3d" hidden aria-pressed="false" aria-keyshortcuts="F">Full screen</button>
+                <div class="readout" data-book="dims">Trim&nbsp;&nbsp;<b>9″ H × 6″ W</b> · 228.60 × 152.40 mm<br />Spine&nbsp;&nbsp;<b>0.54″</b> · 13.72 mm</div>
+              </div>
+              <div class="field"><label for="cov-title">Your book's title</label><input type="text" id="cov-title" data-cov-in="title" placeholder="The Lantern Coast" autocomplete="off" /></div>
+              <div class="field"><label for="cov-author">Author</label><input type="text" id="cov-author" data-cov-in="author" placeholder="April Carooke" autocomplete="off" /></div>
+            </div>
+            <div class="lab reveal d1" data-lab="spine">
+              <h3>Take its measure</h3>
+              <p class="lab-sub">Tonnage by the shipwright's rule — pages × paper, on KDP's own factors: White 0.002252″, Cream 0.0025″ per page. Watch the book at the helm thicken as you slide.</p>
+              <div class="spineviz"><div class="sv-spine" data-sp="bar"></div><div class="sv-pages"></div></div>
+              <div class="field"><label for="sp-range">Pages — <span data-sp="pagesLabel">216</span></label><input type="range" id="sp-range" min="40" max="800" step="2" value="216" data-sp="range" /></div>
+              <div class="field"><label>Paper stock</label><br /><span class="seg"><button data-sp-paper="white" aria-pressed="false">KDP White</button><button data-sp-paper="cream" aria-pressed="true">KDP Cream</button></span></div>
+              <div class="readout" data-sp="out"></div>
+              <div class="wrapbar"><div class="wb-back" data-sp="wb-back">Back</div><div class="wb-spine" data-sp="wb-spine"></div><div class="wb-front" data-sp="wb-front">Front</div></div>
+              <p class="lab-sub" style="margin:0">The full wrap for a 6 × 9″ book, bleed included.</p>
+            </div>
+            <div class="lab wide reveal" data-lab="type">
+              <h3>First page, two weathers</h3>
+              <p class="lab-sub">Fair daylight or lamplight below deck — re-set the page in the studio's book fonts and feel the difference Paper and Candlelight make.</p>
+              <div class="type-ctl">
+                <div class="grp"><span>Typeface</span><span class="seg"><button data-ty-font="literata" aria-pressed="true">Literata</button><button data-ty-font="karla" aria-pressed="false">Karla</button></span></div>
+                <div class="grp"><span>Room</span><span class="seg"><button data-ty-mode="paper" aria-pressed="true">Paper</button><button data-ty-mode="candle" aria-pressed="false">Candlelight</button></span></div>
+              </div>
+              <div class="type-prev" data-ty="prev" data-font="literata" data-mode="paper">
+                <div class="tp-chap">Chapter One — The Ferry Crossing</div>
+                <p>The ferry left the harbour at the first light, when the water was pewter and the gulls had not yet begun their arguing. Mara stood at the rail with her father’s chart case held against her ribs like a shield, watching the town fold itself slowly away behind the headland.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BLEND (trial): proof band — one book, every shore -->
+      <!-- ================= 11 · THE PROOF ================= -->
+      <section class="scene blend-proof" id="proof" data-name="The proof" aria-label="One book, every shore">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <p class="kicker">The proof</p>
+            <h2>One book, every shore.</h2>
+            <p><i>The Lantern Coast</i> — the complete sample novella, 25,933 words, typeset in Beuk — in the forms it actually sails in. No borrowed praise: the artefact is the evidence.</p>
+          </div>
+          <div class="bp-grid">
+            <div class="bp-card reveal">
+              <div class="bp-stage">
+                <div class="bp-devices">
+                  <div class="bp-reader"><div class="r-t">The Lantern Coast</div><div class="r-a">April Carooke</div><p>The ferry left the harbour at the first light, when the water was pewter and the gulls had not yet begun their arguing.</p><p>She had not meant to come back.</p></div>
+                  <div class="bp-phone"><div class="r-t">The Lantern Coast</div><p>The ferry left the harbour at the first light, when the water was pewter…</p></div>
+                </div>
+              </div>
+              <h3>The EPUB, on readers</h3>
+              <p>An EPUB that opens on e-readers and phones alike — validated and inspected before it ever left the desk.</p>
+            </div>
+            <div class="bp-card reveal d1">
+              <div class="bp-stage">
+                <div class="bp-wrap">
+                  <div class="w-back"><i></i><i></i><i></i><i></i><span class="w-quote">A buried channel. A true ledger. And the town that sold its own sea back to itself.</span></div>
+                  <div class="w-spine"><span>The Lantern Coast · April Carooke</span></div>
+                  <div class="w-front"><img src="/site/lantern-coast.webp" alt="" /><div class="cover-txt"><span class="ct-title" style="font-size:16px">The Lantern Coast</span><span class="ct-rule"></span><span class="ct-author">April Carooke</span></div></div>
+                </div>
+              </div>
+              <h3>The paperback, wrapped</h3>
+              <p>Front, spine and back in one print wrap — the spine measured from the true page count, bound for print-on-demand.</p>
+            </div>
+            <div class="bp-card reveal d2">
+              <div class="bp-stage fs3d-box">
+                <div class="scene3d"><div class="book3d" data-book3d tabindex="0" role="img" aria-label="The Lantern Coast as a turning 3D book — drag to turn it, or focus it and use the arrow keys">
+                  <div class="face f-back"></div>
+                  <div class="face f-spine"><span>The Lantern Coast · April Carooke</span></div>
+                  <div class="face f-pages"></div>
+                  <div class="face f-top"></div>
+                  <div class="face f-front"><img src="/site/lantern-coast.webp" alt="" /><div class="cover-txt"><span class="ct-title">The Lantern Coast</span><span class="ct-rule"></span><span class="ct-author">April Carooke</span></div></div>
+                </div></div>
+                <button type="button" class="fs3d" hidden aria-pressed="false" aria-keyshortcuts="F">Full screen</button>
+              </div>
+              <h3>The book, turning</h3>
+              <p>The same book you can walk around at the shipyard — cover, spine and page block, inspected before it exists in paper.</p>
+            </div>
+          </div>
+          <div class="bp-stats reveal">
+            <div class="bp-stat"><b>11</b><span>Store presets</span></div>
+            <div class="bp-stat"><b>24</b><span>Trim sizes</span></div>
+            <div class="bp-stat"><b>45</b><span>Book languages</span></div>
+            <div class="bp-stat"><b>21 days</b><span>Free trial</span></div>
+          </div>
+        </div>
+      </section>
+      <!-- /BLEND -->
+
+      <!-- ================= 12 · COME HOME ================= -->
+      <section class="scene scene-home" id="home" data-name="Come home" aria-label="Come home">
+        <div class="wrap">
+          <div class="final-cta reveal">
+            <h2>The tide won't wait — and the first 21 days are on us.</h2>
+            <div class="homecard">
+              <p class="hc-label">Tour complete · Port 6 of 6 — Home port</p>
+              <p class="hc-title" id="hc-title">Your book is ready to come home.</p>
+              <p class="hc-copy">That's the whole voyage — desk to bindery to every shore. An account is your home port: books kept on your shelf, every finished file archived, following you from device to device. The first 21 days are free.</p>
+              <div class="hc-actions">
+                <a class="btn" href="/studio?signup">Start your 21-day free trial</a>
+                <a class="btn-ghost" href="/studio?signin">Sign in</a>
+              </div>
+              <p class="hc-escape">or <a href="/studio">open the studio</a>.</p>
+            </div>
+            <p class="micro">Free for 21 days · $20 a month after · Eleven stores and the press, one book</p>
+          </div>
+        </div>
+
+        <footer>
+          <div class="wrap">
+            <div class="foot-in">
+              <div class="fl">
+                <a class="lockup" href="#top" aria-label="Beuk — back to top">
+                  <svg class="mark" width="21" height="28" viewBox="0 0 703 916" aria-hidden="true"><path fill="currentColor" d="M4.9.7l-3.6.4-.6 23.2c-.4 17.2-.2 886.8.2 891 .1.4 38.3.7 85 .7 82.4 0 85.3-.1 95.8-2.1 20.9-4.1 41.7-6.7 54.8-6.8 18.2-.2 71.9 2.6 85.1 4.4 22.5 3 83.8 5.1 103.9 3.4 38.6-3.1 73.4-12.8 107.6-30 16.6-8.2 23.9-12.7 38.9-23.4 27.7-19.9 52.7-45.7 73.2-75.5 29.7-43.1 48.3-95 55.4-154 2.2-18.2 2.5-67.9.6-84.5-6.8-57.4-23.9-105.2-53.5-149.5-11.6-17.3-21.1-28.6-38.6-46-44-43.8-98-72.5-157.1-83.4-25.3-4.6-30.5-5.1-58.5-5.1-30.2 0-42.9 1.5-70 8-26.5 6.4-50.2 16.8-74.5 32.9-20.6 13.6-41.7 35-56.1 56.8-5.7 8.8-18.4 32.6-17.7 33.4.2.2 3.8-2 8-4.9 23.4-16.3 57.4-29.3 89.8-34.4 15.9-2.4 49.2-2.4 64.5 0 49.4 7.9 92.9 30 129.3 66 42.5 41.9 65.6 92.3 70.3 153.6 1.8 23.5-1 51.1-7.7 75.8-11.2 41.4-34.2 79.8-65.6 109.8-16.5 15.8-38.8 29.3-70.3 42.5-8.7 3.6-27.9 10.4-34 12-32.9 8.7-45.9 11.9-50 12.4-9.7 1.4-32.1 6.9-41.2 10.1-14.4 5.3-32.7 14.5-46.3 23.6-9.8 6.5-15.6 11.4-27.1 22.8-8.4 8.4-17.1 18.2-20.5 23.1l-5.9 8.5-.3-457.3-.2-457.2-76.9 0c-42.3 0-78.1-.2-79.7-.4-1.6-.2-4.5-.1-6.5.1"/><path fill="#c99b3f" d="M27.3 20.1c-6.1 1.8-9.4 9.7-5.9 14.4 1.2 1.7 1.2 2.2-.5 4.4-4.3 5.4-1.1 13 6.4 15.3 5.8 1.8 117.2 1.7 123.4-.1 5-1.4 8.3-5.2 8.3-9.6 0-3.5-3-8-5.8-8.9-1.4-.5-1.7-1.4-1.4-4.4.5-4.9-3.3-9.7-8.6-11.2-4.7-1.3-111.4-1.2-115.9.1M32 224.9c-5.2.4-10.5 1.3-11.7 1.9-5.9 3.2-7.1 10.6-2.4 15.3 1.6 1.6 3.9 2.9 5 2.9 1.8 0 2.1.6 2.1 3.9 0 4.8 2.9 8.6 7.8 10.3 5.5 1.8 104.5 2.4 112.7.7 10.6-2.2 14.8-9.8 9.2-16.6-1.8-2.2-2.3-3.7-1.9-6.8.5-5-2.3-8.9-7.6-10.6-4.3-1.3-97.7-2.2-113.2-1M543.1 310.6c-1.3 1.7-2.1 4.1-2.1 6.5 0 3.3.8 4.8 5.3 9.7 24.9 27.2 41.2 64.5 47.3 108.8 2.4 17.4 2.4 53.2 0 73.4-3.6 29.5-7.9 49.6-16.3 75.5-13.3 41-33.7 79.9-57.9 110.5-3.3 4.1-7.6 10.4-9.6 14-13.8 24.7-41 55.8-60.1 68.8-8.8 6-29.8 17.9-38.4 21.8-15.9 7.2-41.8 17-51.3 19.3-1.9.5-13 3.4-24.5 6.4-11.5 3-23.2 5.8-26 6.1-9.3 1.3-32 6.8-39.8 9.7-13.3 4.9-31.6 14.3-44.2 22.7-12.9 8.5-32 25.9-41.7 37.9-7 8.7-7.6 9.7-5.2 9 1.1-.3 4.4-1.1 7.5-1.7 4.7-.9 7.3-2.4 15.9-9.1 19.1-14.9 40.1-27.6 60-36.5 15.6-6.9 49.3-17.7 68-21.9 43.6-9.6 67.8-18.2 97.5-34.3 34.5-18.7 57.8-36.4 85.5-64.8 26.7-27.3 46.3-55 64-90.4 22.4-44.7 34.5-86.8 39.5-137.9 1.9-19.6 1.9-57.3 0-75.1-4-37.6-16.4-73.6-35.1-101.7-5.6-8.5-7.9-11-14.3-15.6-7.2-5.1-20.7-13.7-21.5-13.7-.3 0-1.4 1.2-2.5 2.6M29 449.5c-7.5 1.8-10.4 5.2-9.7 11.4.4 3.6.1 5.1-1.4 7-4.3 5.3-1.1 13 6.4 15.3 6 1.8 117.3 1.8 123.4 0 7.3-2.2 10.6-9.5 6.8-15-1.2-1.6-1.3-2.7-.5-4.1 3-5.8-.3-13.3-6.8-15.1-5.9-1.6-111.2-1.2-118.2.5M20.3 660.1c-7.3 2.1-9.7 10.7-4.4 15.9 2.5 2.5 2.8 3.5 2.4 7.2-.6 5.4 2.1 9.3 7.5 10.8 2.3.6 25.2 1 62.2 1 37 0 59.9-.4 62.2-1 6.8-1.9 10-9.5 6.2-14.8-1.4-2-1.4-2.4 0-4.4 3.8-5.3.6-12.9-6.2-14.8-4.7-1.3-125.4-1.2-129.9.1M24.3 864.1c-6.1 1.8-9.4 9.7-5.9 14.4 1.2 1.7 1.2 2.2-.5 4.4-4.3 5.4-1.1 13 6.4 15.3 5.8 1.8 120.2 1.7 126.4 0 7.3-2.1 10.6-9.5 6.7-15-1.4-2-1.4-2.4 0-4.4 3.8-5.3.6-12.9-6.2-14.8-4.7-1.3-122.4-1.2-126.9.1"/></svg>
+                  <span><span class="word" style="font-size:23px">beuk</span><span class="sub" style="display:block">beuk.studio</span></span>
+                </a>
+                <p>Beuk is a writing and typesetting studio: bring a manuscript in, and send a finished book out to every shelf that matters — ebook and print.</p>
+              </div>
+              <nav aria-label="Footer">
+                <a href="#voyage">The voyage</a>
+                <a href="#ports">Ports of call</a>
+                <a href="#manifest">Manifest</a>
+                <a href="#helm">Take the helm</a>
+                <a href="/studio">The studio</a>
+                <a href="/features">Features</a>
+                <a href="/ramp">Ramp</a>
+                <a href="/compare">Compare</a>
+                <a href="/school">School</a>
+                <a href="/aris" data-aris hidden>Aris</a>
+                <a href="/help">Help</a>
+                <a href="/changelog">Changelog</a>
+                <a href="/roadmap">Roadmap</a>
+                <a href="/privacy">Privacy</a>
+                <a href="/terms">Terms</a>
+              </nav>
+            </div>
+            <p class="footline">beuk.studio — your EPUB &amp; print studio. 45 book languages · the studio in 15 languages. Beuk 2.0.</p>
+          </div>
+        </footer>
+      </section>
+    </main>
+
+    <!-- BEUK:deck — back / next for the one-scene-at-a-time tour (shown by script on wide screens) -->
+    <div class="deck-nav" id="deck-nav" role="group" aria-label="Tour controls" hidden>
+      <button type="button" class="dn-btn dn-prev" id="dn-prev" aria-keyshortcuts="ArrowLeft"><span aria-hidden="true">←</span> Back</button>
+      <span class="dn-count" id="dn-count" aria-hidden="true">1 / 12</span>
+      <button type="button" class="dn-btn dn-next hint" id="dn-next" aria-keyshortcuts="ArrowRight">Next: Port 1 · Embarkation <span aria-hidden="true">→</span></button>
+    </div>
+
+    <script>
+      /* BEUK:aris-link — /aris is 404 while Aris is off on this server, and
+         this page is a static file that cannot know. The two Aris links ship
+         hidden; they show only once the server's public config
+         (/api/config/public, which always answers 200) says aris: true.
+         The page never asks /aris itself: a 404 there is a console error
+         on every load of a server with Aris off. */
+      (function(){
+        try {
+          fetch("/api/config/public", { credentials: "omit" })
+            .then(function(r){ return r.ok ? r.json() : null; })
+            .then(function(j){
+              if (j && j.aris === true) document.querySelectorAll("[data-aris]").forEach(function(a){ a.hidden = false; });
+            }).catch(function(){});
+        } catch (e) {}
+      })();
+      (function(){
+        "use strict";
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* ---------- scroll reveals ---------- */
+        var io = null;
+        function observeReveals(){
+          if(!("IntersectionObserver" in window)){ document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); return; }
+          if(!io){
+            io = new IntersectionObserver(function(entries){
+              entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } });
+            }, {threshold:.05, rootMargin:"0px 0px 18% 0px"});
+          }
+          document.querySelectorAll(".reveal:not(.in)").forEach(function(el){ io.observe(el); });
+          document.querySelectorAll(".reveal:not(.in)").forEach(function(el){
+            var r = el.getBoundingClientRect();
+            if(r.top < window.innerHeight * 0.9) el.classList.add("in");
+          });
+        }
+
+        /* ---------- BEUK:deck — the tour: twelve scenes ----------
+           Wide windows (the head script set html.deck): one scene at a time,
+           opened by the dots, Back / Next, the keys, the wheel or a swipe —
+           never by a timer. Everywhere else: one long page, the dots scroll to
+           a scene. #port-3, #helm … name a scene in both. */
+        var DECK_MQ = "(min-width: 980px) and (min-height: 600px)";
+        var de = document.documentElement;
+        var main = document.getElementById("top");
+        var bar = document.getElementById("topbar");
+        var scenes = Array.prototype.slice.call(document.querySelectorAll(".scene"));
+        var N = scenes.length;
+        var tbDots = Array.prototype.slice.call(document.querySelectorAll(".tb-dot"));
+        var tbPort = document.getElementById("tb-port");
+        var tbFill = document.getElementById("tb-fill");
+        var tbBoat = document.getElementById("tb-boat");
+        var dnNav = document.getElementById("deck-nav");
+        var dnPrev = document.getElementById("dn-prev");
+        var dnNext = document.getElementById("dn-next");
+        var dnCount = document.getElementById("dn-count");
+        var cur = 0, seen = {0:true}, deck = false, lastMove = 0;
+        function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+        function nameOf(i){ return scenes[i].getAttribute("data-name") || ""; }
+        function sceneIndex(key){
+          key = String(key || "").replace(/^#/, "");
+          if(!key) return 0;
+          for(var i = 0; i < N; i++) if(scenes[i].id === key || scenes[i].getAttribute("data-alias") === key) return i;
+          return -1;
+        }
+        function setRoute(f, back){
+          if(tbFill) tbFill.style.width = (f * 100).toFixed(1) + "%";
+          if(tbBoat){ tbBoat.style.left = (f * 100).toFixed(1) + "%"; if(back !== undefined) tbBoat.classList.toggle("back", back); }
+        }
+        function paintBar(i){
+          tbDots.forEach(function(d, j){
+            d.classList.toggle("now", j === i);
+            d.classList.toggle("seen", !!seen[j] && j !== i);
+            if(j === i) d.setAttribute("aria-current", "step"); else d.removeAttribute("aria-current");
+          });
+          if(tbPort) tbPort.innerHTML = "<b>" + (i + 1) + " of " + N + "</b><span class=\"tb-name\"> · " + esc(nameOf(i)) + "</span>";
+        }
+        function paintNav(){
+          if(!dnNav) return;
+          dnPrev.disabled = cur === 0;
+          dnCount.textContent = (cur + 1) + " / " + N;
+          dnNext.innerHTML = cur === N - 1
+            ? 'Back to the start <span aria-hidden="true">↺</span>'
+            : "Next: " + esc(nameOf(cur + 1)) + ' <span aria-hidden="true">→</span>';
+        }
+        /* a scene's pictures load before it is opened, not as it fades in */
+        function warm(i){
+          for(var j = i - 1; j <= i + 1; j++){
+            if(j < 0 || j >= N) continue;
+            scenes[j].querySelectorAll('img[loading="lazy"]').forEach(function(im){ im.loading = "eager"; });
+          }
+        }
+        function setHash(i){
+          try{ history.replaceState(null, "", i === 0 ? location.pathname + location.search : "#" + scenes[i].id); }catch(e){}
+        }
+        function goTo(i, opts){
+          opts = opts || {};
+          i = Math.max(0, Math.min(N - 1, i));
+          if(!deck){
+            scenes[i].scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"});
+            if(!opts.noHash) setHash(i);
+            return;
+          }
+          if(i === cur && !opts.force) return;
+          var old = scenes[cur], back = i < cur;
+          var hadFocus = old.contains(document.activeElement);
+          main.setAttribute("data-dir", back ? "back" : "fwd");
+          scenes.forEach(function(s, j){ s.classList.toggle("on", j === i); });
+          scenes[i].scrollTop = 0;
+          cur = i; seen[i] = true; lastMove = Date.now();
+          paintBar(i); paintNav(); warm(i);
+          setRoute(N > 1 ? i / (N - 1) : 0, back);
+          if(!opts.noHash) setHash(i);
+          if(!opts.init && dnNext) dnNext.classList.remove("hint");
+          /* focus left in the scene that just hid goes to the new scene's heading */
+          if(hadFocus || opts.focus){
+            var h = scenes[i].querySelector("h1, h2");
+            if(h){ h.setAttribute("tabindex", "-1"); try{ h.focus({preventScroll: true}); }catch(e){ h.focus(); } }
+          }
+        }
+        function measureBar(){ if(bar) de.style.setProperty("--bar-h", bar.offsetHeight + "px"); }
+        /* A scene taller than the window is zoomed down just enough to fit —
+           never below 80%, so the words stay readable; past that it scrolls
+           inside itself. zoom (not transform) so its layout shrinks with it. */
+        var ZOOM_FLOOR = 0.8;
+        function setZoom(s, z){
+          Array.prototype.forEach.call(s.children, function(el){ el.style.zoom = z === 1 ? "" : String(z); });
+        }
+        function fit(s){
+          setZoom(s, 1);
+          if(!deck) return;
+          var cs = getComputedStyle(s), pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+          var avail = s.clientHeight - pad, z = 1;
+          for(var k = 0; k < 4 && s.scrollHeight > s.clientHeight + 1 && z > ZOOM_FLOOR; k++){
+            z = Math.max(ZOOM_FLOOR, Math.floor(z * avail / (s.scrollHeight - pad) * 100) / 100);
+            setZoom(s, z);
+          }
+          /* a few pixels over is rounding, not content: no scrollbar for that */
+          s.classList.toggle("snug", s.scrollHeight - s.clientHeight <= 6);
+        }
+        var fitT = null;
+        function fitAll(){ scenes.forEach(fit); }
+        function fitSoon(){ clearTimeout(fitT); fitT = setTimeout(fitAll, 120); }
+        function setMode(on, first){
+          deck = on;
+          de.classList.toggle("deck", on);
+          if(dnNav) dnNav.hidden = !on;
+          if(tbPort){ if(on) tbPort.setAttribute("aria-live", "polite"); else tbPort.removeAttribute("aria-live"); }
+          if(on){
+            measureBar(); fitAll();
+            goTo(cur, {force: true, init: true, noHash: true});
+          } else {
+            fitAll();
+            if(!first || cur > 0) scenes[cur].scrollIntoView({block: "start"});
+            observeReveals(); updRoute();
+          }
+        }
+        /* can this scene still scroll inside itself that way? then the wheel / key is its own */
+        function canScroll(el, dir){
+          if(el.scrollHeight <= el.clientHeight + 2) return false;
+          return dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 2 : el.scrollTop > 2;
+        }
+        function typing(t){
+          var tag = t && t.tagName;
+          return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || !!(t && t.isContentEditable);
+        }
+        function bookBusy(){ return de.classList.contains("fs3d-lock") || !!(document.fullscreenElement || document.webkitFullscreenElement); }
+
+        if(dnPrev) dnPrev.addEventListener("click", function(){ goTo(cur - 1); });
+        if(dnNext) dnNext.addEventListener("click", function(){ goTo(cur === N - 1 ? 0 : cur + 1); });
+        tbDots.forEach(function(d){
+          d.addEventListener("click", function(){ goTo(parseInt(d.getAttribute("data-scene"), 10) || 0, {focus: !deck}); });
+        });
+        /* every in-page link names a scene: #top, #voyage, #ports, #manifest, #helm */
+        document.addEventListener("click", function(e){
+          var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+          if(!a) return;
+          var i = sceneIndex(a.getAttribute("href"));
+          if(i < 0) return;
+          e.preventDefault();
+          goTo(i, {focus: true});
+        });
+        window.addEventListener("hashchange", function(){
+          var i = sceneIndex(location.hash);
+          if(i >= 0) goTo(i, {noHash: true});
+        });
+        document.addEventListener("keydown", function(e){
+          if(!deck || e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
+          if(typing(e.target) || bookBusy()) return;
+          var k = e.key, scene = scenes[cur], onControl = e.target && e.target.closest && e.target.closest("button, a, summary, [tabindex]");
+          var dir = 0;
+          if(k === "ArrowRight") dir = 1;
+          else if(k === "ArrowLeft") dir = -1;
+          else if(k === "ArrowDown" || k === "PageDown" || (k === " " && !onControl && !e.shiftKey)) dir = canScroll(scene, 1) ? 0 : 1;
+          else if(k === "ArrowUp" || k === "PageUp" || (k === " " && !onControl && e.shiftKey)) dir = canScroll(scene, -1) ? 0 : -1;
+          else if(k === "Home"){ e.preventDefault(); goTo(0); return; }
+          else if(k === "End"){ e.preventDefault(); goTo(N - 1); return; }
+          if(!dir) return;
+          e.preventDefault();
+          goTo(cur + dir);
+        });
+        /* the wheel: one scene per gesture — a trackpad's long glide is one gesture */
+        var lastWheel = 0;
+        window.addEventListener("wheel", function(e){
+          if(!deck || e.ctrlKey || bookBusy()) return;
+          var now = Date.now(), gap = now - lastWheel;
+          lastWheel = now;
+          if(Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 4) return;
+          var dir = e.deltaY > 0 ? 1 : -1;
+          if(canScroll(scenes[cur], dir)) return;
+          if(gap < 200 && now - lastMove < 1400) return;
+          if(now - lastMove < 650) return;
+          goTo(cur + dir);
+        }, {passive: true});
+        /* a swipe, for a touch screen wide enough for the tour (a tablet on its side) */
+        var tx = 0, ty = 0, tOk = false;
+        main.addEventListener("touchstart", function(e){
+          var t = e.target;
+          tOk = deck && e.touches.length === 1 && !(t.closest && t.closest("[data-book3d], input, .fs3d-imm"));
+          if(tOk){ tx = e.touches[0].clientX; ty = e.touches[0].clientY; }
+        }, {passive: true});
+        main.addEventListener("touchend", function(e){
+          if(!tOk || !deck) return;
+          tOk = false;
+          var c = e.changedTouches[0], dx = c.clientX - tx, dy = c.clientY - ty;
+          if(Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.3) goTo(cur + (dx < 0 ? 1 : -1));
+          else if(Math.abs(dy) > 70 && Math.abs(dy) > Math.abs(dx) * 1.3 && !canScroll(scenes[cur], dy < 0 ? 1 : -1)) goTo(cur + (dy < 0 ? 1 : -1));
+        }, {passive: true});
+
+        /* a click on a scene's open ground is "next" — never on a control, a
+           drag, a text selection, or past the last scene (a stray click must
+           not throw the reader back to the start; the Next pill does that) */
+        var CLICK_SKIP = "a, button, input, textarea, select, label, summary, details, [role=button], [role=tab], [role=slider], [tabindex], [contenteditable], [data-book3d], .fs3d-imm, .deck-nav";
+        var px = 0, py = 0, clickWait = 0;
+        function selecting(){
+          var sel = window.getSelection && window.getSelection();
+          return !!(sel && !sel.isCollapsed && String(sel).trim());
+        }
+        main.addEventListener("pointerdown", function(e){ px = e.clientX; py = e.clientY; });
+        main.addEventListener("click", function(e){
+          /* a second click (a double-click picking a word) cancels the first */
+          clearTimeout(clickWait);
+          if(e.detail > 1) return;
+          if(!deck || e.defaultPrevented || e.button !== 0 || e.shiftKey || e.altKey || e.ctrlKey || e.metaKey || bookBusy()) return;
+          var t = e.target;
+          if(!t || !t.closest || t.closest(CLICK_SKIP) || !t.closest(".scene.on")) return;
+          if(Math.abs(e.clientX - px) > 6 || Math.abs(e.clientY - py) > 6) return;
+          if(selecting()) return;
+          var from = cur;
+          clickWait = setTimeout(function(){
+            if(deck && cur === from && !selecting() && cur < N - 1) goTo(cur + 1);
+          }, 260);
+        });
+
+        /* ---------- BEUK:manifest-cards: a card that opens stays in view ----------
+           The cards are <details>, so they open without script. Opening one may
+           close another above it (name="manifest"), which moves the page: bring
+           the opened summary back into view. On the tour, the scene's height
+           changes, so whether it scrolls inside itself is measured again (the
+           zoom is left as it was, so the words do not jump). */
+        document.querySelectorAll("details.mf").forEach(function(d){
+          d.addEventListener("toggle", function(){
+            var s = d.closest(".scene");
+            if(deck && s) s.classList.toggle("snug", s.scrollHeight - s.clientHeight <= 6);
+            if(!d.open) return;
+            var sum = d.querySelector("summary");
+            if(sum) try{ sum.scrollIntoView({block: "nearest", behavior: reduced ? "auto" : "smooth"}); }catch(e){ sum.scrollIntoView(false); }
+          });
+        });
+
+        /* ---------- chooser: points the course at a port ---------- */
+        document.querySelectorAll("[data-chooser]").forEach(function(root){
+          var chips = Array.prototype.slice.call(root.querySelectorAll("[data-ch]"));
+          var line = root.querySelector("[data-ch-line]");
+          var first = line ? line.innerHTML : "";
+          chips.forEach(function(chip){
+            chip.addEventListener("click", function(){
+              var was = chip.getAttribute("aria-pressed")==="true";
+              chips.forEach(function(c){ c.setAttribute("aria-pressed","false"); });
+              if(!line) return;
+              if(was){ line.innerHTML = first; return; }
+              chip.setAttribute("aria-pressed","true");
+              var to = chip.getAttribute("data-go"), i = sceneIndex(to);
+              line.innerHTML = chip.getAttribute("data-line") +
+                (i > 0 ? ' <button type="button" class="ch-go" data-go-to="' + esc(to) + '">Set the course: ' + esc(nameOf(i)) + ' →</button>' : "");
+            });
+          });
+          if(line) line.addEventListener("click", function(e){
+            var b = e.target && e.target.closest ? e.target.closest("[data-go-to]") : null;
+            if(b) goTo(sceneIndex(b.getAttribute("data-go-to")), {focus: true});
+          });
+        });
+
+        /* ---------- cover lab: live typer onto cover + spine + 3D book ---------- */
+        document.querySelectorAll('[data-lab="cover"]').forEach(function(lab){
+          var tIn = lab.querySelector('[data-cov-in="title"]');
+          var aIn = lab.querySelector('[data-cov-in="author"]');
+          var tOut = lab.querySelector('[data-cov="title"]');
+          var aOut = lab.querySelector('[data-cov="author"]');
+          var spine = lab.querySelector('[data-cov="spine"]');
+          var dT = "The Lantern Coast", dA = "April Carooke";
+          var hcTitle = document.getElementById("hc-title");
+          function upd(){
+            var typed = (tIn.value || "").trim();
+            var t = typed || dT;
+            var a = (aIn.value || "").trim() || dA;
+            if(tOut) tOut.textContent = t;
+            if(aOut) aOut.textContent = a;
+            if(spine) spine.textContent = t + " · " + a;
+            if(hcTitle){
+              hcTitle.innerHTML = typed
+                ? "<em>“" + typed.replace(/</g,"&lt;") + "”</em> is ready to come home."
+                : "Your book is ready to come home.";
+            }
+          }
+          tIn.addEventListener("input", upd); aIn.addEventListener("input", upd); upd();
+        });
+
+        /* ---------- spine lab: real KDP factors, drives the 3D book ---------- */
+        var FACTOR = {white:0.002252, cream:0.0025}; /* KDP's own per-page factors, as Store-ready? cites them (STORE_RULES.kdp, G201953020) */
+        document.querySelectorAll('[data-lab="spine"]').forEach(function(lab){
+          var range = lab.querySelector('[data-sp="range"]');
+          var label = lab.querySelector('[data-sp="pagesLabel"]');
+          var out = lab.querySelector('[data-sp="out"]');
+          var bar = lab.querySelector('[data-sp="bar"]');
+          var wbB = lab.querySelector('[data-sp="wb-back"]');
+          var wbS = lab.querySelector('[data-sp="wb-spine"]');
+          var wbF = lab.querySelector('[data-sp="wb-front"]');
+          var paper = "cream";
+          lab.querySelectorAll("[data-sp-paper]").forEach(function(b){
+            b.addEventListener("click", function(){
+              paper = b.getAttribute("data-sp-paper");
+              lab.querySelectorAll("[data-sp-paper]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+              upd();
+            });
+          });
+          function f2(n){ return n.toFixed(2); }
+          function upd(){
+            var pages = parseInt(range.value, 10);
+            var spine = pages * FACTOR[paper];
+            var wrapW = 6 + 6 + spine + 0.25, wrapH = 9.25;
+            label.textContent = pages;
+            out.innerHTML =
+              "Spine&nbsp;&nbsp;<b>" + f2(spine) + "″</b> · " + f2(spine*25.4) + " mm<br>" +
+              "Wrap&nbsp;&nbsp;&nbsp;<b>" + f2(wrapW) + " × " + f2(wrapH) + "″</b> · " + f2(wrapW*25.4) + " × " + f2(wrapH*25.4) + " mm<br>" +
+              "Paper&nbsp;&nbsp;&nbsp;" + (paper==="cream" ? "KDP Cream · 0.0025″/page" : "KDP White · 0.002252″/page");
+            bar.style.width = Math.max(5, spine * 95) + "px";
+            var tot = wrapW, bp = (6.125/tot)*100, sp = (spine/tot)*100;
+            wbB.style.width = bp + "%"; wbS.style.width = sp + "%"; wbF.style.width = (100-bp-sp) + "%";
+            wbS.textContent = f2(spine) + "″";
+            wbB.textContent = "Back 6″"; wbF.textContent = "Front 6″";
+            var bk = document.querySelector("[data-book3d]");
+            if(bk) bk.style.setProperty("--sp", Math.max(12, Math.min(150, Math.round(spine * 65))) + "px");
+            var dims = document.querySelector('[data-book="dims"]');
+            if(dims) dims.innerHTML = "Trim&nbsp;&nbsp;<b>9″ H × 6″ W</b> · " + f2(9*25.4) + " × " + f2(6*25.4) + " mm<br>Spine&nbsp;&nbsp;<b>" + f2(spine) + "″</b> · " + f2(spine*25.4) + " mm";
+          }
+          range.addEventListener("input", upd); upd();
+        });
+
+        /* ---------- type lab: book fonts × Paper / Candlelight ---------- */
+        document.querySelectorAll('[data-lab="type"]').forEach(function(lab){
+          var prev = lab.querySelector('[data-ty="prev"]');
+          lab.querySelectorAll("[data-ty-font]").forEach(function(b){
+            b.addEventListener("click", function(){
+              lab.querySelectorAll("[data-ty-font]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+              prev.setAttribute("data-font", b.getAttribute("data-ty-font"));
+            });
+          });
+          lab.querySelectorAll("[data-ty-mode]").forEach(function(b){
+            b.addEventListener("click", function(){
+              lab.querySelectorAll("[data-ty-mode]").forEach(function(x){ x.setAttribute("aria-pressed", x===b ? "true" : "false"); });
+              prev.setAttribute("data-mode", b.getAttribute("data-ty-mode"));
+            });
+          });
+        });
+
+        /* ---------- 3D book: drag, keys, gentle auto-turn ---------- */
+        document.querySelectorAll("[data-book3d]").forEach(function(book){
+          var rotY = -24, rotX = 4, dragging = false, grabbed = false, startX = 0, startY = 0, baseY = -24, baseX = 4, idle = null;
+          function apply(){ book.style.transform = "rotateY(" + rotY + "deg) rotateX(" + rotX + "deg)"; }
+          function spin(){
+            idle = null;
+            if(reduced || grabbed) return;
+            if(!dragging){ rotY += 0.25; apply(); }
+            idle = requestAnimationFrame(spin);
+          }
+          function stopSpin(){ if(idle) cancelAnimationFrame(idle); idle = null; }
+          if(!reduced){ idle = requestAnimationFrame(spin); }
+          book.addEventListener("pointerdown", function(e){
+            dragging = true; grabbed = true; startX = e.clientX; startY = e.clientY; baseY = rotY; baseX = rotX; stopSpin();
+            try{ book.setPointerCapture(e.pointerId); }catch(err){}
+          });
+          book.addEventListener("pointermove", function(e){
+            if(!dragging) return;
+            rotY = baseY + (e.clientX - startX) * 0.55;
+            rotX = Math.max(-28, Math.min(28, baseX - (e.clientY - startY) * 0.3));
+            apply();
+          });
+          ["pointerup","pointercancel"].forEach(function(ev){ book.addEventListener(ev, function(){ dragging = false; }); });
+          book.addEventListener("keydown", function(e){
+            var step = e.shiftKey ? 30 : 12, used = true;
+            if(e.key === "ArrowLeft") rotY -= step;
+            else if(e.key === "ArrowRight") rotY += step;
+            else if(e.key === "ArrowUp") rotX = Math.max(-28, rotX - 8);
+            else if(e.key === "ArrowDown") rotX = Math.min(28, rotX + 8);
+            else used = false;
+            if(used){ e.preventDefault(); grabbed = true; stopSpin(); apply(); }
+          });
+          apply();
+        });
+
+        /* ---------- full screen for the turning book (BEUK:fullscreen) ----------
+           The Fullscreen API with the webkit one for Safari/iPad; where neither
+           exists (iPhone Safari) the box fills the window and the button says
+           "Fill the window", never "Full screen". F toggles the book that has
+           focus (not while typing); Escape leaves. */
+        (function(){
+          var boxes = document.querySelectorAll(".fs3d-box"); if(!boxes.length) return;
+          var de = document.documentElement, imm = null;
+          function can(el){ return !!((el.requestFullscreen || el.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled)); }
+          function now(){ return document.fullscreenElement || document.webkitFullscreenElement || null; }
+          function scale(box){
+            var on = now() === box || imm === box;
+            box.classList.toggle("fs3d-on", on);
+            if(on){ var s = Math.min(window.innerHeight * 0.62 / 258, window.innerWidth * 0.7 / 190, 3.2); box.style.setProperty("--fs3d", Math.max(1, s).toFixed(2)); }
+          }
+          function sync(){
+            Array.prototype.forEach.call(boxes, function(box){
+              var b = box.querySelector(".fs3d"); if(!b) return;
+              var on = now() === box || imm === box;
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+              b.textContent = on ? (imm === box ? "Exit full window" : "Exit full screen") : (can(box) ? "Full screen" : "Fill the window");
+              b.title = b.textContent + " (F)";
+              scale(box);
+            });
+            de.classList.toggle("fs3d-lock", !!imm);
+          }
+          function setImm(box){ if(imm) imm.classList.remove("fs3d-imm"); imm = box; if(box) box.classList.add("fs3d-imm"); sync(); }
+          function toggle(box){
+            if(imm){ var was = imm; setImm(null); if(was === box) return; }
+            if(now()){ var x = document.exitFullscreen || document.webkitExitFullscreen; try{ var r = x.call(document); if(r && r.catch) r.catch(function(){}); }catch(e){} if(now() === box) return; }
+            if(can(box)){ try{ var q = (box.requestFullscreen || box.webkitRequestFullscreen).call(box); if(q && q.catch) q.catch(function(){ setImm(box); }); return; }catch(e){} }
+            setImm(box);
+          }
+          Array.prototype.forEach.call(boxes, function(box){
+            var b = box.querySelector(".fs3d"); if(!b) return;
+            b.hidden = false;
+            b.addEventListener("click", function(){ toggle(box); });
+          });
+          document.addEventListener("fullscreenchange", sync);
+          document.addEventListener("webkitfullscreenchange", sync);
+          window.addEventListener("resize", sync);
+          document.addEventListener("keydown", function(e){
+            if(e.key === "Escape" && imm){ e.preventDefault(); setImm(null); return; }
+            if((e.key !== "f" && e.key !== "F") || e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.isComposing) return;
+            var t = e.target, tag = t && t.tagName;
+            if(tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+            var box = imm || now() || (t && t.closest ? t.closest(".fs3d-box") : null);
+            if(!box || !box.classList || !box.classList.contains("fs3d-box")) return;
+            e.preventDefault(); toggle(box);
+          });
+          sync();
+        })();
+
+        /* ---------- the long page: the route line fills as you sail down it ---------- */
+        var lastY = window.scrollY;
+        function updRoute(){
+          if(deck) return;
+          var max = de.scrollHeight - window.innerHeight;
+          var f = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          setRoute(f, window.scrollY < lastY - 2 ? true : window.scrollY > lastY + 2 ? false : undefined);
+          lastY = window.scrollY;
+          /* the scene under the top bar is the one the bar names */
+          var edge = (bar ? bar.offsetHeight : 0) + 60, at = 0;
+          for(var i = 0; i < N; i++){ if(scenes[i].getBoundingClientRect().top <= edge) at = i; else break; }
+          if(f >= 0.995) at = N - 1;
+          if(at !== cur){ cur = at; seen[at] = true; paintBar(at); }
+        }
+
+        var mq = window.matchMedia ? window.matchMedia(DECK_MQ) : null;
+        var startAt = sceneIndex(location.hash);
+        if(startAt > 0) cur = startAt;
+        setMode(!!(mq && mq.matches), true);
+        if(mq){
+          var onMq = function(){ if(mq.matches !== deck) setMode(mq.matches); };
+          if(mq.addEventListener) mq.addEventListener("change", onMq); else if(mq.addListener) mq.addListener(onMq);
+        }
+        window.addEventListener("resize", function(){ if(deck){ measureBar(); fitSoon(); } });
+        /* the book fonts change every line's length once they arrive */
+        if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(deck) fitAll(); });
+        var ticking = false;
+        window.addEventListener("scroll", function(){
+          if(deck) return;
+          if(!ticking){ ticking = true; requestAnimationFrame(function(){ observeReveals(); updRoute(); ticking = false; }); }
+        }, {passive:true});
+      })();
+    </script>
+  </body>
+</html>

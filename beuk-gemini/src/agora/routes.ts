@@ -1184,6 +1184,8 @@ export function createAgoraApiRouter(deps: AgoraRouterDeps): Router {
         req.params.sha256!,
         String(body.mediaType ?? ''),
         String(body.data ?? ''),
+        undefined,
+        lang,
       );
       res.status(201).json({ sha256: stored.sha256, mediaType: stored.mediaType, bytes: stored.bytes });
     } catch (err) {

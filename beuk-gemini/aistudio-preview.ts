@@ -116,50 +116,9 @@ async function main(): Promise<void> {
   process.env.PORT = process.env.AISTUDIO_PORT || '3000';
 
   const config = loadConfig();
-  const db = await createSerializedPgliteDb();
-  await runMigrations(db, defaultMigrationsDir());
+  const fs = await import('node:fs');
+  const { spawn } = await import('node:child_process');
 
-  // Ensure standalone `agora_removal_notices` table exists on the preview DB.
-  await db.query(`
-    create table if not exists agora_removal_notices (
-      user_id uuid not null references users(id) on delete cascade,
-      agora_book_id uuid not null,
-      manuscript_id uuid,
-      book_title text not null,
-      owner_name text not null,
-      reason text not null check (reason in ('removed', 'left', 'circle_closed', 'book_deleted', 'owner_deleted')),
-      removed_at timestamptz not null default now(),
-      acknowledged_at timestamptz,
-      primary key (user_id, agora_book_id)
-    );
-    create index if not exists idx_agora_removal_notices_pending
-      on agora_removal_notices(user_id)
-      where acknowledged_at is null;
-  `);
-
-  const mailer = createMailer(config);
-  const billing = new StripeBillingProvider(config);
-
-  const resolveAccess = async (userId: string): Promise<AccountAccess> => {
-    const access = await accountAccess({ db, config, billing, now: () => new Date() }, userId);
-    return access ?? ({ billingOn: true, state: 'paused' } as AccountAccess);
-  };
-  const resolveSession = async (req: IncomingMessage) => {
-    const token = readCookie(req as Request, SESSION_COOKIE);
-    const u = token ? await sessionUser(db, token) : null;
-    return u ? { id: u.id, email: u.email } : null;
-  };
-
-  // Build the app with preview-safe Origin handling for the live Agora hub.
-  const previewHub: AgoraHub = createAgoraHub({
-    db,
-    config: config.agora,
-    resolveSession,
-    resolveAccess,
-    allowOrigin: (origin, req) => previewAllowOrigin(origin, req, config.appBaseUrl),
-  });
-
-  // Mount Agora routers with our previewHub BEFORE the base app (which only mounts its own if AGORA_ENABLED is true).
   const rootApp = express();
   rootApp.set('trust proxy', 1);
 
@@ -212,61 +171,205 @@ async function main(): Promise<void> {
     next();
   });
 
-  rootApp.use(express.json({ limit: config.manuscriptMaxBytes }));
-  const agoraDeps = {
-    db,
-    config: config.agora,
-    mailer,
-    hub: previewHub,
-    resolveSession,
-    resolveAccess,
-  };
-  rootApp.use('/api/agora', createAgoraApiRouter(agoraDeps));
-  rootApp.use('/agora', createAgoraPageRouter(agoraDeps));
-
-  // Serve built Studio 2.0 assets at /studio/ and redirect root / to /studio/ for AI Studio preview.
+  // Serve built Studio 2.0 assets at / and /studio/ immediately so port 3000 answers 200 OK at once.
   const studioDir = path.resolve(process.cwd(), 'client', 'next');
+  const studioIndex = path.join(studioDir, 'index.html');
+  let studioBuildRunning = false;
+  const ensureStudioBuilt = () => {
+    if (fs.existsSync(studioIndex) || studioBuildRunning) return;
+    studioBuildRunning = true;
+    const root = process.cwd();
+    const script = [
+      'set -e',
+      'rm -rf /tmp/beuk-studio-build',
+      'mkdir -p /tmp/beuk-studio-build',
+      `ln -s "${root}/client" /tmp/beuk-studio-build/client`,
+      `ln -s "${root}/src" /tmp/beuk-studio-build/src`,
+      `ln -s "${root}/tests" /tmp/beuk-studio-build/tests`,
+      `ln -s "${root}/tools" /tmp/beuk-studio-build/tools`,
+      `ln -s "${root}/vendor" /tmp/beuk-studio-build/vendor`,
+      `cp -a "${root}/studio" /tmp/beuk-studio-build/studio`,
+      'rm -rf /tmp/beuk-studio-build/studio/node_modules',
+      `node -e 'const f=require("fs"),p="/tmp/beuk-studio-build/studio/package.json",k=JSON.parse(f.readFileSync(p,"utf8"));for(const s of ["dependencies","devDependencies","optionalDependencies"])if(k[s]){delete k[s]["@huggingface/transformers"];delete k[s]["onnxruntime-web"];}f.writeFileSync(p,JSON.stringify(k,null,2));'`,
+      'cd /tmp/beuk-studio-build/studio',
+      'if command -v bun >/dev/null 2>&1; then bun install --no-save; else npm install --no-audit --no-fund; fi',
+      'mkdir -p /tmp/beuk-studio-build/studio/node_modules/@huggingface/transformers',
+      'printf \'{"name":"@huggingface/transformers","version":"0.0.0-stub","type":"module","main":"index.js"}\' > /tmp/beuk-studio-build/studio/node_modules/@huggingface/transformers/package.json',
+      'printf \'export const env={allowLocalModels:false,useBrowserCache:true,backends:{onnx:{wasm:{}}}};export async function pipeline(){throw new Error("Dictation model unavailable in preview build");}\' > /tmp/beuk-studio-build/studio/node_modules/@huggingface/transformers/index.js',
+      'node scripts/extract-studio.mjs',
+      './node_modules/.bin/vite build',
+      'rm -rf /tmp/beuk-studio-build',
+    ].join(' && ');
+    const child = spawn('bash', ['-c', script], { stdio: 'inherit' });
+    child.on('exit', () => {
+      studioBuildRunning = false;
+    });
+  };
+  ensureStudioBuilt();
+
+  const sendStudioHtml = (res: express.Response, allowRootRewrite: boolean): void => {
+    if (!fs.existsSync(studioIndex)) {
+      ensureStudioBuilt();
+      res.status(200).type('html').send(
+        '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="3"><title>Beuk Studio — Preparing Preview</title></head><body style="font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;background:#f8f5ef;color:#2b2823"><div>Building Beuk Studio preview… refreshing automatically.</div></body></html>',
+      );
+      return;
+    }
+    if (allowRootRewrite) {
+      const html = fs
+        .readFileSync(studioIndex, 'utf8')
+        .replace(
+          "if (location.pathname === '/studio')",
+          "if (location.pathname === '/' || location.pathname === '/studio')",
+        );
+      res.status(200).type('html').send(html);
+      return;
+    }
+    res.sendFile(studioIndex);
+  };
+
   rootApp.get('/', (_req, res) => {
-    res.redirect(302, '/studio/');
+    sendStudioHtml(res, true);
+  });
+  rootApp.get('/studio', (_req, res) => {
+    sendStudioHtml(res, false);
+  });
+  rootApp.get('/studio/', (_req, res) => {
+    sendStudioHtml(res, false);
   });
   rootApp.use('/studio', express.static(studioDir));
   rootApp.get('/studio/*', (_req, res) => {
-    res.sendFile(path.join(studioDir, 'index.html'));
+    sendStudioHtml(res, false);
   });
+  // Static assets under client/ (fonts, icons) are safe to serve immediately before DB migrations finish.
+  rootApp.use('/assets', express.static(path.resolve(process.cwd(), 'client', 'assets')));
 
-  const baseApp = buildApp({
-    db,
-    config: { ...config, agora: { ...config.agora, enabled: false } },
-    mailer,
-    billing,
-    shareLook: false,
-  });
-  rootApp.use(baseApp);
+  // Initialize PGlite + migrations + API/WebSocket routers asynchronously while port 3000 is already listening.
+  interface ReadyBackend {
+    db: Db & { end: () => Promise<void> };
+    previewHub: AgoraHub;
+    apiRouter: express.Router;
+    planTimer: ReturnType<typeof setInterval>;
+  }
 
-  // Serve static assets from client/ for any fallback path in preview.
-  rootApp.use(express.static(path.resolve(process.cwd(), 'client')));
-
+  let backend: ReadyBackend | null = null;
   const server = http.createServer(rootApp);
-  attachAgoraWebSocket(server, previewHub);
 
-  const planTimer = setInterval(() => {
-    void previewHub.refreshConnectedPlanStates().catch(() => undefined);
-  }, 60_000);
-  planTimer.unref();
+  const initPromise: Promise<ReadyBackend> = (async () => {
+    const db = await createSerializedPgliteDb();
+    await runMigrations(db, defaultMigrationsDir());
 
-  server.listen(config.port, '0.0.0.0', () => {
-    console.log(`[aistudio-preview] Beuk + Agora preview listening on http://127.0.0.1:${config.port}/studio/`);
+    await db.query(`
+      create table if not exists agora_removal_notices (
+        user_id uuid not null references users(id) on delete cascade,
+        agora_book_id uuid not null,
+        manuscript_id uuid,
+        book_title text not null,
+        owner_name text not null,
+        reason text not null check (reason in ('removed', 'left', 'circle_closed', 'book_deleted', 'owner_deleted')),
+        removed_at timestamptz not null default now(),
+        acknowledged_at timestamptz,
+        primary key (user_id, agora_book_id)
+      );
+      create index if not exists idx_agora_removal_notices_pending
+        on agora_removal_notices(user_id)
+        where acknowledged_at is null;
+    `);
+
+    const mailer = createMailer(config);
+    const billing = new StripeBillingProvider(config);
+
+    const resolveAccess = async (userId: string): Promise<AccountAccess> => {
+      const access = await accountAccess({ db, config, billing, now: () => new Date() }, userId);
+      return access ?? ({ billingOn: true, state: 'paused' } as AccountAccess);
+    };
+    const resolveSession = async (req: IncomingMessage) => {
+      const token = readCookie(req as Request, SESSION_COOKIE);
+      const u = token ? await sessionUser(db, token) : null;
+      return u ? { id: u.id, email: u.email } : null;
+    };
+
+    const previewHub: AgoraHub = createAgoraHub({
+      db,
+      config: config.agora,
+      resolveSession,
+      resolveAccess,
+      allowOrigin: (origin, req) => previewAllowOrigin(origin, req, config.appBaseUrl),
+    });
+
+    const apiRouter = express.Router();
+    apiRouter.use(express.json({ limit: config.manuscriptMaxBytes }));
+    const agoraDeps = {
+      db,
+      config: config.agora,
+      mailer,
+      hub: previewHub,
+      resolveSession,
+      resolveAccess,
+    };
+    apiRouter.use('/api/agora', createAgoraApiRouter(agoraDeps));
+    apiRouter.use('/agora', createAgoraPageRouter(agoraDeps));
+
+    const baseApp = buildApp({
+      db,
+      config: { ...config, agora: { ...config.agora, enabled: false } },
+      mailer,
+      billing,
+      shareLook: false,
+    });
+    apiRouter.use(baseApp);
+    apiRouter.use(express.static(path.resolve(process.cwd(), 'client')));
+
+    attachAgoraWebSocket(server, previewHub);
+
+    const planTimer = setInterval(() => {
+      void previewHub.refreshConnectedPlanStates().catch(() => undefined);
+    }, 60_000);
+    planTimer.unref();
+
+    const ready: ReadyBackend = { db, previewHub, apiRouter, planTimer };
+    backend = ready;
+    console.log('[aistudio-preview] PGlite migrations complete; API and Agora WebSocket ready.');
+    return ready;
+  })();
+
+  initPromise.catch((err) => {
+    console.error('[aistudio-preview] Failed to initialize backend:', err);
+  });
+
+  // Gate all remaining HTTP routes (API, auth, Agora invites, fallback static) on DB readiness.
+  rootApp.use((req, res, next) => {
+    if (backend) {
+      backend.apiRouter(req, res, next);
+      return;
+    }
+    initPromise
+      .then((ready) => ready.apiRouter(req, res, next))
+      .catch((err) => next(err));
+  });
+
+  // Bind dual-stack (IPv4 + IPv6) immediately so localhost:3000 is reachable right away.
+  server.listen(config.port, () => {
+    console.log(`[aistudio-preview] Beuk + Agora preview listening on http://localhost:${config.port}/`);
   });
 
   const stop = async () => {
-    clearInterval(planTimer);
-    await previewHub.shutdown();
+    if (backend) {
+      clearInterval(backend.planTimer);
+      await backend.previewHub.shutdown();
+    }
     server.close();
-    await db.end();
+    if (backend) {
+      await backend.db.end();
+    }
     process.exit(0);
   };
   process.on('SIGTERM', () => void stop());
   process.on('SIGINT', () => void stop());
 }
+
+process.on('unhandledRejection', (err) => {
+  console.error('[aistudio-preview] Unhandled rejection:', err);
+});
 
 void main();

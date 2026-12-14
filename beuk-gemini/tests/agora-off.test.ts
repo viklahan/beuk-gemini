@@ -91,13 +91,30 @@ test('off: no hub is built (app.locals.agoraHub is undefined); on: it is', async
 });
 
 test('off: src/index.ts attaches the /agora upgrade only when the switch is on and the hub exists', () => {
-  // index.ts runs a real server and cannot be imported by a test; this reads the gate around its upgrade listener.
-  const src = readFileSync(path.join(root, 'src', 'index.ts'), 'utf8');
-  const gate = src.indexOf('if (config.agora.enabled && agoraHub) {');
-  const listener = src.indexOf("server.on('upgrade'");
+  // index.ts runs a real server and cannot be imported by a test; this reads the gate around attachAgoraWebSocket
+  // and verifies wsServer.ts registers the sole upgrade listener inside attachAgoraWebSocket.
+  const indexSrc = readFileSync(path.join(root, 'src', 'index.ts'), 'utf8');
+  const gate = indexSrc.indexOf('if (config.agora.enabled && agoraHub) {');
+  const attachCall = indexSrc.indexOf('attachAgoraWebSocket(server');
   assert.ok(gate > 0, 'the gate is there');
-  assert.ok(listener > gate, 'the upgrade listener is inside it');
-  assert.equal(src.split("server.on('upgrade'").length - 1, 1, 'and there is no other upgrade listener');
+  assert.ok(attachCall > gate, 'attachAgoraWebSocket(server, ...) is called inside the gate');
+  assert.equal(indexSrc.split('attachAgoraWebSocket(server').length - 1, 1, 'attachAgoraWebSocket is called once');
+  assert.equal(
+    indexSrc.split("server.on('upgrade'").length - 1,
+    0,
+    'index.ts adds no direct server.on("upgrade") listener of its own',
+  );
+
+  const wsSrc = readFileSync(path.join(root, 'src', 'agora', 'wsServer.ts'), 'utf8');
+  const fnStart = wsSrc.indexOf('export function attachAgoraWebSocket(');
+  const listener = wsSrc.indexOf("server.on('upgrade'");
+  assert.ok(fnStart > 0, 'attachAgoraWebSocket exists in src/agora/wsServer.ts');
+  assert.ok(listener > fnStart, 'server.on("upgrade") is registered inside attachAgoraWebSocket');
+  assert.equal(
+    wsSrc.split("server.on('upgrade'").length - 1,
+    1,
+    'wsServer.ts registers server.on("upgrade") exactly once',
+  );
 });
 
 test('off: no Agora route answers, signed in or not (every one is the app\'s ordinary 404)', async () => {

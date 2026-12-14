@@ -1,0 +1,39 @@
+export class Snapshot {
+    /**
+     * @param {DeleteSet} ds
+     * @param {Map<number,number>} sv state map
+     */
+    constructor(ds: DeleteSet, sv: Map<number, number>);
+    /**
+     * @type {DeleteSet}
+     */
+    ds: DeleteSet;
+    /**
+     * State Map
+     * @type {Map<number,number>}
+     */
+    sv: Map<number, number>;
+}
+export function equalSnapshots(snap1: Snapshot, snap2: Snapshot): boolean;
+export function encodeSnapshotV2(snapshot: Snapshot, encoder?: DSEncoderV1 | DSEncoderV2): Uint8Array;
+export function encodeSnapshot(snapshot: Snapshot): Uint8Array;
+export function decodeSnapshotV2(buf: Uint8Array, decoder?: DSDecoderV1 | DSDecoderV2): Snapshot;
+export function decodeSnapshot(buf: Uint8Array): Snapshot;
+export function createSnapshot(ds: DeleteSet, sm: Map<number, number>): Snapshot;
+export const emptySnapshot: Snapshot;
+export function snapshot(doc: Doc): Snapshot;
+export function isVisible(item: Item, snapshot: Snapshot | undefined): boolean;
+export function splitSnapshotAffectedStructs(transaction: Transaction, snapshot: Snapshot): void;
+export function createDocFromSnapshot(originDoc: Doc, snapshot: Snapshot, newDoc?: Doc): Doc;
+export function snapshotContainsUpdateV2(snapshot: Snapshot, update: Uint8Array, YDecoder?: typeof UpdateDecoderV2 | typeof UpdateDecoderV1): boolean;
+export function snapshotContainsUpdate(snapshot: Snapshot, update: Uint8Array): boolean;
+import { DeleteSet } from '../internals.js';
+import { DSEncoderV1 } from '../internals.js';
+import { DSEncoderV2 } from '../internals.js';
+import { DSDecoderV1 } from '../internals.js';
+import { DSDecoderV2 } from '../internals.js';
+import { Doc } from '../internals.js';
+import { Item } from '../internals.js';
+import { Transaction } from '../internals.js';
+import { UpdateDecoderV2 } from '../internals.js';
+import { UpdateDecoderV1 } from '../internals.js';

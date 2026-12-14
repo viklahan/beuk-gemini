@@ -1,0 +1,6 @@
+{
+  "summary":  "Implementation plan for Scene Cards in Beuk 2.0 Studio, covering data schema and normalization, pure break-remap and split/merge rules, paired two-doc editor Undo/Redo, Outline Cards and List scene drawers with shared tag registry and search, SceneBar compact modal dialog, 15-language localization, and step-by-step branch verification.",
+  "updatedAt":  "2026-12-10T00:10:39.000956544Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}
