@@ -1,6 +1,0 @@
-{
-  "summary":  "End-to-end implementation plan for Agora Live Critique & Co-Author Presence (Agora Part 2): activating the Reviewer role with server-enforced read-only prose and anchored commenting, attributed multi-author margin comments with @mentions and book-wide live feedback notifications, live co-author selection highlights with Jump-to-Writer and Follow mode, chapter sidebar presence/feedback indicators, and Circle Checkpoints UI backed by Agora snapshots.",
-  "updatedAt":  "2026-12-13T21:03:35.271141073Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}

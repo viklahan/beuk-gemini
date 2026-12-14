@@ -1,6 +1,6 @@
 {
-  "summary":  "End-to-end implementation plan for Agora Live Critique & Co-Author Presence (Agora Part 2): activating the Reviewer role with server-enforced read-only prose and anchored commenting, attributed multi-author margin comments with @mentions and book-wide live feedback notifications, live co-author selection highlights with Jump-to-Writer and Follow mode, chapter sidebar presence/feedback indicators, and Circle Checkpoints UI backed by Agora snapshots.",
-  "updatedAt":  "2026-12-13T21:03:35.271141073Z",
+  "summary":  "Round 5 Agora hardening (fixes 1–6: role-change cache & generation safety, sign-out socket enforcement, 300-chapter reconnect queueing, zero-copy fast path & safe cap probing with neutral wording, hint-only navigator.onLine, and dedicated Agora book-read route) followed by all four parts of Live Critique & Co-Author Presence (Reviewer role with server-validated comments, @mentions & dedicated Feedback panel, Jump to writer & Follow mode, and Circle Checkpoints with mandatory pre-restore safety checkpoint).",
+  "updatedAt":  "2026-12-14T04:14:21.141284001Z",
   "requestFeedback":  true,
   "userFacing":  true
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getAgoraActions, getAgoraState } from '../agora/state';
 import type { AnchorRange } from './model';
 
 /* Ephemeral editorial UI state (Write vs Suggest mode, focused item, inline comment
@@ -138,6 +139,10 @@ export function focusEditorialItem(id: string | null): void {
 }
 
 export function openCommentComposer(anchor: AnchorRange): void {
+  if (getAgoraState().activeBook) {
+    getAgoraActions()?.openFeedback('chapter');
+    return;
+  }
   emit({ composer: anchor });
 }
 
